@@ -1,10 +1,18 @@
 # Kısa devam kaydı
 
-Güncelleme: 7 Aralık 2026. Bu dosya durum/kontrol sırasıdır;
+Güncelleme: 8 Aralık 2026. Bu dosya durum/kontrol sırasıdır;
 yeni yetki, otomatik görev veya bilimsel kabul makbuzu değildir.
 AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
+
+**Son gönderim kopyası 8 Aralık akademik dil sürümüdür.**
+`thesis_academic_language_v1/20261207T223819Z_f63a0eb0` dizininde
+`Bitirme_Projesi_Dil_Kontrolu_2026-12-08.docx/pdf` bulunur. 27 sayfa;
+ÖZET Türkçe/8, ABSTRACT İngilizce/9. Sohbet/süreç notları çıkarıldı,
+kullanım ve katkı geçmişi ayrı proje kaydında korunur. Tablo değerleri
+ve bilimsel kabul sınırları değişmedi; e-posta ve yeni deney yoktur.
+[Kontrol ve dosyalar](THESIS_LANGUAGE_REVIEW_2026-12-08.md).
 
 **Son okul gönderim dosyası v2'dir; v1'deki açık danışman alanı artık
 güncel durum değildir.**

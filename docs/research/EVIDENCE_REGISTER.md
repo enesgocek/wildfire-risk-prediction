@@ -2484,6 +2484,15 @@ metni denetimi geçti. 1–3 yazılı, 4–5 ara sonuç taslağı; yeni bilimsel
 üretim/kabul/e-posta yok. Son biçim makbuzu SHA `a33b05ac…b8c5`;
 tam dosya kimlikleri raporda. Önceki v1 değiştirilmedi.
 
+E273 — 8 Aralık. [Akademik dil ve özet kontrolü](../THESIS_LANGUAGE_REVIEW_2026-12-08.md).
+ÖZET Türkçe/8, ABSTRACT İngilizce/9 doğrulandı. Süreç/onay notları ve
+uzun araç açıklaması rapor gövdesinden ayrıldı; katkı geçmişi AI_USE'da
+korundu. Son Word/PDF 27 sayfa; 12 bölüm/43 paket parçası ve önceki
+tablo metinleri eşleşti. Son görüntüler asistan tarafından görüldü
+veya gözlenmiş görüntülerle byte eşleştirildi; bilimsel/araştırmacı kabulü
+değildir. Dil makbuzu SHA `db4ee4f7…6efba`; tam kimlikler raporda.
+Yeni bilimsel işlem veya nihai merge yok; eski sürümler değiştirilmedi.
+
 ## Yeni kanıt ekleme koşulları
 
 Tarih, kapsam, kaynak dosya/rapor, doğrulama yöntemi, sonuç ve sınırlama birlikte

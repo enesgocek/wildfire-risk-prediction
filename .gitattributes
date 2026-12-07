@@ -25,3 +25,4 @@ scripts/quality/finalize_template_progress_draft.py -text whitespace=cr-at-eol
 scripts/quality/audit_progress_draft_evidence.py -text whitespace=cr-at-eol
 scripts/quality/export_progress_word_background.ps1 -text whitespace=cr-at-eol
 scripts/quality/review_thesis_submission_format.py -text whitespace=cr-at-eol
+scripts/quality/revise_thesis_academic_language.py -text whitespace=cr-at-eol

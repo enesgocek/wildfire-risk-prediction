@@ -2042,6 +2042,17 @@ değerleri korunmuş, sınırlama metni yalnız editoryal olarak kısaltılmış
 1–3 yazım durumu ile 4–5 ara sonuç taslağı ayrımı açıklandı.
 E-posta gönderilmedi. [Kapsam](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
 
+8 Aralık akademik dil düzenlemesi. Araştırmacının raporda sohbet dili
+ve asistana gönderme istememesi üzerine süreç/onay notları ve uzun
+araç kullanım açıklaması ana metinden ayrıldı. Bu kaydın geçmişi,
+gerçek katkı kapsamı ve önceki raporlar korunmuştur. Kayıt silinmemiş;
+tüm kodlama/denetim/yazımın kişisel manuel çalışmayla yapıldığına
+ilişkin bir iddia eklenmemiştir. Yeni Word/PDF'de Türkçe ve İngilizce
+özetler şablondaki yerleriyle korunmuş; bilimsel tablolar değiştirilmeden
+akademik anlatım düzenlenmiştir. Son akademik beyanın araştırmacı ve
+ilgili akademik sorumlular tarafından kontrol edilmesi gereği sürer.
+[Sürüm ve kontrol](../THESIS_LANGUAGE_REVIEW_2026-12-08.md).
+
 ## Resmî kaynak ve beyan koşulu
 
 4 Kasım güncellemesi: aşağıdaki TÜBİTAK kaynak kaydı geçmiş başvuru

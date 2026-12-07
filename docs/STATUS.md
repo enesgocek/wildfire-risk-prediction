@@ -1,9 +1,20 @@
-# Proje durum raporu — 7 Aralık 2026
+# Proje durum raporu — 8 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**8 Aralık: akademik dil ve özet kontrolü tamamlandı.**
+Türkçe ÖZET 8., İngilizce ABSTRACT 9. PDF sayfasında; şablondaki iki
+ayrı bölüm korunur. Sohbet/otomasyon notları ana metinden ayrıldı;
+giriş, literatür ve sonuç anlatımı düzenlendi. Kullanım kaydı ayrı
+proje belgesinde korunur; manuel yazarlık iddiası eklenmedi. Son
+Word/PDF 27 sayfa; 12 bölüm/43 paket parçası ve değişmez bilimsel
+tablolar doğrulandı, bütün sayfalar görsel kayda bağlandı. Eski dosyalar
+korunur; güncel gönderim kopyası aşağıdaki raporda. Yeni bilimsel
+işlem veya final merge yoktur.
+[Son kopya ve kontrol](THESIS_LANGUAGE_REVIEW_2026-12-08.md).
 
 **7 Aralık son biçim karşılaştırması: gönderim kopyası v2 hazır.**
 Şablonun alt başlık/sekme/şekil–çizelge/erişim tarihi kuralları
