@@ -5,6 +5,17 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**7 Aralık sonraki teslim: okul şablonunda ilerleme taslağı hazır.**
+Mevcut veri, dokuz model, yardımcı ölçüler ve açık konular beş ana
+bölümle Word/PDF'ye yerleştirildi. 28 sayfa, 258 tablo/sözlük hücresi;
+ayrı CSV sayımı, 675 ölçü aritmetiği ve 12 sonuç aralığı denetlendi.
+Şablonun 12 bölüm düzeni ve korunacak parçaları eşleşti. Son görsel
+kontrol kaydı yerel dosyalardadır. Danışman bilgisi doldurma alanıdır;
+bu ilerleme taslağıdır, resmî bitmiş tez veya gerçek risk doğrulaması
+değildir. Oyun sırasında ön plan girdisi olmadan çalışıldı; e-posta,
+yeni bilimsel veri/eğitim/skor veya final merge yok.
+[Taslak, denetim ve kapsam](THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+
 **7 Aralık sonraki teknik kapanış: tek açılış sayfalı çalışma paketi hazır.**
 Birleşik 44.082 satırlık araştırma verisi, tam filtreli veri ekranı ve
 değişmemiş haritalı 2022 model sonuçları 518 dosyalık/42.116.126 bayt

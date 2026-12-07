@@ -6,6 +6,16 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Okul şablonundaki mevcut ilerleme taslağı tamamlandı; rapor için
+veri/model işlerini tekrar başlatma.**
+[Kapsam ve yerel dosyalar](THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+`thesis_template_review_v1/20261207T181334Z_bfa5aa3d` içinde 28 sayfalık
+Word/PDF, kaynak sözleşmesi ve ayrı denetimler var. Danışman alanı
+bilerek doldurulabilir; resmî teslim tarihi/onay uydurulmadı. E-posta
+gönderilmedi. Yeni bilimsel karar veya nihai merge onayı sayılmaz.
+Sonraki proje devamı açık bilimsel kapsam/2024 girdi sorununun somut
+çözüm yönüne dönmeli; bu metin sınırsız indirme/eğitim yetkisi değildir.
+
 **Tek çalışma paketi kapandı; veri/model/prototip bağlamasını tekrar yapma.**
 `working_research_release_v1/20261207T173736Z_3223ddc8/package/index.html`
 ana giriş; aynı dizinin üstündeki ZIP 42.116.126 bayt/518 dosya.

@@ -18,3 +18,9 @@ src/wildfire_risk_prediction/research_assembly.py -text whitespace=cr-at-eol
 scripts/quality/build_working_research_release.py -text whitespace=cr-at-eol
 scripts/quality/audit_working_research_release.py -text whitespace=cr-at-eol
 docs/RESEARCH_DATA_ASSEMBLY_2026-12-07.md -text whitespace=cr-at-eol
+# Retained-template report producers; personal documents remain output-only.
+scripts/quality/inspect_progress_template.py -text whitespace=cr-at-eol
+scripts/quality/build_template_progress_draft.py -text whitespace=cr-at-eol
+scripts/quality/finalize_template_progress_draft.py -text whitespace=cr-at-eol
+scripts/quality/audit_progress_draft_evidence.py -text whitespace=cr-at-eol
+scripts/quality/export_progress_word_background.ps1 -text whitespace=cr-at-eol

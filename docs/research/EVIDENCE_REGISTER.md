@@ -2460,6 +2460,21 @@ Gerçek tarayıcı renderi/yeni DOM testi iddiası yok. Paket SHA
 Bu, deneysel teslimin teknik bağlanmasıdır; gerçek yangın kabulü,
 yeni eğitim/tahmin/yıl veya nihai etiketli merge değildir.
 
+E271 — 7 Aralık. [Okul şablonunda mevcut ilerleme taslağı](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+Kaynak 25 sayfa incelendi; 28 sayfa Word/PDF üretildi. On iki bölüm ve
+korunacak paket parçaları byte/özellik karşılaştırmasından geçti.
+258 tablo/sözlük hücresi, ayrı CSV anahtar/sayım/hedef sınırı okuması,
+675 kesir aritmetiği ve 12 dokuz-ayarlı aralık kontrol edildi. Görsel
+kontrol ve tam SHA kimlikleri yerel makbuzlardadır. Bu otomatik belge
+üretimi/denetimidir; yeni yangın kanıtı, bilimsel kabul, eğitim, yıl
+erişimi veya nihai merge değildir. Danışman alanı açık, e-posta yok;
+kişisel şablon ve teslimler Git dışında kaldı.
+
+Geri okuma SHA `53951221…9852c`, ayrı sayısal denetim `ee5b357f…9ddb0`,
+28 sayfanın son görsel kaydı `5dd44e87…45deb`; tam belge/PDF ve makbuz
+kimlikleri E271 raporunda. 43 korunacak paket parçası ve indirilen
+özgün şablonun son hash'i değişmedi.
+
 ## Yeni kanıt ekleme koşulları
 
 Tarih, kapsam, kaynak dosya/rapor, doğrulama yöntemi, sonuç ve sınırlama birlikte

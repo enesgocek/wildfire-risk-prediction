@@ -2019,6 +2019,19 @@ görsel incelemesi veya gerçek tarayıcı renderi değildir. Önceki arayüz,
 model ve puanlar değiştirilmedi; yeni eğitim/tahmin/etiket/yıl yok.
 [Kapsam ve kapanış](../WORKING_RESEARCH_RELEASE_2026-12-07.md).
 
+7 Aralık sonraki rapor teslimi. Yapay zekâ desteğiyle okulun sağlanan
+Word şablonu envantere alındı ve mevcut sonuçlara kadar ilerleme
+taslağına dönüştürüldü. Kaynak stiller/bölümler korunarak yerel Word
+alanları yenilendi; bütün sayfalar PDF görüntülerinden incelendi.
+Görsel yerleşim gözlemi asistan tarafından yapılmıştır; araştırmacı
+tarafından manuel inceleme, danışman onayı veya bağımsız alan uzmanı
+doğrulaması olarak sunulmaz. Sayımlar, 258 tablo/sözlük hücresi ve
+675 ölçü aritmetiği otomatik ayrı okumayla denetlendi. Araştırmacı
+proje başlığı/bölüm bilgisini sağladı; bilinmeyen danışman alanı açık
+kaldı. Katkı beyanı rapora da eklendi; son akademik sorumluluk ve
+beyan kontrolü araştırmacıya aittir. Yeni bilimsel üretim veya e-posta yok.
+[Belge üretimi ve denetim sınırı](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+
 ## Resmî kaynak ve beyan koşulu
 
 4 Kasım güncellemesi: aşağıdaki TÜBİTAK kaynak kaydı geçmiş başvuru

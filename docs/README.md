@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Okul şablonunda ilerleme taslağı](THESIS_PROGRESS_TEMPLATE_2026-12-07.md) | Mevcut çalışma için 28 sayfa Word/PDF; 12 bölüm/paket sadakati, 258 hücre ve ayrı 675 ölçü denetimi; kişisel dosyalar yerelde |
 | [Veri/model/harita çalışma paketi](WORKING_RESEARCH_RELEASE_2026-12-07.md) | Tek başlangıç, 518 dosya/42 MB ZIP; eski 499 dosya ve yeni birleşik veri, bağımsız kaynak/ZIP/taşıma denetimi |
 | [Birleşik araştırma verisi ve teslim yolu](RESEARCH_DATA_ASSEMBLY_2026-12-07.md) | 44.082 satır/106 sütun CSV–Parquet; 8 GB bağlı girdi denetimi, ayrı sütun denetimi, dokuz model şema devri ve tamamlanmamış dört-il uydu provası |
 | [Yerel Landsat uyumluluk sonucu](LOCAL_LANDSAT_COMPATIBILITY_RESULTS_2026-11-25.md) | Tek hücrede 7 sahne/4 tanısal özet; 40 test/ayrı audit, eski yöntemle küçük açık farklar ve henüz yürütülmemiş dört il örneklem önerisi |
