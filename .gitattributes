@@ -26,3 +26,8 @@ scripts/quality/audit_progress_draft_evidence.py -text whitespace=cr-at-eol
 scripts/quality/export_progress_word_background.ps1 -text whitespace=cr-at-eol
 scripts/quality/review_thesis_submission_format.py -text whitespace=cr-at-eol
 scripts/quality/revise_thesis_academic_language.py -text whitespace=cr-at-eol
+# Preserve resumed Landsat transfer and unchanged-science provenance.
+src/wildfire_risk_prediction/landsat_transfer_guard.py -text whitespace=cr-at-eol
+scripts/quality/continue_landsat_spatial_compatibility.py -text whitespace=cr-at-eol
+scripts/quality/replay_assembled_model_results.py -text whitespace=cr-at-eol
+scripts/quality/audit_landsat_continuation.py -text whitespace=cr-at-eol

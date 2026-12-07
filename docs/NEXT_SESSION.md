@@ -6,6 +6,28 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Bilimsel devamın son noktası: ERS hesabı ve aynı eksik bant için insan müdahalesi.**
+Kullanıcı USGS EarthExplorer hesabı olmadığını söyledi ve kayıt yönlendirmesi
+istedi. Resmî adres `https://ers.cr.usgs.gov/register/`; kişisel kayıt/giriş
+kullanıcıda. Hesap/token isteme, giriş yapıldı diye varsayma. Sonra yalnız
+`LC08_L2SP_176034_20220609_20220616_02_T1_SR_B5.TIF` ve aynı ürünün MTL
+dosyası incelenecek; beklenen klasör ve ürün kontrolü
+[8 Aralık devam raporunda](PROJECT_CONTINUATION_2026-12-08.md).
+Portal teknik sorun duyuruyor; indirme başarısı vaat edilmez.
+
+8 Aralık açık A ile yeni 774 saniyelik pencerede, eski tüketim dahil
+256 MiB/2.048 istek sınırı korundu. `landsat_spatial_continuation_v1/20261207T234343Z_fa71c39d`
+aynı TIFF olmayan gövdede durdu; 561.252 yeni bayt/8 istek, toplam
+22.521.834 bayt/475 istek, yeni dizi yok. Otomatik tekrar başlatma veya
+yeni hazırlık klasörüyle süre/sayacı sıfırlama. Guard ve devam üreticisi
+hash ile bağlı; değişiklik ayrı sürümle. Eski 19 dizi/dört özet korundu.
+
+Birleşik Parquet'ten dokuz mevcut modelin eski 2022 puanları ve arayüz
+verisi tam eşleşti: `assembled_model_replay_v1/20261207T234722Z_9c88b801`,
+SHA `81b55ac1…6f13`; 43.569 sonlu puan, 1.732 özgün puansız kayıt.
+Bu kontrolü gerekçesiz tekrarlama; yeni öğrenme veya gerçek yangın
+değerlendirmesi değildir. Veri/model/rapor teslimleri değişmedi.
+
 **Son gönderim kopyası 8 Aralık akademik dil sürümüdür.**
 `thesis_academic_language_v1/20261207T223819Z_f63a0eb0` dizininde
 `Bitirme_Projesi_Dil_Kontrolu_2026-12-08.docx/pdf` bulunur. 27 sayfa;

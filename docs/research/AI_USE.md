@@ -2055,6 +2055,15 @@ ilgili akademik sorumlular tarafından kontrol edilmesi gereği sürer.
 
 ## Resmî kaynak ve beyan koşulu
 
+8 Aralık proje devamı. Asistan, önceki bilimsel hesap kodunu değiştirmeden
+ayrı aktarım koruması ve devam aracı hazırladı. Araştırmacının açık A
+kararıyla sınırlı ağ devamı yürütüldü; aynı TIFF olmayan yanıtta durdu.
+Dosya/sayaç denetimi ayrı kodla yapıldı. Birleşik tablodan dokuz kayıtlı
+modelin eski puanları tekrar hesaplandı; veri ve arayüz eşitliği kontrol
+edildi. Yeni model eğitilmedi, etiket kabulü yapılmadı. Resmî USGS/ERS
+belgeleri taranarak kişisel kayıt adımı araştırmacıya bırakıldı; hesap
+oluşturulmadı. [Kapsam ve sonuçlar](../PROJECT_CONTINUATION_2026-12-08.md).
+
 4 Kasım güncellemesi: aşağıdaki TÜBİTAK kaynak kaydı geçmiş başvuru
 hazırlığına aittir; güncel başvuru görevi oluşturmaz. Bitirme teslimi veya
 olası yayında ilgili kurumun güncel beyan kuralları ayrıca esas alınır.

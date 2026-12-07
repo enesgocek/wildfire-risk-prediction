@@ -7,6 +7,14 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 7 Aralık birleşik araştırma çalışma verisi
 
+8 Aralık [veri–model devamında](../PROJECT_CONTINUATION_2026-12-08.md),
+birleşik tablodan dokuz mevcut modelin 2022'deki 43.569 sonlu puanı ve
+arayüz değerleri tam eşleşti. Bu teknik tekrar üretim, yeni başarı
+ölçümü/öğrenme değildir. Onaylı sınırlı Landsat devamı aynı TIFF olmayan
+yanıt nedeniyle yeni sahne tamamlamadı. Resmî USGS tek-bant yolu hazır;
+kişisel ERS kaydı için kullanıcı yönlendiriliyor. Ana üç bilimsel kabul
+konusu, 2024 girdileri ve nihai birleştirme kapısı korunur.
+
 Aynı gün sonraki [tek çalışma paketi](../WORKING_RESEARCH_RELEASE_2026-12-07.md)
 teknik veri/model/harita devrini de tamamladı: 518 dosya/42 MB ZIP,
 eski 499 dosya korunarak ayrı kaynak/dizin/ZIP/taşıma denetimi geçti.

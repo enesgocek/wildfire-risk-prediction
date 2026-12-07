@@ -2495,6 +2495,16 @@ Yeni bilimsel işlem veya nihai merge yok; eski sürümler değiştirilmedi.
 
 ## Yeni kanıt ekleme koşulları
 
+E274 — 8 Aralık. [Birleşik veri/model tekrar üretimi ve uydu devamı](../PROJECT_CONTINUATION_2026-12-08.md).
+Dokuz mevcut modelde dört il/2022 için 43.569 sonlu puan eski CSV ve
+arayüz verisiyle tam eşleşti; yeni anahtara puan/öğrenme yok. Makbuz
+SHA `81b55ac1…6f13`. Açık A ile süre penceresi yenilenen sınırlı Landsat
+devamı, aynı 12.351 bayt TIFF olmayan yanıtta durdu; yeni sahne yok.
+19 eski dizi/dört özet ve toplam 22.521.834 bayt/475 istek ayrı doğrulandı;
+denetim SHA `c8c075eb…3040`. İki grupta 33 ilgili test geçti. Resmî USGS
+tek bant yolu ve ERS kaydı açıklaması incelendi; kullanıcı kayıt yardımı
+istedi, hesap oluşturulmadı. 2024 yöntemi/gerçek hedef/nihai merge kabulü yok.
+
 Tarih, kapsam, kaynak dosya/rapor, doğrulama yöntemi, sonuç ve sınırlama birlikte
 yazılır. Büyük dosyanın kendisi Git'e eklenmez. Yerel makine çıktısı için SHA-256
 veya ilgili manifest bağlantısı korunur. Ölçümün tekrar üretimi başarısızsa önceki

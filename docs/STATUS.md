@@ -5,6 +5,18 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık proje devamı: birleşik veriden model sonuçları birebir tekrar üretildi.**
+Dokuz sabit modelde 2022'nin 4.841 uygun kaydı/43.569 sonlu puanı eski CSV
+ve arayüz verisiyle tam eşleşti; 1.732 puansız kayıt korundu. Yeni eğitim,
+yeni anahtar/yıl puanı veya nihai merge yok. Onaylı 774 saniyelik Landsat
+devamı aynı 12.351 bayt TIFF olmayan yanıtta 3,36 saniyede durdu; 19 eski
+dizi/dört özet değişmedi, yeni tamamlanan sahne yok. Ayrı sayaç/dosya
+denetimi ve iki grupta 33 ilgili test geçti. Alternatif aynı ürünün tek
+bandı ve metadata'sı için USGS EarthExplorer yolu doğrulandı; kullanıcı
+hesabı olmadığını bildirdi, kayıt yönlendirmesi bekliyor. Ana hedef ve
+2024 bitki örtüsü açıkları sürüyor.
+[Sonuç, aşama ve kayıt/indirme yolu](PROJECT_CONTINUATION_2026-12-08.md).
+
 **8 Aralık: akademik dil ve özet kontrolü tamamlandı.**
 Türkçe ÖZET 8., İngilizce ABSTRACT 9. PDF sayfasında; şablondaki iki
 ayrı bölüm korunur. Sohbet/otomasyon notları ana metinden ayrıldı;
