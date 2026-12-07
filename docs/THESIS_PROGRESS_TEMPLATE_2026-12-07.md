@@ -1,5 +1,57 @@
 # Okul şablonunda ilerleme taslağı — 7 Aralık 2026
 
+## Son şablon karşılaştırması ve gönderim kopyası v2
+
+Araştırmacının son karşılaştırma isteğiyle şablondaki talimat kutuları
+da tek tek değerlendirildi. Önceki v1'deki alt başlık büyük harfleri,
+şekil/çizelge boşluk ve hizası, gövde içi şekil/çizelge göndermeleri,
+kısaltmaların 3 cm sekmesi ve webden erişilen dört kaynağın erişim
+tarihi düzeltildi. Araştırmacının sağladığı ad/danışman bilgileri
+kapak ve özetlere işlendi; kişisel profil yalnız yerel çıktıdadır.
+Önceki kabul edilmiş v1 dosyaları değiştirilmedi.
+
+**Gönderimde kullanılacak son yerel dizin:**
+`outputs/reports/dataset/thesis_template_review_v2/20261207T195104Z_66bac77a`.
+Word/PDF adı öncekiyle aynı, dizini farklıdır. Son kopya 28 sayfadır.
+31 ve 29 sayfalık ara düzenlerde gözlenen boş son sayfa ve tek başına
+kalan kapanış satırları giderildi; tekrar eden sınırlama metni
+anlamı korunarak kısaltıldı. Bu editoryal değişiklik deney sonucu değildir.
+
+Son teknik kontrol: 12 bölümün A4/kenar boşlukları ve 43 korunacak
+paket parçası eşleşti. Görünür metin Times New Roman; ana metin
+12 punto/1,5 satır aralığı, başlıklar ve dizinler şablona göre denetlendi.
+PDF'deki diğer font kaynakları yalnız şablon alan/numaralandırma
+boşluk karakterleridir. On bir şekil/çizelge gövde göndermesi ve
+alt başlıkların harf/boşluk kuralı kontrol edildi. Bilimsel tabloların
+tam metni v1 ile aynı; yeni model, skor, yıl veya etiket kabulü yoktur.
+
+Son PDF'nin 28 sayfası yeniden üretildi. 22 sayfa doğrudan incelenmiş
+ara görüntüyle byte eşleşti; değişen altı sayfa yeniden görüldü.
+Görsel gözlem asistan tarafından yapılmıştır; araştırmacı veya
+danışmanın akademik kabulü değildir. E-posta gönderilmedi.
+
+| Ana bölüm | Basılı sayfa | Yazım durumu |
+|---|---|---|
+| 1. Giriş | 1–2 | Mevcut metin hazır |
+| 2. Genel Bilgiler | 3–4 | Mevcut literatür çerçevesi yazıldı |
+| 3. Materyal ve Yöntem | 5–9 | Uygulanan veri/deney yöntemi yazıldı |
+| 4. Araştırma Bulguları ve Tartışma | 10–15 | Mevcut pilot sonuçlarla dolduruldu; nihai değil |
+| 5. Sonuç | 16 | Ara sonuç ve kalan işler taslağı |
+
+İlk üç bölümün metninin yazılması, etiket veya ana hedefin bilimsel
+olarak tamamlandığı anlamına gelmez. Hocaya ilerleme, “1–3 yazıldı;
+4–5 mevcut bulgularla taslak olarak eklendi” şeklinde bildirilebilir.
+
+Son Word SHA: `ee8d933f680776c3736db4a4a0a68536f285b15da04b264af21730b38c3f9c58`.
+Son PDF SHA: `d2d65b37535543f2c0bf160685d8b29e7b60b3ab27b097c96b88a22e7ff79540`.
+`format_readback.json` SHA:
+`a33b05acd05605e0fa68050850c243d3b2308db3e5434730033da675ef16b8c5`.
+Görsel sayfa kimlikleri ve font/boşluk ayrımı `visual_review.json`dadır.
+Üretim/ayrı karşılaştırma yardımcısı:
+`scripts/quality/review_thesis_submission_format.py`.
+
+## Önceki v1 üretimi — tarihsel
+
 ## Sonuç ve kapsam
 
 Araştırmacının sağladığı bitirme projesi şablonu kullanılarak mevcut

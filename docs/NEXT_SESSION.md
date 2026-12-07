@@ -6,6 +6,14 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son okul gönderim dosyası v2'dir; v1'deki açık danışman alanı artık
+güncel durum değildir.**
+`thesis_template_review_v2/20261207T195104Z_66bac77a`: 28 sayfa Word/PDF;
+şablonun son kontrolü ve araştırmacının sağladığı kapak bilgileri tamam.
+1–3 metinleri hazır, 4–5 mevcut sonuçlarla taslak. E-posta gönderilmedi;
+bilimsel hedef kabulü veya yeni üretim yetkisi sayılmaz.
+[Son karşılaştırma ve bölüm durumu](THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+
 **Okul şablonundaki mevcut ilerleme taslağı tamamlandı; rapor için
 veri/model işlerini tekrar başlatma.**
 [Kapsam ve yerel dosyalar](THESIS_PROGRESS_TEMPLATE_2026-12-07.md).

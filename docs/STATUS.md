@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**7 Aralık son biçim karşılaştırması: gönderim kopyası v2 hazır.**
+Şablonun alt başlık/sekme/şekil–çizelge/erişim tarihi kuralları
+düzeltildi; araştırmacının sağladığı kapak ve danışman bilgisi eklendi.
+Son kopya 28 sayfa; 12 bölüm/43 paket parçası ve değişmez bilimsel
+tablolar kontrol edildi. İlk üç ana bölümün mevcut metni hazır;
+4–5 eldeki deney sonuçlarıyla taslak. Bu nihai tez/yangın hedefi
+kabulü değildir. Önceki dosya korunur; gönderim için v2 kullanılmalı.
+[Son dosya ve bölüm durumları](THESIS_PROGRESS_TEMPLATE_2026-12-07.md#son-şablon-karşılaştırması-ve-gönderim-kopyası-v2).
+
 **7 Aralık sonraki teslim: okul şablonunda ilerleme taslağı hazır.**
 Mevcut veri, dokuz model, yardımcı ölçüler ve açık konular beş ana
 bölümle Word/PDF'ye yerleştirildi. 28 sayfa, 258 tablo/sözlük hücresi;

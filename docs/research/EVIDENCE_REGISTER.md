@@ -2475,6 +2475,15 @@ Geri okuma SHA `53951221…9852c`, ayrı sayısal denetim `ee5b357f…9ddb0`,
 kimlikleri E271 raporunda. 43 korunacak paket parçası ve indirilen
 özgün şablonun son hash'i değişmedi.
 
+E272 — 7 Aralık. [Son şablon karşılaştırması ve gönderim v2](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md#son-şablon-karşılaştırması-ve-gönderim-kopyası-v2).
+Şablonun açık talimatlarına göre başlık harfleri, şekil/çizelge
+boşlukları/göndermeleri, 3 cm kısaltma sekmesi ve erişim tarihleri
+düzeltildi. Kullanıcının sağladığı kapak alanları dolduruldu. Son
+28 sayfa görsel kontrol, 12 bölüm/43 paket parçası ve değişmez tablo
+metni denetimi geçti. 1–3 yazılı, 4–5 ara sonuç taslağı; yeni bilimsel
+üretim/kabul/e-posta yok. Son biçim makbuzu SHA `a33b05ac…b8c5`;
+tam dosya kimlikleri raporda. Önceki v1 değiştirilmedi.
+
 ## Yeni kanıt ekleme koşulları
 
 Tarih, kapsam, kaynak dosya/rapor, doğrulama yöntemi, sonuç ve sınırlama birlikte

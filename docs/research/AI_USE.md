@@ -2032,6 +2032,16 @@ kaldı. Katkı beyanı rapora da eklendi; son akademik sorumluluk ve
 beyan kontrolü araştırmacıya aittir. Yeni bilimsel üretim veya e-posta yok.
 [Belge üretimi ve denetim sınırı](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
 
+7 Aralık son şablon kontrolü. Yapay zekâ desteğiyle açıklama kutularının
+yazım kuralları son kopyayla karşılaştırıldı; gözlenen başlık/boşluk/
+gövde göndermesi/sekme/erişim tarihi eksikleri yeni v2'de düzeltildi.
+Araştırmacı ad ve danışman bilgilerini sağladı. Otomatik paket/şema
+denetimi ve asistanın sayfa görüntüsü incelemesi ayrı kaydedildi;
+bu araştırmacı veya danışmanın kabulü değildir. Bilimsel tablo
+değerleri korunmuş, sınırlama metni yalnız editoryal olarak kısaltılmıştır.
+1–3 yazım durumu ile 4–5 ara sonuç taslağı ayrımı açıklandı.
+E-posta gönderilmedi. [Kapsam](../THESIS_PROGRESS_TEMPLATE_2026-12-07.md).
+
 ## Resmî kaynak ve beyan koşulu
 
 4 Kasım güncellemesi: aşağıdaki TÜBİTAK kaynak kaydı geçmiş başvuru
