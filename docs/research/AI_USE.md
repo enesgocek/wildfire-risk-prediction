@@ -1994,6 +1994,31 @@ değildir. Dört ilde yeni örneklem önerisi çevrimdışı hazırlandı; seçi
 ve yürütülmedi. Ücretli hesap/işlem, yeni eğitim/tahmin/etiket/merge yok.
 [Katkı, ölçümler ve sınırlar](../LOCAL_LANDSAT_COMPATIBILITY_RESULTS_2026-11-25.md).
 
+### 7 Aralık kesinti sonrası araştırma verisi birleştirmesi
+
+Araştırmacının hızlandırma/özerk devam talimatıyla mevcut deneysel S/U
+paketi yeniden denetlendi; yapay zekâ destekli kod 3.670 bağlı dosyada
+8 GB hash kontrolünü ve tek araştırma inceleme tablosunu üretti. Ayrı
+okuyucu bütün kaynak sütunlarını/CSV–Parquet karşılığını eşledi. 26
+ilgili davranış testi geçti; gerçek yangın etiketi veya bilimsel hedef
+kabulü yaratılmadı. Dokuz eski modelin kimliği/15 alan sırası ve teknik
+girdi desteği hesaplandı; yeni fit/tahmin yok. Yerel açılış bağlantıları
+otomatik dosya kontrolüdür, insan veya gerçek tarayıcı renderi değildir.
+Önceki somut dört-il uydu önerisi devam talimatına bağlanarak yürütüldü;
+iki il tamamlandı, görüntü yerine HTML gelen Mersin yanıtında durdu.
+Başarısız kısım kabul edilmedi, tabloya alınmadı; Muğla işlenmedi.
+[Kapsam, makbuzlar ve açık bilimsel koşullar](../RESEARCH_DATA_ASSEMBLY_2026-12-07.md).
+
+### 7 Aralık sonraki tek çalışma paketi kapanışı
+
+Yapay zekâ destekli paketleyici mevcut 499 dosyayı, birleşik araştırma
+verisini ve tam inceleme ekranını tek 518 dosyalık pakete bağladı.
+Ayrı doğrulayıcı bütün kaynak/ZIP/çıkarılmış dosyaları ve altı başlangıç
+bağlantısını kontrol etti. Bu otomatik dosya denetimidir; yeni insan
+görsel incelemesi veya gerçek tarayıcı renderi değildir. Önceki arayüz,
+model ve puanlar değiştirilmedi; yeni eğitim/tahmin/etiket/yıl yok.
+[Kapsam ve kapanış](../WORKING_RESEARCH_RELEASE_2026-12-07.md).
+
 ## Resmî kaynak ve beyan koşulu
 
 4 Kasım güncellemesi: aşağıdaki TÜBİTAK kaynak kaydı geçmiş başvuru

@@ -1,10 +1,63 @@
 # Kısa devam kaydı
 
-Güncelleme: 25 Kasım 2026. Bu dosya durum/kontrol sırasıdır;
+Güncelleme: 7 Aralık 2026. Bu dosya durum/kontrol sırasıdır;
 yeni yetki, otomatik görev veya bilimsel kabul makbuzu değildir.
 AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
+
+**Tek çalışma paketi kapandı; veri/model/prototip bağlamasını tekrar yapma.**
+`working_research_release_v1/20261207T173736Z_3223ddc8/package/index.html`
+ana giriş; aynı dizinin üstündeki ZIP 42.116.126 bayt/518 dosya.
+499 eski dosya, yeni birleşik tablo ve tam inceleme ekranı byte korunur.
+Ayrı kaynak/manifest/CRC/dizin/çıkarılmış 518 dosya/altı bağlantı denetimi:
+`working_research_release_audit_v1/20261207T173918Z_1d23c151`.
+Paket SHA `7497b3f1…e284a`; tam kimlikler
+[son kapanış raporunda](WORKING_RESEARCH_RELEASE_2026-12-07.md).
+Önceki aşağıdaki teknik “sonraki bağlama işi” bu devamın sonunda bitti.
+Yeni fit/tahmin/etiket veya nihai 0/1 kabulü yok. Bundan sonraki iş,
+mevcut deneysel kapsamın rapor/demo teslim düzeni ve iddia–kanıt kapanışı;
+yeni yöntem/okul biçimi kararı gerekirse somut gerekçeyle araştırmacıya sor.
+
+**7 Aralık birleşik araştırma tablosu hazır; aynı birleştirmeyi tekrar üretme.**
+[Sonuç ve açılış](RESEARCH_DATA_ASSEMBLY_2026-12-07.md). Çalışma kökü
+`research_assembly_review_v1/20261207T171802Z_ddc70e99`, `BASLA.html`;
+44.082 satır/106 sütun, 27 özellik, 9 ayrı S önerisi. SHA `0e4cb3c9…bf723b`.
+Ayrı audit `research_assembly_audit_v1/20261207T172107Z_2925af0f`,
+SHA `8a61125b…1341e`. CSV/Parquet ve bütün kaynak sütunları eşleşti;
+gerçek tarayıcı renderi yapılmış sayılmaz, kullanıcı rutin test kapısı yok.
+Güncel 26 ilgili test geçti. Deneysel S/U yönünü yeniden seçtirme.
+
+3.670 bağlı dosya/8.053.045.148 bayt/60 ay son hash denetimi:
+`research_input_chain_refresh_v1/20261207T171557Z_aa0007c6`, SHA
+`dbffeb16…1411c`. Ham üretimin veya tam 2018–2023 panelinin kabulü değil.
+Dokuz sabit modelin kimliği/15 alan sırası ile tablo teknik devri
+`research_model_handoff_v1/20261207T172704Z_effec3df` içinde; 34.365 satır
+sonlu 15 alan/tam-alan meteoroloji kuralını geçiyor. Yeni fit/tahmin yok.
+Bu sayıları yeni model başarımı veya gerçek yangın sayısı diye kullanma.
+
+Özellik/dosya hazırlığı tekrar keşfedilmeyecek; sonraki iş mevcut araştırma
+verisi/model/prototip/raporun aynı teslim sürümüne bağlanmasıdır. Önceki
+teknik/prototip A yönü zaten seçildi. Ana gerçek yangın hedefine olay,
+PU aktarımı ve değerlendirme kanıtı açık. Kullanıcı nihai 0/1 birleşim
+isterse mevcut raporun kapısını atlama: gözlem unknown/hedef boş ve
+tam 2018–2023 son parça kabulü yok. Genel hızlandırma mesajını rapora
+bağlı final approval yapma; gerçek onay makbuzu oluşturulmadı.
+
+Dört il/2022 Landsat önerisi 7 Aralık devamıyla yürütüldü, aynı seçimi
+tekrar sorma. Koşu `landsat_spatial_compatibility_v1/20261207T170935Z_314a5a00`:
+125,654 saniye/21.960.582 HTTP gövde baytı/467 istek. Antalya/İzmir dört
+özet ayrı doğrulandı; Mersin `LC08_L2SP_176034_20220609_02_T1` NIR yanıtı
+HTML, tam raster değil. Muğla'ya geçilmedi; dört il tamamlandı deme.
+Yeni sonuçlar araştırma tablosuna eklenmedi. Tekrar başlatıp bütçeyi
+sıfırlama veya eksik sahneyi atıp tam özellik sayma. Tüm 2024 üretimi
+veya eşdeğerlik kabulü yok; bu yan iş mevcut kohortu birleştirmeyi durdurmadı.
+
+Tahmini 1 Ocak'a 7 Aralık itibarıyla 25 takvim günü var. Yeni araştırma
+denemeleri ancak hangi açık soruyu kapatacağı belli ise açılır; aynı
+ölçüleri yükseltmek için çoğaltılmaz. 2025 kapalı, ücretli bulut/iletişim yok.
+
+### 25 Kasım devam kaydı — tarihsel
 
 **Tek hücrelik yerel Landsat A provası tamamlandı; tekrar çalıştırma.**
 [Sonuç](LOCAL_LANDSAT_COMPATIBILITY_RESULTS_2026-11-25.md): 7 sahne/4 özet,

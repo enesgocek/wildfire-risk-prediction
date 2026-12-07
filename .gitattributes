@@ -7,3 +7,14 @@ scripts/quality/audit_local_landsat_compatibility.py -text whitespace=cr-at-eol
 scripts/quality/review_local_landsat_diagnostics.py -text whitespace=cr-at-eol
 scripts/quality/prepare_landsat_spatial_compatibility.py -text whitespace=cr-at-eol
 src/wildfire_risk_prediction/landsat_local_pilot.py -text whitespace=cr-at-eol
+# Preserve the exact producer bytes bound to 7 December research receipts.
+scripts/quality/run_landsat_spatial_compatibility.py -text whitespace=cr-at-eol
+scripts/quality/audit_landsat_spatial_compatibility.py -text whitespace=cr-at-eol
+scripts/quality/audit_research_input_chain.py -text whitespace=cr-at-eol
+scripts/quality/build_research_assembly_review.py -text whitespace=cr-at-eol
+scripts/quality/audit_research_assembly_review.py -text whitespace=cr-at-eol
+scripts/quality/prepare_research_model_handoff.py -text whitespace=cr-at-eol
+src/wildfire_risk_prediction/research_assembly.py -text whitespace=cr-at-eol
+scripts/quality/build_working_research_release.py -text whitespace=cr-at-eol
+scripts/quality/audit_working_research_release.py -text whitespace=cr-at-eol
+docs/RESEARCH_DATA_ASSEMBLY_2026-12-07.md -text whitespace=cr-at-eol

@@ -2437,6 +2437,29 @@ tanısal inceleme `17882ef8…f34d`; tam kimlikler raporda. GCP/ücretli
 işlem, yeni model/etiket veya merge yok. Dört ilde 2022 genişletmesi
 hazır öneri; yürütme veya bilimsel kabul kararı değil.
 
+E269 — 7 Aralık. [Birleşik araştırma verisi ve güncel kaynak denetimi](../RESEARCH_DATA_ASSEMBLY_2026-12-07.md).
+Mevcut 44.082 anahtar/27 özellik/kaynak/QA/dokuz S önerisi tek 106
+sütunlu inceleme tablosuna bağlandı; gerçek Y/L boş. 3.670 dosyanın
+8.053.045.148 baytı/60 ay makbuzu yeniden hash ile eşleşti. Bağımsız
+sütun ve iki biçim okuması, beş parça kimliği/kapalı final kapısı ve
+26 ilgili test geçti. Dokuz eski model/15 alan sırası eşleşti;
+34.365 satır teknik girdi destekli, yeni eğitim/tahmin değil. Koşu
+SHA `0e4cb3c9…bf723b`, audit `8a61125b…1341e`, girdi denetimi
+`dbffeb16…1411c`; tam kimlikler raporda. Dört il uydu koşusu
+Antalya/İzmir dört özetten sonra Mersin HTML yanıtıyla durdu; Muğla
+işlenmedi, ayrı tanısal denetim başarıyı yalnız tamamlanan kesite bağlar.
+Yeni 2024 özellikleri, gerçek etiket veya nihai etiketli merge yok.
+
+E270 — 7 Aralık. [Tek çalışma paketi ve teknik devir kapanışı](../WORKING_RESEARCH_RELEASE_2026-12-07.md).
+Birleşik araştırma tablosu, tam inceleme ekranı ve önceki haritalı
+2022 sonuçları 518 dosya/42.116.126 bayt ZIP'te toplandı. 499 eski
+dosya değişmedi. Ayrı manifest/CRC/bütün üye baytları/kaynak karşılığı
+ve farklı klasöre çıkarma denetimi geçti; altı kök bağlantı paket içi.
+Gerçek tarayıcı renderi/yeni DOM testi iddiası yok. Paket SHA
+`7497b3f1…e284a`, ZIP `73a6a114…6f5e`; tam kimlikler raporda.
+Bu, deneysel teslimin teknik bağlanmasıdır; gerçek yangın kabulü,
+yeni eğitim/tahmin/yıl veya nihai etiketli merge değildir.
+
 ## Yeni kanıt ekleme koşulları
 
 Tarih, kapsam, kaynak dosya/rapor, doğrulama yöntemi, sonuç ve sınırlama birlikte

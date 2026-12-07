@@ -1,9 +1,36 @@
-# Proje durum raporu — 25 Kasım 2026
+# Proje durum raporu — 7 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**7 Aralık sonraki teknik kapanış: tek açılış sayfalı çalışma paketi hazır.**
+Birleşik 44.082 satırlık araştırma verisi, tam filtreli veri ekranı ve
+değişmemiş haritalı 2022 model sonuçları 518 dosyalık/42.116.126 bayt
+ZIP'te toplandı. Eski 499 dosya byte olarak korundu; ayrı dizin/ZIP
+ve farklı klasöre çıkarma denetimi geçti. Altı yeni bağlantı taşınan
+klasörde geçerli; gerçek tarayıcı renderi yapılmış sayılmaz. Yeni
+model/skor/etiket/yıl/final merge yok. Teknik veri/model/paket bağlantısı
+tamam; gerçek yangın hedefine bilimsel kabul ve 2024 açığı sürüyor.
+[Tek açılış, kapsam ve makbuzlar](WORKING_RESEARCH_RELEASE_2026-12-07.md).
+
+**7 Aralık: mevcut deneysel kohortun birleşik inceleme tablosu ve model devri hazır.**
+44.082 anahtar/822 hücre/27 özellik, kalite/kaynak ve dokuz S önerisiyle
+106 sütunlu CSV/Parquet'te toplandı. 41.358 tam/2.724 eksik satır;
+gerçek Y/L boş, gözlem unknown, negatif izni false. 3.670 bağlı dosyanın
+8.053.045.148 baytı ve 60 ay makbuzu yeniden hash ile eşleşti. Ayrı
+okuyucu bütün kaynak sütunlarını ve iki biçimi eşledi; 26 ilgili test
+geçti. Dokuz eski model/15 alan sırası değişmedi; 34.365 satır teknik
+tam-alan/sonlu girdi desteğine sahip, yeni fit/tahmin yok. Bu 2018–2022
+kaynak koşullu araştırma kohortudur; nihai 0/1 2018–2023 birleşimi değil.
+Dört il Landsat önerisi devam talimatıyla yürütüldü; Antalya/İzmir dört
+özeti tamam, Mersin NIR yanıtı HTML olduğu için durdu, Muğla işlenmedi.
+2024 bitki örtüsü ve ana hedefe bilimsel aktarım açık. Tahmini 1 Ocak'a
+25 gün; yetişme veya gerçek risk başarımı garantisi yok.
+[Dosyaları açma, kontroller ve teslim yolu](RESEARCH_DATA_ASSEMBLY_2026-12-07.md).
+
+### Önceki tarihli çalışmalar
 
 **25 Kasım sonraki devam: tek hücrelik yerel Landsat provası tamamlandı.**
 Yedi sahne, iki yıl/30–60 gün için dört tanısal özet; önceki denemeler

@@ -1,0 +1,58 @@
+"""Catalog completeness and strict time/credential retention guards."""
+
+import importlib.util
+from datetime import UTC, datetime
+from pathlib import Path
+
+import pytest
+from shapely.geometry import box, mapping
+
+from wildfire_risk_prediction.landsat_local_pilot import PilotStop
+
+spec = importlib.util.spec_from_file_location(
+    "spatial_runner",
+    Path(__file__).resolve().parents[1] / "scripts/quality/run_landsat_spatial_compatibility.py",
+)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+
+def response(stamp="2022-06-01T00:00:00Z"):
+    return {
+        "features": [
+            {
+                "id": "example",
+                "collection": "landsat-c2-l2",
+                "geometry": mapping(box(25, 35, 26, 36)),
+                "properties": {
+                    "datetime": stamp,
+                    "platform": "landsat-8",
+                    "landsat:collection_category": "T1",
+                },
+                "assets": {
+                    key: {"href": "https://test.blob.core.windows.net/a/b?sig=private"}
+                    for key in module.ASSETS
+                },
+            }
+        ],
+        "links": [],
+    }
+
+
+def test_unfinished_catalog_is_not_truncated_into_valid_feature():
+    data = response()
+    data["links"] = [{"rel": "next", "href": "next"}]
+    with pytest.raises(PilotStop, match="incomplete_catalog"):
+        module.safe_scenes(data, box(25, 35, 26, 36), datetime(2022, 7, 1, tzinfo=UTC))
+
+
+def test_catalog_at_cutoff_is_not_past_data():
+    with pytest.raises(PilotStop, match="empty_or_duplicate"):
+        module.safe_scenes(
+            response("2022-07-01T00:00:00Z"), box(25, 35, 26, 36), datetime(2022, 7, 1, tzinfo=UTC)
+        )
+
+
+def test_signed_query_is_never_in_retained_scientific_catalog():
+    rows = module.safe_scenes(response(), box(25, 35, 26, 36), datetime(2022, 7, 1, tzinfo=UTC))
+    assert len(rows) == 1 and "private" not in str(rows) and "?" not in str(rows)

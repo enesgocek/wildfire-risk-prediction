@@ -1,6 +1,6 @@
 # Belge dizini ve proje mimarisi
 
-Güncelleme: 25 Kasım 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
+Güncelleme: 7 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
 tarihsel kayıtların görevleri aşağıda ayrılmıştır. 4 Kasım kararıyla TÜBİTAK
 başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korunur.
 
@@ -8,6 +8,8 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Veri/model/harita çalışma paketi](WORKING_RESEARCH_RELEASE_2026-12-07.md) | Tek başlangıç, 518 dosya/42 MB ZIP; eski 499 dosya ve yeni birleşik veri, bağımsız kaynak/ZIP/taşıma denetimi |
+| [Birleşik araştırma verisi ve teslim yolu](RESEARCH_DATA_ASSEMBLY_2026-12-07.md) | 44.082 satır/106 sütun CSV–Parquet; 8 GB bağlı girdi denetimi, ayrı sütun denetimi, dokuz model şema devri ve tamamlanmamış dört-il uydu provası |
 | [Yerel Landsat uyumluluk sonucu](LOCAL_LANDSAT_COMPATIBILITY_RESULTS_2026-11-25.md) | Tek hücrede 7 sahne/4 tanısal özet; 40 test/ayrı audit, eski yöntemle küçük açık farklar ve henüz yürütülmemiş dört il örneklem önerisi |
 | [2024 kaynak ve girdi sonucu](2024_FEASIBILITY_RESULTS_2026-11-25.md) | 2.960 tespit/366 gün meteoroloji; 1.797 tespit destekli, 2024 NDVI/NDMI eksikliği; 32 test/ayrı denetim ve yürütülmemiş sınırlı yerel Landsat önerisi |
 | [Aşama geçişi ve ayrı yıl önerisi](STAGE_TRANSITION_REVIEW_2026-11-25.md) | Tamamlanmış teknik geçiş/açık bilimsel kabul ayrımı; sekiz makbuz/dokuz model kimliği, metadata kontrolü ve yürütülmemiş sınırlı 2024 önerisi |

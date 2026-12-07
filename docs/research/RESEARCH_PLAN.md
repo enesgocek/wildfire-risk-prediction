@@ -5,7 +5,27 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
-## 24 Kasım yerel araştırma teslimi
+## 7 Aralık birleşik araştırma çalışma verisi
+
+Aynı gün sonraki [tek çalışma paketi](../WORKING_RESEARCH_RELEASE_2026-12-07.md)
+teknik veri/model/harita devrini de tamamladı: 518 dosya/42 MB ZIP,
+eski 499 dosya korunarak ayrı kaynak/dizin/ZIP/taşıma denetimi geçti.
+Yeni eğitim/skor/etiket/yıl/final merge yok; sonraki teslim işi mevcut
+deneysel iddiaların rapor/demo düzenidir. Aşağıdaki veri hazırlığı
+yeniden başlatılmayacak; açık bilimsel koşullar tamamlandı sayılmaz.
+
+[Mevcut deneysel kohort birleştirmesi](../RESEARCH_DATA_ASSEMBLY_2026-12-07.md)
+44.082 kaynak koşullu hücre–günü, 27 özellik/kaynak/QA/dokuz öneriyle
+106 sütunda topladı. Güncel 8 GB/3.670 dosya kimliği, ayrı bütün sütun/
+CSV–Parquet denetimi ve 26 ilgili test geçti. Dokuz mevcut modelin
+15 alan sırası doğrulandı; yeni fit/tahmin yok. Bu çalışma veri hazırlığı
+ve yazılım devridir; olay/PU/hedef değerlendirme koşulları kapanmadı.
+Gerçek Y/L boş ve nihai 0/1 2018–2023 kapısı kapalı. Dört il Landsat
+provasında iki il tamamlandı, Mersin HTML yanıtıyla durdu; tüm 2024
+üretimi kabul edilmedi. Tahmini 1 Ocak'a 25 günlük pencere, bilimsel
+başarı veya kesintisiz çalışma garantisi sayılmaz.
+
+## 24–25 Kasım yerel araştırma teslimi — tarihsel
 
 25 Kasım sonraki [yerel Landsat provası](../LOCAL_LANDSAT_COMPATIBILITY_RESULTS_2026-11-25.md)
 somut A sonrası devam yönüyle tek hücrede yedi sahne/dört tanısal özeti
