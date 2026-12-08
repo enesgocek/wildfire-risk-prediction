@@ -6,6 +6,26 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**En güncel işlem:** ilk bölgesel koşu
+`road_regional_download_v1/20261208T202111Z_84fdfc1b` 0/8 ile durdu;
+44,063s / 8.650.582 bayt, ValueError, reading_response. Kesin dal eski
+kayıttan belirlenemiyor; gövde eski sürücüce kaldırılmış. Bütçe/süre
+sınırına ulaşılmadı; anahtar veya kota nedeni diye sunma. Kaynak SHA
+`3e40fd0fe52dee48a6a04d2f3c1496942c927ba763386059f6e3b58900d01818`.
+Ayrı inceleme `road_regional_failure_review_v1/20261208T202910Z_d60c3899`,
+makbuz SHA `f7d31525ed826196c590f47f891d70cda0554b3c7b2aa2ded53dfa1deb070095`.
+
+Kullanıcı `scripts/quality/continue_road_regional_diagnostic.py --prompt-key`
+çalıştırıyor. Yeni sonuç `road_regional_diagnostic_v2/20261208T202843Z_d5733cd4`;
+state/attempts durumunu izle; completed_count koşu bitmeden güncellenmeyebilir.
+Yeni contract SHA `7397b0a625d02b915602d444700af17fd96a6c324bae4b1747478289b67c33b3`.
+Eski tüketim dahil 512 MiB (yeni 528.220.330 bayt), yeni en fazla 8 istek,
+eskiyle 9; yeni 900s pencere. İlk hata ayrıntılı sabit nedenle durur.
+Karantina .partial dosyası varsa kabul edilmiş Parquet sayma; sırf hata
+metni okumak için katkıcı alanlarını/ham gövdeyi yazdırma. Tamamlanırsa
+ilk sonraki iş alan/tarih/kimlik/sürüm ve örtüşen il parçalarının QA'sı.
+Yeni helper/sürücü hash ile bağlı; mevcut kodu değiştirmeden yeni sürüm.
+
 **Güncel:** son küçük geometri `ohsome_geometry_finish_v1/20261208T195042Z_ed0a98da`
 tamamlandı. Bağımsız `ohsome_geometry_audit_v1/20261208T200342Z_95492732`:
 29 kayıt, 8.056,579 m jeodezik / 8.057 servis; 0,421 m fark, alan/tarih

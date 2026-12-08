@@ -96,3 +96,7 @@ src/wildfire_risk_prediction/road_region_transfer.py -text whitespace=cr-at-eol
 scripts/quality/prepare_road_regional_plan.py -text whitespace=cr-at-eol
 scripts/quality/run_road_regional_transfer.py -text whitespace=cr-at-eol
 tests/test_road_region_transfer.py -text whitespace=cr-at-eol
+src/wildfire_risk_prediction/road_region_diagnostics.py -text whitespace=cr-at-eol
+scripts/quality/continue_road_regional_diagnostic.py -text whitespace=cr-at-eol
+scripts/quality/review_regional_transfer_failure.py -text whitespace=cr-at-eol
+tests/test_road_region_diagnostics.py -text whitespace=cr-at-eol

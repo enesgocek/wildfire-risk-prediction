@@ -5,6 +5,20 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son aktarım: ilk bölgesel dosya kontrolde durdu, teşhisli devam başladı.**
+İlk kullanıcı koşusu 44,063 saniyede 8.650.582 bayt aldı; 0/8 kaynak
+tamamlandı. Genel ValueError, reading_response evresi; 64 MiB dosya/300s
+işlem sınırına ulaşılmadı. İlk sürücü ayrıntıyı tutmayıp gövdeyi kaldırdığı
+için tam kontrol dalı bilinmiyor; anahtar/kota/sunucu/bozuk dosya nedeni
+kesinleştirilmedi. Önceki kayıt korunarak ayrı neden kodu, boyut/Parquet
+sonu/metadata kontrolü ve eksik dosyayı karantinada tutan devam hazırlandı.
+Önceki 8.650.582 bayt 512 MiB toplamdan düşüldü; en fazla 8 yeni istek,
+eskiyle toplam 9, yeni 900s pencere. Araştırmacı komutu çalıştırdığını
+bildirdi; `road_regional_diagnostic_v2/20261208T202843Z_d5733cd4` ilk
+istekte çalışıyor. 11 yeni + 20 önceki ilgili test geçti; gerçek sonuç
+henüz kabul edilmedi. Etiket/eğitim/nihai merge yok.
+[Durma bulgusu ve teşhisli devam](PROJECT_CONTINUATION_2026-12-08.md#ilk-bölgesel-dosyanın-durması-ve-teşhisli-devam).
+
 **8 Aralık en son: küçük yol geometrisi geldi ve bağımsız ölçüm geçti.**
 29 çizgi kaydının WGS84 jeodezik toplamı 8.056,579 m; servis 8.057 verdi.
 0,421 m fark en yakın tam metreye yuvarlamayla uyumlu. Alan, tarih

@@ -2711,3 +2711,16 @@ lint ve anahtarsız plan kontrolü geçti. Gerçek toplu edinim kullanıcı gizl
 girişi bekliyor; iki tarih yıllık harita, yol yokluğu veya yangın etiketi
 sayılmayacak. Yeni model, 2025 final değeri veya nihai merge yok.
 [Ölçüm, sınırlar ve sonraki adım](../PROJECT_CONTINUATION_2026-12-08.md#ham-yol-geometrisi-doğrulandı-ve-bölgesel-edinim-hazırlandı).
+
+## E290 — 8 Aralık: ilk bölgesel aktarımın durması ve güvenli teşhis
+
+Gerçek koşu 0/8, tek deneme/8.650.582 bayt/44,063s; ValueError'ın tam
+dalı kaydedilmemiştir. Süre/dosya üst sınırı aşılmadı; kesin erişim/kota/
+footer nedeni uydurulmadı. Kaynak state SHA
+`3e40fd0fe52dee48a6a04d2f3c1496942c927ba763386059f6e3b58900d01818`,
+ayrı readback SHA `f7d31525ed826196c590f47f891d70cda0554b3c7b2aa2ded53dfa1deb070095`.
+Neden kodlu, eksik kaynağı kabul etmeyen ve önceki tüketimi sayan devam
+hazırlandı; 11 yeni/31 ilgili test geçti. Kullanıcı yeni koşuyu başlattı;
+contract SHA `7397b0a625d02b915602d444700af17fd96a6c324bae4b1747478289b67c33b3`.
+İlk istek çalışıyor; yeni coğrafi kaynak/etiket/model/merge kabulü yok.
+[Bulgu, kayıt sınırı ve yeni sözleşme](../PROJECT_CONTINUATION_2026-12-08.md#ilk-bölgesel-dosyanın-durması-ve-teşhisli-devam).

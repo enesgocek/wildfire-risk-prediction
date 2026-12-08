@@ -1248,3 +1248,51 @@ aynı çizgi iki kez sayılmayacak, farklı kesilmiş parçalar düşürülmeyec
 Snapshot–hedef yılı ataması ayrıca gerekçelendirilecek. Yol aday katmanı
 hazırlığı nihai günlük veri seti, gerçek yangın etiketi veya yeni eğitim
 anlamına gelmez. Eski 44.082 satırlık paket değişmedi; nihai merge onayı yok.
+
+## İlk bölgesel dosyanın durması ve teşhisli devam
+
+Gerçek kullanıcı koşusu `road_regional_download_v1/20261208T202111Z_84fdfc1b`
+ilk Antalya/2017-12-31 isteğinde durdu: 0/8 kaynak, 44,063 saniye,
+8.650.582 alınan gövde baytı, `network_or_response_failure`, ValueError,
+`reading_response`. Bu miktar 64 MiB'den, süre 300 saniyeden küçük;
+bu iki sınırın tetiklenmesi açıklama değildir. İlk sürücü yerel ValueError
+dallarını aynı sınıfta tutup .partial gövdeyi kaldırdığı için, tam olarak
+başarısız olan kontrol geriye dönük kanıtlanamıyor. Anahtar/kota/sunucu
+hatası veya eksik footer kesin nedeni diye sunulmadı. Başarılı veri yokluğu
+yol yokluğu anlamına gelmez. Eski dosya/durum değiştirilmedi; SHA
+`3e40fd0fe52dee48a6a04d2f3c1496942c927ba763386059f6e3b58900d01818`.
+
+Ayrı readback `road_regional_failure_review_v1/20261208T202910Z_d60c3899`,
+makbuz SHA `f7d31525ed826196c590f47f891d70cda0554b3c7b2aa2ded53dfa1deb070095`.
+Yeni `road_region_diagnostics.py` uzak hata metni yerine sabit yerel
+nedenler tutar: header/footer, Content-Length, boyut, metadata ve gerekli
+şema ayrıdır. Kimlik bilgisi yansıması veya yanlış başlık gövdesi tutulmaz;
+anahtar yansımayan eksik Parquet .partial karantinada kalabilir. Karantina
+dosyası kabul edilmiş kaynak değildir; ham katkıcı alanları okunup
+yazdırılmaz. Tam dosyada footer ve Parquet metadata kapatma/okuma denetimi
+geçmeden başarılı artifact oluşmaz. Bu kontrol coğrafi/zamansal kabul değil.
+
+`continue_road_regional_diagnostic.py` hash bağlı eski çalıştırıcıya ayrı
+işçi ekler; eski kod veya planın baytları değiştirilmez. İlk 8.650.582 bayt
+512 MiB toplamdan düşülür: yeni gövde bütçesi 528.220.330 bayt. En fazla
+sekiz yeni deneme, eskiyle toplam dokuz; otomatik yeniden deneme yok.
+Yeni süre penceresi 900s, kendi işlemini kapatma için 20s ek pay; 5s aralık
+ve 64 MiB tek dosya üst sınırı korunur. Önce bir dosya geçerse aynı komut
+kalan yediye devam eder; ilk hatada durur. Kişisel anahtar yeniden yalnız
+araştırmacının gizli terminal girişindedir; kaydedilmedi.
+
+11 yeni test ile önceki aktarımın 20 testi, toplam 31 geçti. Yeni testler
+gerçek sentetik Parquet, büyük eksik footer, farklı güvenli nedenler,
+parçalar arasına bölünmüş anahtarın reddi, gerekli şema ve spawn için
+işçi serileştirmesini kontrol eder. Windows dosya tutamacı yeniden
+adlandırmadan önce kapatıldı; bu geliştirme sırasında yakalanan durum
+önceki gerçek hatanın nedeni sayılmadı. Cache kapalı son koşu çıkış kodu
+sıfır; tek cache_dir yapılandırma uyarısı öncekiyle aynı. Lint ve anahtarsız
+gerçek kaynak/plan kontrolü geçti. Testler gerçek uzak servis başarımı değil.
+
+Araştırmacı yeni komutu çalıştırdığını bildirdi; gerçek yeni klasör
+`road_regional_diagnostic_v2/20261208T202843Z_d5733cd4` ilk istekte çalışıyor.
+Contract SHA `7397b0a625d02b915602d444700af17fd96a6c324bae4b1747478289b67c33b3`.
+Bu kayıt anında yeni toplu kaynaklar kabul edilmiş sayılmıyor. Sonraki
+işlem gerçek neden kodunu/geometriyi incelemek; yeni eğitim, etiket veya
+nihai günlük veri birleştirmesi yapılmadı.

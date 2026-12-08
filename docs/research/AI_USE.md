@@ -2241,3 +2241,15 @@ olan toplu edinim planını ve 20 aktarım testi hazırladı; 6 ölçüm testiyl
 başarısı sayılmadı. Gizli anahtar girişi araştırmacıda; asistan anahtarı
 almadı veya saklamadı. Yolun tamlığı/yokluğu, yangın etiketi, yeni eğitim
 veya nihai veri birleştirme kabulü üretilmedi.
+
+## 8 Aralık — bölgesel aktarım hatasının kayıt sınırı
+
+Asistan ilk başarısız koşunun state kaydını okudu; 8.650.582 bayt/44,063s
+ve genel ValueError görüldü. Önceki kendi hazırladığı sürücünün ayrıntılı
+dalı saklamaması açıkça belirtildi; kesin neden uydurulmadı. Ayrı neden
+kodlu/karantinalı devam, önceki tüketimi hesaba katan sözleşme ve 11 yeni
+test hazırlandı; 31 ilgili test geçti. Geliştirmede Windows dosya tutamacı
+durumu testle yakalanıp düzeltildi; eski gerçek hatayla özdeş sayılmadı.
+Araştırmacı yeni anahtarı kendi gizli terminaline girdi; asistan anahtarı
+almadı/saklamadı. Otomatik inceleme saha doğrulaması veya gerçek toplu
+başarı sayılmadı; yeni eğitim/etiket/nihai birleştirme yapılmadı.
