@@ -5,6 +5,23 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık en son: küçük yol geometrisi geldi ve bağımsız ölçüm geçti.**
+29 çizgi kaydının WGS84 jeodezik toplamı 8.056,579 m; servis 8.057 verdi.
+0,421 m fark en yakın tam metreye yuvarlamayla uyumlu. Alan, tarih
+aralığı ve tekil OSM kimlikleri kontrol edildi. Bu örnek birimi destekler;
+fiziksel harita doğruluğu/tamlığı veya yol yokluğu kanıtı değildir.
+Önceki 12 istatistik ve eksik geometri durumu aşağıda tarihsel korunur.
+Dört il × iki tarih için sekiz bölgesel dosya planı hazır: 2.899 AOI
+parçasının tamamını, 2.889 korunan hücreyi kapsar. En fazla 8 istek,
+512 MiB toplam yanıt gövdesi, 15 dakikalık aktarım penceresi; kapanış
+en fazla 20 saniye ek pay gerektirebilir. Yeni 26 çevrimdışı davranış/
+ölçüm testi, lint ve gerçek girdilerle anahtarsız plan kontrolü geçti.
+Gerçek bölgesel dosyalar henüz alınmış sayılmıyor; gizli anahtar girişi
+araştırmacıda. Sonrasında geometri/tarih ve örtüşen nesnelerin yerel
+birleştirilmesi denetlenecek. İki tarih yıllık yol kapsamı sayılmayacak;
+nihai günlük veri seti veya etiket/eğitim kabulü yok.
+[Ölçüm ve toplu edinim hazırlığı](PROJECT_CONTINUATION_2026-12-08.md#ham-yol-geometrisi-doğrulandı-ve-bölgesel-edinim-hazırlandı).
+
 **8 Aralık son yol sonucu: 12/13 parça alındı.** Yeni kullanıcı koşusunda
 dört ilin seçilmiş yerleşim hücreleri iki tarihte pozitif ham istatistik
 verdi. Eşdeğer Polygon/BBOX aynı sonucu verdi; 12 JSON/2.151 bayt ayrı

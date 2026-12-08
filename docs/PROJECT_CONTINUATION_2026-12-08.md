@@ -1175,3 +1175,76 @@ ve ikinci çalıştırmada anahtar istemeden cache kullanma. Gerçek kaynakla
 Kişisel anahtarı yalnız araştırmacı terminale gireceği için somut komut
 paylaşıldı. Başarılı 12 kayıt korunuyor; yol sütunu, eğitim, yangın etiketi,
 2025 final değeri veya nihai birleştirme yok.
+
+## Ham yol geometrisi doğrulandı ve bölgesel edinim hazırlandı
+
+Araştırmacının `ohsome_geometry_finish_v1/20261208T195042Z_ed0a98da`
+koşusu **one_geometry_received_not_feature_acceptance**: tek istek,
+11.132 bayt, 15,58 saniye. Parquet SHA
+`332d96e99b74e9b224bf2daec8f0e851a9d3f118fe5a7dbbe0bd7c89e1ab25b0`.
+Eski 12 JSON ve checkpoint hash'leri değişmemiştir. Bağımsız
+`audit_ohsome_geometry.py` yalnız gerekli kimlik/zaman/tag/geometri
+alanlarını okudu; contributor kullanıcı adları/kimlikleri yüklenmedi.
+
+| Küçük alan, 2017-12-31 00:00 UTC | Yerel bulgu |
+|---|---:|
+| Çizgi kayıt sayısı | 29 |
+| WGS84 jeodezik uzunluk | 8.056,579435 m |
+| Aynı sorgunun servis değeri | 8.057 |
+| Mutlak fark | 0,420565 m |
+| EPSG:3857 düzlemsel uzunluk | 10.089,714672 harita metresi |
+| Yinelenen OSM nesne kaydı | 0 |
+
+Servis sonucu bu örnekte en yakın tam **yer metresi** ile uyuşuyor;
+Mercator harita metresi kullanılmadı. 29 kayıt 29 bağımsız fiziksel yol
+sayılmaz. Hepsi talep alanında (sayısal tolerans 1e-9 derece), edit ve
+valid-to aralığı istenen tarihi kapsıyor. Highway etiketleri 21 residential,
+3 unclassified, 3 service, 2 secondary; 23 kayıt kesilmiş. Eşleşme gerçek
+harita doğruluğu/tamlığı veya orman hücresinde yol yokluğu kanıtı değildir.
+[Kaynak veri modeli](https://docs.ohsome.org/ohsome-api/v2/reference/data_model.html)
+geometrinin WKB ve koordinat kutusunun WGS84 tanımını açıklar.
+
+Ayrı audit `ohsome_geometry_audit_v1/20261208T200342Z_95492732` makbuz SHA
+`c581a8beaa9a96231b9329918b7f4387026d8cae6ccb7a6b5bb09d996a08f1b0`.
+Bu, önceki kısmi durumun üzerine yeni sonuçtur; eski makbuzlar değiştirilmedi.
+
+Veri hazırlığını binlerce tek hücre isteğine bölmemek için dört ilin
+kutularını iki tarih için alan **sekiz dosyalık** plan hazırlandı:
+`road_regional_plan_v1/20261208T201502Z_3a152e52/plan.json`, SHA
+`f48b3236245381dcc5f09c202be4ea28b63f0dad83367bde2acb66e90f2be149`.
+Kaynak boundary/AOI/su kapsamı ve kod hash'leri plana bağlı. Kutuların
+birleşimi 2.899 AOI parçasını kapsıyor; 2.889 hücre su kuralıyla korunuyor.
+2025 boundary sürümü mevcut çalışma alanı metadata'sıdır; 2025 final
+testinin bilimsel değerleri açılmadı. Tarihler 2017-12-31 ve 2022-01-01;
+bu iki kesit 2018–2023'ün her yılı için doğrulanmış yol haritası değildir.
+
+`run_road_regional_transfer.py`: en fazla sekiz toplam deneme, 64 MiB/dosya,
+512 MiB toplam gövde bütçesi, bir çalıştırmada 900 saniyelik pencere.
+İstek başlangıçları en az 5 saniye aralıklı. Her aktarım yalnız kendi
+çocuk işleminde yürür; 300 saniye/kalana göre kesilir. Süre dolunca
+kapatma için en fazla 20 saniye ek pay var. HTTP/yönlendirme/format/boyut
+hatasında ilk kez durur; otomatik tekrar veya ücretli yükseltme yok.
+Kesilmiş aktarım maliyeti konservatif sayılır; kesilen ana işlem denemesi
+başlamadan kaydedilir. Başarılı dosya hash'i değişirse devam reddedilir.
+Anahtar yalnız gizli giriş ve işlem belleğinde; hata metni/anahtar yazılmaz.
+Ham kaynağın katkıcı metadata'sı bulunabilir; model özelliği/sohbet/Git
+içeriği yapılmayacak. Parquet imzalarının geçmesi tam coğrafi kabul değildir.
+[Resmî çıkarım ucu](https://docs.ohsome.org/ohsome-api/v2/reference/api.html)
+ve [alan tanımı](https://docs.ohsome.org/ohsome-api/v2/reference/aoi.html)
+esas alındı.
+
+26 ilgili çevrimdışı test (6 uzunluk/geometri, 20 aktarım/protokol) geçti;
+lint/format ve gerçek yerel girdilerle `--plan-only` geçti. Testlerde ağ
+yanıtları/çocuk süreçleri taklit edildi; gerçek bölgesel servis başarımı
+ölçülmüş sayılmadı. İlk test koşusunun cache kapanışı beklendiği için son
+26-test koşusu cache eklentisi kapalı tamamlandı; bu nedenle yalnız
+`cache_dir` yapılandırma uyarısı oluştu, 26 test çıkış kodu sıfırdır.
+
+Kişisel anahtar için somut komut araştırmacıya verildi; bu kayıt anında
+sekiz bölgesel kaynak **henüz indirilmiş değildir**. Dosyalar geldikten
+sonra tarih/geometri/kapsam incelenecek. Kutuların örtüşmesindeki aynı
+OSM nesne+sürümü geometrik olarak birleştirilip hücrelere yerelde kesilecek;
+aynı çizgi iki kez sayılmayacak, farklı kesilmiş parçalar düşürülmeyecek.
+Snapshot–hedef yılı ataması ayrıca gerekçelendirilecek. Yol aday katmanı
+hazırlığı nihai günlük veri seti, gerçek yangın etiketi veya yeni eğitim
+anlamına gelmez. Eski 44.082 satırlık paket değişmedi; nihai merge onayı yok.

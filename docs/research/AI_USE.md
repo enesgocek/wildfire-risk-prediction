@@ -2228,3 +2228,16 @@ Asistan başarılı yanıtları yeniden istemeyen, son dosyayı ayrı kaydeden
 tek-istek komutunu, beş davranış testini ve çevrimdışı plan denetimini
 hazırladı. Anahtar girişi yine araştırmacıda; yeni model/etiket/nihai
 birleştirme ve otomatik yeniden deneme yok.
+
+## 8 Aralık — ham yol ölçümü ve bölgesel aktarım hazırlığı
+
+Araştırmacı son geometriyi kişisel anahtarla kendi terminalinden indirdi.
+Asistan hash/alan/zaman kontrolü ile bağımsız WGS84 uzunluk hesabını
+kodlayıp çalıştırdı. Bu otomatik inceleme saha doğrulaması veya insan
+görsel değerlendirmesi olarak sunulmadı. Katkıcı kişisel alanları okunmadı.
+Asistan dört il/iki tarih için 8 dosyalık, bütçe/süre/önbellek kontrolleri
+olan toplu edinim planını ve 20 aktarım testi hazırladı; 6 ölçüm testiyle
+26-test koşusu tamamlandı. Sahte ağ ve süreç testleri gerçek toplu indirme
+başarısı sayılmadı. Gizli anahtar girişi araştırmacıda; asistan anahtarı
+almadı veya saklamadı. Yolun tamlığı/yokluğu, yangın etiketi, yeni eğitim
+veya nihai veri birleştirme kabulü üretilmedi.

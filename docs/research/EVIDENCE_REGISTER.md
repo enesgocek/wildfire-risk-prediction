@@ -2695,3 +2695,19 @@ Yalnız son dosya için tek yeni istek/1,5 MB ve 270s bekleme planı hazır;
 beş yeni test/çevrimdışı kaynak denetimi geçti. Yeni gerçek son dosya,
 yol özelliği, etiket, model, 2025 final değeri veya merge kabulü yok.
 [Kanıt, kaynak ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#yol-kontrollerinde-12-istatistik-alındı-tek-çizgi-dosyası-kaldı).
+
+## E289 — 8 Aralık: ham yol ölçümü ve sekiz bölgesel kaynak planı
+
+Kullanıcı koşusu `ohsome_geometry_finish_v1/20261208T195042Z_ed0a98da`:
+tek Parquet/11.132 bayt; ayrı audit 29 kayıt için 8.056,579435 m ölçtü.
+Servis 8.057, fark 0,420565 m; en yakın tam metreye uyum. Alan, tarih
+ve OSM kimlik kontrolleri geçti, fiziksel harita tamlığı doğrulanmadı.
+Audit makbuz SHA `c581a8beaa9a96231b9329918b7f4387026d8cae6ccb7a6b5bb09d996a08f1b0`.
+Yeni sekiz-kaynak plan SHA
+`f48b3236245381dcc5f09c202be4ea28b63f0dad83367bde2acb66e90f2be149`:
+dört il/tarih çarpımı, 2.889 korunan hücrenin coğrafi kapsaması; 8 deneme,
+512 MiB ve 900 saniye pencere (+20 saniye kapanış). 26 çevrimdışı test,
+lint ve anahtarsız plan kontrolü geçti. Gerçek toplu edinim kullanıcı gizli
+girişi bekliyor; iki tarih yıllık harita, yol yokluğu veya yangın etiketi
+sayılmayacak. Yeni model, 2025 final değeri veya nihai merge yok.
+[Ölçüm, sınırlar ve sonraki adım](../PROJECT_CONTINUATION_2026-12-08.md#ham-yol-geometrisi-doğrulandı-ve-bölgesel-edinim-hazırlandı).

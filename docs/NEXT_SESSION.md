@@ -6,6 +6,31 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Güncel:** son küçük geometri `ohsome_geometry_finish_v1/20261208T195042Z_ed0a98da`
+tamamlandı. Bağımsız `ohsome_geometry_audit_v1/20261208T200342Z_95492732`:
+29 kayıt, 8.056,579 m jeodezik / 8.057 servis; 0,421 m fark, alan/tarih
+ve kimlik kontrolleri geçti. Audit makbuz SHA
+`c581a8beaa9a96231b9329918b7f4387026d8cae6ccb7a6b5bb09d996a08f1b0`.
+Aşağıdaki eksik geometri kayıtları önceki durumdur, yeniden indirme görevi değil.
+
+Toplu plan `road_regional_plan_v1/20261208T201502Z_3a152e52/plan.json`, SHA
+`f48b3236245381dcc5f09c202be4ea28b63f0dad83367bde2acb66e90f2be149`.
+Araştırmacıya `scripts/quality/run_road_regional_transfer.py --plan ... --prompt-key`
+komutu verildi. 4 il × 2017-12-31/2022-01-01 = 8 Parquet; 8 deneme,
+64 MiB/dosya, 512 MiB toplam gövde, 900 saniye pencere + en fazla 20
+saniye kendi çocuk işlemini kapatma. En az 5 saniye aralıklı; ilk hatada
+durur, otomatik tekrar yok. Tamamlanan cache hash ile korunur. Gizli
+anahtarı asistan almaz veya saklamaz. Gerçek bölgesel sonuç henüz yok.
+
+Sonuç gelince yalnız gerekli OSM kimlik/sürüm/zaman/highway/WKB alanlarını
+oku; contributor ad/kimliklerini yazdırma. Parquet/plan/hash/tarih/kapsam
+ve gerçek yol geometrisini kontrol et. İl kutuları örtüştüğü için aynı
+OSM nesne+sürümünün kesilmiş parçalarını geometrik union ile birleştir;
+yalnız kimliğe göre parça düşürme veya uzunluğu iki kere toplama. Sonra
+2.889 hücreye ayrı aday katman üretimi hazırlanabilir; bu final günlük
+birleştirme değildir. İki kesitin yıllara atanması henüz kabul edilmedi;
+2022 haritasını 2018 girdisi yapma. Yeni eğitim/puanlama kullanıcıdadır.
+
 **En son:** `ohsome_controls_download_v1/20261208T184350Z_d3782b99`
 12 başarılı JSON/13 deneme ile `stopped_network_or_response_check` durumunda.
 `Guvenli hata sinifi: []` tam aktarım değildir. Dört il kontrol hücreleri
