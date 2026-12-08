@@ -5,6 +5,17 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık son kaynak tercihi — yeni yazışma olmadan devam
+
+Araştırmacı üniversite üzerinden resmî talep ve bireysel OGM e-postası
+yolunu şimdilik sürdürmemeyi seçti. Hazırlanan e-posta gönderilmedi;
+taslak ve telefonla alıcı öğrenme önerisi etkin görev olmaktan çıktı.
+Açık/yerel veriler ve mevcut koşullu pozitif–belirsiz araştırma üzerinden
+veri hazırlığı sürdürülecek. Ana 24 saatlik yeni orman/çalı yangını hedefi
+değişmedi; bu tercih uydu adaylarını gerçek Y=1 veya belirsiz günleri Y=0
+yapmaz. Gerçek hedefe aktarım/değerlendirme açık kalır. Veri seti kabulü,
+yeni eğitim ve rapora bağlı nihai birleştirme onayı ayrıca gerekir.
+
 ## 8 Aralık son ürün düzeltmesi — önce veri hedefi ve canlı girdi
 
 Kullanıcı geçmiş veriyi izleme web sitesi yerine konuma göre gelecek

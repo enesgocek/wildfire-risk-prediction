@@ -663,3 +663,64 @@ seçenek olarak korunur; gerçek yangına aktarımı doğrulanmış sayılmaz.
 Araştırmacının yeni yön kararı gelmeden etiket üretimi veya nihai etiketli
 birleştirme yapılmayacak. Hedef kararı, ayrıca gereken son parça kontrolü
 ve rapora bağlı nihai merge onayının yerine geçmez.
+
+## Yeni yazışma olmadan devam ve eksik girdi iş listesi
+
+8 Aralık son kullanıcı tercihiyle üniversite üzerinden resmî yazı ve
+bireysel OGM e-posta yolu şimdilik kapalı. Taslak gönderilmedi; telefonla
+alıcı öğrenme önerisi etkin görev değil. Açık/yerel kaynaklarla veri
+hazırlığı ve önceki koşullu PU araştırması sürdürülecek. Bu tercih gerçek
+24 saatlik yangın hedefini uydu kaydı hedefiyle değiştirmiyor; bağımsız
+değerlendirme ve PU varsayımlarını doğrulamıyor. Kurum talebi bu yolda
+zorunlu bir ilerleme kapısı yapılmayacak; bilimsel sınırlar korunacak.
+
+### Bu devamda yapılan somut veri hazırlığı
+
+Mevcut 44.082 satırlık Parquet'in ve hava/bitki parça raporlarının hash'leri
+kontrol edildi. Aynı 2018–2022 kohortunun eksik satırları, hangi kaynak
+bağlamında araştırılacağını gösteren ayrı CSV listelerine çıkarıldı.
+Eksik değer tamamlanmadı, ana veri değiştirilmedi veya yeni veri indirilmedi.
+
+| Birim | Sayı ve anlam |
+|---|---|
+| En az bir özelliği eksik hücre–gün | 2.724 |
+| Havası eksik hücre–gün | 1.374; 28 farklı hücre |
+| Bitki örtüsü eksik hücre–gün | 1.380 |
+| İki grupta ortak hücre–gün | 30 |
+| 30 günlük bitki penceresi planlama grubu | 128 hücre–ay; 1.380 gün–pencere kaydı |
+| 60 günlük bitki penceresi planlama grubu | 12 hücre–ay; 121 gün–pencere kaydı |
+
+140 bitki grubu gerçek görüntü veya bağımsız yangın sayısı değildir.
+Eksik bitki kayıtlarında snapshot kimliği/tarihi de boş olduğu için
+kaynak penceresi uydurulmadı. Aynı hücrenin farklı yıllardaki eksikleri
+tek kaynak gibi birleştirilmedi; hücre–ay yalnız iş planlama bölmesidir.
+İlk v1'de boş snapshot kimliklerinin yıllar arasında ortak grupta toplanması
+görüldü; kaynak penceresi yorumu için kullanılmadı. Ayrı v2 bu durumu
+düzeltti. V1 çıktı/kod tarihsel tutulur; güncel liste ve denetim v2'dir.
+
+Havası eksik 1.374 satırın kayıtlı geçerli alan payı sıfırdır. Bu sonuç
+tek başına fiziksel nedeni veya dosya aktarım hatasını açıklamaz; hava
+değerlerini sıfırla doldurmak için gerekçe değildir. Ayrıca hava vektörü
+dolu 7.256 satır mevcut tam-alan ana meteoroloji kuralını geçmiyor.
+Değişkenlerin dolu olmasıyla kaynak kapsamının yeterliliği ayrı tutuldu;
+alan eşiği değiştirilmedi. 41.358 tam özellikli satır sayısı da değişmedi.
+
+Yeni üretici `scripts/quality/prepare_missing_input_queue_v2.py`;
+ayrı denetçi `scripts/quality/audit_missing_input_queue.py`, CSV'leri
+standart okuyucuyla ve kaynak satırlarını ayrı sayaçlarla karşılaştırdı.
+2.724 anahtar/eksiklik bayrağı ve bütün hücre–ay pencere sayıları eşleşti.
+Ruff kontrolleri geçti; model/test yılı/etiket işlemi yapılmadı.
+
+Güncel dizin `outputs/reports/dataset/missing_input_queue_v2/20261208T161224Z_fe126378`:
+
+- `readback.json` SHA `330045f15ce36e9a6966bdee9a6675a4c02749aa43db710cd51ddf0dcbc03a3d`.
+- `independent_audit.json` SHA `0541ff5234c5c61820059009d93961e9f14cd808f1936a7ee5e369c95c381bd7`.
+- `missing_research_days.csv`, `weather_cells.csv`, `vegetation_windows.csv`.
+
+Bu iş binlerce günlük satırı aynı kaynak bağlamında izlemeyi kolaylaştırır;
+2.724 eksik satırın onarıldığı veya 168 adım kaldığı anlamına gelmez.
+Sonraki veri işi bu listelerde kaynak kapsamı ve mevcut yerel girdi
+uygunluğunu incelemektir; bulut/eksik görüntü nedeni varsayılmayacak,
+başka günün değeri kopyalanmayacak. Yeni geniş indirme veya eski modelleri
+tekrar çalıştırma bu kayıtla açılmaz. Asıl hedef/gözlem-PU aktarımı ve
+tahmin anında erişilebilirlik ayrı bilimsel açıklar olarak kalır.

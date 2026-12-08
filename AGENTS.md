@@ -34,6 +34,13 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
 - 19 Kasım 2026 kaynak edinimi tercihi: yeni yazışma açmadan açık
   kaynaklarla devam edilir. Mersin yazarına alan açıklaması soru taslağı
   tarihsel hazırlıktır; etkin gönderim görevi veya iletişim yetkisi değildir.
+- 8 Aralık 2026 son kaynak edinimi tercihi: kullanıcı üniversite üzerinden
+  resmî talep ve bireysel OGM e-posta yolunu şimdilik sürdürmemeyi seçti.
+  E-posta taslağı tarihsel hazırlıktır; gönderilmedi. Yeni yazışma veya
+  alıcı adresi için telefon görüşmesi ilerleme kapısı yapılmaz. Açık/yerel
+  kaynaklarla veri hazırlığı ve mevcut koşullu PU araştırması sürdürülür.
+  Bu tercih gerçek yangın hedefinden uydu kaydı hedefine geçiş, PU varsayımlarının
+  doğrulanması, Y/L kabulü, risk rengi veya yeni eğitim onayı değildir.
 - 19 Kasım 2026 hücre kapsamı yönü: su kuralını geçen 2.889 hücre,
   asgari orman/çalı yüzdesiyle ek eleme yapılmadan inceleme/veri hazırlama
   havuzunda korunur. Olayın yerel örtüsü ayrı kontrol edilir. Bu tercih

@@ -2153,3 +2153,13 @@ OGM talebinin taslağını hazırladı. Resmî iletişim kaynakları incelendi;
 uygun merkez e-postası doğrulanamadığı açık belirtildi. Üniversite/kurum
 onayı veya mesaj gönderimi yapılmış gibi gösterilmedi. Taslak sohbette
 verildi; kişisel e-posta metni Git'e eklenmedi.
+
+## 8 Aralık — yazışmasız yön ve eksik girdi iş listesi
+
+Araştırmacı üniversite/bireysel OGM başvurusunu sürdürmemeyi seçti. Asistan
+bu tercihi gerçek hedefi değiştirmeden kaydetti. Eksik 2.724 satır için
+kaynak bağlamı listelerini hazırlayan ve ayrı CSV/sayaç denetleyen kodu
+yazdı. İlk null snapshot gruplamasının farklı dönemleri birleştirmesi
+görüldü; v2 aylık planlama bölmeleriyle düzeltildi, kaynak görüntü kimliği
+uydurulmadı. Gerçek yangın doğrulaması, insan örtü yorumu veya yapılmış
+veri onarımı iddiası kurulmadı; yeni eğitim, indirme ve iletişim yok.

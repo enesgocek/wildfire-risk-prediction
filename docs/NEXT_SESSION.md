@@ -6,6 +6,26 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**En son karar — aşağıdaki e-posta/telefon hazırlığı artık etkin değil:**
+Kullanıcı üniversite yazısı ve bireysel OGM başvurusu olmadan açık verilerle
+ilerlemeyi seçti. Yeni gönderim/alıcı arama veya telefon görevi çıkarma.
+Hedef hâlâ gerçek yeni orman/çalı yangını; gözlenebilir uydu hedefi seçilmiş
+sayılmaz. Mevcut koşullu PU araştırması ve veri hazırlığına devam edilir;
+bağımsız gerçek hedef değerlendirmesi eksikliği gizlenmez. Kurum talebini
+tekrar tekrar aynı CİMER yanıtına dayanarak ilerleme kapısı yapma. Yöntem
+değişikliği, eğitim ve nihai etiketli merge için mevcut sınırlar geçerli.
+
+Eksik girdi listesi güncel v2:
+`missing_input_queue_v2/20261208T161224Z_fe126378`; 2.724 eksik anahtar,
+28 hava hücresi ve 140 bitki hücre–ay/pencere planlama bölmesi.
+Makbuz SHA `330045f15ce36e9a6966bdee9a6675a4c02749aa43db710cd51ddf0dcbc03a3d`,
+ayrı audit SHA `0541ff5234c5c61820059009d93961e9f14cd808f1936a7ee5e369c95c381bd7`.
+V1 null snapshot'ları yıllar arasında birleştirdiği için kaynak penceresi
+olarak kullanma. V2'de de kaynak kimliği bilinmiyor; aylar yalnız planlama
+bölmeleri. Kaynak kapsamı/yerel girdi uygunluğu bundan sonra incelenecek;
+eksikleri onarılmış veya bulut nedeni doğrulanmış sayma. 1.374 eksik hava
+satırında kayıtlı geçerli alan 0; başka gün/komşu değerle doldurma.
+
 **Son tercih:** Kullanıcı, üniversiteden resmî yazı çıkarmadan öğrenci
 olduğunu belirten bireysel OGM e-postasını denemeyi önerdi. Gerçek hedef
 korunuyor; bu mesaj vekil hedefe geçiş veya bütün kurumsal/yazar iletişimleri

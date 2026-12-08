@@ -2597,3 +2597,17 @@ seçilmedi. Bireysel talep taslağı sohbette hazırlandı; ileti gönderimi,
 kurum yanıtı veya yeni veri edinimi olmadı. Bu yalnız dar iletişim yönü;
 üniversite yazısı koşulunun kaldırıldığı veya gerçek hedefin doğrulandığı
 anlamına gelmez.
+
+## E283 — 8 Aralık: yeni yazışma kapalı; eksik girdi listesi
+
+Araştırmacı üniversite ve bireysel OGM talebini sürdürmeden açık verilerle
+devamı seçti; hedef/etiket onayı çıkarılmadı. Mevcut 44.082 satırdan 2.724
+eksik anahtar ayrı listeye alındı: 1.374 hava, 1.380 bitki, ortak 30.
+28 hava hücresi ve 140 bitki hücre–ay/pencere planlama bölmesi var; kaynak
+kimliği bilinmeyen bölmeler gerçek görüntü sayısı değildir. V1 null kimlik
+gruplaması düzeltilmiş v2 esas alınır. Makbuz SHA
+`330045f15ce36e9a6966bdee9a6675a4c02749aa43db710cd51ddf0dcbc03a3d`;
+ayrı anahtar/ay-sayaç audit SHA
+`0541ff5234c5c61820059009d93961e9f14cd808f1936a7ee5e369c95c381bd7`.
+Onarım/yeni veri/model/etiket yok, kaynak değişmedi.
+[İş, yöntem ve sınırlar](../PROJECT_CONTINUATION_2026-12-08.md#yeni-yazışma-olmadan-devam-ve-eksik-girdi-iş-listesi).

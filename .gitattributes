@@ -59,3 +59,6 @@ scripts/quality/prepare_forecast_staging_sample.py -text whitespace=cr-at-eol
 scripts/quality/audit_forecast_staging_sample.py -text whitespace=cr-at-eol
 src/wildfire_risk_prediction/forecast_inputs.py -text whitespace=cr-at-eol
 tests/test_forecast_inputs.py -text whitespace=cr-at-eol
+scripts/quality/prepare_missing_input_queue_v1.py -text whitespace=cr-at-eol
+scripts/quality/prepare_missing_input_queue_v2.py -text whitespace=cr-at-eol
+scripts/quality/audit_missing_input_queue.py -text whitespace=cr-at-eol

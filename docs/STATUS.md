@@ -5,6 +5,20 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son tercih: yeni kurumsal/bireysel yazışma açmadan açık verilerle devam.**
+Kullanıcı üniversite yazısı ve bireysel OGM e-postasını şimdilik sürdürmek
+istemiyor. Önceki taslak/telefon önerisi etkin görev değil; mesaj gönderilmedi.
+Asıl 24 saatlik orman/çalı yangını hedefi korunuyor. Açık veriler ve mevcut
+koşullu PU hazırlığı sürdürülecek; bu karar uydu kaydını gerçek yangın
+etiketine çevirmiyor veya eksik bilimsel değerlendirmeyi tamamlamıyor.
+Yeni eğitim ve web yok; kullanıcının manuel eğitim iş bölümü korunur.
+
+Aynı devamda 2.724 eksik satırın iş listesi hazırlandı: hava eksikleri
+28 hücrede, bitki eksikleri 140 hücre–ay/pencere planlama grubunda.
+Bunlar onarım veya gerçek kaynak görüntü sayısı değil; boş kaynak kimlikleri
+uydurulmadı. Ayrı 2.724 anahtar/ay sayacı denetimi geçti. Ana tablo değişmedi.
+[Son tercih, liste ve sınırlar](PROJECT_CONTINUATION_2026-12-08.md#yeni-yazışma-olmadan-devam-ve-eksik-girdi-iş-listesi).
+
 **8 Aralık sonraki tercih: üniversite yazısı olmadan öğrenci olarak OGM'ye e-posta talebi denenecek.**
 Kullanıcı doğrudan öğrenci başvurusu yolunu önerdi; dört il için tek talep
 taslağı sohbette hazırlandı. Bu, üniversite adına temsil veya resmî yazı
