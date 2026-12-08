@@ -6,6 +6,15 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**8 Aralık web ve Power BI görev paylaşımı:** Web sitesini asistan kodlar
+ve teknik olarak kontrol eder; görünüm, içerik, özellik ve işleyiş kararları
+kullanıcıya aittir. Somut seçeneklerle bu kararları al; kullanıcı adına son
+ürün tercihleri belirleme. Power BI raporunu kullanıcı kendi uygular;
+asistan veri dosyaları, adım adım yönerge ve sonuç açıklaması sağlar.
+Kullanıcı yerine Power BI raporu oluşturma/düzenleme/yenileme/kaydetme.
+Ortak veri hazırlığı ve teknik denetim devam edebilir. Bu iş bölümü önceki
+genel web/BI otomasyon planının güncel açıklamasıdır.
+
 **8 Aralık yeni çalışma düzeni: eğitim kullanıcı tarafından yürütülecek.**
 İlerleme öğrenci dilinde; ne yapıldı, neden yapıldı ve ne kaldı açıklanacak.
 Veri seti hazır olduğunda eğitimden önce durup açıkça bildir. Eğitim ve

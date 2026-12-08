@@ -47,6 +47,16 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 8 Aralık 2026 web/Power BI iş bölümü: web sitesinin kodlama,
+  teknik kurulum ve rutin kontrollerini asistan yapar; görünüm, içerik,
+  özellikler ve kullanıcı akışına ilişkin özelleştirme kararlarını kullanıcı
+  verir. Bu kararlar somut ekran/akış seçenekleriyle sorulur; son ürün
+  tercihleri kullanıcı adına kesinleştirilmez. Power BI raporunu kullanıcı
+  eğitimdeki gibi adım adım kendi uygular; asistan kaynakları ve yönergeleri
+  hazırlar, beklenen ekran/sonucu açıklar ve sonuçları yorumlar. Genel devam
+  talimatıyla Power BI'da kullanıcı yerine rapor oluşturma, görsel/ilişki
+  düzenleme veya yenileme/kaydetme işlemi yapılmaz. Veri hazırlığı ve ortak
+  aktarım dosyalarının teknik denetimi asistan tarafından sürdürülebilir.
 - Kullanıcının 8 Aralık 2026 öğrenme ve iletişim tercihi: ilerleme anlatımı
   öğrenci düzeyinde sade Türkçe olacak; yapılan iş, amacı ve kalan adım
   somut örnekle açıklanacak. Gerekli teknik terim ilk kullanımda açıklanacak.

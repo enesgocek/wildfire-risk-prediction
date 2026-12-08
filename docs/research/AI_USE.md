@@ -2111,3 +2111,11 @@ Araştırmacının sonraki eğitim/değerlendirme adımlarını kendisinin çal�
 tercihi kaydedildi. Asistan yönerge ve sonuç açıklaması sağlayacak; önceki
 otomatik araştırma eğitimleri manuel yapılmış gibi yeniden yazılmayacak.
 Bu kayıt değişikliğinde yeni model çalıştırılmadı.
+
+## 8 Aralık — web/Power BI iş bölümünün açıklığı
+
+Web kodlama ve teknik kontrolleri asistan, özelleştirme kararlarını
+araştırmacı üstlenecek. Power BI uygulamasını araştırmacı yönergeleri
+izleyerek yapacak; asistan veri hazırlığı ve açıklama sağlayacak.
+Bu düzen gelecekteki katkıları doğru kaydetmek içindir; önceki otomatik
+veri hazırlığı manuel yapılmış gibi gösterilmez.

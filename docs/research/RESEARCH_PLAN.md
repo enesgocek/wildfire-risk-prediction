@@ -5,6 +5,14 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık web ve Power BI uygulama iş bölümü
+
+Web sitesinin teknik uygulamasını asistan yapacak; görünüm, özellikler,
+içerik ve işleyiş araştırmacının kararlarıyla şekillenecek. Power BI
+raporunu araştırmacı adım adım kendisi hazırlayacak; asistan kaynak ve
+yönerge sağlayıp sonucu açıklayacak. Ortak veri hazırlığı asistanda kalır.
+Önceki genel teslim takvimi bu iş bölümünün yerine geçmez.
+
 ## 8 Aralık eğitim aşamasının yürütülmesi
 
 Araştırmacı, veri seti hazırlandıktan sonra eğitim aşamasını kendisi
