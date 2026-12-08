@@ -5,6 +5,23 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık tarihsel yol kontrolü:** İlk kişisel sorgunun yerel yanıtı
+doğrulandı: C550/R879, 2017 sonu, sıfır haritalanmış uzunluk. Yol yokluğu
+veya ölçü birimi kanıtı değildir. Dört il/tarih ve küçük çizgi denetimi
+için 13 istek/2 MiB planı hazır; 25 yeni protokol/çalıştırıcı testi geçti.
+Gerçek çalıştırma ilk istekte **HTTP 403** ile durdu: sıfır yeni parça,
+yalnız state kaydı. Klasör oluşması indirme tamamlandı sayılmadı. Kullanıcı
+ilk görüntüleri ORS sekmesiydi; son ohsome görüntüsünde Stats 249/250,
+Extraction 250/250. Gösterilen anahtarın günlük kotası dolu değil;
+terminalde aynı anahtarın girildiği ve 403 nedeni henüz doğrulanmadı.
+Planı değiştirmeyen güvenli hata sürücüsü hazır; kategori/sayısal başlık
+tutar, hata metni/anahtar tutmaz. Güncel 32 ilgili test ve çevrimdışı plan
+geçti. Kullanıcıdan anahtarı yeniden kopyalayıp teşhisli komutu bir kez
+çalıştırması istendi; yeni denemenin sonucu henüz yok. Otomatik tekrar yok.
+Yeni yol sütunu/etiket/model/final merge yok. Geofabrik tarihsel PBF
+yalnız katalog adayı; büyük dosya indirilmedi.
+[Kontrol, plan ve erişim durumu](PROJECT_CONTINUATION_2026-12-08.md#tarihsel-yol-yanıtının-incelenmesi-ve-403-erişim-engeli).
+
 **8 Aralık son kapsam açıklığı: çok etkenli elverişlilik, yalnız hava değil.**
 Kullanıcı mevcut veriyi koruyup gerekli insan/doğa/örtü etkenlerinin
 araştırılmasını ve uygun yeni sütunların hazırlanmasını istedi. 27 mevcut

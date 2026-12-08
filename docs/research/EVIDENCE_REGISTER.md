@@ -2657,3 +2657,26 @@ geçti; yeni toplam 28 test. Gerçek ohsome yanıtı/anahtar edinimi yok.
 Araştırmacı tarihsel yol katmanı için ücretsiz hesap açmayı seçti; hesap
 ve anahtar henüz edinilmiş sayılmadı. Model/2025 değer/final merge yok.
 [Kaynak, algoritma ve açık koşullar](../PROJECT_CONTINUATION_2026-12-08.md#çok-etkenli-elverişlilik-için-veri-altyapısı).
+
+## E287 — 8 Aralık: ilk yol yanıtı ve 403'te duran kontrol
+
+Kullanıcı çalıştırmasının ilk yanıtı 175 bayt/API 2.1.3, 2017-12-31
+C550/R879 için sıfır haritalanmış uzunluk; özgün geometri/hash/time/clip
+kontrolü geçti. Ayrı review SHA
+`3d23490487eb6855d67ec332241a7ba0e632502ced7f7996500a8c0faa138dc9`.
+Sıfır fiziksel yol yokluğu veya birim kabulü değildir. Dört ilde en büyük
+haritalanmış yerleşim alanı kontrolleri, iki tarih ve küçük geometri
+denetimi için 13 istek/2 MiB planı hazır; SHA
+`c3719504f51f7f16c863f2697dabd4a56a6890a72c3dd36e5fe61a82532aa7f1`.
+25 yeni protokol/çalıştırıcı testi geçti; gerçek kontrol ilk istekte
+403 ile durdu, 0 parça alındı. State SHA
+`b3224e4853e2cf1de1852f86bd0cf410bc410d5b78ddff55d7524c1ca31c3071`.
+Kullanıcının görüntüleri ORS kotaları; ohsome kota/yetki nedeni açık.
+Yeni yol özelliği/etiket/model/2025 final değeri/nihai merge yok.
+[Yöntem, kaynak ve erişim sınırı](../PROJECT_CONTINUATION_2026-12-08.md#tarihsel-yol-yanıtının-incelenmesi-ve-403-erişim-engeli).
+
+Son kullanıcı görüntüsü ohsome sekmesinde Stats 249/250 ve Extraction
+250/250 gösterdi; günlük kota doluluğu bu anahtar için görünmüyor.
+Güvenli hata sürücüsü istek planına dokunmadan yalnız kategori ve sayısal
+kota metadata'sı tutacak şekilde hazır. 32 ilgili test/çevrimdışı plan
+geçti; yeni gerçek sorgu sonucu henüz yok, 403 nedeni kesinleşmedi.

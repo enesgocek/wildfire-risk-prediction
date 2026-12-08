@@ -999,3 +999,119 @@ iletilir. Bu ilk sorgu yeni etiket, geniş veri üretimi, ücretli hizmet,
 model eğitimi veya nihai birleştirme kabulü değildir. Sonraki bağımsız
 veri işleri sayısal hava tehlikesi erişimi, kısa ufuklu yeni uydu hedefi
 için gerçek kaynak desteği ve tarihsel insan/örtü bağlamının bulunurluğudur.
+
+## Tarihsel yol yanıtının incelenmesi ve 403 erişim engeli
+
+Araştırmacı ilk sorguyu çalıştırıp
+`ohsome_road_probe_v1/20261208T175844Z_239c17bb` klasörünü bildirdi.
+`review_ohsome_road_probe.py` bu yerel makbuzun üretici/hash, yanıt baytı,
+sürüm, koordinat, tarih, filtre ve clip koşullarını ayrı kontrol etti.
+Bu, kullanıcı tarafından çalıştırılan komutun yerel kaydıdır; asistanın
+kişisel anahtarla yaptığı yeni uzak sorgu gibi raporlanmadı.
+
+- Yanıt 175 bayt, API 2.1.3; `2017-12-31T00:00:00Z` için değer sıfır.
+- `C550/R879` sorgu geometrisi özgün AOI ile aynı, alan yaklaşık 25 km².
+  2017 haritasında orman oranı %99,50, çalı %0,35; yapay yüzey/tarım/su sıfır.
+  Bunlar örtü haritası sınıflarıdır, saha doğrulaması değildir.
+- Sıfır, o sorgudaki haritalanmış uzunluktur; fiziksel yol yokluğu kanıtı
+  veya ölçü birimini doğrulayan pozitif örnek değildir. Yanıtın kendisinde
+  ayrı birim alanı yok; eski API belgesi yeni sürümün birim kabulü yapılmadı.
+- Özgün makbuz SHA `72e6666e17964f9c2c5d24d07073f51f2e5b27f8588a952d918cacff020186ad`;
+  yanıt SHA `837752ccd0340b49c63f54a3be28601368ca4b579225eeebee2c857e02d37761`.
+- Ayrı inceleme `ohsome_probe_review_v1/20261208T180615Z_b0fd98cd`,
+  makbuz SHA `3d23490487eb6855d67ec332241a7ba0e632502ced7f7996500a8c0faa138dc9`.
+
+### Hazırlanan kontrol ve veri edinimi planı
+
+Dört il için kontrol alanları yol yanıtlarına bakılmadan mevcut haritada
+yerleşim alanı en büyük hücrelerden seçildi. İlk yalnız-oran seçimi,
+Mersin'de yaklaşık 0,0018 km²'lik bir kıyı parçasını %100 yapay yüzeyle
+öne çıkardı; bu nedenle kontrol seçimi oran × AOI alanı üzerinden
+düzeltildi. Bu yalnız tanısal örneklem seçimi; 2.889 hücrenin araştırma
+kapsamından çıkarılması veya etiket kararı değildir. İlk plan indirme
+yapılmadan ayrı superseded kaydıyla bırakıldı; eski plan elle değiştirilmedi.
+
+Güncel plan `ohsome_controls_plan_v1/20261208T181243Z_9d1b634b/plan.json`,
+SHA `c3719504f51f7f16c863f2697dabd4a56a6890a72c3dd36e5fe61a82532aa7f1`.
+Kontroller Antalya C592/R879, İzmir C523/R909, Mersin C668/R877 ve Muğla
+C565/R867; haritalanmış yapay yüzey alanları sırasıyla yaklaşık 22,93,
+21,86, 20,39 ve 14,03 km². Bu alanlar yol varlığına bağımsız kanıt değildir.
+İki tarih 2017 sonu ve 2022 başı. İlk başarılı orman yanıtı yeniden
+istenmez. Ek C593/R879 dikdörtgen alanında eşdeğer Polygon/BBOX; küçük
+bir alt alanda istatistik ile ham çizgi/jeodezik uzunluk karşılaştırması
+hazırlandı. Yeni toplam 13 istek, cevap üst sınırlarının toplamı
+1.893.216 bayt ve genel 2 MiB sınırı var. Bu istekler henüz kabul edilmiş
+yol özellikleri oluşturmaz.
+
+Yeni yardımcı/çalıştırıcıda zaman/alan/host/byte sınırları, anahtarın gizli
+girişi, JSON'a kaçışlı yansımasının engeli, yönlendirmeme, kota hatasında
+durma ve hash doğrulanan başarılı parçalarla açık devam yolu hazırlandı.
+25 yeni test geçti: 22 protokol ve üç sahte bağlantılı çalıştırıcı testi.
+Sahte HTTP 403 testinde tekrar ve hata gövdesi/anahtar kaydı yapılmadı;
+bu bir gerçek servis başarı testi değildir. Çevrimdışı gerçek planın
+kaynak ve kod hash doğrulaması geçti; yeni anahtar asistan tarafından alınmadı.
+
+### Gerçek kontrol çalıştırması: ilk istekte durdu
+
+Araştırmacının bildirdiği
+`ohsome_controls_download_v1/20261208T181813Z_e72d37aa/state.json`
+yerel olarak okundu. Durum **stopped_HTTP_403**, bir yeni istek denemesi,
+sıfır tamamlanan parça; klasörde yalnız state var. Dosya SHA
+`b3224e4853e2cf1de1852f86bd0cf410bc410d5b78ddff55d7524c1ca31c3071`.
+Plan kimliği eşleşiyor. 13 yanıt, Parquet çizgileri, metrik birim veya
+dört il kapsamı alınmış/doğrulanmış sayılmadı; otomatik tekrar yapılmadı.
+
+[Güncel ohsome SSS](https://docs.ohsome.org/ohsome-api/v2/faq.html)
+günlük kota bittiğinde açıklayıcı mesajla 403, dakika sınırında 429
+verilebildiğini belirtiyor. Bu çalıştırıcı hata gövdesini kaydetmedi;
+dolayısıyla yalnız durum koduyla kota, anahtar kapsamı veya başka erişim
+nedenlerinden biri kesinleştirilmedi. Araştırmacının ekran görüntülerinde
+Directions/Matrix/Isochrones/Elevation/Geocoding gibi openrouteservice
+kotaları var; ohsome kotası görünmüyor. Dolu rota kotası, ohsome erişimi
+veya doğru hizmet anahtarının kanıtı yapılmadı. Önceki Standard anahtar
+yönlendirmesinde iki hizmetin ayrımı yeterince açık değildi; düzeltildi.
+Anahtar istenmeden ohsome hizmet/planının anlaşılması ve doğrulama gelene
+kadar aynı indirme komutunun tekrarlanmaması gerektiği bildirildi.
+
+[Geofabrik Türkiye açık arşivi](https://download.geofabrik.de/europe/turkey/index.html)
+hesapsız bir başka tarihsel kaynak adayı olarak incelendi: sayfada
+2017-01-01 PBF yaklaşık 155 MB, 2018-01-01 yaklaşık 202 MB listeleniyor.
+Bu yalnız katalog bulunurluğu; dosya başlığı, bütünlük, tam zaman kapsamı
+ve yerel işlenebilirlik kabulü değil. Bu büyük dosyalar indirilmedi ve
+13 istek/2 MiB sınırının içinde alınmış gibi sunulmadı. Güncel yol haritası
+geçmişe taşınmayacak, eksik kaynak otomatik sıfır doldurulmayacak.
+
+Eski kaynaklar/27 alan ve dört yeni örtü teması adayı korunuyor. Bu
+oturumda yeni yol sütunu, yangın etiketi, model, 2025 final bilimsel değer
+erişimi veya nihai birleştirme yapılmadı. Kişisel anahtar hâlâ kullanıcıda;
+hesap erişim sorunu diğer bağımsız veri işlerinin genel kabul kapısı değildir.
+
+### Son panel açıklığı ve güvenli hata teşhisi
+
+Araştırmacının sonraki görüntüsünde aynı hesap panelindeki **ohsome**
+sekmesi görüldü: Stats 249/250, Extraction 250/250, dakikada 15.
+Bu kullanıcı görüntüsü, gösterilen anahtarın günlük kotasının bitmediğini
+gösteriyor; terminalde girilen anahtarın aynı olduğu veya 403 nedeninin
+kesinleştiği sonucunu sağlamıyor. Önceki görüntü ORS sekmesiydi; yalnız o
+görüntüden yanlış/eksik ohsome anahtarı sonucu da çıkarılmadı. Ücretli
+yükseltme veya yeni anahtar oluşturma/silme istenmedi.
+
+İlk hata gövdesi saklanmadığı için geçmiş 403'ün açıklaması geri üretilemez.
+Bu eksikliği gidermek üzere `run_ohsome_road_controls_diagnostic.py`
+hazırlandı: hash ile bağlı özgün çalıştırıcı ve istek planı değiştirilmeden
+HTTP hata yoluna denetim eklenir. Yeni sürücü açıkça ayrı dosya ve SHA ile
+kaydedilir; üretim state'iyle bağlanan yeni bir yan kayıt oluşturur.
+Yalnız en fazla 4 KiB hata önekinden sabit izin listesindeki kategori
+işaretleri, varsa sayısal sağlayıcı hata kodu ve sayısal kota başlıkları
+tutulur. Hata metni, Authorization ve anahtar yazılmaz. İşaretler nedeni
+tek başına kesinleştiren bağımsız kanıt sayılmaz; bilinmeyen hata bilinmeyen
+kalır. Otomatik tekrar/yönlendirme ve planın 13 istek/2 MiB sınırı korunur.
+
+Yeni güvenli hata yardımcı testleriyle 31 ilgili test ve ayrıca sürücünün
+HTTP 403 yolunda tek çağrı/anahtar saklamayan yan kayıt denetimi geçti;
+güncel ilgili sayı 32. Eski 28 test yeniden koşulmuş sayılmadı. Yeni
+sürücüyle gerçek planın anahtarsız `--plan-only` denetimi geçti. Araştırmacıya
+paneldeki kopyalama düğmesinden alınan anahtarla yeni teşhisli komutu bir
+kez çalıştırması istendi; bu kişisel giriş adımı asistan tarafından
+saklanmış anahtar olduğu varsayımıyla otomatikleştirilmedi. Bu kayıt
+itibarıyla yeni denemenin başarılı yanıtları henüz alınmış sayılmıyor.

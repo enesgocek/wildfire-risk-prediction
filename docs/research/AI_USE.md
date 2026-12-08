@@ -2197,3 +2197,22 @@ değeri, nihai veri birleştirme veya yayınlanmış ürün iddiası yok.
 Asistan kişisel anahtarın gizli terminalden alındığı bir sorgu komutu ve
 on protokol testi daha hazırladı; çevrimdışı planı kontrol etti.
 Hesap açma/anahtar girişi araştırmacıda; gerçek ohsome erişimi henüz yok.
+
+## 8 Aralık — ilk ohsome yanıtının incelenmesi ve kontrol çalıştırması
+
+Araştırmacı kişisel anahtarla ilk sorguyu ve kontrol komutunu çalıştırdı.
+Asistan ilk yerel makbuz/yanıt/geometriyi kontrol eden kodu, bağımsız
+şehir kontrolleri planını ve anahtarı kaydetmeyen kontrollü çalıştırıcıyı
+hazırladı. 25 yeni test, sahte bağlantı kontrolleri ve çevrimdışı plan
+denetimi otomatikti; saha/uzman incelemesi veya gerçek servis başarımı
+diye sunulmadı. Gerçek kontrol ilk istekte 403 ile durdu; bu durum
+tamamlanmış veri veya kesin kota nedeni sayılmadı. Kullanıcı görüntüleri
+ORS kotaları olarak ayrıldı; önceki hizmet seçimi açıklığı düzeltildi.
+Yeni model, gerçek yangın etiketi veya nihai birleştirme yapılmadı.
+
+Araştırmacının sonraki ohsome kota görüntüsü 249/250 Stats gösterdi;
+asistan günlük kota/erişim nedeni hakkında kesin çıkarım yapmadı.
+Eski çalıştırıcıya ek güvenli hata gözlemcisi, altı kategori/mahremiyet
+testi ve bir sahte 403 sürücü testi hazırlandı; güncel ilgili toplam 32.
+Gerçek yeni teşhis koşusu kullanıcı anahtarını gerektiriyor; asistan
+kişisel anahtarı almadı, saklamadı veya ücretli yükseltme yapmadı.

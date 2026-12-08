@@ -6,6 +6,34 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son yol durumu:** İlk yanıt `ohsome_road_probe_v1/20261208T175844Z_239c17bb`
+yerel olarak doğrulandı; 2017-12-31, C550/R879, raw değer 0. Sıfır fiziksel
+yol yokluğu veya birim doğrulaması değildir. Ayrı review makbuz SHA
+`3d23490487eb6855d67ec332241a7ba0e632502ced7f7996500a8c0faa138dc9`.
+13 kontrol planı `ohsome_controls_plan_v1/20261208T181243Z_9d1b634b/plan.json`,
+SHA `c3719504f51f7f16c863f2697dabd4a56a6890a72c3dd36e5fe61a82532aa7f1`.
+Kontroller şehir oranı yerine şehir alanıyla seçildi; eski plan kullanılmaz.
+25 yeni test geçti; eski 28 test bu devamda yeniden koşulmuş sayılmaz.
+
+Gerçek `ohsome_controls_download_v1/20261208T181813Z_e72d37aa` ilk istekte
+403 ile durdu: 0 tamamlanan parça/1 deneme. State SHA
+`b3224e4853e2cf1de1852f86bd0cf410bc410d5b78ddff55d7524c1ca31c3071`.
+Aynı komutu otomatik tekrarlama, hata gövdesi/anahtar isteme. Kullanıcının
+görüntüleri ORS Directions/Matrix/Geocoding vb. kotalarıdır; ohsome
+erişimi veya kalan kotası değildir. 403'ün nedeni doğrulanmadı; önce
+kişisel panelde ohsome hizmet/planı güvenli biçimde ayırt edilmeli.
+Son görüntü ohsome sekmesini gösterdi: Stats 249/250, Extraction 250/250.
+Görüntüdeki anahtarın kotası bitmemiş; 403 nedeni veya terminalde girilen
+anahtarın aynı olduğu henüz doğrulanmadı. Yükseltme istenmedi. Yeni
+`run_ohsome_road_controls_diagnostic.py` eski plan/çalıştırıcıya dokunmadan
+hata işareti ve sayısal kota başlıklarını ayrı yan kayıt olarak yazar;
+hata gövdesini/anahtarı saklamaz. 32 ilgili test ve --plan-only geçti.
+Kullanıcı teşhisli komut için yönlendirildi; sonucu bekleniyor. Otomatik
+tekrar yapma; yeni klasörde önce state ve güvenli teşhis yan kaydını oku.
+Anahtar asistan tarafından saklanmıyor. Yeni veri/model/etiket/merge yok.
+Hesapsız Geofabrik Türkiye arşivinde 2017 PBF ~155 MB, 2018 ~202 MB
+katalogda var; byte/zaman/format kabulü yapılmadı, dosya indirilmedi.
+
 **Son kapsam açıklığı:** Kullanıcı yalnız hava ürünü istemiyor. Önceki
 ürün yönüne `configs/multifactor_feature_registry_v1.json` eklendi;
 meteoroloji, bitki, arazi, insan/yerleşim/yol ve doğal tutuşma bağlamını
