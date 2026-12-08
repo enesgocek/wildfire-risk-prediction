@@ -6,6 +6,20 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Web ilk sürüm hazır; kullanıcı ana ekran için haritayı seçti.**
+`scripts/web/start_research_site.cmd` veya
+`.venv/Scripts/python.exe scripts/web/serve_research_site.py --port 8765`;
+yalnız `http://127.0.0.1:8765`. Test sunucusu oturum sonunda kapatıldı.
+Ortak JSON verisinden okur; eğitim veya yeni model puanı yok. API ve web
+kaynakları `presentation_api.py` ve `web_assets/` içinde. Son ürün tasarımı
+kullanıcı tarafından henüz kesinleştirilmedi; ilk harita düzeni üzerinde
+somut görünüm/işleyiş tercihleri alınabilir. Rutin testler asistandadır.
+12 test geçti; gerçek browser'da harita, il/tarih, ayrıntı, sayfalama,
+ayrı Mersin grubu ve 390 px genişlik görüldü. İlk sandbox loopback testi
+WinError 10013 ile engellendi; yetkili tekrarda geçti, ürün hatası sayılmadı.
+Makbuz `web_map_first_v1/20261208T142739Z_f4fcbd26/readback.json`.
+Power BI/eğitim kullanıcı tarafından manuel yürütülecek; bu kuralları koru.
+
 **8 Aralık web ve Power BI görev paylaşımı:** Web sitesini asistan kodlar
 ve teknik olarak kontrol eder; görünüm, içerik, özellik ve işleyiş kararları
 kullanıcıya aittir. Somut seçeneklerle bu kararları al; kullanıcı adına son

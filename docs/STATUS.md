@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık web ilerlemesi: harita ana ekranının ilk çalışan yerel sürümü hazır.**
+Kullanıcı ana ekran için haritayı seçti. Yeni yerel uygulama ortak sunum verisini
+okuyor; il/tarih/inceleme ayarı, harita seçimi, ayrıntı ve sayfalama çalışıyor.
+12 davranış/HTTP testi ve gerçek tarayıcı kontrolü geçti. Mersin filtresi
+2.038 kayıt/1.576 puan; 1 Temmuz 2022'de yedi kayıt. 27 alanın ayrıntısı
+kaynakla eşleşti. Adlar ve birimler sadeleştirildi; kaynak değerler değişmedi.
+Bu ilk teknik sürüm; son görsel/ürün tercihleri kullanıcıda. Eğitim, yeni
+puanlama ve Power BI işlemi yok. Yerel test sunucusu ve kontrol sekmesi kapandı.
+[Başlatma, kapsam ve kontrol](PROJECT_CONTINUATION_2026-12-08.md#harita-ana-ekranının-ilk-çalışan-sürümü).
+
 **8 Aralık web ve Power BI görev paylaşımı:** Web sitesini asistan kodlar
 ve teknik olarak kontrol eder; görünüm, içerik, özellik ve işleyiş kararları
 kullanıcıya aittir. Somut seçeneklerle bu kararları al; kullanıcı adına son

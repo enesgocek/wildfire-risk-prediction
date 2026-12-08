@@ -2119,3 +2119,11 @@ araştırmacı üstlenecek. Power BI uygulamasını araştırmacı yönergeleri
 izleyerek yapacak; asistan veri hazırlığı ve açıklama sağlayacak.
 Bu düzen gelecekteki katkıları doğru kaydetmek içindir; önceki otomatik
 veri hazırlığı manuel yapılmış gibi gösterilmez.
+
+## 8 Aralık — harita öncelikli web ilk sürümü
+
+Araştırmacı ana ekranı harita olarak seçti. Asistan yerel veri servisinin
+ve ilk web ekranının kodunu yazdı; filtre/ayrıntı/sayfalama testlerini ve
+gerçek tarayıcı kontrollerini yaptı. Eski geometri/harita çizicisi doğrulanıp
+tekrar kullanıldı. Tasarım son kullanıcı tercihi olarak kesinleştirilmedi;
+yeni bilimsel etiket, eğitim veya model puanı üretilmedi.

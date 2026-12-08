@@ -397,3 +397,67 @@ Yeni genel hızlandırma talimatı, bekleyen Temmuz 2024 deneyindeki haftalık
 kapsam/model puanına açık yanıt sayılmadı; bu seçenek ana web/BI hattını
 bekleten ilerleme kapısı yapılmayacak. İnsana rutin sayım/ekran testi verilmez;
 alan yorumu, bilimsel karar ve gerçek kişisel erişim adımları ayrıca sorulur.
+
+## Harita ana ekranının ilk çalışan sürümü
+
+8 Aralık devamında kullanıcı ana ekran tercihini **harita** olarak seçti.
+Görsel düzenin diğer tercihleri kesinleştirilmedi. İlk teknik sürüm mevcut
+ortak sunum katmanına bağlandı; eski HTML prototipi/inceleme paketleri ve
+bilimsel dosyalar değiştirilmedi. Çalışma yereldir; dış yayın/hosting açılmadı.
+
+### Ne yapıldı ve nasıl kullanılır
+
+- İl, tarih, kayıt grubu ve inceleme ayarı seçimi.
+- Haritada filtreye uyan 5 km hücreler; tıklayınca ilgili bölgenin kayıtları.
+- Gün seçildiğinde sıcaklık, yağış, örtü ve bitki indeksleri dahil 27 alan.
+- 50 satırlık sayfalama, tüm alana dönme ve seçili bölgeyi büyütme.
+- Boş puanlar “Hesaplanmadı”; eksik bilgiler korunuyor. Mavi şekiller konum
+  gösteriyor, risk sınıfı oluşturmuyor. Gruplama ayarı üretim modeli seçmiyor.
+- Ekran adları sade Türkçe. Alan/hacim kesirleri yalnız gösterimde yüzdeye
+  çevriliyor; kaynak/API değerleri korunuyor. Eşleşmemiş il alanı silinmedi,
+  teknik kod yerine “İl bilgisi eşleşmemiş” etiketiyle gösterildi.
+
+Başlatıcı `scripts/web/start_research_site.cmd`; depo kökünden eşdeğer komut:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/web/serve_research_site.py --port 8765
+```
+
+Adres `http://127.0.0.1:8765`. Yalnız yerel bilgisayara bağlanır; ortam/ham veri
+klasörlerini listelemez, yalnız tanımlı kaynak ve sayfa yollarını sunar.
+Eğitim/tahmin endpoint'i veya model yüklemesi yok. Yeni kütüphane kurulmadı.
+Oturum sonu test sunucusu durduruldu ve geçici kontrol sekmesi kapatıldı;
+adres açık bir arka plan hizmeti olarak bırakılmadı.
+
+### Kontrol sonuçları
+
+12 test: kayıt gruplarının ayrı sayılması, sıfır puan/null farkı, il/tarih/hücre
+filtresi ve sayfa sınırı, bozuk tarihin reddi, aktarımda olmayan ayrıntının
+uydurulmaması, hash'i değişmiş kaynağın reddi ve yalnız tanımlı HTTP yolları.
+İlk kısıtlı ortamda loopback bağlantısı WinError 10013 nedeniyle engellendi;
+yetkili tekrar bütün 12 testi geçirdi. Bu geçici ortam engeli ürün hatası
+veya sağlayıcı erişim reddi olarak sunulmadı. Python Ruff ve JS sözdizimi geçti.
+
+Gerçek HTTP yanıtları dokuz ayar/iki takvimde toplam 18 sayım için kaynakla
+karşılaştırıldı. Varsayılan dört il: 6.573 kayıt, 4.841 sonlu puan ve haritada
+185 hücre. Mersin: 2.038 kayıt/1.576 sonlu puan; 1 Temmuz 2022 filtresi yedi
+kayıt. C634/R862 hücresinin 1 Temmuz ayrıntısı kaynak JSON'la tam eşleşti.
+
+Asistan gerçek tarayıcıda görünümü ve il/tarih seçimini, harita tıklamasını,
+27 alanın açılmasını, 51–100 sayfasına geçişi, ayrı Mersin takvimini ve
+filtre temizlemeyi gördü. Kontrol anında tarayıcı hata kaydı boştu. 390 px
+incelemesinde belge yatay taşmıyor; viewport başlangıç durumuna geri alındı.
+Bu tarayıcı kontrolü kullanıcı/uzman yangın doğrulaması değildir.
+
+Makbuz `outputs/reports/dataset/web_map_first_v1/20261208T142739Z_f4fcbd26/readback.json`,
+SHA `fdac0ee550904cf35fd19965c6738f30f54829c32f0eb4723fd64393c4b1ec48`.
+Önizleme `web_map_first_v1/20261208_review/harita_onizleme.jpg` (56.487 bayt).
+Yeni kaynaklar: `src/wildfire_risk_prediction/presentation_api.py`,
+`web_assets/index.html`, `web_assets/app.js`, `web_assets/style.css`,
+`scripts/web/serve_research_site.py`, `scripts/quality/review_research_site.py`.
+Eski hash-bağlı harita geometrisi ve map çizicisi doğrulanarak yeniden kullanıldı.
+
+İlk çalışan uygulama veri bağlantısını tamamlıyor. Tasarım/özelleştirme ve
+kullanıcı akışı tercihleri araştırmacıda; uygulama henüz nihai web teslimi,
+canlı tahmin veya doğrulanmış yangın riski ürünü sayılmaz. Eğitim ve Power BI
+manuel kullanıcı iş bölümünde kaldı. Temmuz 2024 yeni deney önerisi çalıştırılmadı.

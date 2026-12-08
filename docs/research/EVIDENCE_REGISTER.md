@@ -2554,3 +2554,13 @@ boyut toplamı 46.220 yeni eğitim sayısı değildir. Makbuz
 `e7f1b95586313990ba2c023ea439393dda974260b154b0c3a809ee09244c0bfb`.
 Yeni eğitim/skor, native BI, bitmiş web veya nihai merge yok.
 [Kaynak ve teslim planı](../PROJECT_CONTINUATION_2026-12-08.md#bütünleşik-bitirme-teslimi-ve-hızlandırma).
+
+## E279 — 8 Aralık: harita öncelikli yerel web ilk sürümü
+
+12 test ve 18 gerçek HTTP grup/ayar sayımı kaynakla eşleşti; gerçek tarayıcıda
+harita/filtre/ayrıntı/sayfalama ve dar ekran görüldü. Mersin 2.038/1.576;
+1 Temmuz 2022'de yedi kayıt. Makbuz SHA
+`fdac0ee550904cf35fd19965c6738f30f54829c32f0eb4723fd64393c4b1ec48`.
+Bu web işlev kontrolüdür; yangın doğrulaması, yeni model puanı veya nihai
+ürün tasarımı kabulü değildir. Geçici sunucu/sekme kapatıldı.
+[Kaynak ve kontrol](../PROJECT_CONTINUATION_2026-12-08.md#harita-ana-ekranının-ilk-çalışan-sürümü).
