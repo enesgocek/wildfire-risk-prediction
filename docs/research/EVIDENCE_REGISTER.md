@@ -2532,3 +2532,14 @@ ayrı audit SHA `b7319ac9a1ab9b6f914db5f8853b946457db9b339911dac623f1c1ae667a4a8
 0,0015661/0,0020289; iki kenar hipotezi bunu kapatmıyor. Eşdeğerlik/özellik,
 gerçek yangın, yeni eğitim/final merge kabulü yok. 2024 dört hücre önerisi hazır.
 [Örneklem, hesap ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması).
+
+## E277 — 8 Aralık: dört hücrede 2024 yerel Landsat tanısı
+
+33 eşleşme/sekiz pencere, her bileşikte %100 alan desteği; 31 test ve ayrı
+özet denetimi. Tam makbuz SHA `6638a457939c18dea3f25b9308a01f343ef20a164fbc542c65ebba556d75302b`;
+audit SHA `33eabec076aa53573b06e88fdbc161d8bdbe48a4cff8dd963608d45e9ccdb3a7`.
+241,422606 saniye/39.916.925 bayt/768 istek. Zincir audit'i ilk dört katalog
+isteğinin ayrıntılı kayıp günlüğünü açık tutuyor; toplamda dahil 1.552.982
+bayt, tam tekil istek denetimi kabul edilmedi. Yerel–eski yöntem farkı,
+gerçek hedef ve nihai merge açık; yeni puanlama yok.
+[Örneklem ve kapsam](../PROJECT_CONTINUATION_2026-12-08.md#2024-dört-hücre-tanısı-tamamlandı).

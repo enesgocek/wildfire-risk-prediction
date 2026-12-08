@@ -231,3 +231,78 @@ yeni yıl/örnek kapsamı olduğundan henüz yürütülmedi. Alternatif, mevcut
 2018–2022 araştırma teslimini esas alıp ayrı yıl genişlemesini ertelemektir.
 1 Ocak tahminine kalan 24 gün kesintisiz araç/üyelik erişimi veya bilimsel
 başarı garantisi değildir; aynı kaynak/özellik engeli tekrar tekrar gizlenmeyecek.
+
+## 2024 dört hücre tanısı tamamlandı
+
+8 Aralık'ta somut dört hücre/2024 önerisi ardından verilen devam talimatı,
+sınırlı tanının yürütme yönü olarak kaydedildi; kullanıcı açık A harfi yazmış
+sayılmadı. Tarihsel öneri değiştirilmedi; yürütme kaydı yeni çıktıdadır.
+
+Aynı dört hücrede 1 Temmuz 2024 öncesindeki 30 ve 60 gün için yalnız Landsat 8,
+Collection 2 Level-2/Tier 1 ve beş bant kullanıldı. Katalog tamlığı, geçmiş
+pencere ve 40 tekil sahne sınırı korundu. 2022'deki aynı alan ağırlıkları/kare
+başlangıçları byte olarak kopyalandı. Eski bilimsel kod değiştirilmedi.
+
+İlk koşu Muğla'nın son üç eşleşmesinden önce `remote_connection_failure` ile
+durdu; HTML/erişim engeli kaydı yok. Tamamlanmış 30 dizi korundu. Ayrı devam
+üreticisi aynı mutlak başlangıç zamanını ve 36.058.996 bayt/697 istek sayacını
+taşıdı; sıfırlama veya yeni 15 dakika açılmadı. Eksik üç eşleşme tamamlandı.
+Son toplam 241,422606 saniye, 39.916.925 gövde baytı/768 istek; 900 saniye,
+256 MiB/2.048 istek sınırları içinde kaldı. Başarılı koşuda kullanıcıdan
+manuel indirme/giriş istenmedi; ücretli bulut kullanılmadı.
+
+| İl / hücre | Sahne eşleşmesi | 30 gün NDVI / NDMI | 60 gün NDVI / NDMI |
+|---|---:|---:|---:|
+| Antalya C594/R879 | 3 | 0,237906 / -0,015791 | 0,239859 / -0,011339 |
+| İzmir C526/R902 | 10 | 0,531417 / 0,146657 | 0,537770 / 0,154757 |
+| Mersin C652/R878 | 8 | 0,253208 / -0,057000 | 0,257014 / -0,053944 |
+| Muğla C550/R879 | 12 | 0,568341 / 0,137127 | 0,578022 / 0,149903 |
+
+Toplam 33 hücre–sahne eşleşmesi/seki̇z pencere. İndeksler boyutsuzdur; yangın
+olasılığı veya başarı ölçüsü değildir. Her pencerenin medyan bileşiğinde
+alan desteği %100; bu bütün tekil sahnelerin bulutsuz olması, bütün yıl veya
+ilden temsil edici sonuç ya da bağımsız yangın kanıtı değildir. Bağımsız
+okuyucu aynı dosyalardan sekiz medyan/alan özetini yeniden hesapladı; zaman,
+indeks aralığı, destek, hash ve kapanmış log kontrolü geçti. 31 güncel ilgili
+test; bunların üçü kesim anındaki/gelecekteki sahnenin dışlanması, sıfır destek
+halinde eksik değerin korunması ve sahnesiz pencerenin reddini kapsıyor.
+
+### Ağ günlüğü sınırlaması
+
+Ek zincir denetimi, ilk dört katalog sorgusunun ayrıntılı istek kayıtlarının
+raster alt sürecinin günlüğü tarafından üzerine yazıldığını buldu. Sayısal
+sayaçlar taşınmış; bu dört sorguya ait 1.552.982 bayt toplamda yer alıyor ve
+kalan 5–768 numaralı kayıtlar kesintisiz. Ancak ilk dört yanıtın ayrıntısı
+saklanmadığından bütün tekil ağ isteklerinin eksiksiz denetlendiği iddia
+edilmez. Devamda 30 dosyanın byte eşitliği ve başlangıç saati doğrulandı.
+Sonraki üreticide katalog/ağ günlüğü ayrı korunmalı; bu bulgu yeni indirme
+başlatmak veya eski makbuzu elle değiştirmek için gerekçe değildir.
+
+### Makbuzlar ve teslim etkisi
+
+Klasörler `outputs/reports/dataset/` altındadır.
+
+| İş | Klasör | SHA-256 |
+|---|---|---|
+| Kısmi ilk koşu | `four_cell_2024_diagnostic_v1/20261208T131616Z_2cc8ad64` | `4dda66e382dea36a2bdf9d5c67ccd200b8f8f7ff035875432581c80f1a4cc7e9` |
+| Tam devam | `four_cell_2024_continuation_v1/20261208T131957Z_cdf30f9c` | `6638a457939c18dea3f25b9308a01f343ef20a164fbc542c65ebba556d75302b` |
+| Bağımsız özet denetimi | `four_cell_2024_audit_v1/20261208T132035Z_5cd61f9b` | `33eabec076aa53573b06e88fdbc161d8bdbe48a4cff8dd963608d45e9ccdb3a7` |
+| Zincir/günlük sınırlaması | `four_cell_2024_chain_audit_v1/20261208T132255Z_48546c52` | `07e7632ebef3f7ef82b432006758bfc596492227119d6d50fd2b62dd94353c7e` |
+
+Yerel yol artık dört hücrede iki ayrı yıl için çalıştırıldı. 2022 Mersin'deki
+eski–yerel fark açıklanmadı; otomatik özellik kabulü veya eski eğitim yöntemiyle
+sayısal eşdeğerlik iddiası yok. 44.082 satırlık önceki paket değiştirilmedi;
+yeni model puanı, eğitim, 2025 erişimi, yeni etiket veya final merge yapılmadı.
+
+Sıradaki somut araştırma önerisi
+`configs/four_cell_july_2024_research_proposal_v1.json`:
+1/8/15/22/29 Temmuz 2024 kesimleriyle aynı dört hücrede aylık günlük inceleme,
+mevcut 8 günlük taşıma kuralı, en fazla 124 anahtar ve dokuz mevcut modelde
+en fazla 1.116 sonlu puan. Eksik/meteoroloji kalitesini geçemeyen satırlar
+korunacak ve puansız kalacak. Yeni öğrenme yapılmayacak. Yeni edinim penceresi
+900 saniye; önceki 2024 tüketimi dahil 256 MiB/2.048 istek, en fazla 80 tekil
+sahne; tamamlanmış diziler korunacak. Yerel puanlama en fazla 900 saniye.
+Bu, yöntem farkını açık tutan ayrı araştırma deneyidir; gerçek yangın AP'si,
+yüzde risk, bütün yıl doğrulaması veya nihai veri kabulü olmayacak.
+Öneri SHA `15557b7aa7983b2d554f3a8fb2a4b073e14c9a3c486a4ed66ac06a2e2e059a92`.
+Yeni haftalık kapsam/model puanı kararı kullanıcıya sunuldu; henüz yürütülmedi.

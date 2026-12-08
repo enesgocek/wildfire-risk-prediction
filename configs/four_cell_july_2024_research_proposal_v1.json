@@ -1,0 +1,52 @@
+{
+  "status": "prepared_not_authorized_not_executed",
+  "date": "2026-12-08",
+  "purpose": "same_four_cells_July_2024_weekly_local_features_and_frozen_model_diagnostic",
+  "grid_ids": [
+    "E6933_5K_V1_C594_R879",
+    "E6933_5K_V1_C526_R902",
+    "E6933_5K_V1_C652_R878",
+    "E6933_5K_V1_C550_R879"
+  ],
+  "snapshot_cutoffs_utc": [
+    "2024-07-01T00:00:00Z",
+    "2024-07-08T00:00:00Z",
+    "2024-07-15T00:00:00Z",
+    "2024-07-22T00:00:00Z",
+    "2024-07-29T00:00:00Z"
+  ],
+  "windows_days": [
+    30,
+    60
+  ],
+  "daily_period": [
+    "2024-07-01",
+    "2024-07-31"
+  ],
+  "max_snapshot_age_days": 8,
+  "maximum_cell_days": 124,
+  "existing_fixed_models": 9,
+  "maximum_finite_scores": 1116,
+  "weather_primary_policy": "unchanged_weather_model_v1_full_area",
+  "keep_missing_rows": true,
+  "source_method_shift_explicit": true,
+  "new_training": false,
+  "real_fire_AP_or_probability_claim": false,
+  "new_membership_or_label_acceptance": false,
+  "full_2024_production": false,
+  "final_merge": false,
+  "download_budget": {
+    "new_window_seconds": 900,
+    "cumulative_2024_body_limit": 268435456,
+    "cumulative_2024_request_limit": 2048,
+    "prior_body_bytes": 39916925,
+    "prior_requests": 768,
+    "max_unique_scenes": 80,
+    "reuse_completed_arrays": true
+  },
+  "local_inference_max_seconds": 900,
+  "closed_2025": true,
+  "predecessor_audit_sha256": "33eabec076aa53573b06e88fdbc161d8bdbe48a4cff8dd963608d45e9ccdb3a7",
+  "predecessor_chain_audit_sha256": "07e7632ebef3f7ef82b432006758bfc596492227119d6d50fd2b62dd94353c7e",
+  "remaining_scientific_gap": "Mersin_2022_old_vs_local_method_difference_unexplained; no_independent_fire_target_validation"
+}

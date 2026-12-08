@@ -6,19 +6,26 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
-**Son nokta: dört il 2022 karşılaştırması tamam; aynı iş yeniden başlatılmayacak.**
-`landsat_manual_continuation_v2/20261208T122339Z_46c06292`: 19 eski+14 yeni
-=33 hücre–sahne eşleşmesi, sekiz özet; ayrı audit ve 28 ilgili test geçti.
-Mersin 60 günlük indeks farkı 0,0015661/0,0020289; iki kenar ağırlığı hipotezi
-bunu açıklamadı. Yerel yolun çalışması eski yöntemle eşdeğerlik kabulü değildir.
-Güncel otomatik aktarım tüketimi 39.979.417 bayt/807 istek; toplam aktif süre
-186,16535 saniye. Tarayıcıyla alınan 99.739.999 bayt bant ayrı kayıttır.
-Kapanmış denemeleri veya süre/sayaçları sıfırlama; eski hash-bağlı kod korunur.
-`configs/landsat_four_cell_2024_diagnostic_proposal_v1.json` hazırdır:
-aynı dört hücre, 1 Temmuz 2024, 30/60 gün, 900 s/256 MiB/2.048 istek/40 sahne;
-`prepared_not_authorized_not_executed`. Bu yeni yıl/örnek kapsamı için somut
-karar istenir; genel 2024 üretimi/özellik kabulü/eğitim yetkisi değildir.
-[Sonuç ve kapsam](PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması).
+**Son nokta: dört hücrede 2024 tek kesim tanısı da tamamlandı.**
+`four_cell_2024_continuation_v1/20261208T131957Z_cdf30f9c`: 33 eşleşme,
+sekiz 30/60 günlük özet, bütün pencerelerde bileşik destek %100. Ayrı audit
+`four_cell_2024_audit_v1/20261208T132035Z_5cd61f9b`; zincir/ağ sınırlaması
+`four_cell_2024_chain_audit_v1/20261208T132255Z_48546c52`. 31 ilgili test geçti.
+İlk 30 dizi korundu, bağlantı hatasından kalan üçü aynı mutlak 900 saniyelik
+pencerede tamamlandı. 241,422606 saniye; toplam 39.916.925 bayt/768 istek.
+İlk dört katalog isteğinin ayrıntılı günlüğü alt süreççe üzerine yazılmış;
+1.552.982 bayt sayaç farkıyla dahil, tam tekil istek denetimi yapılmış sayılmaz.
+Bu 2024 sayacı, önceki 2022 provası tüketiminden ayrı bilimsel kapsamdır.
+Eski–yerel Mersin 2022 farkı ve gerçek yangın hedefi kabulü kapanmadı.
+
+`configs/four_cell_july_2024_research_proposal_v1.json` hazır:
+aynı dört hücrede 1/8/15/22/29 Temmuz 2024 kesimleri, 30/60 gün;
+8 günlük güncellik, en fazla 124 günlük anahtar/dokuz sabit modelde 1.116 puan.
+Yeni edinim penceresi 900 saniye, önceki 2024 tüketimi dahil 256 MiB/2.048 istek;
+en fazla 80 tekil sahne, başarılı diziler tekrar indirilmeyecek. Yeni öğrenme yok.
+Bu yeni haftalık kapsam ve model puanı için kullanıcıya somut karar soruldu;
+yanıt gelmeden yürütme. Önceki 'devam' yalnız tek kesim tanısı içindi.
+[Sonuç ve öneri](PROJECT_CONTINUATION_2026-12-08.md#2024-dört-hücre-tanısı-tamamlandı).
 
 Birleşik Parquet'ten dokuz mevcut modelin eski 2022 puanları ve arayüz
 verisi tam eşleşti: `assembled_model_replay_v1/20261207T234722Z_9c88b801`,

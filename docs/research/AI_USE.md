@@ -2088,3 +2088,11 @@ eski sayaçları taşıyarak kalan 14 eşleşmeyi işledi. Ayrı denetleyici ve 
 ağırlık hipotezi tanısı çalıştırıldı; 28 ilgili test doğrulandı. Mersin'deki
 fark açıklanmış veya kabul edilmiş sayılmadı. Yeni yıl için yalnız sınırlı
 öneri hazırlandı; bilimsel kapsam kararı araştırmacıya bırakıldı.
+
+## 8 Aralık — dört hücrede 2024 yerel tanı
+
+Asistan, önceki formülü ayrı 2024 tanı üreticisinde kullandı; bağlantı
+kesintisinde aynı süre ve sayaçları taşıyan devamı hazırladı. Bağımsız özet
+ve zincir denetimi yapıldı; katalog sorgularının ayrıntılı günlük kaybı açık
+raporlandı. 31 ilgili test geçti. Yeni model puanı/eğitim/etiket üretilmedi;
+haftalık Temmuz/sabit model deneyi kararı araştırmacıya bırakıldı.

@@ -5,6 +5,18 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık sonraki adım: dört hücrede 2024 yerel bitki örtüsü tanısı tamamlandı.**
+1 Temmuz 2024 / 30–60 gün için 33 hücre–sahne eşleşmesi ve sekiz özet üretildi.
+Bütün pencerelerde bileşik geçerli alan desteği %100; bu her sahnenin bulutsuz
+olduğu anlamına gelmez. Ayrı özet/dosya denetimi ve 31 ilgili test geçti.
+Muğla'da bağlantı kesintisinden sonra aynı başlangıç saati/sayaçla 30 dizi
+korunup üçü tamamlandı: toplam 241,42 saniye, 39.916.925 bayt/768 istek.
+İlk dört katalog isteğinin ayrıntılı günlüğü alt süreççe üzerine yazılmış;
+toplam sayaçta dahil, tam tekil ağ günlüğü kabulü yok. Eski–yerel yöntem
+farkı ve gerçek hedef kabulü açık. Aynı dört hücrede haftalık Temmuz girdisi
+ve sabit model puanı için somut öneri hazır; henüz yürütülmedi.
+[Sonuç ve deney yönü](PROJECT_CONTINUATION_2026-12-08.md#2024-dört-hücre-tanısı-tamamlandı).
+
 **8 Aralık sonraki ilerleme: dört il uydu karşılaştırması tamamlandı.**
 Eksik 14 hücre–sahne eşleşmesi üretildi; toplam 33 eşleşme/sekiz 30–60 günlük
 özet hazır. 19 eski dizi ve dört eski özet değişmedi; ayrı dosya/sayaç/özet
