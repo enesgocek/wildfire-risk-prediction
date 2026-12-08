@@ -5,6 +5,19 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık en son: Antalya alındı, İzmir'in eksik dosya sonu ayrıldı.**
+Teşhisli gerçek koşu 1/8 tamamlandı: Antalya/2017 için 16.220.623 bayt,
+54.299 çizgi kaydı; bağımsız hash/alan/tarih/kimlik/etiket denetimi geçti.
+İzmir/2017 yanıtı 11.955.561 baytta kapanış işareti olmadan bitti;
+karantinada, kabul edilmedi. Son 1 MiB taramada okunabilir tamamlanmış
+Parquet prefix bulunmadı; kesin sunucu/ağ nedeni bilinmiyor. Kalan yedi
+kutunun her biri dört parçaya bölündü: 28 küçük sorgu, aynı tarih/filtre/
+alan, başarılı Antalya tekrar istenmez. 35 ilgili test ve çevrimdışı
+kapsama/bütçe kontrolü geçti. Önceki 36.826.766 bayt dahil 512 MiB,
+28 yeni/eskiyle 31 istek, yeni 30 dakika pencereyle somut komut kullanıcıya
+verildi; yeni parçalar henüz alınmış sayılmıyor. Etiket/eğitim/nihai merge yok.
+[Gerçek sonuç ve küçük parçalı devam](PROJECT_CONTINUATION_2026-12-08.md#antalyanın-kabul-edilen-kaynak-kontrolü-ve-izmirin-eksik-dosya-sonu).
+
 **8 Aralık son aktarım: ilk bölgesel dosya kontrolde durdu, teşhisli devam başladı.**
 İlk kullanıcı koşusu 44,063 saniyede 8.650.582 bayt aldı; 0/8 kaynak
 tamamlandı. Genel ValueError, reading_response evresi; 64 MiB dosya/300s

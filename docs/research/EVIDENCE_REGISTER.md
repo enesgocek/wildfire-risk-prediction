@@ -2724,3 +2724,16 @@ hazırlandı; 11 yeni/31 ilgili test geçti. Kullanıcı yeni koşuyu başlattı
 contract SHA `7397b0a625d02b915602d444700af17fd96a6c324bae4b1747478289b67c33b3`.
 İlk istek çalışıyor; yeni coğrafi kaynak/etiket/model/merge kabulü yok.
 [Bulgu, kayıt sınırı ve yeni sözleşme](../PROJECT_CONTINUATION_2026-12-08.md#ilk-bölgesel-dosyanın-durması-ve-teşhisli-devam).
+
+## E291 — 8 Aralık: tek bölgesel kaynak geçti, ikinci yanıt eksik
+
+Antalya/2017 16.220.623 bayt/54.299 çizgi kaydı; bağımsız alan/tarih/
+kimlik denetimi makbuz SHA `cf81486ffe862f3f0dd727fd44f18c9a58bf68bfcade1832b56e0c2e14e4325d`.
+İzmir/2017 11.955.561 bayt, footer eksik/yanlış; karantina inceleme SHA
+`7d0e0a1eda64c26c1fefe8ddd11a67e46be73b268c172d92051b9a0a1288e563`.
+Kök neden ve fiziksel ağ tamlığı doğrulanmadı. Başarılı kaynağı koruyup
+kalan 7 kutuyu tam dörtlü bölmelerle alan 28-istek devamı hazır; yeni
+contract SHA `1d563bd9ddbe804617da86f464d66d2107d6e2bfcee25fba68a127ce8a59c50b`.
+35 ilgili test/çevrimdışı plan geçti; yeni gerçek parça/özellik/etiket/
+model/nihai merge kabulü yok.
+[Kanıt, bölme ve sınırlar](../PROJECT_CONTINUATION_2026-12-08.md#antalyanın-kabul-edilen-kaynak-kontrolü-ve-izmirin-eksik-dosya-sonu).

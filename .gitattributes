@@ -100,3 +100,7 @@ src/wildfire_risk_prediction/road_region_diagnostics.py -text whitespace=cr-at-e
 scripts/quality/continue_road_regional_diagnostic.py -text whitespace=cr-at-eol
 scripts/quality/review_regional_transfer_failure.py -text whitespace=cr-at-eol
 tests/test_road_region_diagnostics.py -text whitespace=cr-at-eol
+scripts/quality/audit_received_regional_roads.py -text whitespace=cr-at-eol
+scripts/quality/inspect_road_quarantine.py -text whitespace=cr-at-eol
+scripts/quality/continue_road_tiles.py -text whitespace=cr-at-eol
+tests/test_road_tiled_continuation.py -text whitespace=cr-at-eol

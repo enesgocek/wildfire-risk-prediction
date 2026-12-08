@@ -6,6 +6,26 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son durum:** `road_regional_diagnostic_v2/20261208T202843Z_d5733cd4`
+durdu: 1/8 başarılı. Antalya/2017 16.220.623 bayt, 54.299 kayıt; ayrı
+`regional_road_audit_v1/20261208T203315Z_5bf4511c` alan/tarih/kimlik kontrolü
+geçti. Makbuz SHA `cf81486ffe862f3f0dd727fd44f18c9a58bf68bfcade1832b56e0c2e14e4325d`.
+İzmir/2017 11.955.561 bayt, invalid_or_missing_parquet_footer; .partial
+karantinada, kaynak kabulü değil. İnceleme makbuz SHA
+`7d0e0a1eda64c26c1fefe8ddd11a67e46be73b268c172d92051b9a0a1288e563`.
+Son state SHA `8e543d44be3d88e7c7e1fa505568e2991e6bf0816394bfa29b35aec59d5453e1`.
+
+Kullanıcıya `scripts/quality/continue_road_tiles.py --prompt-key` verildi;
+henüz yeni dosya var sayma. 7 kalan kutu × 4 tam bölme = 28 sorgu;
+Antalya/2017 hash ile tekrar kullanılacak. Contract SHA
+`1d563bd9ddbe804617da86f464d66d2107d6e2bfcee25fba68a127ce8a59c50b`.
+Önceki 36.826.766 bayt dahil 512 MiB; yeni 500.044.146 bayt/28 deneme,
+eskiyle 31 istek, yeni 1800s pencere (+20s kapanış). Başarılı parçalar
+korunur, ilk hatada durur. Şahsi anahtar saklanmadı. Yeni sonuç klasörü
+`road_tiled_download_v1`; yeni kod hash bağlıdır. Tamamlanınca Antalya tam
+dosyası + 28 parça birlikte QA edilecek; aynı OSM nesne/sürüm parçaları
+geometrik union olmadan toplanmayacak. Önceki eksik dosyayı kabul etme.
+
 **En güncel işlem:** ilk bölgesel koşu
 `road_regional_download_v1/20261208T202111Z_84fdfc1b` 0/8 ile durdu;
 44,063s / 8.650.582 bayt, ValueError, reading_response. Kesin dal eski

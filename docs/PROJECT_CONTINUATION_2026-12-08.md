@@ -1296,3 +1296,53 @@ Contract SHA `7397b0a625d02b915602d444700af17fd96a6c324bae4b1747478289b67c33b3`.
 Bu kayıt anında yeni toplu kaynaklar kabul edilmiş sayılmıyor. Sonraki
 işlem gerçek neden kodunu/geometriyi incelemek; yeni eğitim, etiket veya
 nihai günlük veri birleştirmesi yapılmadı.
+
+## Antalyanın kabul edilen kaynak kontrolü ve İzmirin eksik dosya sonu
+
+Teşhisli koşu son state SHA
+`8e543d44be3d88e7c7e1fa505568e2991e6bf0816394bfa29b35aec59d5453e1`:
+ilk Antalya/2017 tamamlandı, İzmir/2017 dosya sonu kontrolünde durdu.
+Antalya 16.220.623 bayt, 188,532s, 54.299 çizgi kaydı/6 row group;
+artifact SHA `0f028098982453276d967f29856b049b412ecb69aba95ca68b639a689b280efa`.
+Bu kayıt sayısı bağımsız fiziksel yol sayısı değildir. Kutu il sınırı
+olmadığından kutu uzunluğu Antalya il toplamı diye raporlanmayacak.
+
+`audit_received_regional_roads.py` tek atomik state snapshot'ından yalnız
+tamamlanmış dosyayı okudu: bütün geometriler geçerli çizgi, istenen kutu
+içinde, bütün edit/valid-to aralıkları 2017-12-31 00:00 UTC'yi kapsıyor,
+nesne/sürüm anahtarları dolu, dosya içinde yinelenen OSM nesnesi yok,
+highway tag'i var. Katkıcı alanları/yer adları okunup raporlanmadı.
+Ayrı audit `regional_road_audit_v1/20261208T203315Z_5bf4511c`, makbuz SHA
+`cf81486ffe862f3f0dd727fd44f18c9a58bf68bfcade1832b56e0c2e14e4325d`.
+Bu tek kaynak denetimi tüm yol katmanının veya nihai tablonun kabulü değil.
+
+İzmir 40,391s/11.955.561 bayt; header doğru, footer yanlış/yok, Content-Length
+bildirilmemiş. Sebep kodu **invalid_or_missing_parquet_footer**; bu yerel
+dosya bütünlük başarısızlığıdır, kesin ağ/sunucu kök nedeni değildir.
+Gövde `.partial` karantinada tutuldu. `inspect_road_quarantine.py` son
+1 MiB içinde geçerli footer+metadata ile tamamlanmış prefix aradı, bulamadı;
+son 8 KiB'de yalnız sabit hata/timeout/HTML işaretleri kontrol edildi,
+hiçbiri yok. Ham içerik veya katkıcı kişisel alanları yazdırılmadı;
+dosya onarılmış/kabul edilmiş sayılmadı. İnceleme
+`road_quarantine_review_v1/20261208T203451Z_6181674f`, makbuz SHA
+`7d0e0a1eda64c26c1fefe8ddd11a67e46be73b268c172d92051b9a0a1288e563`.
+
+Büyük yanıtların kesilmesini azaltmak için ayrı `continue_road_tiles.py`
+hazırlandı: başarılı Antalya/2017 dosyasını hash ile korur; kalan yedi
+kutuyu dörder eş parçaya ayırır. Her dörtlünün birleşimi eski kutuya tam
+eşit; tarih, highway filtresi ve clip değişmez. Toplam 28 yeni sorgu,
+16 MiB/parça, yeni 1800s pencere ve 5s istek aralığı. Önceki üç denemede
+36.826.766 bayt alındı; toplam 512 MiB'den düşüldü, yeni üst bütçe
+500.044.146 bayt. En fazla 28 yeni deneme/eskiyle 31 istek; ilk hatada
+durma ve başarılı cache hash kontrolü korunur. Bu kaynak kapsamı değişikliği
+veya sessiz otomatik tekrar değildir; yeni somut komut ve sınırlar kullanıcıya
+bildirildi, gizli anahtarla çalıştırma hâlâ kullanıcıdadır.
+
+Contract SHA `1d563bd9ddbe804617da86f464d66d2107d6e2bfcee25fba68a127ce8a59c50b`.
+Dört yeni bölme/kapsam/başarılı kaynak/bütçe testi + 31 önceki ilgili test,
+toplam 35 geçti; lint, format ve gerçek girdilerle çevrimdışı plan geçti.
+Yeni küçük parçalı gerçek edinim henüz başarılı sayılmıyor. Bu yaklaşım
+kesilme olasılığını azaltmayı hedefler; uzak kaynağın tamamlanma garantisi
+değildir. Tam kaynaklar geldikten sonra örtüşen parçalar nesne/sürüm bazında
+union ile birleştirilecek. Yeni etiket/eğitim/final merge veya 2025 final
+bilimsel değeri açılması yok; küçük dosya sayısı bilimsel örnek sayısı değil.

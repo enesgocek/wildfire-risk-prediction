@@ -2253,3 +2253,15 @@ durumu testle yakalanıp düzeltildi; eski gerçek hatayla özdeş sayılmadı.
 Araştırmacı yeni anahtarı kendi gizli terminaline girdi; asistan anahtarı
 almadı/saklamadı. Otomatik inceleme saha doğrulaması veya gerçek toplu
 başarı sayılmadı; yeni eğitim/etiket/nihai birleştirme yapılmadı.
+
+## 8 Aralık — tamamlanan kaynak ve eksik footer ayrımı
+
+Asistan kullanıcı çalıştırması sürerken tamamlanan Antalya dosyasının
+alan/tarih/kimlik denetimini otomatik yaptı; bu saha doğrulaması değildir.
+İzmir yanıtındaki eksik footer ayrı kodla belirlendi. Karantinanın yalnız
+yapısal incelemesi yapıldı; ham gövde ve katkıcı kişisel alanları yazdırılmadı.
+Kök neden uydurulmadan kalan alanları 28 küçük sorguya bölen, başarılı
+kaynağı koruyan ve eski tüketimi sayan komut hazırlandı. Dört yeni testle
+35 ilgili test geçti; gerçek küçük-parça ağ başarısı sayılmadı. Kişisel
+anahtar yeniden yalnız araştırmacının terminalinde kullanılacak; yeni
+model, gerçek yangın etiketi veya nihai birleştirme yapılmadı.
