@@ -7,6 +7,17 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+Son kapsam açıklığı: ürün yalnız hava koşulları olmayacak. Çok etkenli
+özellik havuzu; hava, bitki/yakıt bağlamı, arazi, insan–orman teması,
+tarihsel yol/yerleşim ve uygun kapsamlı yıldırım/geçmiş tespit adaylarını
+ayrı fiziksel rolleriyle tanımlar. Yeni etkenler kanıt, zaman uyumu ve
+ölçülebilir katkı koşuluyla hazırlanır; hepsini tek modele veya etikete
+zorla bindirme yapılmaz. Kalite/gözlem eksikliği fiziksel yangın nedeni
+değildir. FWI sınıfına başarı, bütün etkenlerin yangına etkisinin
+doğrulaması sayılmaz. Gelecek NDMI tahmini de gerçek yangın oluşumunu
+ölçmez; yol/yıldırım gibi etkenler bu hedefe gerekçesiz eklenmez.
+`configs/multifactor_feature_registry_v1.json` kaynak/kabul kayıt havuzudur.
+
 Araştırmacı konum/takvim üzerinden yangına elverişli koşulları değerlendiren
 ilk alternatifi seçti. Hava tahmininden standart tehlike indeksi/sınıfı,
 uydudan ayrı bitki örtüsü bağlamı ve veri güncelliği sunulacak. Gerçek

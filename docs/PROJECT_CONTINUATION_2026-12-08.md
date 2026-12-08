@@ -833,3 +833,169 @@ kesin 7/9 günlük ürün taahhüdü verilmeyecek. OGM olay kayıtları hava
 tehlikesi katmanının zorunlu girdisi yapılmayacak; ürün veri kabulü,
 manuel eğitim ve son birleştirme denetimleri atlanmayacak. Web geliştirmesi
 veri/method hazırlığından önce yeniden başlatılmadı.
+
+## Çok etkenli elverişlilik için veri altyapısı
+
+Araştırmacı ürünün yalnız hava koşullarıyla sınırlanmasını istemediğini;
+mevcut veri üzerinde gerekli diğer etkenlerin araştırılmasını ve uygun
+eklemelerin hazırlanmasını açıklaştırdı. Bu kapsam AGENTS, PROJECT,
+araştırma planı ve `configs/multifactor_feature_registry_v1.json` içine
+işlendi. Seçilen ürün korunur. Tutuşma, yakıt/kuruma, yayılma, insan
+erişimi/maruziyet ve gözlem kalitesi aynı şey sayılmaz. Daha çok değişken,
+etiket kanıtı veya daha iyi model başarısı değildir; hedefe uygunluk ve
+sonraki kullanıcı kontrollü eğitimde karşılaştırmalı katkı gerekir.
+
+Mevcut 27 özellik (11 meteoroloji, 12 örtü/arazi, 4 uydu bitki indeksi)
+korundu. Yeni kayıt havuzu ayrıca bağıl nem/VPD, kurak dönem, yol/yerleşim,
+doğal–yapay/tarım teması, yıldırım ve gecikmeli geçmiş tespit bağlamını
+kaynak, dönem, fiziksel rol ve kabul engeliyle tanımlar. Her adayın
+modele alınması kararlaştırılmış değildir. İnsan etkisini bir nem indeksi
+hedefine gerekçesiz ekleyip sonra yangın başarısı diye sunma yapılmaz.
+
+### Kaynak araştırmasının yönteme etkisi
+
+| Kaynak | Doğrulanan konu ve veri kararına etkisi |
+|---|---|
+| [Ganteaume ve diğerleri, 2013](https://link.springer.com/article/10.1007/s00267-012-9961-z) | Yayınevi özeti incelendi; tam metin okunmuş sayılmadı. Hava/yakıt/arazi yanında insan erişimi ve yerleşim temasını araştırmak için dayanak var; yerel nedensellik veya bu projede doğrulanmış ağırlık yok. |
+| [FAO-56, Bölüm 3](https://www.fao.org/4/x0490e/x0490e07.htm) | Sıcaklık/çiğ noktasından nem ve buhar basıncı açığı için standart ilişkiler var. Günlük ortalamadan yapılan doğrusal olmayan dönüşüm, saatlik dönüşümlerin ortalaması sayılmaz; birim/zaman sözleşmesi gerekir. Bu oturumda yeni RH/VPD sütunu üretilmedi. |
+| [Ohsome geçiş belgesi](https://docs.ohsome.org/ohsome-api/stable/migration_guide.html) | V1 30 Kasım 2026'da kapandı; V2 ücretsiz kişisel API anahtarı gerektiriyor. Eski anonim örneklere istek gönderilmedi. Harita düzenleme tarihi yolun yapılma tarihi değildir. |
+| [PBL GRIP4](https://dataportaal.pbl.nl/GRIP4/) ve [World Bank kataloğu](https://energydata.info/en/dataset/grip-global-roads-inventory-project-2018) | Harmanlanmış yol verisi adaydır; değişik kaynak yılları var. PBL CC0, katalog CC-BY-4.0 gösteriyor; kullanılan dağıtım ve atıf koşulları açıklanmalı. Büyük kıta ZIP dosyaları indirilmedi. |
+| [Eski GHSL ürün kaydı](https://data.jrc.ec.europa.eu/dataset/jrc-ghsl-ghs_built_ldsmt_globe_r2015b) ve [2019 ürün kılavuzu](https://human-settlement.emergency.copernicus.eu/documents/GHSL_Data_Package_2019.pdf) | 2014 gözlemi içeren eski ürün/2016 paket yayımı tarihsel yerleşim adayı. Yeni sürümün eski referans yılı, o sürümün geçmişte mevcut olduğunu göstermez. Bu oturumda GHSL rasteri alınmadı; nüfus/ziyaretçi verisi sayılmaz. |
+| [EUMETSAT, 9 Temmuz 2024](https://www.eumetsat.int/image-week-lightning-imagers-data-debut-time-storm-season) | MTG Lightning Imager dağıtımının başlangıcı, 2018–2023 eğitim dönemini kapsamıyor. Eski haberin ön işletim açıklaması güncel 2026 durumuna genellenmedi. CAPE/yıldırım tespiti/tutuşma farklı gözlemlerdir; geçmiş kapsam olmadan boş günlere sıfır yazılmaz. |
+| [CGLS 2017-conso v3.0.1 veri yayımı](https://zenodo.org/records/3518036) | Referans yılı 2017, belgelenen yayımlanma 8 Eylül 2020. Mevcut yerel kaynak Earth Engine C3/2017 dışa aktarımıdır. Bu sürümden ölçülen değerler 2018–2019'da yayımlanmış girdi diye kabul edilmez; geriye dönük bağlam olarak ayrılır. |
+
+### Yeni yerel örtü teması ölçüleri
+
+Üretici `scripts/quality/prepare_landcover_contacts.py`, yeni ortak modül
+`landcover_interfaces.py` ve ayrı `audit_landcover_contacts.py` hazırlandı.
+Ham raster, AOI geometrileri, eski örtü tablosu ve su kapsamı hash ile
+doğrulandı. Önceki üreticiler ve 44.082 satırlık günlük tablo değiştirilmedi.
+İki komşuluk için uzunluk ve alan başına uzunluk olmak üzere dört aday
+sütun üretildi: orman/çalı–yapay yüzey ve orman/çalı–tarım.
+
+Hesap 100 harita-metresi kaynak rasterinde dört komşu pikselin ortak
+kenarlarını kullanır; çapraz temas sayılmaz. AOI içinde kırpılır, yalnız
+AOI sınırıyla çakışan çizgi dışlanır. Gerekli bir piksellik çevre okunur;
+dar kaynak dışa aktarımında çevre kırpılır, AOI'nin gerçekten kaynak
+dışında kalan kısmı ayrıca kontrol edilir. Web Mercator uzunluğu zemin
+metresi sayılmaz; çizgi sıklaştırılıp WGS84 üzerinde jeodezik ölçülür.
+Yoğunluk paydası EPSG:6933 AOI alanıdır. Pozitif alanda bilinmeyen/nodata
+veya kaynak dışı destek varsa aday değerler boş kalır. Bilinen haritada
+sıfır temas, sahada kesin temas yokluğu değildir. Bu ölçü doğrulanmış WUI,
+insan hareketliliği veya gerçek tutuşma etiketi değildir; 100 m harita
+adımı, 100 m konum/sınıflama doğruluğu iddiası sağlamaz.
+
+Başarılı sürüm:
+`outputs/reports/dataset/landcover_contacts_v1/20261208T172630Z_abd6264f`.
+
+- 2.899 AOI hücresi ölçüldü; mevcut su kapsamındaki 2.889 hücre korundu,
+  kapsam dışı 10 hücre yeniden kabul edilmedi.
+- Yerel haritada 2.889 hücrenin 1.628'inde yapay yüzey, 2.321'inde tarım
+  ile orman/çalı ortak kenarı var. Bunlar yangın/vaka sayısı değildir.
+- Bu ölçümde yerel nodata veya AOI dışında kalan kaynak alanı nedeniyle
+  eksik destekli hücre sıfır; sınıflandırma doğruluğu ayrıca doğrulanmadı.
+- Ayrı geri okumada bütün anahtar, kapsam, şema ve dört sütunun yoğunluk
+  hesapları denetlendi. 25 hücrede iki temas, piksellerin sınıfa göre alan
+  birleştirme/sınır kesişimi yöntemiyle yeniden hesaplandı: 50 karşılaştırma,
+  en büyük mutlak fark yaklaşık `3,47e-11 km`. Bu yalnız hesap uyuşmasıdır.
+- Makbuz SHA `6da1f4c0b53dbc58b8789b8bb927ed590d522945ae635c7d91115099d3392c0f`;
+  bağımsız audit SHA `fb257e786d0e6579c756d1a7b77f249ca51a28cafaa8b4eb6390e5d856555b42`.
+  CSV SHA `744f0708cc3cfdff1d99f162d120ecacf5a16ce1983eadec22efc96cfdb49001`.
+
+İlk denemeler dar kaynak çevresi koşulu ve CSV'deki tümü sıfır ondalık
+sütunun tam sayı okunması nedeniyle kabul edilmeden durdu. Koşul destek
+denetimiyle, CSV ise açık sayısal şemayla düzeltildi; kesilen/başarısız
+denemeler kabul makbuzu sayılmadı ve eski çıktılar elle değiştirilmedi.
+Yeni adayların tarihsel yayımlanma uygunluğu kabul edilmedi; mevcut günlük
+tabloya veya nihai eğitim paketine birleştirme yapılmadı.
+
+### Gelecek bitki indeksi hedefi için mevcut kayıtların uygunluğu
+
+`inventory_future_vegetation.py` yalnız 2018–2023 yollarını seçerek 355
+snapshot manifestini taradı; 2025 final bilimsel değerleri açılmadı.
+Yıllık sayılar 2018/2019/2021/2022/2023 için 59, 2020 için 60. Kaynak
+pencereleri 30 ve 60 gün. Her yılın dört çeyreğinden ilk snapshot olmak
+üzere 24 tablonun byte/hash ve anahtar/zaman desteği kontrol edildi;
+139.152 hücre–pencere satırı. Bütün 355 tablonun bilimsel değerleri bu
+oturumda doğrulanmış sayılmadı. 30 günlük örneklerde 69.576 satırın
+64.647'sinde; 60 günlük örneklerde 67.981'inde sonlu NDMI ve pozitif
+kapsam var. Pozitif kapsam yeterli kalite veya kabul edilmiş etiket değildir.
+Tarihsel gerçek yayımlanma zamanı bütün bu örneklerde bilinmiyor.
+
+Çıktı `future_vegetation_inventory_v1/20261208T173053Z_712d008a`.
+Makbuz SHA `f367aaaeec66ed22776369fb30b28c2c7ae4c205ee56136199907773444c71ff`.
+`audit_future_vegetation_inventory.py` bütün listelenen girdi/artifact
+hash'lerini, yıl sayaçlarını ve 10 zaman senaryosunu ayrı okuyarak
+denetledi; gün kümelerinin kesişimiyle pencere hesabını tekrar kontrol etti.
+
+Mevcut son-60-gün girdisiyle, bir hafta sonraki 30-gün özetini hedef
+yapmak 23 günlük; 60-gün özetini hedef yapmak 53 günlük zaman örtüşmesi
+oluşturur. İki hafta ileride aynı sayılar 16 ve 46 gün. Bu nedenle hazır
+özetler bir hafta kaydırılarak bağımsız gelecek etiketi diye kullanılamaz.
+Bir aylık ileride 30-gün penceresi zaman bakımından ayrılabilir; her tam
+gelecek cutoff'ın bulunması ayrıca gerekir. Kısa 7/14-gün hedefi için yeni
+kısa pencere gözlemi/indirgemesi gerekir; iki medyan özeti çıkarılarak
+hesaplanamaz. Kaynak görüntü/piksel kimliği ve QA'nın kabulü yine ayrıca
+gerekir; yalnız zaman penceresinin ayrılması bütün kanıt koşulu değildir.
+
+Bu bir hedef seçimi veya yeni etiket üretimi değil, uygunluk incelemesidir.
+Yeni nem indeksi görevi seçilirse de yangın oluşumu başarımı sayılmayacak.
+Yeni iki ortak modülün 18 davranış testi geçti: arazi temasında 9,
+hedef penceresinde 9. Üretici/auditor lint ve format denetimleri ayrıca
+yapılır. Mevcut deneyler yeniden çalıştırılmadı; model eğitimi/değerlendirme
+araştırmacıda ve rapora bağlı nihai birleştirme onayı halen gereklidir.
+
+### Yol kaynağı denemesi ve araştırmacının hesap adımı
+
+World Bank kataloğunun işaret ettiği GRIP region5 ArcGIS servisinde,
+Muğla çevresindeki `[28.3,37.1,28.5,37.3]` kutusu için bir sayım ve en
+fazla 10 öznitelik sorgusu yapıldı. İki JSON toplam 142 bayt, sıfır kayıt.
+Bu belirli servis/kutu sonucu fiziksel yol yokluğu veya bütün Türkiye'nin
+verisiz olduğu anlamına gelmez. Geometri veya kıta ZIP'i alınmadı.
+Servis şemasındaki yol-yılı alanının yapım/yayım anlamı da doğrulanmadı.
+Web aracı sorgu URL'lerini açamadığı, ilk yerel ağ denemesi DNS sınırında
+durduğu için aynı iki küçük sorgu ağ erişimiyle çalıştırıldı; bu engeller
+uzak servisin arızası diye raporlanmadı. Sonuç
+`grip_road_metadata_v1/20261208T173807Z_9b65d58b`, makbuz SHA
+`db4baad7b1467aec52f2627993958d3d79999cd41223be2de6d2d30a6865aba1`.
+İki yanıtın bayt ve hash kayıtları ayrıca okundu.
+
+Araştırmacı tarihsel OSM yolu için ücretsiz HeiGIT hesabı açmayı seçti.
+[Resmî kayıt bağlantısı](https://account.heigit.org/signup),
+[resmî API ana sayfasından](https://api.heigit.org/) doğrulandı; hesap
+ücretsiz Standard anahtarla geliyor. Kayıt formunun JavaScript içeriği
+metin aracından okunamadı; görülmemiş alan/düğme adları kesinmiş gibi
+verilmedi. Hesap sayfasının kendisi kayıt/anahtar edinilmiş kanıtı değil.
+Güncel durum sayfasında hesap bileşeni çalışır görünüyor; Kasım'daki eski
+hesap arızası düzeltilmiş. Genel API sağlık başlığından bütün alt servisler
+kapalı veya açık sonucu çıkarılmadı.
+
+`scripts/quality/run_ohsome_road_probe.py` hazır: tek Muğla hücresi,
+`2017-12-31T00:00:00Z`, `highway=* and geometry:line`, `clip=true`.
+Bu geniş etiket yollar/patikalar içerebilir; motorlu trafik ölçüsü değildir.
+Tek istek, en fazla 512 KiB yanıt, 20 saniye soket zaman aşımı, otomatik
+tekrar ve yönlendirme yok. Anahtar yalnız gizli terminal girişinden alınıp
+Authorization başlığına konur; URL/argüman/dosya/Git'e yazılmaz. Yanıt
+anahtarı geri içerirse kaydedilmez. Yanıt tarihi, tek değer ve sonlu/negatif
+olmayan sayı kontrol edilir; birim/kapsam kabulü sonraki incelemededir.
+
+Çevrimdışı `--plan-only` planı doğrulandı; anahtar veya gerçek ohsome
+isteği kullanılmadı. Plan üretici SHA
+`577de61f9e46cf11b25fd5ef2a4e294a55f4e45e6f0a747c12404957404a2e0b`.
+On ek protokol testi geçti: örnek sıfır, geçersiz değer/tarih/yanıt,
+anahtarın yanıta yansıması, yönlendirme engeli ve görünür girdi olasılığına karşı gerçek etkileşimli terminal koşulu. Bu oturumdaki yeni test
+toplamı 18 + 10 = 28; gerçek anahtarla erişim testi henüz yapılmadı.
+
+Araştırmacı hesabı açınca aşağıdaki komutu kendi PowerShell'inde çalıştırır;
+bu kişisel erişim adımıdır, rutin tablo denetimi araştırmacıya devredilmez:
+
+```powershell
+Set-Location 'C:\PROJELERIM\wildfire-risk-prediction'
+& '.\.venv\Scripts\python.exe' 'scripts/quality/run_ohsome_road_probe.py' --prompt-key
+```
+
+Anahtar sohbetten paylaşılmaz; yalnız genel sonuç ve sonuç klasörü
+iletilir. Bu ilk sorgu yeni etiket, geniş veri üretimi, ücretli hizmet,
+model eğitimi veya nihai birleştirme kabulü değildir. Sonraki bağımsız
+veri işleri sayısal hava tehlikesi erişimi, kısa ufuklu yeni uydu hedefi
+için gerçek kaynak desteği ve tarihsel insan/örtü bağlamının bulunurluğudur.

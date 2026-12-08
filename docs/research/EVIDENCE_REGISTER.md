@@ -2635,3 +2635,25 @@ raster, model veya 2025 bilimsel verisi alınmadı. Makbuz SHA
 `5a628064a87a1173628e847f490855f18c8269b19987d15a95c65bc97724b531`;
 ayrı XML yorumu SHA `ab28bf743ab58840cb8449b89a9496659b55e7792126e61f2be6a4e36aa15c3d`.
 [Kapsam ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#seçilen-ürün-ve-yeni-veri-hazırlığı).
+
+## E286 — 8 Aralık: çok etkenli girdiler ve hedef penceresi uygunluğu
+
+Mevcut örtüden iki temasın uzunluk/yoğunluğuyla dört yeni aday sütun:
+2.899 AOI, 2.889 korunan kapsam; 1.628 yapay yüzey ve 2.321 tarım teması.
+25 hücrede 50 bağımsız poligon hesabı uyuştu. Makbuz SHA
+`6da1f4c0b53dbc58b8789b8bb927ed590d522945ae635c7d91115099d3392c0f`,
+audit SHA `fb257e786d0e6579c756d1a7b77f249ca51a28cafaa8b4eb6390e5d856555b42`.
+Bu sınıflama doğruluğu, gerçek yangın etiketi veya prospektif kabul değil;
+CGLS 2017-conso v3.0.1 yayımı 2020-09-08. Kaynak kayıt havuzu yeni sürüm.
+
+355 adet 2018–2023 uydu manifesti ve 24 tablodan 139.152 hücre–pencere
+kontrolü; 7-gün ilerideki 30/60-gün özetlerinin girdilerle 23/53-gün
+örtüşmesi. Yeni hedef atanmadı. Envanter makbuz SHA
+`f367aaaeec66ed22776369fb30b28c2c7ae4c205ee56136199907773444c71ff`,
+ayrı audit SHA `6ee21144bff003ca9adf547e20f56ec8c78701eef3f6f9f1dec78d72d32d233c`.
+18 yeni modül testi geçti; eski bilimsel testler güncel sonuç sayılmadı.
+Kişisel anahtar için on ek protokol testi ve çevrimdışı sorgu planı
+geçti; yeni toplam 28 test. Gerçek ohsome yanıtı/anahtar edinimi yok.
+Araştırmacı tarihsel yol katmanı için ücretsiz hesap açmayı seçti; hesap
+ve anahtar henüz edinilmiş sayılmadı. Model/2025 değer/final merge yok.
+[Kaynak, algoritma ve açık koşullar](../PROJECT_CONTINUATION_2026-12-08.md#çok-etkenli-elverişlilik-için-veri-altyapısı).

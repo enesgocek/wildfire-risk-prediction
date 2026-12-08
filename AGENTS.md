@@ -16,6 +16,17 @@ ve STATUS'tadır. Bu seçim veri/yöntem kabulü veya eğitime başlama değildi
 
 ## Önce okunacak belgeler
 
+8 Aralık 2026 kapsam açıklığı: ürün yalnız hava koşullarına indirgenmez.
+Meteorolojiyle birlikte bitki/yakıt bağlamı, arazi, insan–orman teması,
+uygun tarihli yol/yerleşim ve bulunabilirse yıldırım/geçmiş yangın bağlamı
+bilimsel rol, veri kalitesi ve tahmin anında bulunurluk yönünden incelenir.
+Özellik havuzu `configs/multifactor_feature_registry_v1.json` içindedir;
+yeni aday ölçü hazırlığına devam edilir. Her değişkeni zorla modele almak,
+doğrulanmamış ağırlıklarla ortak puan üretmek veya girdi toplamını gerçek
+yangın etiketi saymak bu talimattan çıkarılmaz. Haritanın referans yılı,
+yayımlanma tarihi ve fiziksel değişimin tarihi ayrı tutulur. Eğitim yine
+kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
+
 - `docs/STATUS.md`: tarihli güncel durum ve açık konular.
 - `docs/PROJECT.md`: bilimsel kapsam, zaman sözleşmesi ve veri ayrımı.
 - `docs/research/RESEARCH_PLAN.md`: araştırma soruları ve aşama kabul ölçütleri.

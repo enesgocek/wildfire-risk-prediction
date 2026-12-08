@@ -5,6 +5,29 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son kapsam açıklığı: çok etkenli elverişlilik, yalnız hava değil.**
+Kullanıcı mevcut veriyi koruyup gerekli insan/doğa/örtü etkenlerinin
+araştırılmasını ve uygun yeni sütunların hazırlanmasını istedi. 27 mevcut
+özellik korunuyor; yeni kaynak/özellik kayıt sözleşmesi hazır. İki örtü
+temasının uzunluk/yoğunluğuyla dört aday sütun üretildi: 2.889 kapsam
+hücresinde 1.628 yapay yüzey, 2.321 tarım teması. 25 hücrede 50 ayrı
+poligon hesabı uyuştu. 355 uydu snapshot metadata'sı ve 24 tablodaki
+139.152 hücre–pencere satırı incelendi; bir hafta kaydırılan 30-gün
+hedefinin 23 günlük girdi örtüşmesi gösterildi. 18 yeni davranış testi
+geçti. Yeni etiket, eğitim veya nihai günlük birleştirme yok. Mevcut CGLS
+2017-conso sürümü 8 Eylül 2020'de yayımlandığından 2018'de bilinen girdi
+olarak gösterilmeyecek. Bugünkü yollar geçmişin haritası sayılmayacak;
+incelenen MTG yıldırım ürününün 2024 başlangıcı 2018–2023 kapsamını sağlamıyor.
+Yeni özellikler gerçek yangın etiketi veya ortak risk puanı oluşturmaz.
+Araştırmacı tarihsel yol kaynağı için ücretsiz HeiGIT hesabı açmayı seçti;
+kayıt yönlendirmesi ve gizli terminal girişli tek hücre komutu hazır.
+On ek protokol testi geçti (oturumdaki yeni toplam 28); gerçek
+ohsome erişimi kullanıcı anahtarını gerektiriyor. Anahtar sohbetten alınmaz.
+İki sınırlı
+GRIP sorgusu Muğla örneğinde bu servis için sıfır kayıt verdi; yol yokluğu
+sayılmadı, geometri alınmadı.
+[Çok etkenli altyapı kaydı](PROJECT_CONTINUATION_2026-12-08.md#çok-etkenli-elverişlilik-için-veri-altyapısı).
+
 **8 Aralık son seçim: Orman Koşulları ve Yangına Elverişlilik Asistanı.**
 Kullanıcı ilk alternatifi seçti: konum/takvim günü için tahmin edilen
 yangın hava tehlikesi, ayrı uydu bitki örtüsü durumu ve veri güncelliği.

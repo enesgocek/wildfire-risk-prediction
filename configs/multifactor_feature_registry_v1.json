@@ -1,0 +1,163 @@
+{
+  "version": "multifactor_feature_registry_v1",
+  "decision_date": "2026-12-08",
+  "decision_source": "user_explicit_request_multifactor_not_weather_only",
+  "product_direction": "forest_conditions_product_direction_v1",
+  "status": "feature_preparation_not_joint_score_or_dataset_acceptance",
+  "question": "Konum ve desteklenen günde hava, bitki örtüsü, arazi ve insan/doğal tutuşma bağlamı yangına elverişlilik hakkında ne söylüyor?",
+  "inclusion_rule": "scientific_role_plus_time_appropriate_available_data_plus_separate_validation_not_every_correlate",
+  "groups": [
+    {
+      "id": "weather",
+      "role": "fuel_drying_and_spread",
+      "current": "11 weather features; temperature, dewpoint, wind, soil moisture, antecedent rain",
+      "candidates": [
+        "hourly_relative_humidity",
+        "hourly_vapor_pressure_deficit",
+        "gust_and_wind_direction",
+        "antecedent_dry_spell"
+      ],
+      "admission": "existing_reanalysis_not_live_forecast; new_derived_features_need_units_and_time_contract",
+      "source": "https://www.fao.org/4/x0490e/x0490e07.htm"
+    },
+    {
+      "id": "vegetation",
+      "role": "fuel_context",
+      "current": "NDVI/NDMI 30/60 day summaries; forest/shrub/herbaceous/agriculture fractions",
+      "candidates": [
+        "observation_age",
+        "seasonal_index_anomaly"
+      ],
+      "admission": "index_not_measured_fuel_moisture; no_future_image_leakage",
+      "not_observed": [
+        "dead_fuel_mass",
+        "species_specific_fuel_model",
+        "understory_structure"
+      ]
+    },
+    {
+      "id": "terrain",
+      "role": "spread_and_local_context",
+      "current": "elevation mean/std, slope, northness, eastness",
+      "candidates": [],
+      "admission": "native_support_and_provenance_preserved_not_cabin_scale"
+    },
+    {
+      "id": "mapped_landcover_contact",
+      "role": "human_natural_land_contact_proxy",
+      "current": "urban/agriculture fractions do not describe adjacency",
+      "candidates": [
+        "mapped_forest_shrub_urban_edge_km_2017",
+        "mapped_forest_shrub_agriculture_edge_km_2017",
+        "mapped_forest_shrub_urban_edge_density_km_per_km2_2017",
+        "mapped_forest_shrub_agriculture_edge_density_km_per_km2_2017"
+      ],
+      "priority": "prepare_from_existing_local_raster_now",
+      "admission": "candidate_static_measurement_not_validated_WUI_or_ignition_label; historical_release_availability_unverified"
+    },
+    {
+      "id": "historical_roads",
+      "role": "human_access_proxy",
+      "candidates": [
+        "mapped_road_length_density",
+        "distance_to_mapped_road"
+      ],
+      "priority": "next_source_feasibility",
+      "admission": "historical_OSM_edit_date_not_road_construction_date; incomplete_map_not_zero_physical_roads",
+      "sources": [
+        "https://docs.ohsome.org/ohsome-api/stable/migration_guide.html",
+        "https://dataportaal.pbl.nl/GRIP4/"
+      ],
+      "blockers": [
+        "ohsome_v2_requires_personal_free_API_key; v1_retired_2026_11_30",
+        "GRIP_mixed_source_vintages_and_conflicting_catalog_licence_need_resolution",
+        "no_large_download_authorized_by_source_discovery"
+      ]
+    },
+    {
+      "id": "settlement_population",
+      "role": "human_presence_and_exposure_separate_roles",
+      "candidates": [
+        "built_up_area_fraction",
+        "distance_to_built_up",
+        "historical_population_density"
+      ],
+      "priority": "historical_release_and_small_area_feasibility",
+      "source": "https://data.jrc.ec.europa.eu/dataset/jrc-ghsl-ghs_built_ldsmt_globe_r2015b",
+      "admission": "2014_GHSL_observation_and_2016_package_release_differ; newer_backcast_not_automatically_available_in_2018; population_not_visitors_or_traffic"
+    },
+    {
+      "id": "lightning",
+      "role": "natural_ignition_driver",
+      "candidates": [
+        "lagged_qualified_lightning_observation",
+        "forecast_convective_proxy_separately_named"
+      ],
+      "priority": "deferred_until_2018_2023_coverage_and_licence_verified",
+      "source": "https://www.eumetsat.int/image-week-lightning-imagers-data-debut-time-storm-season",
+      "admission": "MTG_distribution_started_2024_07_09_not_2018_training_coverage; absent_detection_not_no_lightning; CAPE_not_observed_lightning"
+    },
+    {
+      "id": "past_fire_context",
+      "role": "lagged_observed_fire_activity_context",
+      "candidates": [
+        "past_FIRMS_detection_summary",
+        "known_prior_burn_context"
+      ],
+      "admission": "only_before_issue_time_and_available_then; counts_not_independent_fires; missing_2017_lookback_not_zero; observation_bias_control",
+      "priority": "after_time_and_source_coverage_audit"
+    },
+    {
+      "id": "human_calendar_and_infrastructure",
+      "role": "human_activity_proxy",
+      "candidates": [
+        "day_of_week",
+        "verified_holiday_calendar",
+        "mapped_power_line_distance"
+      ],
+      "admission": "calendar_known_at_issue; infrastructure_presence_not_fault_or_ignition; coverage_and_value_needed",
+      "priority": "calendar_low_cost_infrastructure_optional"
+    },
+    {
+      "id": "quality",
+      "role": "measurement_and_selection_not_physical_fire_cause",
+      "current": "missingness, valid support, observation age, source/run time",
+      "admission": "separate_quality_layer_and_bias_control; missing_not_green_or_negative_label"
+    }
+  ],
+  "contact_measurement": {
+    "source": "data/raw/landcover/landcover_copernicus_2017.tif",
+    "source_sha256": "ee8bd6c9f742dbbdfcdcbbb6ecc446499f05d676eaeb202c4345c11ea6006470",
+    "geometry": "data/interim/grid_aoi_parts.geojson",
+    "geometry_sha256": "f589f6027d28ce1911d080763e195062dcaaf4e9567fb4072d14c454bf28a2f9",
+    "scope": "outputs/reports/dataset/water_scope_v1/20261014T185242Z_f2e469bd/grid_water_scope.csv",
+    "scope_sha256": "5ab988c0b59a51a92763187359bb84588929f95926d827d6e5d177a8aa329946",
+    "landcover_table": "data/interim/grid_landcover_2017.csv",
+    "landcover_table_sha256": "dae1f0a1fdf07dbfa173814c7ebdc9e3c8df81809b69d6a672857111731e544c",
+    "native_resolution_map_m": 100,
+    "adjacency": "four_neighbour_shared_pixel_border; diagonal_not_counted",
+    "clip": "AOI_interior; boundary_coincident_lines_excluded; one_pixel_halo_read",
+    "length": "WGS84_geodesic_after_clipping_and_25_map_m_densification; not_WebMercator_planar_length",
+    "density_denominator": "AOI_area_in_EPSG6933_km2",
+    "unknown_rule": "any_positive_area_unknown_or_nodata_pixel_or_uncovered_AOI_makes_candidate_feature_values_null",
+    "historical_release_availability_verified": false,
+    "source_product": "COPERNICUS/Landcover/100m/Proba-V-C3/Global/2017; v3.0.1 2017-conso",
+    "documented_release_date": "2020-09-08",
+    "documented_release_source": "https://zenodo.org/records/3518036",
+    "retrospective_not_prospective_2018_2019": true,
+    "halo_extent_rule": "clip halo to raster bounds; any positive AOI area outside source makes candidates null; clipped halo alone is not missing AOI support"
+  },
+  "target_rules": {
+    "actual_fire_Y_or_negative_labels_created": false,
+    "weighted_input_sum_as_ground_truth_permitted": false,
+    "FWI_weather_class_validates_all_factor_output": false,
+    "future_NDMI_target_is_actual_fire_target": false,
+    "joint_feature_use_requires_target_relevance_and_ablation": true,
+    "final_merge_report_bound_approval_required": true,
+    "user_manual_training_and_evaluation": true,
+    "2025_final_values_closed": true,
+    "new_model_fit_or_scoring": false,
+    "website_before_data_readiness": false,
+    "paid_cloud": false
+  }
+}

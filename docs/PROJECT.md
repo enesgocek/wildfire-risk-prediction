@@ -32,6 +32,17 @@ yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` için
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
 ## 8 Aralık 2026 ürün amacı ve önceliği
 
+**Son kapsam açıklığı:** Yangına elverişlilik yalnız hava üzerinden
+değerlendirilmeyecek; bitki/yakıt bağlamı, arazi, insan–orman teması ve
+uygun kaynak varsa yol/yerleşim/yıldırım/geçmiş tespit bilgisi de ayrı
+rolleriyle incelenecek. Özellik havuzu ve kabul engelleri
+`configs/multifactor_feature_registry_v1.json` içindedir. Mevcut 27 özellik
+korunur; yeni adaylar ayrı üretilir. Girdi toplamından etiket veya keyfî
+ortak ağırlıklı skor çıkarılmaz. Harita referans yılı, kaynak yayımlanması
+ve tahmin anında gerçek bulunurluk ayrıdır; CGLS 2017-conso v3.0.1 için
+belgelenen yayımlanma 8 Eylül 2020'dir. Tarihsel özellikler geriye dönük
+bağlam olabilir; 2018'de yayımlanmış gibi sunulamaz.
+
 **Son ürün seçimi:** Kullanıcı ilk alternatifi, Orman Koşulları ve Yangına
 Elverişlilik Asistanı yönünü seçti. Konum ve desteklenen takvim günü için
 hava tahminine dayalı yangın tehlikesi, ayrı uydu bitki örtüsü durumu ve

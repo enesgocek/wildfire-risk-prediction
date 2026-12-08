@@ -6,6 +6,42 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son kapsam açıklığı:** Kullanıcı yalnız hava ürünü istemiyor. Önceki
+ürün yönüne `configs/multifactor_feature_registry_v1.json` eklendi;
+meteoroloji, bitki, arazi, insan/yerleşim/yol ve doğal tutuşma bağlamını
+rol ve zaman bulunurluğuyla araştır. Orman/çalı–yerleşim/tarım temasları
+yerel rasterden ayrı aday tablo olarak hazırlanır; nihai günlük tabloya
+onaysız eklenmez. CGLS 2017-conso v3.0.1 yayımlanma tarihi 2020-09-08:
+2018–2019 prospektif girdi diye kabul etme. Ohsome v1 30 Kasım 2026'da
+kapandı, v2 kişisel ücretsiz anahtar istiyor; eski anonim örneklerle
+yeniden deneme yapma. GRIP büyük dosyaları kendiliğinden indirme.
+GHSL eski 2014 gözlem/2016 sürümü ve yol kaynakları önce küçük alan,
+tarih ve lisans bakımından incelenir. MTG yıldırım 2024 öncesini doldurmaz.
+Gelecek uydu indeksi hedefinin zaman/örneklem incelemesi ve sayısal hava
+tehlikesi erişimi açık. Daha çok özellik bağımsız etiket kanıtı değildir.
+
+Yeni yerel ölçüm hazır: `landcover_contacts_v1/20261208T172630Z_abd6264f`;
+2.899/2.889 hücre, dört aday, 25 hücrede 50 poligon denetimi geçti.
+Makbuz SHA `6da1f4c0b53dbc58b8789b8bb927ed590d522945ae635c7d91115099d3392c0f`.
+Gelecek hedef incelemesi `future_vegetation_inventory_v1/20261208T173053Z_712d008a`:
+355 manifest, 24 tablo/139.152 hücre–pencere kontrolü; 7-gün ilerideki
+30/60-gün özetleri girdilerle 23/53 gün örtüşür. Hazır özetleri kaydırarak
+etiket üretme; kısa hedef için yeni indirgeme gerekir. Bu hedef seçilmedi.
+Makbuz SHA `f367aaaeec66ed22776369fb30b28c2c7ae4c205ee56136199907773444c71ff`.
+
+Araştırmacı ücretsiz HeiGIT hesabı açmayı seçti. Resmî kayıt adresi
+`https://account.heigit.org/`; kişisel hesabı kendisi açar. Anahtarı sohbete,
+komut satırı argümanına veya Git'e alma; yerel gizli giriş kullanılacak.
+Bu karar bütün yol verisini edinme, yeni model veya final merge kabulü değil.
+Yerel komut hazır: `scripts/quality/run_ohsome_road_probe.py --prompt-key`;
+yalnız araştırmacı çalıştırır. Gizli terminal girişinden anahtar, tek
+2017-12-31 tarihi/tek Muğla hücresi, clip=true, bir istek/512 KiB sınırı,
+yönlendirme/tekrar yok. On protokol testi ve anahtarsız çevrimdışı plan
+geçti; gerçek ohsome yanıtı henüz yok. API anahtarı değerini isteme.
+GRIP region5 servisine iki küçük metadata sorgusu Muğla kutusunda sıfır
+kayıt verdi; bu servis/kutu sonucunun kapsam nedeni doğrulanmadı,
+sıfır fiziksel yol diye kullanma.
+
 **Son seçim, aşağıdaki ürün önerisi aşamasının yerini aldı:** Kullanıcı
 Orman Koşulları ve Yangına Elverişlilik Asistanı'nı açıkça seçti.
 `configs/forest_conditions_product_direction_v1.json` güncel yön.
