@@ -47,6 +47,19 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 8 Aralık 2026 ürün amacı ve öncelik düzeltmesi: web sitesi,
+  eğitim/değerlendirme sonrasında seçilen konum için gelecekteki yangın
+  riskini gösterecek üründür; geçmiş kayıt inceleme sitesi ana teslim hedefi
+  değildir. Geçmiş veri panosu Power BI'da kullanıcı tarafından yapılır.
+  Veri seti bu gerçek hedef için hazır değilken web geliştirmesine devam
+  edilmez; önce hedef/etiket-PU dayanağı, tahmin anında erişilebilir girdiler
+  ve bağımsız değerlendirme çözülür. 44.082 satırlık deneysel tablo veya
+  harita prototipi gerçek risk veri seti tamamlandı diye sunulmaz. Günlere
+  göre tahmin istenen ürün yönüdür; gün sayısı, gelecek hava girdileri ve
+  her ufuk için doğrulama ayrıca hazırlanır. Mevcut 24 saat/5 km sözleşmesi
+  sessizce değiştirilmez; kesin konum/ev ölçeğinde doğruluk uydurulmaz.
+  Bu açıklık önceki paralel web/BI öncelik planının yerini alır; mevcut
+  çıktılar tarihsel yardımcı çalışma olarak korunur.
 - Kullanıcının 8 Aralık 2026 web/Power BI iş bölümü: web sitesinin kodlama,
   teknik kurulum ve rutin kontrollerini asistan yapar; görünüm, içerik,
   özellikler ve kullanıcı akışına ilişkin özelleştirme kararlarını kullanıcı

@@ -30,6 +30,16 @@ Sadeleştirme sonrası kurulum, 18 test, lint/format ve yeni MLflow deneyi başa
 doğrulandı. Önceki deney kayıtları yeni konuma taşındı; taşımadan önce alınan veritabanı
 yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` içinde yalnızca
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
+## 8 Aralık 2026 ürün amacı ve önceliği
+
+Ürün, kullanıcının seçtiği konum için gelecek yangın riskini ve ileride günlük
+tahmin kartlarını gösterecek. Geçmiş veri inceleme sitesi ana hedef değildir;
+geçmiş inceleme Power BI'da kullanıcı tarafından yapılacak. Veri gerçek hedef
+ve tahmin anında mevcut girdiler açısından hazır olmadığından web geliştirmesi
+askıya alındı. 44.082 satır araştırma tablosudur, bitmiş risk veri seti değildir.
+İlk 24 saat/5 km sözleşmesi korunur; çok günlü ürün ve ev ölçeği yeni doğrulama
+olmadan kabul edilmez. [Son açıklık ve veri kontrolü](PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
 ## Proje Tanımı — Güncel Pilot Kapsamı
 
 30 Eylül 2026 tarihinde belirlenen kapsam: Antalya, Muğla, İzmir,

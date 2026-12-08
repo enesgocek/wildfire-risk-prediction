@@ -6,19 +6,39 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
-**Web ilk sürüm hazır; kullanıcı ana ekran için haritayı seçti.**
-`scripts/web/start_research_site.cmd` veya
-`.venv/Scripts/python.exe scripts/web/serve_research_site.py --port 8765`;
-yalnız `http://127.0.0.1:8765`. Test sunucusu oturum sonunda kapatıldı.
-Ortak JSON verisinden okur; eğitim veya yeni model puanı yok. API ve web
-kaynakları `presentation_api.py` ve `web_assets/` içinde. Son ürün tasarımı
-kullanıcı tarafından henüz kesinleştirilmedi; ilk harita düzeni üzerinde
-somut görünüm/işleyiş tercihleri alınabilir. Rutin testler asistandadır.
-12 test geçti; gerçek browser'da harita, il/tarih, ayrıntı, sayfalama,
-ayrı Mersin grubu ve 390 px genişlik görüldü. İlk sandbox loopback testi
-WinError 10013 ile engellendi; yetkili tekrarda geçti, ürün hatası sayılmadı.
-Makbuz `web_map_first_v1/20261208T142739Z_f4fcbd26/readback.json`.
-Power BI/eğitim kullanıcı tarafından manuel yürütülecek; bu kuralları koru.
+**Son kullanıcı düzeltmesi: veri hazır değil; web geliştirmesini sürdürme.**
+Ürün, konum seçip gelecek günlerin orman yangını riskini öğrenmek içindir.
+Geçmiş veri incelemesi Power BI'da kullanıcı tarafından yapılacak. İlk harita
+sitesi yardımcı prototip olarak korunur; ana ürün veya veri tamamlanma kanıtı
+sayılmaz. Önceki paralel web/BI hızlandırma önceliği güncel değildir.
+
+Veri kontrolü `forecast_dataset_readiness_v1/20261208T150314Z_5e457d38`:
+44.082 satır/822 hücre, 41.358 tam/2.724 eksik; kabul edilmiş Y/L satırı 0,
+bilinmeyen gözlem 44.082, negatif izni 0, operational_eligible satırı 0.
+Bu sonuç PU öğrenmenin her biçimini dışlamaz; mevcut PU/gerçek yangın
+aktarımı henüz kabul edilmiş değildir. 2018–2022 kaynak koşullu tabloyu
+2018–2023 nihai eğitim paneli veya canlı ürün veri seti diye sunma.
+
+Sıradaki veri işleri:
+1. Açık kaynaklarla kabul edilebilir olay/pozitif-belirsiz protokolü ve
+   bağımsız değerlendirme dayanağı için somut yöntem seçeneklerini hazırla.
+   Küçük NDVI kesitlerini veya aynı puanlama deneyini tekrar çoğaltma.
+2. `configs/prospective_product_data_requirements_v1.json` doğrultusunda
+   güncel/geçmiş operasyonel hava kaynaklarının değişken, yayımlanma ve
+   tahmin süresi uyumunu incele. ERA5-Land eğitimde yararlı geçmiş yeniden
+   analizdir; tek başına yarının canlı hava tahmini değildir.
+3. 24 saat hedefini temel al; daha sonraki günler ve yerel takvim sınırları
+   için ayrıca zaman/protokol önerisi hazırla. 5 km hücreden ev ölçeğinde
+   yüzde doğruluk veya günler arası aktarım uydurma.
+
+Veri tamamlanmadan kullanıcıya eğitime başlama yönergesi verme. Eğitim/
+değerlendirme kullanıcı tarafından uygulanacak. Yeni etiket, eğitim,
+tahmin, ücretli kaynak, dış yazışma, 2025 erişimi veya final merge yok.
+İlk web sitesinin kodu ve bütün eski kayıtlar korunur; yeniden açılması
+ve özelleştirmesi şu an öncelik değildir.
+[Son ürün/veri açıklığı](PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
+### Önceki iş bölümü ve teslim kayıtları — aşağıdaki web önceliği tarihsel
 
 **8 Aralık web ve Power BI görev paylaşımı:** Web sitesini asistan kodlar
 ve teknik olarak kontrol eder; görünüm, içerik, özellik ve işleyiş kararları

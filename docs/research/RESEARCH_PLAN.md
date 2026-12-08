@@ -5,6 +5,16 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık son ürün düzeltmesi — önce veri hedefi ve canlı girdi
+
+Kullanıcı geçmiş veriyi izleme web sitesi yerine konuma göre gelecek
+orman yangını riski ürünü istedi. Veri bu amaç için hazır olmadığından
+web geliştirmesi askıda; hedef/olay-PU dayanağı, tahmin anında erişilebilir
+hava/bitki girdileri ve bağımsız değerlendirme öncelik kazandı.
+Günlük çoklu ufuk ve kış/konum aktarımı ayrıca sınanacak; şu an 24 saat
+sözleşmesi değiştirilmedi. Önceki paralel web önceliği artık güncel değil.
+[Ürün/veri kontrolü](../PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
 ## 8 Aralık web ve Power BI uygulama iş bölümü
 
 Web sitesinin teknik uygulamasını asistan yapacak; görünüm, özellikler,

@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son öncelik düzeltmesi: ürün geçmiş kayıt ekranı değil, konuma göre gelecek yangın riski.**
+Kullanıcı web geliştirmesinin erken olduğunu açıkladı; veri hazırlığına dönüldü.
+Web geliştirmesi askıda, geçmiş inceleme Power BI'nın görevi. Yeni hazırlık
+kontrolü 44.082 satırda gerçek hedef/L alanlarının boş, gözlem durumunun bilinmiyor,
+canlı kullanım izni olan satırın sıfır olduğunu doğruladı. 41.358 satırın 27
+özelliği tam; bu bilimsel hedef/ürün kabulü değildir. Sonraki iş kabul edilebilir
+olay/PU dayanağı ile tahmin anında mevcut hava/bitki girdisi sözleşmesidir.
+Eğitim ve değerlendirmeyi kullanıcı manuel yapacak; nihai merge onayı korunur.
+[Ürün amacı, eksikler ve veri işi](PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
 **8 Aralık web ilerlemesi: harita ana ekranının ilk çalışan yerel sürümü hazır.**
 Kullanıcı ana ekran için haritayı seçti. Yeni yerel uygulama ortak sunum verisini
 okuyor; il/tarih/inceleme ayarı, harita seçimi, ayrıntı ve sayfalama çalışıyor.

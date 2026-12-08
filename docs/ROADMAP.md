@@ -14,6 +14,15 @@ kesin süre taahhüdü değildir. Güncel durum [STATUS.md](STATUS.md) içindedi
 | 6 | Dondurma ve final test | Model/özellik/eşik/ortam sürümleri sabit; 2025 bağımsız değerlendirme |
 | 7 | Günlük karar destek prototipi | Veri erişilebilirliği, zaman damgası, eksiklik gösterimi ve uygulama denetimi |
 
+## 8 Aralık son öncelik düzeltmesi
+
+Kullanıcı risk tahmini ürününü açıklaştırdı: web geliştirmesi veri hazır
+olmadığı için askıya alındı. Önce gerçek yangın hedefine uygun veri ve
+operasyonel girdi hazırlığı; ardından kullanıcı tarafından eğitim ve
+sonrasında tahmin web ürünü. Tarihsel inceleme Power BI'da kullanıcıda.
+Aşağıdaki erken paralel web önceliği tarihsel olarak korunur; yeni kullanıcı
+yönünün yerine geçmez. Ayrıntı [güncel veri/ürün kontrolünde](PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
 ## 8 Aralık 2026 teslim kapsamı güncellemesi
 
 Araştırmacı veri, eğitim/değerlendirme, **web sitesi ve native Power BI dosyasını**

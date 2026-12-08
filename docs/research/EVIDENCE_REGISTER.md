@@ -2564,3 +2564,13 @@ harita/filtre/ayrıntı/sayfalama ve dar ekran görüldü. Mersin 2.038/1.576;
 Bu web işlev kontrolüdür; yangın doğrulaması, yeni model puanı veya nihai
 ürün tasarımı kabulü değildir. Geçici sunucu/sekme kapatıldı.
 [Kaynak ve kontrol](../PROJECT_CONTINUATION_2026-12-08.md#harita-ana-ekranının-ilk-çalışan-sürümü).
+
+## E280 — 8 Aralık: ileriye yönelik risk ürünü için veri hazır değil
+
+`forecast_dataset_readiness_v1/20261208T150314Z_5e457d38/readback.json`:
+44.082 satır/822 hücre; 41.358 tam, 2.724 eksik; hedef/L alanı dolu satır 0,
+gözlem unknown 44.082, negatif izni 0, operational_eligible 0. Mevcut tablo
+ve beş parça raporu hash'leri doğrulandı; tüm 8 GB kaynak yeniden denetlenmedi.
+Bu veri kontrolü PU'nun her biçimini dışlamaz; bilimsel aktarım henüz açık.
+Web askıda, hedef/gözlem ve zamanında hava girdisi öncelikli; eğitim yok.
+[Kontrol ve resmî kaynaklar](../PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).

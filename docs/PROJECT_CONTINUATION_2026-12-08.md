@@ -461,3 +461,91 @@ Eski hash-bağlı harita geometrisi ve map çizicisi doğrulanarak yeniden kulla
 kullanıcı akışı tercihleri araştırmacıda; uygulama henüz nihai web teslimi,
 canlı tahmin veya doğrulanmış yangın riski ürünü sayılmaz. Eğitim ve Power BI
 manuel kullanıcı iş bölümünde kaldı. Temmuz 2024 yeni deney önerisi çalıştırılmadı.
+
+## Ürün amacına dönüş ve veri hazırlığının gerçek durumu
+
+8 Aralık son kullanıcı açıklaması: amaç, konum ve gidilecek günler için
+gelecek orman yangını riskini gösteren bir ürün. Önceki web işi geçmiş veri
+inceleme ekranına yönelmişti; bu, istenen ürüne hazır olunduğu anlamına
+gelmiyor. Web geliştirmesi durduruldu; mevcut kod silinmeden yardımcı
+prototip olarak korundu. Geçmiş veri panosu kullanıcı tarafından Power BI'da
+hazırlanacak. Önceki paralel web/BI takvimi bu yeni önceliğin yerine geçmez.
+
+### Mevcut veri üzerine yeniden okuma
+
+`scripts/quality/review_forecast_dataset_readiness.py`, birleşik tablonun
+ve beş parça raporunun SHA kimliklerini kontrol edip mevcut 2018–2022
+Parquet'ini okudu. 2025, yeni model, tahmin veya nihai merge açılmadı.
+Önceki 8 GB kaynakların tamamı yeniden taranmış gibi raporlanmaz; bu
+mevcut tablo ve bağlı parça raporlarının ürün amacıyla hazırlık kontrolüdür.
+
+| Kontrol | Sonuç |
+|---|---:|
+| Araştırma satırı / hücre | 44.082 / 822 |
+| 27 özelliği tam / en az biri eksik satır | 41.358 / 2.724 |
+| Gerçek hedef alanı dolu satır | 0 |
+| Kabul edilmiş L alanı dolu satır | 0 |
+| Günlük gözlem durumu bilinmiyor | 44.082 |
+| Negatif etiket izni olan satır | 0 |
+| Canlı kullanım izni olan satır | 0 |
+| Hava ve iki bitki penceresinde kayıtlı yayımlanma zamanı | Her birinde 0 |
+
+Son satır, bu verilerin tarihte hiç yayımlanmadığı anlamına gelmez;
+mevcut tabloda tahmin anında erişilebilirlik kanıtının kayıtlı olmadığını
+gösterir. Boş Y/L, bütün PU yöntemlerinin imkânsızlığını kanıtlamaz;
+mevcut kaynak seçimi/gürültü/bağımsız değerlendirme koşulları hâlâ açık.
+Hücre–aylar kaynak/aday bağlamıyla seçildiği için genel yangın sıklığı ve
+kalibre yüzde bu sayılardan doğrudan çıkarılamaz. Önceki dokuz sıralama
+modeli gerçek 24 saatlik yangın olasılığı modeli olarak kabul edilmedi.
+
+Makbuz `outputs/reports/dataset/forecast_dataset_readiness_v1/20261208T150314Z_5e457d38/readback.json`.
+Üretici ve bütün okunan kaynak kimlikleri bu dosyada. Yeni doğrulanmış
+etiketli veya canlı ürün için %100 hazır veri seti yoktur.
+
+### İstenen ürünün veri gereksinimleri
+
+`configs/prospective_product_data_requirements_v1.json` bir gereksinim
+hazırlığıdır, kabul edilmiş yöntem veya veri edinme yetkisi değildir:
+
+- **Gerçek hedef ve örnek seçimi:** yeni başlangıç/devam eden yangın ayrımı,
+  yerel orman/çalı bağlamı, zaman/konum hatası, gözlenmeyen günlerin durumu,
+  gerekçeli PU varsayımları ve bağımsız değerlendirme kapsamı.
+- **Tahmin anında mevcut girdiler:** meteoroloji sağlayıcısı/modeli, tahminin
+  üretildiği saat, erişim saati, geçerli olduğu gün ve tahmin ufku. Sonradan
+  gerçekleşmiş hava bilgisini daha önce biliniyormuş gibi kullanmama.
+  Mevcut 11 hava alanı, 14 günlük yağış ve toprak suyu için uyum ayrıca gerekir.
+- **Zaman ve konum:** önce mevcut 24 saatlik hedef; sonraki günlerin her biri
+  ayrı ufukta sınanacak. Türkiye yerel gün başlangıcı mevcut 00:00 UTC
+  hücre–gün sözleşmesiyle sessizce eş tutulmayacak. Seçilen konum 5 km hücreye
+  bağlanır; bir dağ evinin metre ölçeğinde olasılığı elde edilmiş sayılmaz.
+- **Değerlendirme:** il/yıl/mevsim, özellikle kış, farklı yerlerde aktarım,
+  eksik durumda sonuç vermeme ve uygun yangın-hava referansı. Yüzde varsa
+  gerçek sıklıkla uyumunun gösterilmesi gerekir. Risk rengi tek başına
+  hedef veya değerlendirme açığını çözmez.
+
+Ürün yönü teknik açıdan uygulanabilir; mevcut verinin bugünkü bilimsel
+kanıtı bu sonuca henüz yeterli değildir. Kullanıcının ana amacını hava
+tehlike indeksine çevirmek veya başka etiket hedefi seçmek otomatik yapılmaz.
+Yeni bilimsel seçenekler gerekçe/yarar/sınırla sunulacak. Üniversite/kurum
+ile yeni yazışma istememe tercihi korunur; açık kaynaklara devam edilir.
+
+### Resmî kaynakların desteklediği ayrım
+
+ECMWF ERA5-Land, geçmişi yeniden analiz eder ve güncellemeleri yaklaşık
+beş gün geriden gelir; tek başına bugün/yarın için canlı veri akışı değildir.
+[ECMWF](https://www.ecmwf.int/en/era5-land).
+NASA, uydu geçiş aralarında biten veya bulut/duman/ağaç altında kalan
+bazı yangınların tespit edilemeyebileceğini açıklar; tespit yokluğu
+negatif yangın etiketi yapılmaz.
+[NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/alerts/notes.php).
+EFFIS sayısal hava tahminleriyle gelecek günler için yangın tehlike
+indeksleri üretir. Bu, günlük konumsal tahmin fikrinin yapılabilirliğine
+örnektir; bizim modelimizin doğruluğu veya gerçek tutuşma olasılığı değildir.
+[EFFIS](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast).
+Erişim: 8 Aralık 2026. Benzer ürünün varlığı nedeniyle günlük harita tek
+başına literatürde yenilik iddiası yapılmaz; katkı karşılaştırma ve ölçüm ister.
+
+Sonraki öncelik hedef/gözlem-PU ve canlı girdi uygunluğu; daha fazla web
+özelleştirmesi veya küçük aynı-yıl indeks denemesi değildir. Eğitim ve
+Power BI kullanıcı tarafından yönergelerle uygulanacak. Mevcut dosyalar,
+model geçmişi, kapalı 2025 ve rapora bağlı final merge kapısı korunur.

@@ -53,3 +53,4 @@ src/wildfire_risk_prediction/web_assets/style.css -text whitespace=cr-at-eol
 scripts/web/serve_research_site.py -text whitespace=cr-at-eol
 scripts/quality/review_research_site.py -text whitespace=cr-at-eol
 tests/test_presentation_api.py -text whitespace=cr-at-eol
+scripts/quality/review_forecast_dataset_readiness.py -text whitespace=cr-at-eol

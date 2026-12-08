@@ -1,0 +1,77 @@
+{
+  "version": "prospective_product_data_requirements_v1",
+  "date": "2026-12-08",
+  "status": "requirements_preparation_not_scientific_acceptance",
+  "user_goal": "Location-based future wildfire risk for travel planning, with daily forecast cards after validated training",
+  "current_priority": "dataset_and_forecast_feasibility_before_product_website",
+  "historical_visualization_destination": "user_built_Power_BI",
+  "retained_initial_target": {
+    "phenomenon": "new_forest_or_shrub_fire",
+    "research_unit": "5km_cell",
+    "initial_horizon_hours": 24,
+    "multi_day_daily_display": "requested_direction_number_of_days_and_horizon_protocol_not_yet_accepted",
+    "cabins_and_precise_coordinates": "map_to_supported_cell_not_house_scale_probability",
+    "local_day_boundary": "must_reconcile_Turkey_local_day_with_existing_00UTC_contract"
+  },
+  "target_requirements": [
+    "accepted_new_event_definition_and_location_time_uncertainty",
+    "separate_ongoing_fire_from_new_start",
+    "defensible_positive_and_unlabelled_selection_protocol",
+    "do_not_assign_no_fire_to_missing_observation",
+    "independent_reference_and_coverage_for_evaluation",
+    "estimate_base_rate_and_calibration_before_claiming_absolute_probability"
+  ],
+  "weather_input_record_fields": [
+    "provider",
+    "model_and_version",
+    "issued_at_utc",
+    "retrieved_at_utc",
+    "available_at_utc",
+    "valid_from_utc",
+    "valid_to_utc",
+    "lead_hours",
+    "grid_or_coordinates",
+    "variable",
+    "unit",
+    "value",
+    "missing_or_quality_flag"
+  ],
+  "forecast_constraints": [
+    "available_at_utc_must_not_exceed_prediction_issue_time",
+    "future_actual_observations_must_not_replace_historical_forecasts_in_validation",
+    "verify_bias_and_feature_compatibility_between_reanalysis_training_and_operational_inputs",
+    "past_14_day_rain_and_soil_water_features_require_compatible_operational_sources",
+    "do_not_roll_one_24h_model_across_future_days_without_lead_time_evaluation"
+  ],
+  "vegetation_constraints": [
+    "latest_image_acquisition_and_release_known_at_issue_time",
+    "cloud_and_missingness_preserved",
+    "monthly_or_weekly_stale_support_explicit",
+    "cross_provider_method_difference_open"
+  ],
+  "evaluation_requirements": [
+    "temporal_holdout_without_future_leakage",
+    "geographic_holdout",
+    "winter_and_summer_evaluation",
+    "compare_to_fire_weather_reference",
+    "quality_support_and_abstention",
+    "probability_calibration_if_percentages_displayed",
+    "precision_and_recall_for_actual_target_when_reference_supports_them"
+  ],
+  "protected_state": {
+    "new_training_execution": "user_only_after_dataset_ready",
+    "Power_BI_execution": "user_manual_with_guidance",
+    "website_development": "suspended_by_user_priority_clarification",
+    "2025_closed": true,
+    "new_external_correspondence": false,
+    "paid_cloud": false,
+    "final_labelled_merge_approval": "still_required"
+  },
+  "known_blockers": [
+    "no_accepted_target_or_PU_protocol",
+    "no_demonstrated_real_fire_evaluation",
+    "no_operationally_admitted_inputs_in_current_table",
+    "current_2018_2022_source_conditioned_cohort_not_complete_original_training_scope"
+  ],
+  "no_new_sources_downloaded_or_labels_assigned": true
+}
