@@ -2574,3 +2574,15 @@ ve beş parça raporu hash'leri doğrulandı; tüm 8 GB kaynak yeniden denetlenm
 Bu veri kontrolü PU'nun her biçimini dışlamaz; bilimsel aktarım henüz açık.
 Web askıda, hedef/gözlem ve zamanında hava girdisi öncelikli; eğitim yok.
 [Kontrol ve resmî kaynaklar](../PROJECT_CONTINUATION_2026-12-08.md#ürün-amacına-dönüş-ve-veri-hazırlığının-gerçek-durumu).
+
+## E281 — 8 Aralık: tahmin girdisi hazırlığı ve kaynak uygunluğu
+
+Tek 2024 ECMWF koşusunda beş değişken/25 adım; 125 ham değer ve 24 yağış
+aralığı ayrı kontrol edildi. On test ve Ruff geçti. Güncel çevrimdışı
+makbuz SHA `d4c2858020a1290ebd055a18de2463aabdc091de0b21520cbd2fbb088c79bd41`;
+ham yanıt SHA `4eefb1f5266229e4380925ad18f72655021c2508dc87cc3b58e136372afa21c4`.
+Başlangıç yağış null'u korunur; yayımlanma zamanı bilinmiyor, eski 5 km
+geçmiş hava özelliklerine eşdeğer değil. Altı açık kaynak incelemesinde
+kabul edilen yeni olay/Y/L sıfır; GDEX yalnız eski tahmin edinimi yönü.
+Tam ara istek bayt defteri yokluğu açık kaydedildi. Hedef/edinim kararı,
+eğitim ve final merge açık. [Kapsam ve kaynaklar](../PROJECT_CONTINUATION_2026-12-08.md#açık-kaynak-taraması-ve-gerçek-tahmin-verisinin-ilk-hazırlığı).

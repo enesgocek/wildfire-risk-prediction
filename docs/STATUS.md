@@ -5,6 +5,17 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık sonraki veri işi: gerçek hava tahmini örneği hazır; hedef kararı açık.**
+Mevcut Muğla hücresinde 2024'ün tek tahmin koşusundan beş değişken/25 saat
+hazırlandı; 125 ham değer ve 24 doğru yağış aralığı ayrı kontrol edildi.
+On test geçti. Erişim zamanı, nokta–alan ve geçmiş–gelecek özellik ayrımları
+nedeniyle bu örnek henüz eski modele girdi değil. Daha eski yıllar için
+GDEX GFS tahmin arşivi belgelendi. Altı kaynak incelemesi yeni kabul edilmiş
+yangın etiketi sağlamadı. Sıradaki insan kararı gerçek hedef için kayıt
+edinme yolunu yeniden açmak veya açık uydu kaydı hedefini seçmek; hedef
+kendiliğinden değiştirilmeyecek. Web/eğitim yok, nihai merge hâlâ kapalı.
+[İş, kanıt ve somut seçenekler](PROJECT_CONTINUATION_2026-12-08.md#açık-kaynak-taraması-ve-gerçek-tahmin-verisinin-ilk-hazırlığı).
+
 **8 Aralık son öncelik düzeltmesi: ürün geçmiş kayıt ekranı değil, konuma göre gelecek yangın riski.**
 Kullanıcı web geliştirmesinin erken olduğunu açıkladı; veri hazırlığına dönüldü.
 Web geliştirmesi askıda, geçmiş inceleme Power BI'nın görevi. Yeni hazırlık

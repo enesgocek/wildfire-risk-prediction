@@ -8,7 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
-| [8 Aralık veri–model devamı](PROJECT_CONTINUATION_2026-12-08.md) | Birleşik veriden eski puan eşitliği; Son öncelik: web askıda, ileriye yönelik risk ürünü için veri/girdi eksikleri; önceki uydu, sunum ve web kayıtları |
+| [8 Aralık veri–model devamı](PROJECT_CONTINUATION_2026-12-08.md) | Web askıda; 25 saatlik gerçek tahmin hazırlığı/125 değer denetimi, altı kaynak uygunluğu ve gerçek yangın–vekil hedef karar noktası; önceki uydu/sunum kayıtları |
 | [Akademik dil ve özet kontrolü](THESIS_LANGUAGE_REVIEW_2026-12-08.md) | Güncel 27 sayfa Word/PDF; Türkçe ve İngilizce özetler ayrı, sohbet/süreç notları ayrıldı; bilimsel tablolar ve katkı geçmişi korunur |
 | [Okul şablonunda ilerleme taslağı](THESIS_PROGRESS_TEMPLATE_2026-12-07.md) | Son v2: 28 sayfa, şablon kuralları ve kapak alanları düzeltildi; 1–3 yazılı/4–5 ara taslak; önceki 258 hücre/675 ölçü denetimi korunur, kişisel dosyalar yerelde |
 | [Veri/model/harita çalışma paketi](WORKING_RESEARCH_RELEASE_2026-12-07.md) | Tek başlangıç, 518 dosya/42 MB ZIP; eski 499 dosya ve yeni birleşik veri, bağımsız kaynak/ZIP/taşıma denetimi |

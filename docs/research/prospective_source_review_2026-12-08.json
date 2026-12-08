@@ -1,0 +1,100 @@
+{
+  "review_date": "2026-12-08",
+  "status": "source_eligibility_review_not_target_or_feature_acceptance",
+  "scope": "Public publisher/provider pages and two bounded public JSON samples; not an exhaustive search of all open data",
+  "sources": [
+    {
+      "id": "mersin_incident_size_2026",
+      "url": "https://www.mdpi.com/2073-4433/17/12/1205",
+      "doi": "10.3390/atmos17121205",
+      "publication_date": "2026-12-05",
+      "finding": "The article describes Directorate records with start date/time and coordinates from 2016. Its outcome is final size conditional on a reported fire, not daily occurrence.",
+      "availability": "Institutional reuse conditions; a reproducibility archive is described but no public dataset DOI or downloadable incident table was located in this review. Planned public coordinates are coarsened to 0.1 degrees.",
+      "same_as_existing_local_mersin_archive": false,
+      "semantic_transfer_to_existing_WF_rows_permitted": false,
+      "admitted_new_event_records": 0
+    },
+    {
+      "id": "global_ignition_cause_2026",
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2026GL124075",
+      "doi": "10.1029/2026GL124075",
+      "finding": "Classifies causes among recorded fires; its Turkey reference does not itself provide an acquired incident table or an absence-coverage guarantee.",
+      "code_archive": "https://doi.org/10.5281/zenodo.21400143",
+      "archive_metadata_only_inspected": true,
+      "listed_file_bytes": 9315,
+      "listed_file_role": "software_zip_not_verified_fire_data",
+      "zip_downloaded_or_executed": false,
+      "admitted_new_event_records": 0
+    },
+    {
+      "id": "mersin_high_FWI_next_day_2026",
+      "url": "https://www.nature.com/articles/s41598-026-68923-7",
+      "finding": "Next-day high FWI classification is a different outcome from new forest-fire occurrence. Its retrospective reanalysis benchmark is not direct operational validation of our product.",
+      "target_replacement_permitted_without_user_decision": false,
+      "article_aggregates_are_not_our_closed_test_access": true,
+      "admitted_new_event_records": 0
+    },
+    {
+      "id": "open_meteo_single_runs",
+      "url": "https://open-meteo.com/en/docs/single-runs-api",
+      "hourly_variable_definitions": "https://open-meteo.com/en/docs",
+      "historical_sample": "2024-07-01 00UTC ecmwf_ifs, one existing Mugla research cell, five hourly variables",
+      "documented_ecmwf_archive_start": "2024-03",
+      "covers_2018_2023_training_in_this_service": false,
+      "sample_publication_time_verified": false,
+      "forecast_initialization_is_not_publication": true,
+      "rain_is_preceding_hour_sum": true,
+      "sample_spatial_support": "provider_selected_point_not_existing_5km_area_mean",
+      "admitted_model_feature_rows": 0
+    },
+    {
+      "id": "GDEX_GFS_historical_forecasts",
+      "url": "https://gdex.ucar.edu/datasets/d084001/",
+      "doi": "10.5065/D65D8PWK",
+      "documented_archive_start": "2015-01-15",
+      "documented_2018_2023_year_groups": true,
+      "documented_grid_degrees": 0.25,
+      "documented_forecast_step_hours_through_240h": 3,
+      "documented_runs_UTC": ["00", "06", "12", "18"],
+      "documented_variable_families": ["temperature", "dewpoint", "surface_wind", "precipitation", "soil_water"],
+      "sample_download_or_access_credentials_verified": false,
+      "per_variable_depth_units_and_publication_history_verified": false,
+      "finding": "A historical issued-forecast route exists for the training years; metadata coverage alone is not local data or old-feature equivalence.",
+      "admitted_model_feature_rows": 0
+    },
+    {
+      "id": "TIGGE",
+      "url": "https://www.ecmwf.int/en/forecasts/datasets/tigge-global-medium-range-ensemble-forecasts-multiple-nwp-centres-2006",
+      "faq": "https://confluence.ecmwf.int/spaces/TIGGE/pages/40797492/FAQ",
+      "documented_archive_start": "2006-10",
+      "documented_public_delay_hours": 48,
+      "documented_missing_surface_control_history": "FAQ reports 710 missing dates in 2006-2019; current exact recovery status not verified",
+      "finding": "A historical forecast alternative, with registration, delay and missing-history constraints. Initialization time cannot be treated as public availability; a live horizon would need the appropriate earlier run and lead.",
+      "downloaded": false,
+      "admitted_model_feature_rows": 0
+    }
+  ],
+  "feature_compatibility": {
+    "temperature_dewpoint_wind": "Raw candidate variables available in sample; daily aggregation, grid support, model bias and availability still need a protocol",
+    "soil_water": "Sample nominal 0-7 cm variable and units present; cross-model/area-mean equivalence not established",
+    "rain_next_24h": "25 boundaries give 24 complete future intervals; this is not the old antecedent rain_24h feature",
+    "rain_previous_72_168_336h": "Not supplied by the single 25-step forecast sample; never zero-fill or replace with future rain",
+    "vegetation": "Not supplied by this weather sample; acquisition, publication and valid-area support remain separate",
+    "availability": "Unknown actual historical release; a supplied timestamp alone is not verified publication evidence"
+  },
+  "local_evidence": {
+    "source_probe": "outputs/reports/dataset/prospective_sources_probe_v1/20261208T151721Z_0a6c3579/readback.json",
+    "forecast_raw_sample": "outputs/reports/dataset/forecast_staging_sample_v1/20261208T152052Z_70775c9d/readback.json",
+    "forecast_offline_audit": "outputs/reports/dataset/forecast_staging_audit_v2/20261208T152859Z_cc8732c9/readback.json"
+  },
+  "protected_state": {
+    "new_correspondence": false,
+    "new_training_or_model_scoring": false,
+    "2025_scientific_rows_opened": false,
+    "accepted_Y_or_L_assigned": false,
+    "negative_label_permitted_changed": false,
+    "final_labelled_merge": false,
+    "website_development": false
+  },
+  "next_human_decision": "A concrete choice is needed before replacing the actual-fire target with an observable proxy, or reopening external incident-data acquisition. Neither follows from a general instruction to continue. Existing source-conditioned PU research remains possible but is not validated actual-fire risk."
+}

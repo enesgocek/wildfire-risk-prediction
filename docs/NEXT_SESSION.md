@@ -6,6 +6,19 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**8 Aralık veri devamı tamamlanan iş ve karar noktası:** Tek 2024 hava
+tahmini örneği ve çevrimdışı kaynak-değer/zaman denetimi hazır; tekrar
+indirme. Güncel denetim `forecast_staging_audit_v2/20261208T152859Z_cc8732c9`,
+SHA `d4c2858020a1290ebd055a18de2463aabdc091de0b21520cbd2fbb088c79bd41`.
+125 değer/25 saat/24 yağış aralığı ve on test; operasyonel girdi kabulü yok.
+Altı kaynak kaydı `research/prospective_source_review_2026-12-08.json`.
+Yeni Mersin makalesi mevcut WF arşivinin semantiğini açıklamaz; kamuya açık
+olay dosyası edinilmedi. GDEX eski tahmin arşivi metadata yönüdür, indirme
+değil. Yeni hedef/edinim kararı için [somut seçenekler](PROJECT_CONTINUATION_2026-12-08.md#insan-kararı-gereken-nokta)
+sunuldu; kullanıcının yanıtını oku. Genel devamı yeni yazışma, gerçek Y/L
+atanması, vekil hedefe geçiş veya nihai merge kabulü yapma. Aynı küçük hava/
+NDVI örneklerini çoğaltarak hedef açığının kapandığını varsayma.
+
 **Son kullanıcı düzeltmesi: veri hazır değil; web geliştirmesini sürdürme.**
 Ürün, konum seçip gelecek günlerin orman yangını riskini öğrenmek içindir.
 Geçmiş veri incelemesi Power BI'da kullanıcı tarafından yapılacak. İlk harita

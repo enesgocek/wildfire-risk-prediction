@@ -2135,3 +2135,13 @@ gelecek konumsal risk ürününü açıklaştırmasıyla web geliştirmesi askı
 mevcut veri ve bağlı raporlar ürün gereksinimleriyle yeniden karşılaştırıldı.
 ECMWF/NASA/EFFIS birincil açıklamaları incelendi. Yeni bilimsel etiket,
 eğitim, puan veya geniş veri edinimi yapılmadı; eski çalışma silinmedi.
+
+## 8 Aralık — tahmin kaynağı hazırlığı ve olay kaynağı incelemesi
+
+Asistan açık yayınevi/sağlayıcı belgelerini ve iki küçük JSON kaynağını
+inceledi; tek 2024 hava tahmini örneğini hazırlayan ve ayrı okuyan kodu yazdı.
+On davranış testi ve 125 ham değer/zaman denetimi yapıldı. İlk 25 adım
+isteğinin kodlama hatası ve saklanmayan ara gövde açık kaydedildi. Verilmiş
+bir yayımlanma tarihi bağımsız kanıt yapılmadı. Yeni yangın etiketi,
+model/eğitim veya gerçek risk başarımı üretilmedi. Hedef/edinim yöntem
+seçimi araştırmacıya bırakıldı; yeni dış iletişim başlatılmadı.

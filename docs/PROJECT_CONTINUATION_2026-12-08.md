@@ -549,3 +549,117 @@ Sonraki öncelik hedef/gözlem-PU ve canlı girdi uygunluğu; daha fazla web
 özelleştirmesi veya küçük aynı-yıl indeks denemesi değildir. Eğitim ve
 Power BI kullanıcı tarafından yönergelerle uygulanacak. Mevcut dosyalar,
 model geçmişi, kapalı 2025 ve rapora bağlı final merge kapısı korunur.
+
+## Açık kaynak taraması ve gerçek tahmin verisinin ilk hazırlığı
+
+8 Aralık devamında bağımsız veri hazırlığı sürdürüldü. Yeni model, puan,
+etiket veya web çalıştırılmadı. Altı kaynak kaydı ve özellik uyum matrisi
+[kaynak incelemesinde](research/prospective_source_review_2026-12-08.json).
+Bu tarama bütün dünyadaki açık kaynakların tükendiği iddiası değildir.
+
+### Yapılan veri işi
+
+Mevcut Muğla araştırma hücresi C550/R879 için 1 Temmuz 2024 00 UTC
+başlangıçlı ECMWF IFS tahmininin beş saatlik değişkeni alındı: sıcaklık,
+çiy noktası, rüzgâr, yağış ve üst toprak nemi. Kişisel konum kullanılmadı.
+İlk 24 zaman adımı son yağış aralığını kapsamıyordu; 25 sınırla 24 tam
+aralık hazırlandı. Başlangıçtaki boş yağış değeri, pencere öncesine ait
+olduğu için korunarak hesap dışında kaldı; eksik değer sıfır yapılmadı.
+Bu tek örnekte gelecek 24 saat toplamı 0 mm. Genel yangın veya hava sonucu
+değil, yalnız bu hücre/nümerik tahmin örneğinin değeridir.
+
+Ham yanıttaki 125 değer ve 25 zaman ayrı okuyucuyla hazırlanan kayıtlarla
+birebir eşleşti; 24 yağış aralığı ayrıca kontrol edildi. On davranış testi
+ve Ruff kontrolü geçti. Yanlış birim, eksik/tekrarlı saat, saat dilimi
+çatışması, sonsuz değer ve erişim zamanının sonradan olması kontrolleri var.
+Bir tarih yazmak, gerçek yayımlanma kanıtı sayılmıyor. İlk hazırlayıcıdaki
+bu metadata açıklığı yeni çevrimdışı sürümde düzeltildi; eski çıktılar ve
+bilimsel değerler değişmedi. Gerçek yayımlanma zamanı hâlâ bilinmiyor.
+
+| Yerel kayıt | Kimlik / kapsam |
+|---|---|
+| İlk kaynak örneği | `prospective_sources_probe_v1/20261208T151721Z_0a6c3579`; iki başarılı istek / 5.781 gövde baytı |
+| 25 adımlı ham yanıt | `forecast_staging_sample_v1/20261208T152052Z_70775c9d`; 1.558 bayt, SHA `4eefb1f5266229e4380925ad18f72655021c2508dc87cc3b58e136372afa21c4` |
+| Çevrimdışı hazırlık ve ayrı denetim | `forecast_staging_audit_v2/20261208T152859Z_cc8732c9`; makbuz SHA `d4c2858020a1290ebd055a18de2463aabdc091de0b21520cbd2fbb088c79bd41` |
+
+Yollar `outputs/reports/dataset/` altındadır. İlk 25 adım denemesi ağ
+yanıtından sonra Windows metin kodlaması nedeniyle birim kontrolünde durdu;
+gövdesi saklanmadı. Düzeltmeden sonra tekrar alındı. Bilinen toplam dört
+istek var; kayıp ara gövde nedeniyle eksiksiz toplam bayt defteri iddiası
+yok. Son çevrimdışı denetim yeni ağ isteği yapmadı.
+
+### Bu örnek neden eski tabloya hemen eklenmedi?
+
+Sağlayıcı bir nokta/grid değeri veriyor; eski meteoroloji 5 km hücrenin
+alan ortalamasıdır. Yeni 24 saat yağışı geleceğe, eski 24/72/168/336 saat
+yağışları geçmişe bakar. Bunlar aynı sütuna yazılamaz. Model/alan/zaman
+uyumu ve önceki 14 günlük yağış kaynağı hâlâ tanımlanmalıdır. Bitki örtüsü
+bu hava yanıtında yok; görüntünün çekilme/yayımlanma zamanı ayrı kalır.
+Yeni örnekte canlı model girdisi olarak kabul edilen satır sayısı sıfırdır.
+
+Open-Meteo tek koşu ECMWF arşivi Mart 2024'ten başlıyor; 2018–2023
+eğitimini bu hizmet tek başına kapsamaz.
+[Tek koşu belgesi](https://open-meteo.com/en/docs/single-runs-api),
+[yağışın önceki saat tanımı](https://open-meteo.com/en/docs).
+GDEX GFS arşivinin belgeleri 2015'ten başlayan, üç saatlik adımlı ve
+0,25 derece gridli tahminler ile 2018–2023 yıl gruplarını gösteriyor.
+Bu daha eski yıllar için aday edinim yoludur; örnek dosya erişimi, derinlik,
+değişken kapsamı ve alan uyumu henüz yerelde doğrulanmadı.
+[GDEX arşivi](https://gdex.ucar.edu/datasets/d084001/).
+TIGGE de tarihsel alternatif; resmî FAQ 48 saat erişim gecikmesi ve eski
+yüzey kontrol verilerinde eksik tarihler bildiriyor. Bu nedenle başlangıç
+saati erişim saati yapılmaz; canlı kullanım daha eski koşu/uygun ufuk ister.
+[TIGGE FAQ](https://confluence.ecmwf.int/spaces/TIGGE/pages/40797492/FAQ).
+
+### Yangın hedefinde elde edilen ve elde edilemeyen kanıt
+
+5 Aralık tarihli yeni Mersin çalışması, kurum kayıtlarında başlangıç
+tarihi/saati ve 2016'dan itibaren koordinat bulunduğunu anlatıyor. Fakat
+incelenen yayınevi sayfasında indirilebilir olay tablosu/DOI bulunmadı;
+yeniden kullanım kurum koşullarına bağlı. Planlanan anonim koordinatlar
+0,1 dereceye yuvarlanıyor. Çalışmanın sonucu, yangın çıktıktan sonraki
+nihai büyüklük; bizim ertesi gün yeni yangın hedefimiz değil.
+[Yayınevi metni](https://www.mdpi.com/2073-4433/17/12/1205).
+Bu arşiv mevcut yerel Mersin/WF kaynağından farklıdır; alan açıklamaları
+yerel kayda aktarılamaz. Yeni kurumsal/yazar yazışması açılmadı.
+
+Küresel tutuşma nedeni çalışmasının açık Zenodo kaydında 9.315 baytlık
+yazılım ZIP'i listeleniyor. Metadata alındı; olay verisi edinilmiş sayılmadı,
+ZIP indirilmedi/çalıştırılmadı.
+[Makale](https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2026GL124075),
+[kod kaydı](https://doi.org/10.5281/zenodo.21400143).
+Mersin'de ertesi gün yüksek FWI sınıfını öğrenen ayrı çalışma da gerçek
+yeni yangın başlangıcı etiketi sağlamaz; o hedefe geçmek yöntem değişikliği
+olur. Literatürdeki yüksek AP bizim yangın başarımımız olarak aktarılamaz.
+[FWI çalışması](https://www.nature.com/articles/s41598-026-68923-7).
+
+Bu devamda kabul edilen yeni Y/L veya bağımsız olay kaydı sıfırdır.
+Mevcut 44.082 satırın 41.358 tam özellikli olması korunuyor; veri seti
+gerçek yangın ürünü için bitmiş ilan edilmedi.
+
+### İnsan kararı gereken nokta
+
+Bir sonraki büyük veri üretimini seçmeden önce hedef/edinim yönü
+netleşmelidir. Bu, rutin sayım veya kullanıcıya yazılım testi yaptırma
+değildir; aşağıdaki yollar aynı bilimsel hedef değildir:
+
+1. **Gerçek yeni orman yangını hedefini korumak:** konum, başlangıç günü/
+   saati, koordinat rolü ve hata sınırı, kayıt birimi ve kapsanan dönem/alan
+   açıklamaları olan referans kayıt edinimi yolunu yeniden açmak. Kurumsal
+   talep veya yazar açıklaması yanıt/kapsam garantisi vermez; kamuya açık
+   yeni bir uygun kaynak da bu ihtiyacı karşılayabilir. Yazışma tercihinin
+   değiştirilmesi araştırmacı kararıdır; şu an gönderim yetkisi yoktur.
+2. **Yalnız mevcut açık verilerle gözlenebilir vekil hedefe geçmek:** ertesi
+   gün katalogda yeni bir orman/çalı uydu adayı bulunmasını tahmin etmek.
+   Katalogda kayıt olmaması, yalnız bu kayıt hedefinin yokluğudur; gerçek
+   yangın yokluğu yapılmaz. Sensör/gözlem ve devam eden yangın belirsizliği
+   korunur. Bu, gerçek tutuşma olasılığına eşit değildir; başlık, değerlendirme
+   ve ürün açıklaması buna göre sınırlandırılmalıdır. Henüz seçilmedi.
+
+Ana ürün amacını korumak açısından ilk yol önerilir; süre ve veri garantisi
+yoktur. İkinci yol bitirme için daha sınırlı bir araştırma sunabilir, fakat
+asistan hedefi kendiliğinden değiştirmez. Mevcut PU araştırması bir ara
+seçenek olarak korunur; gerçek yangına aktarımı doğrulanmış sayılmaz.
+Araştırmacının yeni yön kararı gelmeden etiket üretimi veya nihai etiketli
+birleştirme yapılmayacak. Hedef kararı, ayrıca gereken son parça kontrolü
+ve rapora bağlı nihai merge onayının yerine geçmez.
