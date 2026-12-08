@@ -42,3 +42,7 @@ scripts/quality/continue_four_cell_2024_diagnostic.py -text whitespace=cr-at-eol
 scripts/quality/audit_four_cell_2024_diagnostic.py -text whitespace=cr-at-eol
 scripts/quality/audit_2024_resume_chain.py -text whitespace=cr-at-eol
 configs/four_cell_july_2024_research_proposal_v1.json -text whitespace=cr-at-eol
+scripts/quality/build_analytics_delivery.py -text whitespace=cr-at-eol
+scripts/quality/audit_analytics_delivery.py -text whitespace=cr-at-eol
+configs/analytics_delivery_contract_v1.json -text whitespace=cr-at-eol
+configs/graduation_delivery_plan_2026_12_08.json -text whitespace=cr-at-eol

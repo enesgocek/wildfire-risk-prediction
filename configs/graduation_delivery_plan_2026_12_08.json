@@ -1,0 +1,67 @@
+{
+  "version": "graduation_delivery_v1",
+  "planning_date": "2026-12-08",
+  "target_date": "2027-01-01",
+  "target_is_estimate": true,
+  "mandatory_deliverables": [
+    "research_dataset",
+    "model_training_and_evaluation",
+    "web_application",
+    "native_power_bi_file",
+    "thesis_and_demo"
+  ],
+  "priority_change": "start_web_and_power_bi_on_existing_reviewed_sources_without_waiting_for_optional_2024_expansion",
+  "milestones": [
+    {
+      "target": "2026-12-12",
+      "outcome": "Research delivery scope and common web/BI data contract fixed; inventory and training/evaluation claims explicit"
+    },
+    {
+      "target": "2026-12-18",
+      "outcome": "Web end-to-end usable; Power BI first native report opens and refreshes; experiment results selected for reporting"
+    },
+    {
+      "target": "2026-12-24",
+      "outcome": "Dataset/model/web/Power BI connected to one source version; meaningful checks complete"
+    },
+    {
+      "target": "2026-12-29",
+      "outcome": "Thesis figures/results, demonstration and portable delivery candidate complete"
+    },
+    {
+      "target": "2026-12-31",
+      "outcome": "Reserved for corrections and packaging, no planned new research branches"
+    }
+  ],
+  "stop_expansion_rule": "After 12 December, new research branches require a documented delivery-critical blocker and replacement of a lower-priority task; do not silently relax scientific acceptance",
+  "existing_training": "Nine trained conditional XGBoost rankers exist; final training/validation acceptance remains separate",
+  "common_source": "Existing 44082-row research table and frozen 2022 scores, plus separately admitted future research outputs",
+  "web_minimum": [
+    "province/date/scenario filters",
+    "geographic cell view",
+    "score and feature details",
+    "missing/unsupported state",
+    "model/data version and research limitations",
+    "local launch and browser checks"
+  ],
+  "powerbi_minimum": [
+    "native Power BI deliverable verified in Desktop",
+    "source tables and relationships",
+    "overview",
+    "data coverage and quality",
+    "existing model comparisons and temporal views",
+    "refresh and portable path verification"
+  ],
+  "desktop_state": "No Power BI installation found in standard path, uninstall registry or current-user Store query on 8 December; alternative installations not ruled out",
+  "calendar_limits": [
+    "Targets depend on active sessions and user availability; no unattended continuous work promised",
+    "Research evidence gaps cannot be closed by scheduling alone"
+  ],
+  "retained_gates": [
+    "true-fire validation unresolved",
+    "2025 sealed",
+    "final labelled merge requires report-bound approval",
+    "new training and new inference require applicable scoped decision"
+  ],
+  "optional_2024_branch": "July four-cell proposal remains pending; it does not block web/BI integration of existing results"
+}

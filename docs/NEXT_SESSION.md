@@ -6,6 +6,31 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Öncelik: bütünleşik teslim; web ve Power BI ortak veri katmanı hazır.**
+`configs/graduation_delivery_plan_2026_12_08.json`: araştırma verisi,
+eğitim/değerlendirme, web, native Power BI dosyası, rapor/demo zorunlu teslimler.
+12/18/24/29 Aralık hedefleri, 30–31 Aralık düzeltme payı. Bunlar kesin bitiş
+veya bilimsel kabul taahhüdü değildir. Mevcut dokuz model zaten eğitilmiş;
+eğitimi sıfırdan bekleyen iş gibi sunma. Nihai model/gerçek hedef kabulü ayrı.
+
+`analytics_delivery_v1/20261208T140328Z_36e3fae7`: ortak web/BI JSON tabloları.
+Ayrı audit `analytics_delivery_audit_v1/20261208T140435Z_f3c57f61`: 1.190.214
+özellik ve 80.604 mevcut puan/null kaydı kaynağıyla tam eşleşti. DimCellDay
+46.220 anahtarlık sunum birleşimidir; 44.082 eğitim tablosunun büyüdüğü iddia
+edilmez. Skor takvimlerindeki 2.138 dış anahtar veri tablosuna zorla bağlanmadı.
+
+Sıradaki bağımsız işler: mevcut haritalı prototipi web teslimine taşımak ve
+Power BI kaynak/ilişki/ölçü düzenini bu aynı sürümden hazırlamak. Yerel PBIX
+native açılış/yenileme denetimi yapılmadan Power BI tamamlanmış sayılmaz.
+Standart dosya yolu, uninstall kayıtları ve kullanıcı Store sorgusunda Power BI
+kurulumu bulunmadı; başka konumlar dışlanmadı. Kurulum gereken noktada somut
+müdahale hazırlanacak. Rutin teknik kontroller kullanıcıya aktarılmayacak.
+Opsiyonel Temmuz 2024 önerisi karar bekliyor; web/BI işleri bu yanıt yüzünden
+bekletilmeyecek. Yeni bilimsel deney/puan, 2025 veya nihai merge yetkisi yok.
+[Plan ve kapsam](PROJECT_CONTINUATION_2026-12-08.md#bütünleşik-bitirme-teslimi-ve-hızlandırma).
+
+### Tamamlanan son uydu işi — yeniden çalıştırma
+
 **Son nokta: dört hücrede 2024 tek kesim tanısı da tamamlandı.**
 `four_cell_2024_continuation_v1/20261208T131957Z_cdf30f9c`: 33 eşleşme,
 sekiz 30/60 günlük özet, bütün pencerelerde bileşik destek %100. Ayrı audit

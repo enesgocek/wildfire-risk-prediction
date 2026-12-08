@@ -5,6 +5,17 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık teslim önceliği: web ve Power BI veri araştırmasının sonuna bırakılmayacak.**
+Araştırmacı web sitesi, Power BI dosyası, eğitim/değerlendirme ve raporun aynı
+teslimde olduğunu açıkça belirtti. Beş teslim hattı tek plana bağlandı;
+12/18/24/29 Aralık ara hedefleri, 30–31 Aralık düzeltme payı. Bunlar planlama
+hedefi; bilimsel kabul veya kesintisiz çalışma garantisi değildir.
+Mevcut kaynaklardan ortak web/BI sunum verisi üretildi: 44.082 araştırma satırı,
+80.604 kayıtlı ana model puan satırı (eksikler dahil), dokuz ayar/iki ayrı takvim.
+1.190.214 özellik değeri ve bütün puan/null/anahtarlar ayrı okuyucuyla eşleşti.
+Bu yeni eğitim, skor, nihai etiketli birleşim veya bitmiş PBIX/web değildir.
+[Plan ve ortak aktarım](PROJECT_CONTINUATION_2026-12-08.md#bütünleşik-bitirme-teslimi-ve-hızlandırma).
+
 **8 Aralık sonraki adım: dört hücrede 2024 yerel bitki örtüsü tanısı tamamlandı.**
 1 Temmuz 2024 / 30–60 gün için 33 hücre–sahne eşleşmesi ve sekiz özet üretildi.
 Bütün pencerelerde bileşik geçerli alan desteği %100; bu her sahnenin bulutsuz

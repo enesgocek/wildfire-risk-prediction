@@ -306,3 +306,94 @@ Bu, yöntem farkını açık tutan ayrı araştırma deneyidir; gerçek yangın 
 yüzde risk, bütün yıl doğrulaması veya nihai veri kabulü olmayacak.
 Öneri SHA `15557b7aa7983b2d554f3a8fb2a4b073e14c9a3c486a4ed66ac06a2e2e059a92`.
 Yeni haftalık kapsam/model puanı kararı kullanıcıya sunuldu; henüz yürütülmedi.
+
+## Bütünleşik bitirme teslimi ve hızlandırma
+
+8 Aralık araştırmacı, veri hazırlığı sonrasında eğitim/değerlendirme, web sitesi
+ve Power BI dosyasının da teslim kapsamında olduğunu açıkça teyit etti.
+Önceki yol haritasındaki Power BI'ın yalnız seçenek olması güncel talebi
+karşılamıyor. Yeni plan `configs/graduation_delivery_plan_2026_12_08.json`;
+önceki tarihli planlar sonuçlandırılmış veya başarılmış gibi değiştirilmedi.
+
+Mevcut durum: araştırma tablosu, dokuz eğitilmiş koşullu XGBoost, kayıtlı
+2022 sonuçları, haritalı HTML prototipi ve 27 sayfalık rapor taslağı mevcut.
+Nihai bilimsel veri/model kabulü, tamamlanmış web uygulaması ve native Power BI
+raporu aynı şey değildir. Özellikle web ve BI son veri genişlemesini bekleyip
+kalan günlere sıkıştırılmayacak. Eğitim süreci yeniden başlaması gereken
+boş bir aşama gibi sunulmayacak; eski eğitimlerin protokol/sınırları korunacak.
+
+| Plan hedefi | Somut çıktı |
+|---|---|
+| 12 Aralık | Araştırma teslim kapsamı, veri/model sürümleri ve ortak uygulama veri sözleşmesi net; opsiyonel dallar kritik yolu bloke etmiyor |
+| 18 Aralık | Web uçtan uca kullanılabilir; Power BI ilk native dosyası açılıp veri yenilemesi doğrulanmış; raporlanacak deney kapsamı açık |
+| 24 Aralık | Veri/model/web/BI aynı kaynak sürümüne bağlı; gerekli işlev ve aktarım kontrolleri tamam |
+| 29 Aralık | Raporun güncel sonuçları, demo ve taşınabilir teslim adayı hazır |
+| 30–31 Aralık | Düzeltme ve paketleme payı; planlı yeni araştırma dalı yok |
+
+1 Ocak hâlâ yaklaşık tarihtir. Hedefler aktif oturumlara ve erişime bağlı;
+günlük üyelik/kota erişimi veya kullanıcıdan sürekli prompt varsayılmaz.
+Kritik bilimsel kanıt eksikliği takvim baskısıyla kabul edilmiş sayılmaz.
+12 Aralık sonrası yeni araştırma dalı için teslimi engelleyen gerekçe ve
+hangi düşük öncelikli işi ikame ettiği açıklanacak; kalite kuralı düşürülmeyecek.
+
+### Bu oturumun somut uygulama işi
+
+`configs/analytics_delivery_contract_v1.json` ile tek ortak sunum kaynağı
+hazırlandı. `scripts/quality/build_analytics_delivery.py` mevcut hash-bağlı
+çalışma paketinden aşağıdaki JSON tablolarını üretti:
+
+| Tablo | Satır | Anlamı |
+|---|---:|---|
+| FactDataset | 44.082 | Mevcut 27 özellik ve eksiklik/gözlem kalite bilgisi |
+| DimCellDay | 46.220 | Veri ve skor takvimlerinin ortak anahtar boyutu; yeni eğitim örneği değil |
+| FactScore | 80.604 | İki ayrı takvim × dokuz ayarda mevcut ana model puan kayıtları; null dahil |
+| DimScenario | 9 | Korunan gruplama ayarları |
+| DimCohort | 2 | Dört il ve ayrı Mersin takvimi |
+
+FactScore'da 60.930 sonlu, 19.674 puansız kayıt var. Bunlar yeni tahmin veya
+bağımsız yangın sayısı değildir. Kaynak takvimlerinin ortak anahtarları
+çift sayılmıyor; araştırma tablosu dışında kalan 2.138 skor takvim anahtarı
+ayrı varlık bilgisiyle korunuyor. Bu nedenle 46.220, 44.082'nin genişletilmiş
+bilimsel eğitim tablosu olarak sunulmaz. İlişkiler boyuttan olguya tek–çok;
+puan tablosuna doğrudan bağlayıp veri satırı sayısını dokuzla çoğaltmak yasak.
+Gerçek Y/accepted L oluşturulmadı; bilinmeyen gözlem ve negatif yasağı korunur.
+
+Ayrı okuyucu, kaydedilen JSON'dan 1.190.214 özellik değerini kaynak Parquet'le
+ve 80.604 ana puan/null kaydını özgün arayüz JSON'uyla birebir karşılaştırdı;
+anahtar, boyut üyeliği, kalite bayrakları ve satır tekilliği geçti. Yeni bilimsel
+üretim, model çağrısı veya eğitim yapılmadı. Ortak sunum katmanı tamamlandı;
+web ve Power BI son dosyaları bu oturumda tamamlandı diye raporlanmıyor.
+
+Çıktı: `outputs/reports/dataset/analytics_delivery_v1/20261208T140328Z_36e3fae7`.
+Makbuz SHA `e7f1b95586313990ba2c023ea439393dda974260b154b0c3a809ee09244c0bfb`.
+Ayrı audit: `analytics_delivery_audit_v1/20261208T140435Z_f3c57f61`;
+üretici `scripts/quality/audit_analytics_delivery.py`.
+
+### Web ve Power BI kabulü
+
+Web: il/tarih/ayar filtresi, coğrafi hücre, puan/özellik ayrıntısı,
+eksik/hesaplanamayan durum, sürüm/kapsam açıklığı, yerel açılış ve gerçek
+browser kontrolleri. Kayıtlı araştırma puanı canlı yangın tahmini diye sunulmaz.
+Sunucu/hosting, veri toplama veya ücretli yayın bu planla başlatılmadı.
+
+Power BI: native dosya, ilişkiler, kapsam/kalite, tarih/il ve mevcut modellerin
+araştırma sonuçları, taşınabilir kaynak yolu ve Desktop'ta açılış/yenileme.
+CSV/JSON aktarımının hazır olması Power BI dosyasının tamamlanması değildir.
+Power BI Desktop standart dosya yolu ve uninstall kayıtlarında bulunmadı;
+ilk Store sorgusu izinle durdu, yetkili tekrarı boş döndü. Bu, alternatif
+kurulum yerlerinin yokluk kanıtı değildir. Native üretim/doğrulama sırasında
+kurulum gerekiyorsa somut müdahale hazırlanacak.
+
+Microsoft'un resmî belgesi PBIP metin tabanlı proje düzenini ve Desktop'ta
+PBIX/PBIP açma–kaydetme yolunu açıklıyor; native dosya son kontrolü teslim
+ölçütü olarak tutuldu. Erişim: 8 Aralık 2026.
+[Microsoft Learn](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview).
+
+### Korunan sınırlar
+
+Ana bilimsel hedef, kaynak/PU aktarımı ve bağımsız değerlendirme açıkları,
+kapalı 2025 ve rapora bağlı nihai etiketli birleştirme onayı korunur.
+Yeni genel hızlandırma talimatı, bekleyen Temmuz 2024 deneyindeki haftalık
+kapsam/model puanına açık yanıt sayılmadı; bu seçenek ana web/BI hattını
+bekleten ilerleme kapısı yapılmayacak. İnsana rutin sayım/ekran testi verilmez;
+alan yorumu, bilimsel karar ve gerçek kişisel erişim adımları ayrıca sorulur.

@@ -14,6 +14,15 @@ kesin süre taahhüdü değildir. Güncel durum [STATUS.md](STATUS.md) içindedi
 | 6 | Dondurma ve final test | Model/özellik/eşik/ortam sürümleri sabit; 2025 bağımsız değerlendirme |
 | 7 | Günlük karar destek prototipi | Veri erişilebilirliği, zaman damgası, eksiklik gösterimi ve uygulama denetimi |
 
+## 8 Aralık 2026 teslim kapsamı güncellemesi
+
+Araştırmacı veri, eğitim/değerlendirme, **web sitesi ve native Power BI dosyasını**
+aynı bitirme tesliminde istedi. Power BI artık yalnız tarihsel seçenek değildir.
+[Ortak teslim planı](PROJECT_CONTINUATION_2026-12-08.md#bütünleşik-bitirme-teslimi-ve-hızlandırma)
+12/18/24/29 Aralık hedeflerini ve 30–31 Aralık payını tanımlar. Web/BI mevcut
+araştırma kaynakları üzerinden şimdi ilerler; opsiyonel yeni veri kapsamını
+beklemez. Bu takvim bilimsel kabul, yeni eğitim veya nihai merge yetkisi değildir.
+
 ## Paralel hazırlık
 
 Literatür karşılaştırması, veri kabul gerekçeleri ve risk planı, bitirme
@@ -29,8 +38,8 @@ kabul kapıları korunur.
 Ana hedef dört il ve 24 saattir. 72 saat/7 gün ufukları, dış ülke verisi,
 uydu temsilleri ve ek ürünler, veri uygunluğu ve karşılaştırmalı yarar
 gösterildiğinde değerlendirilecek seçeneklerdir. Bu seçenekler için henüz
-ek üretim veya deney başlatılmamıştır. Power BI tarihsel inceleme fikri
-uygulama kapsamı kesinleşmeden zorunlu teslim olarak sunulmaz.
+ek üretim veya deney başlatılmamıştır. 4 Kasım tarihli Power BI inceleme fikrinin seçenek durumu tarihsel kayıttır;
+8 Aralık talebiyle Power BI dosyası güncel teslim kapsamına alınmıştır.
 
 ## Tarihsel plan
 

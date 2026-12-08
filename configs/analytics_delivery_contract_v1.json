@@ -1,0 +1,55 @@
+{
+  "version": "analytics_delivery_contract_v1",
+  "purpose": "one derived presentation data source for web and Power BI",
+  "tables": {
+    "FactDataset": {
+      "grain": [
+        "cell_day_id"
+      ],
+      "expected_rows": 44082,
+      "meaning": "Existing research cohort inventory and feature completeness; no new labels"
+    },
+    "DimCellDay": {
+      "grain": [
+        "cell_day_id"
+      ],
+      "meaning": "Union of dataset and score keys; source presence is explicit"
+    },
+    "DimScenario": {
+      "grain": [
+        "scenario_id"
+      ],
+      "expected_rows": 9
+    },
+    "DimCohort": {
+      "grain": [
+        "cohort_id"
+      ],
+      "meaning": "four_province and independent Mersin calendar remain distinct"
+    },
+    "FactScore": {
+      "grain": [
+        "cohort_id",
+        "scenario_id",
+        "cell_day_id"
+      ],
+      "expected_rows": 80604,
+      "meaning": "Existing primary model score, nulls preserved; score is not probability"
+    }
+  },
+  "relationship_rules": [
+    "Use DimCellDay/DimScenario/DimCohort one-to-many relationships",
+    "Do not join FactScore directly to FactDataset and then count rows",
+    "Count dataset rows in FactDataset; count scored records under one cohort/scenario",
+    "Do not sum overlapping cohorts into unique fire counts"
+  ],
+  "prohibited_derived_claims": [
+    "fire count from FIRMS detection count",
+    "unknown equals negative",
+    "raw score equals probability",
+    "cross-cell score calibrated comparability",
+    "validated red/yellow/green risk thresholds"
+  ],
+  "missing_display": "Hesaplanmadı / veri desteği yetersiz",
+  "source_change_rule": "regenerate derived package with manifest; never overwrite reviewed source data"
+}

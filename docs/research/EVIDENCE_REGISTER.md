@@ -2543,3 +2543,14 @@ isteğinin ayrıntılı kayıp günlüğünü açık tutuyor; toplamda dahil 1.5
 bayt, tam tekil istek denetimi kabul edilmedi. Yerel–eski yöntem farkı,
 gerçek hedef ve nihai merge açık; yeni puanlama yok.
 [Örneklem ve kapsam](../PROJECT_CONTINUATION_2026-12-08.md#2024-dört-hücre-tanısı-tamamlandı).
+
+## E278 — 8 Aralık: ortak web/Power BI sunum verisi
+
+44.082 araştırma satırı ve 80.604 mevcut ana model puan/null kaydı ayrı
+boyutlarla JSON'a taşındı. Ayrı okuyucu 1.190.214 özellik değerini ve bütün
+puanları birebir eşledi. Veri dışındaki 2.138 skor anahtarı açık tutuldu;
+boyut toplamı 46.220 yeni eğitim sayısı değildir. Makbuz
+`analytics_delivery_v1/20261208T140328Z_36e3fae7/readback.json`, SHA
+`e7f1b95586313990ba2c023ea439393dda974260b154b0c3a809ee09244c0bfb`.
+Yeni eğitim/skor, native BI, bitmiş web veya nihai merge yok.
+[Kaynak ve teslim planı](../PROJECT_CONTINUATION_2026-12-08.md#bütünleşik-bitirme-teslimi-ve-hızlandırma).

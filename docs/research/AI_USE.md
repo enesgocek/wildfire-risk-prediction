@@ -2096,3 +2096,11 @@ kesintisinde aynı süre ve sayaçları taşıyan devamı hazırladı. Bağıms�
 ve zincir denetimi yapıldı; katalog sorgularının ayrıntılı günlük kaybı açık
 raporlandı. 31 ilgili test geçti. Yeni model puanı/eğitim/etiket üretilmedi;
 haftalık Temmuz/sabit model deneyi kararı araştırmacıya bırakıldı.
+
+## 8 Aralık — bütünleşik teslim ve ortak sunum verisi
+
+Asistan, araştırmacının web/Power BI teslimini açıklaştıran talebiyle planı
+ve uygulama veri sözleşmesini hazırladı. Kaynak tablodaki 27 özellik ve mevcut
+ana model puanları JSON sunum tablolarına taşındı; ayrı okuyucuyla değer/null/
+anahtar eşitliği doğrulandı. Yeni eğitim/skor/etiket yok; native Power BI veya
+bitmiş web sitesi üretildiği iddia edilmedi.
