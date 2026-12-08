@@ -2623,3 +2623,15 @@ yapılmış başarı değildir. Yalnız harita, indeks tahmini veya yeşillenme,
 gerçek yangın olasılığı/ekosistem toparlanması diye sunulmayacak. Yeni veri,
 model, eğitim veya web işlemi yok.
 [Kaynak ve karşılaştırma](../PROJECT_CONTINUATION_2026-12-08.md#ürün-seçenekleri-ve-yazışma-tercihinin-açıklığı).
+
+## E285 — 8 Aralık: elverişlilik ürünü seçimi ve ilk servis metadata'sı
+
+Araştırmacı ilk ürünü seçti; yeni yön sözleşmesi hazır. Gerçek tutuşma
+olasılığı yerine hava tehlikesi, ayrı uydu bağlamı ve güncellik gösterilecek.
+Kesin AI hedef ufku/yöntem ve veri kabulü henüz yok. Tek resmî WMS isteği
+HTTP 200/91.363 bayt; `mf010.fwi`/`mf010.ffmc`, queryable=0. 2018–2099
+metadata aralığı takvim/tahmin bulunurluğu kanıtı değil. Sayısal değer,
+raster, model veya 2025 bilimsel verisi alınmadı. Makbuz SHA
+`5a628064a87a1173628e847f490855f18c8269b19987d15a95c65bc97724b531`;
+ayrı XML yorumu SHA `ab28bf743ab58840cb8449b89a9496659b55e7792126e61f2be6a4e36aa15c3d`.
+[Kapsam ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#seçilen-ürün-ve-yeni-veri-hazırlığı).

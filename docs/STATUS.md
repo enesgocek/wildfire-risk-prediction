@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son seçim: Orman Koşulları ve Yangına Elverişlilik Asistanı.**
+Kullanıcı ilk alternatifi seçti: konum/takvim günü için tahmin edilen
+yangın hava tehlikesi, ayrı uydu bitki örtüsü durumu ve veri güncelliği.
+Gelecek gün hesabı yine hava tahminine dayanır; gerçek yangın çıkma yüzdesi
+değildir. Eski olay/PU hedefleri tarihsel tutulur; yeni veri seti olarak
+yeniden adlandırılmaz. Yeni yön sözleşmesi hazır. Bir açık WMS metadata
+isteği yanıtlandı; iki Météo-France katmanı bulundu, sayısal nokta erişimi
+ve takvim ufku henüz doğrulanmadı. Yeni eğitim/web yok; öncelik yeni veri.
+[Seçim ve ilk kaynak kontrolü](PROJECT_CONTINUATION_2026-12-08.md#seçilen-ürün-ve-yeni-veri-hazırlığı).
+
 **8 Aralık son açıklama: yalnız üniversite yazısı yolu kapalı; bireysel talepler açık.**
 Kullanıcı bireysel veri gönderimlerini kendisinin yaptığını açıklaştırdı.
 Önceki bütün bireysel iletişimi kapatan yorum fazla genişti; düzeltildi.

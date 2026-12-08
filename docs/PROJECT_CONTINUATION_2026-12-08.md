@@ -771,3 +771,65 @@ mevcut 44.082 satır yalnız hedef sütunu değiştirilerek yeni veri seti yapı
 Yeni hedef örneklemesi, zaman/split ve değerlendirme sözleşmesi gerekir.
 Şu anda başlık, hedef, veri, model veya web değiştirilmedi. Eğitim uygulaması
 ve Power BI araştırmacıda, web özelleştirmesi araştırmacının kararında kalır.
+
+## Seçilen ürün ve yeni veri hazırlığı
+
+8 Aralık son yön seçimi: **Orman Koşulları ve Yangına Elverişlilik Asistanı**.
+Kullanıcı konum ve takvim günü için hava ve diğer bağlamla koşulların
+yangına elverişli olup olmadığını görmek istiyor. Gelecekteki günlerin
+değerlendirmesi hava tahminine dayanır; bu nedenle öngörü içerir. Gerçek
+tutuşma olasılığı ile hava koşullarının oluşturduğu tehlike aynı çıktı
+değildir. Önceki yangın/PU araştırması korunur, yeni ürünün doğrulanmış
+modeli diye sunulmaz. Eski başlık/Word/PDF dosyaları bu seçimle değiştirilmedi.
+
+Yeni `configs/forest_conditions_product_direction_v1.json`, seçilen yönü
+dört il ve mevcut coğrafi altyapıyla tanımlıyor. Üç ayrı veri katmanı var:
+
+1. Sağlayıcının belgelenmiş tahmininden yangın hava tehlikesi indeksi/sınıfı.
+   Sıfırdan FWI hesaplanırsa nem durumu/tarih devri ayrıca doğrulanmalı;
+   her günü yeni başlangıç değerleriyle hesaplama yapılmayacak.
+2. Son kullanılabilir uydu görüntüsünün NDMI/NDVI, örtü bağlamı ve yaşı.
+   Uydu ölçümü günlük yenilenmiş veya mutlak yakıt nemi yüzdesi sayılmaz.
+3. Kaynak, zaman, geçerli gün, tahmin ufku, alan desteği ve eksiklik bilgisi.
+   Eksik veri düşük/yeşil sınıf yapılmaz; doğrulanmamış ortak ağırlıklarla
+   hava ve uydu bilgisi tek sayıya çevrilmez.
+
+Ayrı AI araştırma modülü için gelecekteki uydu nem indeksini tahmin etme
+yönü hazırlanacak. Kesin ufuk/etiket penceresi ve model henüz kabul edilmedi.
+Girdilerle aynı görüntüleri paylaşmayan hedef, örnek sayısı, zaman/coğrafya
+ayrımı ve son geçerli değer/mevsimsel referans karşılaştırması gerekir.
+Mevcut 44.082 kaynak-koşullu satırın hedef sütununu değiştirmek yeterli
+değil; temsil edici yeni hedef tablosu ve protokol hazırlanmalı.
+
+### İlk açık hava tehlikesi kaynağı kontrolü
+
+[EFFIS indirme belgesi](https://forest-fire.emergency.copernicus.eu/downloads-instructions)
+resmî WMS adresini gösteriyor. Bu adrese tek GetCapabilities metadata
+isteği gönderildi: HTTP 200, 91.363 bayt, yaklaşık 0,86 saniye. Nokta
+değeri, raster, model veya 2025 final bilimsel verisi istenmedi. Kimlik
+bilgisi veya ücretli kaynak kullanılmadı. Üretici
+`scripts/quality/probe_fire_weather_capabilities.py`; Ruff kontrolleri geçti.
+
+Sonuç `outputs/reports/dataset/fire_weather_service_metadata_v1/20261208T164946Z_586f5178`:
+
+- `readback.json` SHA `5a628064a87a1173628e847f490855f18c8269b19987d15a95c65bc97724b531`.
+- `capabilities.xml` SHA `7937d847aed5b487c8371125d04f05cec9fe2b2a7ec6088468573d2f6e0817d0`.
+- Ayrı XML okuma yorumu `interpretation.json` SHA
+  `ab28bf743ab58840cb8449b89a9496659b55e7792126e61f2be6a4e36aa15c3d`.
+
+Filtreli listede `mf010.fwi` ve `mf010.ffmc` var. İki katman da
+`queryable=0` ilan ediyor; genel belgedeki nokta sorgusu açıklamasından bu
+katmanlarda sayısal GetFeatureInfo erişimi çıkarılmadı. XML'in varsayılan
+günü 10 Aralık 2026, ilan edilen zaman aralığı 2018–2099. Bu geniş metadata
+aralığı gerçek veri bulunurluğu veya yıllar sonrasına tahmin kanıtı değil;
+varsayılan gün de tahminin yayımlanma saati değildir. ECMWF FWI bu filtreli
+listede yok; başka uçlarda bulunmadığı sonucuna varılmadı.
+
+Bu kontrol bağlantı ve katman metadata'sı düzeyindedir; sayısal tahmin
+erişimi, birimler ve gerçek tarih ufku henüz kabul edilmedi. Sonraki veri
+işi bu sayısal yolun doğrulanması ve mevcut uydu serisinin yeni hedef için
+uygunluğudur. Gerçek erişilebilir günler belirlenmeden uzun takvim veya
+kesin 7/9 günlük ürün taahhüdü verilmeyecek. OGM olay kayıtları hava
+tehlikesi katmanının zorunlu girdisi yapılmayacak; ürün veri kabulü,
+manuel eğitim ve son birleştirme denetimleri atlanmayacak. Web geliştirmesi
+veri/method hazırlığından önce yeniden başlatılmadı.

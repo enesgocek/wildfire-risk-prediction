@@ -6,6 +6,25 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son seçim, aşağıdaki ürün önerisi aşamasının yerini aldı:** Kullanıcı
+Orman Koşulları ve Yangına Elverişlilik Asistanı'nı açıkça seçti.
+`configs/forest_conditions_product_direction_v1.json` güncel yön.
+Gelecek güne ait hava tehlikesi + ayrı uydu bağlamı/güncellik gösterilecek;
+yüzde tutuşma olasılığı veya doğrulanmamış ortak puan değil. Önceki Y/L
+boşluklarını yeni hava tehlikesi modülünün zorunlu kabul kapısı yapma;
+eski bilimsel sonuçları yeni ürünün başarımı diye de kullanma. Sayısal
+tahmin erişimi ve uygun tarih/zaman desteği, ardından mevcut uydu serisiyle
+örtüşmeyen gelecek NDMI hedefi veri uygunluğu sıradaki işlerdir. AI ufku ve
+yöntemi henüz kabul edilmedi; yeni model/eğitim kullanıcı tarafından manuel.
+
+WMS metadata kontrolü `fire_weather_service_metadata_v1/20261208T164946Z_586f5178`:
+HTTP 200; 91.363 bayt/tek istek. `mf010.fwi`, `mf010.ffmc` katmanları
+`queryable=0` ilan ediyor; GetFeatureInfo sayısal erişimi varsayma.
+2018–2099 metadata tarih aralığı gerçek veri/tahmin ufku kanıtı değil.
+ECMWF bu filtreli listede bulunmadı; tüm başka uçların yokluğu çıkarılamaz.
+Yeni sayısal değer/raster indirilmedi; 2025 bilimsel değerleri açılmadı.
+Bu aynı metadata kontrolünü tekrarlama. Ayrıntı son devam raporunda.
+
 **Son açıklama önceki iletişim yorumunu daraltıyor:** Kullanıcı üniversite
 üzerinden resmî yazı/öğrenci işleri yolunu istemiyor, bireysel taleplere açık.
 Gönderimleri kendisi yapar; asistan alıcı doğrulaması/taslak hazırlığı sağlar.

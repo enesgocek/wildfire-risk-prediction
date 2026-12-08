@@ -1,0 +1,96 @@
+{
+  "version": "forest_conditions_product_direction_v1",
+  "decision_date": "2026-12-08",
+  "decision_source": "explicit_user_selection_first_alternative_forest_conditions_and_fire_weather_danger_assistant",
+  "status": "product_direction_selected_dataset_and_methods_not_yet_admitted",
+  "product_name_working": "Orman Koşulları ve Yangına Elverişlilik Asistanı",
+  "primary_user_question": "For the selected location and supported calendar day, how conducive are the forecast weather conditions to fire, alongside separately reported vegetation context?",
+  "provinces": ["Antalya", "Muğla", "İzmir", "Mersin"],
+  "layers": {
+    "fire_weather": {
+      "output": "source_defined_fire_weather_danger_index_and_class",
+      "method_direction": "documented_provider_forecast_or_separately_validated_stateful_standard_FWI_computation",
+      "first_candidate": "EFFIS_ECMWF_FWI",
+      "official_method": "https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast",
+      "official_access": "https://forest-fire.emergency.copernicus.eu/downloads-instructions",
+      "public_wms_candidate": "https://maps.effis.emergency.copernicus.eu/effis",
+      "live_numeric_access_verified": false,
+      "valid_forecast_horizon_days_accepted": null,
+      "source_classes_and_three_colour_mapping_accepted": false,
+      "same_as_probability_of_new_ignition": false,
+      "requires_OGM_incident_labels_to_display_provider_weather_index": false,
+      "independent_actual_fire_validation_demonstrated": false,
+      "fresh_daily_moisture_state_reset_permitted": false,
+      "historical_reanalysis_is_live_forecast": false
+    },
+    "vegetation_context": {
+      "output": "latest_usable_NDMI_NDVI_landcover_with_observation_age_and_valid_support",
+      "refresh": "when_a_usable_image_is_available_not_assumed_daily",
+      "same_as_measured_fuel_moisture_percent": false,
+      "forest_shrub_scope_retained": true,
+      "clouds_and_missingness_preserved": true,
+      "all_other_features_force_combined_into_one_score": false
+    },
+    "AI_research_module": {
+      "candidate_task": "forecast_future_satellite_vegetation_moisture_index_NDMI",
+      "task_role": "candidate_measurable_research_component_of_selected_product",
+      "exact_horizon_and_label_window_accepted": false,
+      "target_values_assigned": false,
+      "target_requires_new_nonoverlapping_future_observations": true,
+      "input_and_future_target_source_image_overlap_permitted": false,
+      "reuse_existing_30_60_day_rolling_summary_as_future_label_without_audit": false,
+      "fit_execution": "user_manual_after_dataset_readiness",
+      "proposed_baselines": ["last_valid_observation_persistence", "seasonal_reference"],
+      "proposed_evaluation": ["continuous_index_error", "temporal_and_geographic_holdout", "missingness_and_age_sensitivity"],
+      "index_prediction_skill_is_fire_occurrence_skill": false,
+      "deterministic_FWI_formula_emulation_counts_as_new_fire_AI_skill": false
+    },
+    "evidence_quality": {
+      "required": ["provider", "run_initialization", "verified_or_unknown_availability", "retrieved_at", "valid_day", "lead", "native_support", "observation_age", "missing_quality"],
+      "unknown_quality_is_confident_green": false,
+      "low_danger_means_no_fire": false,
+      "high_danger_means_certain_fire": false,
+      "unvalidated_arbitrary_composite_score_permitted": false
+    }
+  },
+  "calendar_and_location": {
+    "selectable_future_dates": "only_verified_available_provider_horizon",
+    "historical_dates": "separate_retrospective_reference_not_issued_forecast_unless_archived_run_known",
+    "Turkey_local_day_and_index_valid_time": "must_be_explicitly_reconciled",
+    "existing_research_grid": "5km_cell",
+    "weather_resolution": "provider_native_not_upsampled_into_claimed_cabin_scale_accuracy",
+    "home_or_cabin_scale_fire_probability": false
+  },
+  "data_work_order": [
+    "verify_public_fire_weather_service_layers_times_units_and_point_access_without_model_training",
+    "inventory_usable_local_vegetation_time_series_for_a_nonoverlapping_future_target",
+    "prepare_new_target_feature_time_contract_and_show_audited_sample_before_full_production",
+    "present_scientific_horizon_or_method_decisions_with_concrete_evidence",
+    "review_current_parts_and_obtain_report_bound_approval_before_final_training_dataset_merge",
+    "user_runs_training_and_evaluation_with_guidance",
+    "build_product_site_after_data_and_method_readiness"
+  ],
+  "preserved_state": {
+    "old_PU_fires_targets_and_results": "historical_conditional_research_not_relabelled_or_presented_as_this_product_model",
+    "old_hash_bound_requirements": "preserved_superseded_for_product_direction_only",
+    "current_44082_table_is_new_product_training_dataset": false,
+    "2025_final_values_closed": true,
+    "existing_year_split": "retained_as_planning_default_new_target_assignment_needs_protocol_review",
+    "university_official_letter_required_for_progress": false,
+    "individual_requests": "user_sends_after_prepared_specific_request",
+    "assistant_sends_messages_without_explicit_instruction": false,
+    "new_training_or_model_scoring": false,
+    "Power_BI": "user_manual_with_guidance",
+    "website_customization": "user_decides",
+    "website_implementation_now": false,
+    "paid_cloud": false,
+    "final_merge_approval": "still_required_no_receipt"
+  },
+  "open_before_dataset_acceptance": [
+    "public_forecast_numeric_access_and_timestamps",
+    "actual_vegetation_future_target_sample_size_and_freshness",
+    "representative_sampling_beyond_old_fire_conditioned_calendar",
+    "nonoverlap_and_temporal_split_for_future_labels",
+    "operational_input_compatibility_and_supported_spatial_resolution"
+  ]
+}

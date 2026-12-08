@@ -5,6 +5,24 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
+
+Araştırmacı konum/takvim üzerinden yangına elverişli koşulları değerlendiren
+ilk alternatifi seçti. Hava tahmininden standart tehlike indeksi/sınıfı,
+uydudan ayrı bitki örtüsü bağlamı ve veri güncelliği sunulacak. Gerçek
+yangın oluşma olasılığı bu ürünün doğrulanmış sonucu diye kullanılmayacak.
+Hava tehlikesi modülünün girdisi için OGM olay etiketi zorunlu değil;
+indeksin gerçek yangınla ilişkisi ayrıca incelenirse o değerlendirme ayrı.
+
+AI modülü için gelecek uydu nem indeksi tahmini ölçülebilir hedef adayıdır.
+Ufuk, örtüşmeyen gelecek görüntü hedefi, gözlem/girdi erişilebilirliği,
+temsil edici örnekleme ve kalıcılık/mevsimsel referansla karşılaştırma
+önce hazırlanacak. Bu yön seçimi model eğitimi, hazır veri seti veya
+bilimsel kabul değildir. Yeni hedefin ölçütleri gerçek yangın AP'sı gibi
+raporlanmaz; eski 2025 final testi kapalı kalır. Eğitim kullanıcıda,
+web/Power BI iş bölümü ve rapora bağlı nihai birleştirme onayı korunur.
+[Yeni sözleşme ve kaynak kontrolü](../PROJECT_CONTINUATION_2026-12-08.md#seçilen-ürün-ve-yeni-veri-hazırlığı).
+
 ## 8 Aralık son kaynak tercihi — yeni yazışma olmadan devam
 
 Son kullanıcı açıklaması: aşağıdaki önceki yorum bireysel iletişim için

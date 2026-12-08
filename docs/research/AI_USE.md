@@ -2171,3 +2171,12 @@ kapattığı yönündeki yorumunu, araştırmacının açıklamasıyla düzeltti
 Resmî EFFIS/USGS belgelerini inceleyerek yeni ürün seçeneklerinin hedef,
 yeniden kullanım ve doğrulama gereksinimlerini hazırladı. Özgünlük veya
 model başarısı uydurulmadı; yeni ürün seçilmiş gibi veri/eğitim başlatılmadı.
+
+## 8 Aralık — seçilen elverişlilik ürünü ve veri sözleşmesi
+
+Araştırmacının ilk alternatifi seçmesi üzerine asistan yeni ürün yönünü
+sürümleyip eski gerçek yangın hedeflerinden ayırdı. Standart hava tehlikesi,
+ayrı uydu bağlamı ve aday AI indeks tahmini görevleri tanımlandı. Asistan
+tek WMS metadata isteğini yapan kodu yazdı ve yanıtı ayrı XML okumayla
+inceledi. Sayısal tahmin erişimi ve 2099'a kadar veri varlığı uydurulmadı;
+yeni model, kullanıcı yerine eğitim veya web uygulaması başlatılmadı.

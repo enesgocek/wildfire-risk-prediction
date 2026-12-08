@@ -32,6 +32,18 @@ yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` için
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
 ## 8 Aralık 2026 ürün amacı ve önceliği
 
+**Son ürün seçimi:** Kullanıcı ilk alternatifi, Orman Koşulları ve Yangına
+Elverişlilik Asistanı yönünü seçti. Konum ve desteklenen takvim günü için
+hava tahminine dayalı yangın tehlikesi, ayrı uydu bitki örtüsü durumu ve
+veri güncelliği gösterilir. Önceki 24 saatlik gerçek yangın oluşumu hedefi
+bu teslimin ana başarı iddiası olarak kullanılmayacak; tarihsel araştırma
+ve eski veri/model dosyaları korunacak. Ayrı AI araştırma modülü için
+gelecek uydu nem indeksi tahmini adaydır; kesin hedef ufku/yöntem/veri
+kabulü henüz yapılmadı. Mevcut tablo yeni hedefe sessizce çevrilmez.
+`configs/forest_conditions_product_direction_v1.json` ve
+[seçim kaydı](PROJECT_CONTINUATION_2026-12-08.md#seçilen-ürün-ve-yeni-veri-hazırlığı)
+güncel yönü tanımlar; aşağıdaki eski kapsam yazıldığı durumun kaydıdır.
+
 Ürün, kullanıcının seçtiği konum için gelecek yangın riskini ve ileride günlük
 tahmin kartlarını gösterecek. Geçmiş veri inceleme sitesi ana hedef değildir;
 geçmiş inceleme Power BI'da kullanıcı tarafından yapılacak. Veri gerçek hedef

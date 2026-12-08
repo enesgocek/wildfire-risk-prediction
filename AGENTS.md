@@ -6,6 +6,14 @@ bir bitirme araştırmasıdır. Kullanıcının 4 Kasım 2026 kararıyla TÜBİT
 tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
 Önceki başvuru hazırlıkları tarihsel kayıttır; destek veya kabul iddiası değildir.
 
+8 Aralık 2026 son ürün seçimi: ana ürün yönü **Orman Koşulları ve Yangına
+Elverişlilik Asistanı** olarak seçildi. Konum ve desteklenen takvim günü
+için hava tahminine dayalı yangın tehlikesi, ayrı uydu bitki örtüsü bağlamı
+ve veri güncelliği gösterilir. Önceki gerçek yeni yangın/PU araştırması
+tarihsel yardımcı çalışmadır; sonuçları bu ürünün doğrulanmış modeli diye
+kullanılmaz. Güncel yön `configs/forest_conditions_product_direction_v1.json`
+ve STATUS'tadır. Bu seçim veri/yöntem kabulü veya eğitime başlama değildir.
+
 ## Önce okunacak belgeler
 
 - `docs/STATUS.md`: tarihli güncel durum ve açık konular.
@@ -39,9 +47,9 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
   ve gönderimleri kendisi yapıyor. Önceki bütün bireysel iletişimin kapandığı
   yorumu düzeltilmiştir. Asistan uygun alıcıyı doğrulayıp taslak hazırlayabilir;
   genel devam talimatıyla mesaj göndermez. Üniversite yazısı ilerleme kapısı
-  yapılmaz. Kullanıcı alternatif ürün fikirlerinin değerlendirilmesine açık;
-  henüz yeni hedef/ürün seçmedi. Bu açıklık gerçek hedefi uydu kaydı veya
-  bitki örtüsü indeksine çevirme, Y/L kabulü, risk rengi ya da eğitim onayı değildir.
+  yapılmaz. Daha sonra ilk ürün alternatifi açıkça seçildi; kapsam yukarıdaki
+  güncel ürün yönüdür. Bireysel iletişim açıklaması tek başına veri/yöntem,
+  Y/L, renk eşiği veya eğitim kabulü değildir.
 - 19 Kasım 2026 hücre kapsamı yönü: su kuralını geçen 2.889 hücre,
   asgari orman/çalı yüzdesiyle ek eleme yapılmadan inceleme/veri hazırlama
   havuzunda korunur. Olayın yerel örtüsü ayrı kontrol edilir. Bu tercih
@@ -54,6 +62,19 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
   oranı yalnız ölçüldüğü karşılaştırmaya atfedilir. Eski test sayısı güncel sayılmaz.
 
 ## Yazım ve kayıt
+
+- Kullanıcının 8 Aralık son ürün seçimi: takvimli konumsal yangına
+  elverişlilik ürünü hazırlanır. Gelecek gün hesabı hava tahminine dayanır;
+  gerçek tutuşma olasılığı veya yüzde yangın riski diye sunulmaz. Hava
+  tehlike indeksi/sınıfı ile uydu bitki örtüsü bağlamı ayrı tutulur;
+  doğrulanmamış ağırlıklarla tek risk puanına karıştırılmaz. Bitki nem
+  indeksinin gelecekteki değeri ayrı AI araştırma hedefi adayıdır; ufuk,
+  örnekleme ve mevcut girdilerle örtüşmeyen hedef tanımı veriyle hazırlanır.
+  OGM olay verisi hava tehlikesi modülünün zorunlu girdisi değildir. Takvim
+  gerçek erişilebilir tahmin aralığını aşmaz; eksik veri yeşil/düşük sınıf
+  yapılmaz. Eski hedefler, hash-bağlı paketler ve model sonuçları korunur.
+  Önce yeni hedefe uygun veri hazırlığı; eğitim/evaluasyon kullanıcıda,
+  web ve Power BI iş bölümü değişmez. Nihai birleştirme kapısı kaldırılmaz.
 
 - Kullanıcının 8 Aralık 2026 ürün amacı ve öncelik düzeltmesi: web sitesi,
   eğitim/değerlendirme sonrasında seçilen konum için gelecekteki yangın

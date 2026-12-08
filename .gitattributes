@@ -62,3 +62,5 @@ tests/test_forecast_inputs.py -text whitespace=cr-at-eol
 scripts/quality/prepare_missing_input_queue_v1.py -text whitespace=cr-at-eol
 scripts/quality/prepare_missing_input_queue_v2.py -text whitespace=cr-at-eol
 scripts/quality/audit_missing_input_queue.py -text whitespace=cr-at-eol
+configs/forest_conditions_product_direction_v1.json -text whitespace=cr-at-eol
+scripts/quality/probe_fire_weather_capabilities.py -text whitespace=cr-at-eol
