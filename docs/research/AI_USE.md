@@ -2265,3 +2265,25 @@ kaynağı koruyan ve eski tüketimi sayan komut hazırlandı. Dört yeni testle
 35 ilgili test geçti; gerçek küçük-parça ağ başarısı sayılmadı. Kişisel
 anahtar yeniden yalnız araştırmacının terminalinde kullanılacak; yeni
 model, gerçek yangın etiketi veya nihai birleştirme yapılmadı.
+
+## 9 Aralık — anahtarsız iki yol arşivi ve yerel üretim
+
+Asistan küçük parçada tekrarlayan footer hatasını mevcut dosyalardan ve
+sağlayıcının açık kaynak kodundan inceledi; canlı dağıtım/kök neden
+kesinleştirilmedi. Aynı kişisel anahtarı istemek yerine tarihli kamu
+arşivlerinin başlık/aralık/boyut kontrolünü ve sınırlı indirmesini yaptı.
+İlk 512 MiB ve ikinci ayrı 768 MiB planları çalışma öncesinde bildirildi;
+bulut veya ödeme başlatılmadı. Bütün sıkıştırılmış bloklar ve kaynak
+tarihleri otomatik denetlendi.
+
+Yavaş ilk yerel hazırlık çıktı kabulünden önce durduruldu ve kodu/kesinti
+kaydı korundu. Optimize edilen geometri işlemi küçük örneklerle sınandı;
+iki ayrı tabloda 2.889'ar hücre için bağlam ölçüleri üretildi. Ayrı
+üreticiler tüm alan/oranları ve 50 hücre–tarih uzunluğunu kontrol etti.
+Bu otomatik mühendislik kontrolü saha/uzman doğrulaması veya model
+başarımı olarak sunulmadı. Kapanmayan yerel terminal oturumları tamamlanmış
+makbuzlardan sonra kapatıldı; kabul edilen dosyalar yeniden okundu.
+55 ilgili test, sürümlü aday havuzu ve toplu kaynak kaydı hazırlandı.
+Araştırmacının limit sıfırlamasından sonra kalan yerel 2022 denetimi
+tamamlandı. Günlük özellik birleştirme/etiket, eğitim veya nihai veri
+seti kabulü yapılmadı; kişisel alanlar sohbet/Git içeriği yapılmadı.

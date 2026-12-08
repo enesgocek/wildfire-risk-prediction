@@ -2737,3 +2737,19 @@ contract SHA `1d563bd9ddbe804617da86f464d66d2107d6e2bfcee25fba68a127ce8a59c50b`.
 35 ilgili test/çevrimdışı plan geçti; yeni gerçek parça/özellik/etiket/
 model/nihai merge kabulü yok.
 [Kanıt, bölme ve sınırlar](../PROJECT_CONTINUATION_2026-12-08.md#antalyanın-kabul-edilen-kaynak-kontrolü-ve-izmirin-eksik-dosya-sonu).
+
+## E292 — 9 Aralık: iki tarihli açık yol arşivi ve mekânsal adaylar
+
+Küçük ohsome parçası 7.117.263 bayt/19,813s sonunda footer eksikliğiyle
+durdu; kök neden bilinmiyor. Anahtarsız Geofabrik 2018/2022 PBF kaynakları
+alındı; dosya sınırları ve 12.333 sıkıştırılmış blok ayrıca kontrol edildi.
+Aynı 2.889 hücrede iki tablo/5.778 hücre–tarih satırı; haritalanmış çizgi
+bulunan hücreler 2.593/2.658. Bütün alan/oranlar ve iki tarihte 25'er
+hücrede bağımsız uzunluk hesabı geçti; 55 ilgili davranış testi tamamlandı.
+Toplu makbuz SHA
+`b5ef0d0a198b4281fe9c1923e393b73e957dd303603411a9a9dee3f3b023ef19`.
+Gerçek referans saatleri eski API planıyla aynı değildir; erişilebilirlik
+ve günlük atama kabul edilmedi. Fiziksel ağ tamlığı, sıfırdan yokluk,
+değişimden yol yapımı veya yangın başarımı çıkarılmadı. Eski veri/ürün
+yönü korundu; yeni model/etiket/2025 final değeri/nihai merge yok.
+[Kaynak, yöntem ve kontroller](../ROAD_ARCHIVE_RECOVERY_2026-12-09.md).

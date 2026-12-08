@@ -1,9 +1,22 @@
-# Proje durum raporu — 8 Aralık 2026
+# Proje durum raporu — 9 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**9 Aralık: iki tarihli yol bağlamının teknik hazırlığı tamamlandı.**
+Küçük ohsome parçası da eksik footer ile durunca tarihli açık Geofabrik
+arşivlerine geçildi. 2018/2022 OSMHeader saatleriyle iki ayrı 2.889 hücre
+tablosu hazır: 5.778 hücre–tarih satırı. Haritalanmış çizgi bulunan hücre
+sayıları 2.593/2.658; sıfırlar fiziksel yokluk değildir. 12.333 sıkıştırılmış
+blok, bütün hücre alan/oranları ve 50 ayrı hücre–tarih uzunluğu denetlendi;
+55 ilgili test geçti. `multifactor_feature_registry_v2.json` güncel aday
+havuzudur, v1 korunur. Günlük yıl ataması/operasyonel erişilebilirlik,
+yola uzaklık ve yeni ürünün eğitim hedefi henüz kabul edilmedi. Eski
+44.082 satır değişmedi; eğitim/puanlama/nihai birleştirme ve 2025 final
+değeri erişimi yok. Eski anahtarlı yol komutları sıradaki görev değildir.
+[Kaynak ve iki dönem sonucu](ROAD_ARCHIVE_RECOVERY_2026-12-09.md).
 
 **8 Aralık en son: Antalya alındı, İzmir'in eksik dosya sonu ayrıldı.**
 Teşhisli gerçek koşu 1/8 tamamlandı: Antalya/2017 için 16.220.623 bayt,

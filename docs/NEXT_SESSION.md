@@ -1,10 +1,30 @@
 # Kısa devam kaydı
 
-Güncelleme: 8 Aralık 2026. Bu dosya durum/kontrol sırasıdır;
+Güncelleme: 9 Aralık 2026. Bu dosya durum/kontrol sırasıdır;
 yeni yetki, otomatik görev veya bilimsel kabul makbuzu değildir.
 AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
+
+**Güncel yol işi tamamlandı; eski ohsome indirmelerini tekrar açma.**
+Geofabrik 2018 ve 2022 ham dosyaları tam alındı ve sıkıştırma kontrolünden
+geçti. Aynı 2.889 hücrede iki aday tablo/5.778 satır ve bağımsız 25'er
+hücre denetimi tamam. Toplu makbuz
+`public_road_source_recovery_v1/20261208T233411Z_c87aa7a4/readback.json`, SHA
+`b5ef0d0a198b4281fe9c1923e393b73e957dd303603411a9a9dee3f3b023ef19`.
+Güncel havuz `configs/multifactor_feature_registry_v2.json`; kaynakların
+gerçek kesim saatleri eski API planından farklı, yayımlanma/operasyonel
+erişilebilirlik bilinmiyor. İleri tarihli haritayı geriye atama; günlük
+birleştirme veya yeni etiket kabulü yapma.
+
+Sıradaki bağımsız veri hazırlığı: 355 bitki örtüsü manifestine ait tüm
+tablo baytlarını/anahtarlarını ve destek alanlarını incele. Önceki 24
+çeyreklik tablo/139.152 satır örneği bütün 355 tablo kontrolü sayılmaz.
+Yalnız 2018–2023 kaynakları; 2025 final kapalı, eğitim/puanlama kullanıcıda.
+Gelecek NDMI hedefi/ufku kabul edilmedi; 7/14 gün kaydırılmış eski 30/60
+günlük özetler örtüştüğünden yeni hedef etiketi sayılamaz. Teknik hazırlığı
+tamamlayıp somut hedef seçeneği/kanıtı hazır olunca kullanıcıya sor.
+[Tam yol kaydı](ROAD_ARCHIVE_RECOVERY_2026-12-09.md).
 
 **Son durum:** `road_regional_diagnostic_v2/20261208T202843Z_d5733cd4`
 durdu: 1/8 başarılı. Antalya/2017 16.220.623 bayt, 54.299 kayıt; ayrı

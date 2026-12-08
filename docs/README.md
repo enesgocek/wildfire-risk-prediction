@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Tarihli yol arşivleri ve kaynak kurtarma](ROAD_ARCHIVE_RECOVERY_2026-12-09.md) | Tekrarlayan footer hatası sonrası anahtarsız 2018/2022 kaynakları, 2.889 hücre × iki tarih, 50 ayrı uzunluk kontrolü ve açık günlük zaman ataması |
 | [8 Aralık veri–model devamı](PROJECT_CONTINUATION_2026-12-08.md) | Seçilen orman koşulları/elverişlilik ürünü, yeni veri sözleşmesi ve ilk WMS metadata kontrolü; eski yangın/uydu/PU/sunum çalışmaları tarihsel korunur |
 | [Akademik dil ve özet kontrolü](THESIS_LANGUAGE_REVIEW_2026-12-08.md) | Güncel 27 sayfa Word/PDF; Türkçe ve İngilizce özetler ayrı, sohbet/süreç notları ayrıldı; bilimsel tablolar ve katkı geçmişi korunur |
 | [Okul şablonunda ilerleme taslağı](THESIS_PROGRESS_TEMPLATE_2026-12-07.md) | Son v2: 28 sayfa, şablon kuralları ve kapak alanları düzeltildi; 1–3 yazılı/4–5 ara taslak; önceki 258 hücre/675 ölçü denetimi korunur, kişisel dosyalar yerelde |
