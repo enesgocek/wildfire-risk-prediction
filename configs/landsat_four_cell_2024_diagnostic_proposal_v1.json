@@ -1,0 +1,43 @@
+{
+  "status": "prepared_not_authorized_not_executed",
+  "purpose": "four_cell_2024_local_method_diagnostic_separate_from_existing_training_method",
+  "date": "2026-12-08",
+  "target_cutoff_utc": "2024-07-01T00:00:00Z",
+  "windows_days": [
+    30,
+    60
+  ],
+  "grid_ids": [
+    "E6933_5K_V1_C594_R879",
+    "E6933_5K_V1_C526_R902",
+    "E6933_5K_V1_C652_R878",
+    "E6933_5K_V1_C550_R879"
+  ],
+  "selection": "same_four_2022_cells_no_outcome_selection",
+  "source": "Landsat8_Collection2_Level2_Tier1",
+  "assets": [
+    "red",
+    "nir08",
+    "swir16",
+    "qa_pixel",
+    "qa_radsat"
+  ],
+  "max_seconds": 900,
+  "max_body_bytes": 268435456,
+  "max_requests": 2048,
+  "max_unique_scenes": 40,
+  "stop_conditions": [
+    "incomplete_catalog",
+    "HTML_or_access_block",
+    "quota_or_deadline",
+    "missing_band"
+  ],
+  "new_cloud_or_paid_service": false,
+  "training_or_model_scoring": false,
+  "full_2024_production": false,
+  "equivalence_or_feature_admission": false,
+  "new_labels_or_final_merge": false,
+  "predecessor_readback_sha256": "37919e565b2ab0fc93d9130d65f552aa59bbf5a0b4a1d012a76e2bc2151fcafa",
+  "open_issue": "2022_Mersin_60d_local_vs_old_difference_not_explained_by_two_edge_weight_hypotheses",
+  "interpretation": "local_pipeline_operability_and_support_only_not_real_fire_validation"
+}

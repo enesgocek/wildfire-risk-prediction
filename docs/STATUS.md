@@ -5,6 +5,17 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık sonraki ilerleme: dört il uydu karşılaştırması tamamlandı.**
+Eksik 14 hücre–sahne eşleşmesi üretildi; toplam 33 eşleşme/sekiz 30–60 günlük
+özet hazır. 19 eski dizi ve dört eski özet değişmedi; ayrı dosya/sayaç/özet
+hesabı denetimi geçti. Yeni koşu 54,68 saniye, 17.457.583 bayt/331 istek;
+önceki denemeler dahil toplam 39.979.417 bayt/807 istek. 28 ilgili test geçti.
+Yedi pencerede NDVI farkı en çok 0,0000661, NDMI 0,0000431; Mersin 60 günde
+0,0015661/0,0020289 fark var. İki kenar ağırlığı hipotezi bunu kapatmadı.
+Yerel yol çalışıyor; eski yöntemle eşdeğerlik/özellik kabulü açık. Aynı dört
+hücrenin 2024 tanısı için sınırlı öneri hazır, henüz yürütülmedi.
+[Ayrıntı ve sıradaki karar](PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması).
+
 **8 Aralık sonraki kontrol: eksik SR_B5 bandı yerelde doğrulandı.**
 Araştırmacının EarthExplorer üzerinden indirdiği 99.739.999 baytlık görüntünün
 930 bloğu/59.841.471 pikseli hatasız okundu. Ürün, Level-2 ölçeği, MTL köşe

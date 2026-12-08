@@ -5,6 +5,14 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık dört il yerel uydu tanısı tamamlandı
+
+[Devam sonucu](../PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması):
+33 eşleşme/sekiz pencere, 28 ilgili test ve ayrı denetim. Mersin 60 günlük
+eski–yerel farkı açık; iki ağırlık hipotezi açıklamadı. Eski yöntemle eşdeğerlik
+kabulü yok. Aynı dört hücre için 2024 tanı önerisi hazır, karar bekliyor.
+Aşağıdaki kayıtlar yazıldıkları tarihin durumunu korur.
+
 ## 7 Aralık birleşik araştırma çalışma verisi
 
 8 Aralık [veri–model devamında](../PROJECT_CONTINUATION_2026-12-08.md),

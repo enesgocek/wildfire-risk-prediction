@@ -2080,3 +2080,11 @@ Hesap ve indirme işlemini araştırmacı yaptı. Asistan yerel SR_B5 için tam
 raster okuması, MTL grup ayrımı, eski kırmızı bant grid eşitliği ve SHA ile
 kopya denetimini kodladı/çalıştırdı; kayıt yazım hatasını giderdi. Yeni ağ
 aktarımı, özellik, model veya yangın etiketi üretilmedi.
+
+## 8 Aralık — yerel bantla dört il uydu devamı
+
+Asistan, hash-doğrulanmış bandın tek sahneye yerel bağlanmasını hazırladı;
+eski sayaçları taşıyarak kalan 14 eşleşmeyi işledi. Ayrı denetleyici ve iki
+ağırlık hipotezi tanısı çalıştırıldı; 28 ilgili test doğrulandı. Mersin'deki
+fark açıklanmış veya kabul edilmiş sayılmadı. Yeni yıl için yalnız sınırlı
+öneri hazırlandı; bilimsel kapsam kararı araştırmacıya bırakıldı.

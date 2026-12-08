@@ -2522,3 +2522,13 @@ Makbuz `manual_landsat_band_review_v1/20261208T121711Z_7b483653/readback.json`,
 SHA `ee90ba1b5a81c7dcfdce00bb9c573bc73c04a8966fe7ca373cf0c40cc1f687f5`.
 Sıfır yeni ağ isteği; kalan 14 eşleşme, özellik ve gerçek hedef kabulü açık.
 [Kontrol kapsamı](../PROJECT_CONTINUATION_2026-12-08.md#manuel-bant-edinimi-sonrası-yerel-kontrol).
+
+## E276 — 8 Aralık: dört il / sekiz pencere yerel Landsat tanısı tamam
+
+33 eşleşme=19 korunmuş+14 yeni; ayrı sekiz özet/ağ/dosya denetimi, 28 test.
+Makbuz SHA `37919e565b2ab0fc93d9130d65f552aa59bbf5a0b4a1d012a76e2bc2151fcafa`;
+ayrı audit SHA `b7319ac9a1ab9b6f914db5f8853b946457db9b339911dac623f1c1ae667a4a83`.
+39.979.417 otomatik gövde baytı/807 istek; Mersin 60 günde NDVI/NDMI farkı
+0,0015661/0,0020289; iki kenar hipotezi bunu kapatmıyor. Eşdeğerlik/özellik,
+gerçek yangın, yeni eğitim/final merge kabulü yok. 2024 dört hücre önerisi hazır.
+[Örneklem, hesap ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması).

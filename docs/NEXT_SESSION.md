@@ -6,24 +6,19 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
-**Son nokta: kullanıcı hesabı ve tek bant indirmesi tamam; yerel bant doğrulandı.**
-Kayıt/giriş veya SR_B5 indirmesini tekrar isteme. Aynı ürünün MTL ve
-99.739.999 bayt SR_B5 dosyası `data/raw/external/landsat_manual_recovery_v1/`
-altındaki ürün klasöründe. Tam raster okuması, MTL ve önceki kırmızı bant
-başlığıyla grid eşitliği geçti. Makbuz:
-`manual_landsat_band_review_v1/20261208T121711Z_7b483653/readback.json`.
-Sonraki iş, yeni devam üreticisinde yalnız bu sahnenin NIR adresini bu
-hash-doğrulanmış yerel dosyaya bağlayacak hazırlıktır. Eski bozuk yanıtı veya
-hash-bağlı üreticileri değiştirme. Diğer gerekli bantların erişimi ve kalan
-14 eşleşme hâlâ açık; eski kapanmış aktarımı otomatik yeniden başlatma.
-Yeni uzaktan devam için süre/sayaç planını önce somutlaştır; eski tüketimi koru.
-
-8 Aralık açık A ile yeni 774 saniyelik pencerede, eski tüketim dahil
-256 MiB/2.048 istek sınırı korundu. `landsat_spatial_continuation_v1/20261207T234343Z_fa71c39d`
-aynı TIFF olmayan gövdede durdu; 561.252 yeni bayt/8 istek, toplam
-22.521.834 bayt/475 istek, yeni dizi yok. Otomatik tekrar başlatma veya
-yeni hazırlık klasörüyle süre/sayacı sıfırlama. Guard ve devam üreticisi
-hash ile bağlı; değişiklik ayrı sürümle. Eski 19 dizi/dört özet korundu.
+**Son nokta: dört il 2022 karşılaştırması tamam; aynı iş yeniden başlatılmayacak.**
+`landsat_manual_continuation_v2/20261208T122339Z_46c06292`: 19 eski+14 yeni
+=33 hücre–sahne eşleşmesi, sekiz özet; ayrı audit ve 28 ilgili test geçti.
+Mersin 60 günlük indeks farkı 0,0015661/0,0020289; iki kenar ağırlığı hipotezi
+bunu açıklamadı. Yerel yolun çalışması eski yöntemle eşdeğerlik kabulü değildir.
+Güncel otomatik aktarım tüketimi 39.979.417 bayt/807 istek; toplam aktif süre
+186,16535 saniye. Tarayıcıyla alınan 99.739.999 bayt bant ayrı kayıttır.
+Kapanmış denemeleri veya süre/sayaçları sıfırlama; eski hash-bağlı kod korunur.
+`configs/landsat_four_cell_2024_diagnostic_proposal_v1.json` hazırdır:
+aynı dört hücre, 1 Temmuz 2024, 30/60 gün, 900 s/256 MiB/2.048 istek/40 sahne;
+`prepared_not_authorized_not_executed`. Bu yeni yıl/örnek kapsamı için somut
+karar istenir; genel 2024 üretimi/özellik kabulü/eğitim yetkisi değildir.
+[Sonuç ve kapsam](PROJECT_CONTINUATION_2026-12-08.md#dört-il-karşılaştırmasının-tamamlanması).
 
 Birleşik Parquet'ten dokuz mevcut modelin eski 2022 puanları ve arayüz
 verisi tam eşleşti: `assembled_model_replay_v1/20261207T234722Z_9c88b801`,

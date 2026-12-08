@@ -168,3 +168,66 @@ henüz tamamlanmadı; bu bant tek başına NDVI/NDMI veya kalite kabulü sağlam
 Sonraki hazırlık aynı sahnenin NIR girdisini yerelden sağlayan ayrı devam
 üreticisidir; diğer bantlar için kapanmış aktarım penceresi sıfırlanmayacaktır.
 Yeni eğitim, 2024 toplu üretimi, gerçek yangın etiketi veya nihai merge yoktur.
+
+## Dört il karşılaştırmasının tamamlanması
+
+8 Aralık devam talimatıyla aynı 2022 örnekleminde eksik 14 eşleşme tamamlandı.
+Yeni sürüm, yalnız doğrulanmış sahnenin NIR adresini yerel SR_B5 dosyasına
+bağladı. Kırmızı/SWIR ve aynı sahnenin iki QA bandı eski formülle kullanıldı.
+Sıfır/başka sahne bandıyla boşluk doldurulmadı. Önceki hash-bağlı kod değişmedi.
+
+İlk yerel yürütme anonim erişim belirtecine bağlantı kuramadan durdu: sıfır yeni
+bayt, bir istek; son sayaç 476. Bu uzak veri erişim reddi olarak teşhis edilmedi.
+Ağ erişimi sağlanan ikinci sürüm bu tüketimi ve süreyi devraldı; ilk klasör
+tekrar kullanılmadı. İkinci koşu 54,677414 saniyede tamamlandı: 17.457.583 yeni
+bayt/331 istek; tüm otomatik denemeler toplamı 39.979.417 bayt/807 istek ve
+186,16535 aktif saniye. Tarayıcı indirmesinin 99.739.999 baytı ayrıca kayıtlıdır;
+bu büyüklük ölçülmüş HTTP aktarım günlüğü gibi toplamlaştırılmadı.
+
+| İl / hücre | Tamamlanan eşleşme | 30 gün NDVI / NDMI farkı | 60 gün NDVI / NDMI farkı |
+|---|---:|---:|---:|
+| Antalya C594/R879 | 4 | 0,0000501 / 0,0000426 | 0,0000660 / 0,0000431 |
+| İzmir C526/R902 | 12 | 0,0000113 / 0,0000295 | 0,0000197 / 0,0000272 |
+| Mersin C652/R878 | 7 | 0,0000012 / 0,0000111 | 0,0015661 / 0,0020289 |
+| Muğla C550/R879 | 10 | 0,0000091 / 0,0000387 | 0,0000137 / 0,0000233 |
+
+Farklar yerel eksi eski yöntemdir; indeks birimindedir, başarı oranı değildir.
+Her ilde yalnız bir hücre ve 1 Temmuz 2022 kesimi vardır; coğrafi/genel zaman
+geçerliliği iddia edilmez. Ayrı denetim bütün yeni dosya/hash ve ağ günlüğünü,
+19 eski dizinin byte eşitliğini, dört eski özet eşitliğini ve sekiz pencerenin
+medyan/alan ağırlığı hesaplarını doğruladı. Yeni yerel bant yerleştirmesi ve
+QA reddi dahil 28 güncel ilgili test geçti; eski model testleri tekrar eklenmedi.
+
+Çevrimdışı ek tanıda, tam alan ağırlıklarını 255 basamakta yuvarlama/aşağı
+kesme hipotezleri sınandı. Mersin 60 günlük NDMI'da yerel değere etkileri
+-0,0000000052 ve +0,0000008608; eski değere 0,0020289 farkı kapatmıyor.
+Bu iki hipotez Earth Engine'in gerçek uygulaması olarak sunulmadı. Farkın
+kaynağı hâlâ açık; sayısal tolerans sonuca bakılarak kabul eşiği yapılmadı.
+
+| Makbuz | Klasör / SHA-256 |
+|---|---|
+| Tamamlanan devam | `landsat_manual_continuation_v2/20261208T122339Z_46c06292`, `37919e565b2ab0fc93d9130d65f552aa59bbf5a0b4a1d012a76e2bc2151fcafa` |
+| Bağımsız hesap/dosya denetimi | `manual_landsat_continuation_audit_v1/20261208T122521Z_75f3b8ee`, `b7319ac9a1ab9b6f914db5f8853b946457db9b339911dac623f1c1ae667a4a83` |
+| Ağırlık duyarlılığı | `four_cell_weight_review_v1/20261208T122641Z_bc9bfe18`, `80aca1c3ab926dd90f8e8dbc6699ef96445600cc18861172477e6be1bcf501c4` |
+
+Klasör kökü `outputs/reports/dataset/`. Yeni üreticiler
+`continue_landsat_with_manual_band.py`, `continue_landsat_with_manual_band_v2.py`,
+`audit_manual_landsat_continuation.py`, `review_four_cell_landsat_weights.py`.
+
+### Sonraki kapsam kararı ve teslim
+
+Deneysel 44.082 satırlık araştırma veri/model paketi hazırdır; tekrar kurulması
+gerekmiyor. Bugünkü iş onun dışındaki ayrı yıl girdisi için yerel üretim
+olasılığını ilerletti. Gerçek olay/PU aktarımı ve bağımsız yangın değerlendirmesi
+sadece bu teknik tamamlanmayla çözülmez. 2025 kapalıdır.
+
+Somut öneri `configs/landsat_four_cell_2024_diagnostic_proposal_v1.json`:
+aynı dört hücre/1 Temmuz 2024/30–60 gün; en fazla 900 saniye, 256 MiB,
+2.048 istek ve 40 tekil sahne. Eski eğitim yöntemiyle otomatik birleştirmek
+yerine ayrı yerel yöntem tanısı olarak tutulacak. Ücret/bulut hizmeti,
+model eğitimi/puanı, tüm 2024 üretimi veya etiket kabulü içermez.
+Öneri SHA `93553a9b4c518e8f34ef3b352f68bbfa5ffab83c8ab5a107490e38b2129be72a`;
+yeni yıl/örnek kapsamı olduğundan henüz yürütülmedi. Alternatif, mevcut
+2018–2022 araştırma teslimini esas alıp ayrı yıl genişlemesini ertelemektir.
+1 Ocak tahminine kalan 24 gün kesintisiz araç/üyelik erişimi veya bilimsel
+başarı garantisi değildir; aynı kaynak/özellik engeli tekrar tekrar gizlenmeyecek.
