@@ -6,6 +6,16 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**Son tercih:** Kullanıcı, üniversiteden resmî yazı çıkarmadan öğrenci
+olduğunu belirten bireysel OGM e-postasını denemeyi önerdi. Gerçek hedef
+korunuyor; bu mesaj vekil hedefe geçiş veya bütün kurumsal/yazar iletişimleri
+için yetki değildir. Taslak sohbette hazır; gönderilmiş sayma. Merkezdeki
+daire için uygun e-posta doğrulanmadı. Resmî birim telefonundan
+(0312 296 41 19) akademik veri talebi adresi öğrenilecek; ihale ilanlarındaki
+kişisel kurum adresleri veri talebi muhatabı olarak kabul edilmedi.
+Yeni yanıt/alıcının doğrulanması gelince talebi somutlaştır. Üniversite
+resmî yazısı yeniden istenebilir; veri paylaşımı/süre garantisi yok.
+
 **8 Aralık veri devamı tamamlanan iş ve karar noktası:** Tek 2024 hava
 tahmini örneği ve çevrimdışı kaynak-değer/zaman denetimi hazır; tekrar
 indirme. Güncel denetim `forecast_staging_audit_v2/20261208T152859Z_cc8732c9`,

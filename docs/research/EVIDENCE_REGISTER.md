@@ -2586,3 +2586,14 @@ geçmiş hava özelliklerine eşdeğer değil. Altı açık kaynak incelemesinde
 kabul edilen yeni olay/Y/L sıfır; GDEX yalnız eski tahmin edinimi yönü.
 Tam ara istek bayt defteri yokluğu açık kaydedildi. Hedef/edinim kararı,
 eğitim ve final merge açık. [Kapsam ve kaynaklar](../PROJECT_CONTINUATION_2026-12-08.md#açık-kaynak-taraması-ve-gerçek-tahmin-verisinin-ilk-hazırlığı).
+
+## E282 — 8 Aralık: bireysel öğrenci veri talebi hazırlığı
+
+Kullanıcı üniversite yazısı olmadan öğrenci olarak başvuru denemeyi önerdi.
+Merkez dairenin [resmî sayfası](https://www.ogm.gov.tr/tr/kurulusumuz/merkez-birimleri/orman-yanginlariyla-mucadele-dairesi-baskanligi)
+0312 296 41 19 telefonunu gösteriyor; uygun akademik veri talebi e-postası
+bu incelemede doğrulanamadı. İhale irtibat adresleri amaçları dışında
+seçilmedi. Bireysel talep taslağı sohbette hazırlandı; ileti gönderimi,
+kurum yanıtı veya yeni veri edinimi olmadı. Bu yalnız dar iletişim yönü;
+üniversite yazısı koşulunun kaldırıldığı veya gerçek hedefin doğrulandığı
+anlamına gelmez.

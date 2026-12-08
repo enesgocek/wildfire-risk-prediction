@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık sonraki tercih: üniversite yazısı olmadan öğrenci olarak OGM'ye e-posta talebi denenecek.**
+Kullanıcı doğrudan öğrenci başvurusu yolunu önerdi; dört il için tek talep
+taslağı sohbette hazırlandı. Bu, üniversite adına temsil veya resmî yazı
+koşulunun kalktığı anlamına gelmez. Merkez dairenin uygun veri talebi
+e-posta adresi doğrulanamadı; resmî birim sayfasındaki 0312 296 41 19
+telefonundan doğru adresin öğrenilmesi önerildi. Henüz e-posta gönderilmedi,
+kurum yanıtı/veri alınmadı. Vekil hedefe geçiş, etiket veya final merge yok.
+
 **8 Aralık sonraki veri işi: gerçek hava tahmini örneği hazır; hedef kararı açık.**
 Mevcut Muğla hücresinde 2024'ün tek tahmin koşusundan beş değişken/25 saat
 hazırlandı; 125 ham değer ve 24 doğru yağış aralığı ayrı kontrol edildi.

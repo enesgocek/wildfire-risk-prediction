@@ -2145,3 +2145,11 @@ isteğinin kodlama hatası ve saklanmayan ara gövde açık kaydedildi. Verilmi�
 bir yayımlanma tarihi bağımsız kanıt yapılmadı. Yeni yangın etiketi,
 model/eğitim veya gerçek risk başarımı üretilmedi. Hedef/edinim yöntem
 seçimi araştırmacıya bırakıldı; yeni dış iletişim başlatılmadı.
+
+## 8 Aralık — öğrenci olarak bireysel veri talebi taslağı
+
+Araştırmacının önerisi üzerine asistan, öğrenci kimliğiyle şahsen yapılacak
+OGM talebinin taslağını hazırladı. Resmî iletişim kaynakları incelendi;
+uygun merkez e-postası doğrulanamadığı açık belirtildi. Üniversite/kurum
+onayı veya mesaj gönderimi yapılmış gibi gösterilmedi. Taslak sohbette
+verildi; kişisel e-posta metni Git'e eklenmedi.
