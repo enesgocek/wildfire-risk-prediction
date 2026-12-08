@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık sonraki kontrol: eksik SR_B5 bandı yerelde doğrulandı.**
+Araştırmacının EarthExplorer üzerinden indirdiği 99.739.999 baytlık görüntünün
+930 bloğu/59.841.471 pikseli hatasız okundu. Ürün, Level-2 ölçeği, MTL köşe
+koordinatları ve eski kırmızı bant başlığının grid bilgileri eşleşti;
+Mersin örnek hücresi kapsanıyor. Doğrulanmış kopya proje veri klasöründe,
+İndirilenler'deki asıl dosya korunuyor. Kayıt/giriş ve bu bant indirme adımı
+artık beklenmiyor. Kalan 14 hücre–sahne eşleşmesi henüz tamamlanmadı;
+yeni uzaktan aktarım, özellik, model veya etiket üretilmedi.
+[Dosya kontrolü ve devam sınırı](PROJECT_CONTINUATION_2026-12-08.md#manuel-bant-edinimi-sonrası-yerel-kontrol).
+
 **8 Aralık proje devamı: birleşik veriden model sonuçları birebir tekrar üretildi.**
 Dokuz sabit modelde 2022'nin 4.841 uygun kaydı/43.569 sonlu puanı eski CSV
 ve arayüz verisiyle tam eşleşti; 1.732 puansız kayıt korundu. Yeni eğitim,

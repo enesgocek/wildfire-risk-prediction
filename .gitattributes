@@ -31,3 +31,4 @@ src/wildfire_risk_prediction/landsat_transfer_guard.py -text whitespace=cr-at-eo
 scripts/quality/continue_landsat_spatial_compatibility.py -text whitespace=cr-at-eol
 scripts/quality/replay_assembled_model_results.py -text whitespace=cr-at-eol
 scripts/quality/audit_landsat_continuation.py -text whitespace=cr-at-eol
+scripts/quality/inspect_manual_landsat_recovery.py -text whitespace=cr-at-eol

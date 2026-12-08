@@ -2073,3 +2073,10 @@ uygunluk sorumluluğunu başvuru sahiplerinde tutar. Proje hazırlığında öne
 ölçüde kullanımın şeffaf biçimde beyan edilmesi gerekir. Başvuru sırasındaki
 güncel form ve rehber esas alınacaktır.
 [TÜBİTAK Üretken Yapay Zekâ Rehberi](https://tubitak.gov.tr/tr/kurumsal/hakkimizda/uretken-yapay-zeka-rehberi).
+
+## 8 Aralık 2026 — manuel edinilmiş bandın yerel kontrolü
+
+Hesap ve indirme işlemini araştırmacı yaptı. Asistan yerel SR_B5 için tam
+raster okuması, MTL grup ayrımı, eski kırmızı bant grid eşitliği ve SHA ile
+kopya denetimini kodladı/çalıştırdı; kayıt yazım hatasını giderdi. Yeni ağ
+aktarımı, özellik, model veya yangın etiketi üretilmedi.

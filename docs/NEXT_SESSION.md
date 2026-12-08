@@ -6,14 +6,17 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
-**Bilimsel devamın son noktası: ERS hesabı ve aynı eksik bant için insan müdahalesi.**
-Kullanıcı USGS EarthExplorer hesabı olmadığını söyledi ve kayıt yönlendirmesi
-istedi. Resmî adres `https://ers.cr.usgs.gov/register/`; kişisel kayıt/giriş
-kullanıcıda. Hesap/token isteme, giriş yapıldı diye varsayma. Sonra yalnız
-`LC08_L2SP_176034_20220609_20220616_02_T1_SR_B5.TIF` ve aynı ürünün MTL
-dosyası incelenecek; beklenen klasör ve ürün kontrolü
-[8 Aralık devam raporunda](PROJECT_CONTINUATION_2026-12-08.md).
-Portal teknik sorun duyuruyor; indirme başarısı vaat edilmez.
+**Son nokta: kullanıcı hesabı ve tek bant indirmesi tamam; yerel bant doğrulandı.**
+Kayıt/giriş veya SR_B5 indirmesini tekrar isteme. Aynı ürünün MTL ve
+99.739.999 bayt SR_B5 dosyası `data/raw/external/landsat_manual_recovery_v1/`
+altındaki ürün klasöründe. Tam raster okuması, MTL ve önceki kırmızı bant
+başlığıyla grid eşitliği geçti. Makbuz:
+`manual_landsat_band_review_v1/20261208T121711Z_7b483653/readback.json`.
+Sonraki iş, yeni devam üreticisinde yalnız bu sahnenin NIR adresini bu
+hash-doğrulanmış yerel dosyaya bağlayacak hazırlıktır. Eski bozuk yanıtı veya
+hash-bağlı üreticileri değiştirme. Diğer gerekli bantların erişimi ve kalan
+14 eşleşme hâlâ açık; eski kapanmış aktarımı otomatik yeniden başlatma.
+Yeni uzaktan devam için süre/sayaç planını önce somutlaştır; eski tüketimi koru.
 
 8 Aralık açık A ile yeni 774 saniyelik pencerede, eski tüketim dahil
 256 MiB/2.048 istek sınırı korundu. `landsat_spatial_continuation_v1/20261207T234343Z_fa71c39d`

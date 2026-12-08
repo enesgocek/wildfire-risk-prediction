@@ -2512,3 +2512,13 @@ başarı silinmez; yeni tarihli uyuşmazlık ve çözüm kaydı açılır.
 
 Literatürden alınan sonuçlar bu projenin başarısı olarak yazılmaz. Kurum yazışması,
 destek kaydı açılması veya başvuru hazırlığı resmî proje desteği anlamına gelmez.
+
+## E275 — 8 Aralık 2026: manuel SR_B5 yerel bütünlük ve grid kontrolü
+
+Aynı Landsat ürününün 99.739.999 baytlık bandı 930 blok/59.841.471 piksel
+olarak tamamen okundu; MTL Level-2 kimlik/ölçek/köşe ve eski kırmızı bant
+başlığıyla grid eşitliği doğrulandı. SHA ile kopya kontrol edildi.
+Makbuz `manual_landsat_band_review_v1/20261208T121711Z_7b483653/readback.json`,
+SHA `ee90ba1b5a81c7dcfdce00bb9c573bc73c04a8966fe7ca373cf0c40cc1f687f5`.
+Sıfır yeni ağ isteği; kalan 14 eşleşme, özellik ve gerçek hedef kabulü açık.
+[Kontrol kapsamı](../PROJECT_CONTINUATION_2026-12-08.md#manuel-bant-edinimi-sonrası-yerel-kontrol).
