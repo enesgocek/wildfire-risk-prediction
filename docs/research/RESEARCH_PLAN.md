@@ -5,6 +5,16 @@ Kayıt tarihi: 9 Ekim 2026. Durum: bitirme çalışmasının araştırma çerçe
 Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 önceki başvuru niyeti tarihsel kayıttır.
 
+## 8 Aralık eğitim aşamasının yürütülmesi
+
+Araştırmacı, veri seti hazırlandıktan sonra eğitim aşamasını kendisi
+çalıştırarak öğrenmek istedi. Asistan yönergeleri, beklenen çıktıları ve
+sonuç açıklamasını hazırlayacak; yeni eğitimi/deneyi veya bu aşamanın
+puanlama/değerlendirme komutlarını kullanıcı yerine başlatmayacak. Genel
+“devam” bu iş bölümünü kaldırmaz. Önceki araştırma modelleri tarihsel
+kayıt olarak korunur. Sade öğrenci diliyle iş/amaç/kalan adım anlatılacak.
+Bilimsel kabul koşulları ve nihai birleştirme onayı değişmedi.
+
 ## 8 Aralık dört hücrede 2024 tek kesim tanısı tamamlandı
 
 [Ayrı yerel tanı](../PROJECT_CONTINUATION_2026-12-08.md#2024-dört-hücre-tanısı-tamamlandı)

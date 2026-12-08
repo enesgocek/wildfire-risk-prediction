@@ -6,6 +6,15 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**8 Aralık yeni çalışma düzeni: eğitim kullanıcı tarafından yürütülecek.**
+İlerleme öğrenci dilinde; ne yapıldı, neden yapıldı ve ne kaldı açıklanacak.
+Veri seti hazır olduğunda eğitimden önce durup açıkça bildir. Eğitim ve
+model değerlendirme/puanlama adımlarını kullanıcı çalıştıracak; asistan
+sıralı yönerge, beklenen çıktı ve sonuç açıklaması verecek. Genel devam
+mesajı otomatik fit/deney/değerlendirme çalıştırma izni değildir. Önceki
+modeller korunur; kullanıcının kendi eğitimi gibi sunulmaz. Veri ve uygulama
+hazırlığını ilerlet; kullanıcıya rutin teknik kontrol görevi verme.
+
 **Öncelik: bütünleşik teslim; web ve Power BI ortak veri katmanı hazır.**
 `configs/graduation_delivery_plan_2026_12_08.json`: araştırma verisi,
 eğitim/değerlendirme, web, native Power BI dosyası, rapor/demo zorunlu teslimler.

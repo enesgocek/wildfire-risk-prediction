@@ -2104,3 +2104,10 @@ ve uygulama veri sözleşmesini hazırladı. Kaynak tablodaki 27 özellik ve mev
 ana model puanları JSON sunum tablolarına taşındı; ayrı okuyucuyla değer/null/
 anahtar eşitliği doğrulandı. Yeni eğitim/skor/etiket yok; native Power BI veya
 bitmiş web sitesi üretildiği iddia edilmedi.
+
+## 8 Aralık — eğitim aşamasında uygulamalı öğrenme iş bölümü
+
+Araştırmacının sonraki eğitim/değerlendirme adımlarını kendisinin çalıştırma
+tercihi kaydedildi. Asistan yönerge ve sonuç açıklaması sağlayacak; önceki
+otomatik araştırma eğitimleri manuel yapılmış gibi yeniden yazılmayacak.
+Bu kayıt değişikliğinde yeni model çalıştırılmadı.

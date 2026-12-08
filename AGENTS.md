@@ -47,6 +47,18 @@ tekrarlanabilirlik ve veri kabul ölçütleri başvurudan bağımsız korunur.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 8 Aralık 2026 öğrenme ve iletişim tercihi: ilerleme anlatımı
+  öğrenci düzeyinde sade Türkçe olacak; yapılan iş, amacı ve kalan adım
+  somut örnekle açıklanacak. Gerekli teknik terim ilk kullanımda açıklanacak.
+  Veri seti hazır olduğunda eğitim aşamasından önce kullanıcıya açıkça
+  bildirilecek. Sonraki eğitim ve değerlendirme adımlarını kullanıcı kendi
+  bilgisayarında çalıştıracak; asistan adım adım yönerge, beklenen çıktı ve
+  sonuç yorumu sağlayacak. Asistan yeni model eğitimi/deneyi veya eğitim
+  aşamasındaki puanlama/değerlendirme komutlarını kendiliğinden başlatmayacak.
+  Genel “devam et” bu işlemleri kullanıcı yerine çalıştırma izni sayılmayacak.
+  Önceki eğitilmiş araştırma modelleri tarihsel olarak korunur; kullanıcının
+  kendi yaptığı nihai eğitim veya bilimsel kabul olarak sunulmaz. Eğitim
+  öncesi veri/uygulama hazırlığı ve rutin teknik kontroller asistanın işidir.
 - Kullanıcının 23 Kasım teknik iş bölümü açıklaması: sayım, filtre, satır
   seçimi, sayfalama, grafik/ayrıntı açılması ve benzeri rutin teknik kontroller
   asistanın sorumluluğudur; kullanıcıya test görevi veya ilerleme kapısı olarak

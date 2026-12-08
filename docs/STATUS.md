@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık yeni çalışma düzeni: eğitim kullanıcı tarafından yürütülecek.**
+İlerleme öğrenci dilinde; ne yapıldı, neden yapıldı ve ne kaldı açıklanacak.
+Veri seti hazır olduğunda eğitimden önce durup açıkça bildir. Eğitim ve
+model değerlendirme/puanlama adımlarını kullanıcı çalıştıracak; asistan
+sıralı yönerge, beklenen çıktı ve sonuç açıklaması verecek. Genel devam
+mesajı otomatik fit/deney/değerlendirme çalıştırma izni değildir. Önceki
+modeller korunur; kullanıcının kendi eğitimi gibi sunulmaz. Veri ve uygulama
+hazırlığını ilerlet; kullanıcıya rutin teknik kontrol görevi verme.
+
 **8 Aralık teslim önceliği: web ve Power BI veri araştırmasının sonuna bırakılmayacak.**
 Araştırmacı web sitesi, Power BI dosyası, eğitim/değerlendirme ve raporun aynı
 teslimde olduğunu açıkça belirtti. Beş teslim hattı tek plana bağlandı;
