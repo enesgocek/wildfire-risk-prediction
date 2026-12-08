@@ -7,6 +7,12 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık son kaynak tercihi — yeni yazışma olmadan devam
 
+Son kullanıcı açıklaması: aşağıdaki önceki yorum bireysel iletişim için
+fazla genişti. Kullanıcı yalnız üniversite üzerinden resmî yazı/öğrenci
+işleri yolunu istemiyor; bireysel talepleri kendisi yapmaya açık. Alternatif
+ürünler değerlendiriliyor, yeni hedef henüz seçilmedi. Son kapsam
+[ürün seçenekleri kaydındadır](../PROJECT_CONTINUATION_2026-12-08.md#ürün-seçenekleri-ve-yazışma-tercihinin-açıklığı).
+
 Araştırmacı üniversite üzerinden resmî talep ve bireysel OGM e-postası
 yolunu şimdilik sürdürmemeyi seçti. Hazırlanan e-posta gönderilmedi;
 taslak ve telefonla alıcı öğrenme önerisi etkin görev olmaktan çıktı.

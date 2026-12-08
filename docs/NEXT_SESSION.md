@@ -6,7 +6,17 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
-**En son karar — aşağıdaki e-posta/telefon hazırlığı artık etkin değil:**
+**Son açıklama önceki iletişim yorumunu daraltıyor:** Kullanıcı üniversite
+üzerinden resmî yazı/öğrenci işleri yolunu istemiyor, bireysel taleplere açık.
+Gönderimleri kendisi yapar; asistan alıcı doğrulaması/taslak hazırlığı sağlar.
+Alternatif ürün değerlendirmesi istendi, seçim henüz yok. Öneriler:
+asıl gerçek yangın hedefini korumak; yangına elverişli hava + ayrı bitki nem
+indeksi tahmini; yangın sonrası uydu yeşillenmesi öngörüsü. Ürün/etiket/ufuk
+değişikliğini kendiliğinden uygulama. Özellikle bir nem/yeşillik indeksi
+tahminini gerçek yangın veya ekosistem iyileşmesi başarımı diye sunma.
+[Karşılaştırma](PROJECT_CONTINUATION_2026-12-08.md#ürün-seçenekleri-ve-yazışma-tercihinin-açıklığı).
+
+**Önceki yorum — bireysel iletişim kapsamı son açıklamayla düzeltildi:**
 Kullanıcı üniversite yazısı ve bireysel OGM başvurusu olmadan açık verilerle
 ilerlemeyi seçti. Yeni gönderim/alıcı arama veya telefon görevi çıkarma.
 Hedef hâlâ gerçek yeni orman/çalı yangını; gözlenebilir uydu hedefi seçilmiş

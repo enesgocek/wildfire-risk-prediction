@@ -724,3 +724,50 @@ uygunluğunu incelemektir; bulut/eksik görüntü nedeni varsayılmayacak,
 başka günün değeri kopyalanmayacak. Yeni geniş indirme veya eski modelleri
 tekrar çalıştırma bu kayıtla açılmaz. Asıl hedef/gözlem-PU aktarımı ve
 tahmin anında erişilebilirlik ayrı bilimsel açıklar olarak kalır.
+
+## Ürün seçenekleri ve yazışma tercihinin açıklığı
+
+8 Aralık sonraki açıklamada kullanıcı bireysel veri taleplerine açık olduğunu,
+yalnız üniversite/öğrenci işleri üzerinden resmî yazı yolunu istemediğini
+belirtti. Önceki bütün bireysel iletişimi kapatan yorum bu açıklamayla
+düzeltildi. Gönderimleri araştırmacı yapar. Alternatif ürün fikirlerinin
+değerlendirilmesi istendi; henüz hedef/ürün değişikliği seçilmedi.
+
+| Yön | Ölçülecek hedef / ürün çıktısı | Veri ve mevcut çalışmaya etkisi |
+|---|---|---|
+| Mevcut amacı koruma | Yeni yangının 24 saatlik riski | Bireysel veri edinimi yardımcı olabilir; mevcut gerçek hedef değerlendirmesi ve gürültü/örnek seçimi açıkları korunur |
+| Yakın ürün alternatifi: orman koşulları ve yangına elverişlilik | Hava tahminine dayalı yangın tehlikesi; ayrıca gelecekteki uydu bitki nem indeksi için ölçülebilir regresyon önerisi | Mevcut hava/arazi/NDVI/NDMI altyapısı yararlı; gelecek, mevcut girdiyle örtüşmeyen NDMI hedefi ve tahmin anı veri sözleşmesi yeniden hazırlanmalı |
+| Ayrı ürün: yangın sonrası yeşillenme izlemesi/öngörüsü | Haritalanmış yanık alanlarda sonraki dönem uydu yeşillik indeksinin değişimi | Kesin tutuşma saati ve yangınsız gün etiketi ana hedef olmaz; yanık alan, zaman serisi ve uygun örnek sayısı ayrıca kontrol edilir; yeni hedef tablosu gerekir |
+
+İkinci yön mevcut konum/gün kartı fikrine yakın öneridir; uygulanabilirliği
+ve teslim süresi henüz kanıtlanmadı. Uydu NDMI değeri ölçülmüş mutlak yakıt
+nemi yüzdesi veya gerçek yangın olasılığı değildir. Gelecek indeksin tahmini
+ayrı bir yapay zekâ hedefi olabilir; mevcut 30/60 günlük pencereyle hedefte
+aynı görüntülerin paylaşılması önlenecek. Uydu tahmini iyileşirse bu yalnız
+ilgili indeks için ölçüldüğü karşılaştırmaya atfedilecek, yangın başarımı
+olarak raporlanmayacak. Sadece FWI formülünü taklit eden modelin yüksek
+başarısı da gerçek yangın başarımı sayılmaz. Üçüncü yönde yeşillenme, ağaçların
+ve bütün ekosistemin eski hâline döndüğünün doğrudan kanıtı değildir.
+
+[EFFIS'in resmî açıklaması](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast)
+nümerik hava tahminlerinden FWI ve 1–9 günlük tehlike haritaları ürettiğini
+gösteriyor. Günlük renkli harita bu nedenle tek başına yenilik iddiası değil.
+Önerilen katkı: yer/zaman karşılaştırması, ayrı uydu/hava göstergeleri,
+güncellik/kapsamın gösterilmesi ve indeks tahmininin kalıcılık/mevsimsel
+referansa karşı ölçülmesi. Bu bileşimin literatürde ilk olduğu gösterilmedi.
+
+[USGS NDMI](https://www.usgs.gov/landsat-missions/normalized-difference-moisture-index)
+bitki su içeriğiyle ilişkili spektral indeks tanımını ve veri ürününü
+açıklıyor. Bu, bütün orman türlerinde saha yakıt nemi kalibrasyonu sağlamaz.
+[USGS NBR](https://www.usgs.gov/landsat-missions/landsat-normalized-burn-ratio)
+yanık alan ve yanma şiddetini incelemede kullanılan indeksi tanımlıyor.
+[EFFIS yanık alan açıklaması](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/rapid-damage-assessment)
+alanların uyduyla haritalandığını ve başlangıç/güncelleme tarihlerinin gerçek
+tutuşma/sönme tarihi olmayabileceğini belirtiyor. Bu sınırlama yeni üründe
+de açıklanmalı; Türkiye'deki uygun örneklerin yerel kabulü henüz yapılmadı.
+
+Ürün seçimi olursa önce küçük ama somut veri uygunluğu incelemesi hazırlanır;
+mevcut 44.082 satır yalnız hedef sütunu değiştirilerek yeni veri seti yapılmaz.
+Yeni hedef örneklemesi, zaman/split ve değerlendirme sözleşmesi gerekir.
+Şu anda başlık, hedef, veri, model veya web değiştirilmedi. Eğitim uygulaması
+ve Power BI araştırmacıda, web özelleştirmesi araştırmacının kararında kalır.

@@ -2163,3 +2163,11 @@ yazdı. İlk null snapshot gruplamasının farklı dönemleri birleştirmesi
 görüldü; v2 aylık planlama bölmeleriyle düzeltildi, kaynak görüntü kimliği
 uydurulmadı. Gerçek yangın doğrulaması, insan örtü yorumu veya yapılmış
 veri onarımı iddiası kurulmadı; yeni eğitim, indirme ve iletişim yok.
+
+## 8 Aralık — ürün seçenekleri ve iletişim açıklığının düzeltilmesi
+
+Asistan üniversite yazısı istememe tercihinin bütün bireysel iletişimi
+kapattığı yönündeki yorumunu, araştırmacının açıklamasıyla düzeltti.
+Resmî EFFIS/USGS belgelerini inceleyerek yeni ürün seçeneklerinin hedef,
+yeniden kullanım ve doğrulama gereksinimlerini hazırladı. Özgünlük veya
+model başarısı uydurulmadı; yeni ürün seçilmiş gibi veri/eğitim başlatılmadı.

@@ -5,7 +5,17 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
-**8 Aralık son tercih: yeni kurumsal/bireysel yazışma açmadan açık verilerle devam.**
+**8 Aralık son açıklama: yalnız üniversite yazısı yolu kapalı; bireysel talepler açık.**
+Kullanıcı bireysel veri gönderimlerini kendisinin yaptığını açıklaştırdı.
+Önceki bütün bireysel iletişimi kapatan yorum fazla genişti; düzeltildi.
+Kullanıcı ürün alternatiflerini değerlendirmeye açık, fakat yeni hedef seçmedi.
+Asıl yangın riski hedefi, eğitim/web bekleme düzeni ve final merge kapısı
+karar gelene kadar korunuyor. Yangına elverişli koşullar/bitki nem indeksi
+öngörüsü ve yangın sonrası yeşillenme öngörüsü yalnız öneri olarak incelendi;
+hiçbiri için yeni veri, eğitim veya web uygulaması başlatılmadı.
+[Seçenekler ve veri gereksinimleri](PROJECT_CONTINUATION_2026-12-08.md#ürün-seçenekleri-ve-yazışma-tercihinin-açıklığı).
+
+**8 Aralık önceki iletişim yorumu — bireysel talep kapsamı son açıklamayla düzeltildi.**
 Kullanıcı üniversite yazısı ve bireysel OGM e-postasını şimdilik sürdürmek
 istemiyor. Önceki taslak/telefon önerisi etkin görev değil; mesaj gönderilmedi.
 Asıl 24 saatlik orman/çalı yangını hedefi korunuyor. Açık veriler ve mevcut

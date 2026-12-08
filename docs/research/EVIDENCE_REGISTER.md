@@ -2611,3 +2611,15 @@ ayrı anahtar/ay-sayaç audit SHA
 `0541ff5234c5c61820059009d93961e9f14cd808f1936a7ee5e369c95c381bd7`.
 Onarım/yeni veri/model/etiket yok, kaynak değişmedi.
 [İş, yöntem ve sınırlar](../PROJECT_CONTINUATION_2026-12-08.md#yeni-yazışma-olmadan-devam-ve-eksik-girdi-iş-listesi).
+
+## E284 — 8 Aralık: iletişim kapsamı düzeltmesi ve ürün önerileri
+
+Araştırmacı bireysel taleplere açık, yalnız üniversite resmî yazı yolunu
+istemediğini açıklaştırdı. Önceki geniş yorum düzeltildi. EFFIS hava
+tehlikesi/yanık alan ve USGS NDMI/NBR belgeleriyle iki ürün alternatifi
+hazırlandı: yangına elverişli koşullar ve ayrı bitki nem indeksi öngörüsü;
+yangın sonrası uydu yeşillenmesi öngörüsü. Bunlar veri/ürün seçimi veya
+yapılmış başarı değildir. Yalnız harita, indeks tahmini veya yeşillenme,
+gerçek yangın olasılığı/ekosistem toparlanması diye sunulmayacak. Yeni veri,
+model, eğitim veya web işlemi yok.
+[Kaynak ve karşılaştırma](../PROJECT_CONTINUATION_2026-12-08.md#ürün-seçenekleri-ve-yazışma-tercihinin-açıklığı).
