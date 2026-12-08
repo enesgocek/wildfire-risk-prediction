@@ -1115,3 +1115,63 @@ paneldeki kopyalama düğmesinden alınan anahtarla yeni teşhisli komutu bir
 kez çalıştırması istendi; bu kişisel giriş adımı asistan tarafından
 saklanmış anahtar olduğu varsayımıyla otomatikleştirilmedi. Bu kayıt
 itibarıyla yeni denemenin başarılı yanıtları henüz alınmış sayılmıyor.
+
+## Yol kontrollerinde 12 istatistik alındı, tek çizgi dosyası kaldı
+
+Araştırmacının yeni çıktısı
+`ohsome_controls_download_v1/20261208T184350Z_d3782b99` incelendi.
+State **stopped_network_or_response_check**, 13 deneme ve 12 başarılı
+JSON var; toplam 2.151 bayt. Yeni koşuda erişim sağlandı; önceki 403'ün
+kesin nedeni geriye dönük belirlenmiş sayılmadı. Boş HTTP hata listesi,
+aktarımı tamamlandı veya hiç hata olmadı yapmaz: son durma HTTP dışı/
+yanıt denetimi kategorisinde. Orijinal state değiştirilmedi.
+
+`review_ohsome_controls_partial.py` bütün 12 parçanın bayt/hash, tek tarih,
+API 2.1.3, filtre/clip, kaynak planı ve yan kayıt/state bağlantısını ayrı
+kontrol etti. Tek eksik kimlik `unit_sample_geometry`; mevcut başarılı
+istatistikler ve ilk orman yanıtı tekrar istenmedi. Ayrı inceleme
+`ohsome_controls_review_v1/20261208T193429Z_0a7f134d` içinde; makbuz SHA
+`906ee3e377e6ade832b6c7f47af9d595b177a918405b8e6062dfd1308ce006d6`.
+Kaynak state SHA `02208918d1b004e94b045d73f0b5b556b1da483082e9cd69b304c5829761cd15`.
+
+| Seçilmiş kontrol hücresi | 2017-12-31 ham uzunluk | 2022-01-01 ham uzunluk |
+|---|---:|---:|
+| Antalya C592/R879 | 575.253 | 604.135 |
+| İzmir C523/R909 | 757.001 | 794.239 |
+| Mersin C668/R877 | 504.232 | 511.054 |
+| Muğla C565/R867 | 54.979 | 69.743 |
+
+Bunlar birer kontrol hücresidir, il/şehir toplamı değildir. Birim henüz
+bağımsız kabul edilmediği için ham sayılar kilometre diye etiketlenmedi.
+Değişim yeni haritalama/geometri ve etiket değişikliği de içerebilir;
+yeni fiziksel yol yapımı sayılmadı. Orman hücresinin iki tarihteki değeri
+sıfır; saha yol yokluğu veya düşük yangın riski olarak kullanılmadı.
+
+Ek C593/R879 kontrolünde Polygon ve BBOX tam aynı alanı kapsıyor; iki
+ham sonuç da **318.715**. Küçük alt alanın istatistiği **8.057**; bağımsız
+jeodezik karşılaştırma için ham çizgi dosyası henüz yok. Son istatistik
+başlığında Stats kotası 237; diğer uçların kotası diye genellenmedi.
+
+Son istatistikten durmaya yaklaşık **30,64 saniye** geçmiş. Bu, 30 saniye
+istemci soket sınırıyla uyumlu; genel hata kaydı tam istisna türünü
+tutmadığından kesin zaman aşımı teşhisi değildir.
+[Resmî API belgesi](https://docs.ohsome.org/ohsome-api/v2/reference/api.html)
+çıkarım uçlarının sunucu sınırını 240 saniye olarak belirtiyor. Yalnız
+kalan dosya için farklı ve açık süre planı hazırlandı.
+
+`finish_ohsome_geometry.py`: tek yeni POST, aynı 2017 tarihi/küçük AOI/
+filtre/clip, en fazla 1.500.000 bayt; başarılı 12 yanıtla birlikte 2 MiB
+sınırı korunur. Soket bekleme 270 saniye, ilerleyen okuma için 330 saniye
+kontrolü var; otomatik tekrar yok. Kaynak planı ve 12 başarılı dosya hash
+ile doğrulanır, orijinal checkpoint değiştirilmez. Yeni koşu ayrı klasöre
+yazar; aynı kaynağa ait başarılı son dosya varsa hash denetiminden sonra
+yeniden istemez. Hata olursa ham metin yerine güvenli kategori, istisna
+türü, çalışma evresi, süre ve okunan bayt sayısı tutulur.
+
+Beş yeni davranış testi geçti: yalnız tek eksiğe izin, değişmiş cache'de
+durma, farklı alan/bütçe reddi, tek aktarımda kaynak checkpoint'ini koruma
+ve ikinci çalıştırmada anahtar istemeden cache kullanma. Gerçek kaynakla
+`--plan-only` geçti; uzun-beklemeli yeni istek henüz yapılmış sayılmıyor.
+Kişisel anahtarı yalnız araştırmacı terminale gireceği için somut komut
+paylaşıldı. Başarılı 12 kayıt korunuyor; yol sütunu, eğitim, yangın etiketi,
+2025 final değeri veya nihai birleştirme yok.

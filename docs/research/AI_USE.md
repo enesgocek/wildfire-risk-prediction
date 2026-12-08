@@ -2216,3 +2216,15 @@ Eski çalıştırıcıya ek güvenli hata gözlemcisi, altı kategori/mahremiyet
 testi ve bir sahte 403 sürücü testi hazırlandı; güncel ilgili toplam 32.
 Gerçek yeni teşhis koşusu kullanıcı anahtarını gerektiriyor; asistan
 kişisel anahtarı almadı, saklamadı veya ücretli yükseltme yapmadı.
+
+## 8 Aralık — 12 yol istatistiğinin denetimi ve kalan geometri
+
+Araştırmacı teşhisli sorguyu kişisel anahtarla çalıştırdı. Asistan
+12 başarılı yanıtın hash/tarih/alan karşılaştırmasını yapan ayrı inceleme
+kodunu yazdı ve çalıştırdı. Aynı alanın iki biçimdeki sonuçları uyuştu;
+son çizgi aktarımı durduğu için birim ve bütün paket kabul edilmedi.
+30 saniyelik eski sınırla uyumlu durma kesin neden gibi sunulmadı.
+Asistan başarılı yanıtları yeniden istemeyen, son dosyayı ayrı kaydeden
+tek-istek komutunu, beş davranış testini ve çevrimdışı plan denetimini
+hazırladı. Anahtar girişi yine araştırmacıda; yeni model/etiket/nihai
+birleştirme ve otomatik yeniden deneme yok.

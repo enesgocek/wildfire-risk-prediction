@@ -2680,3 +2680,18 @@ Son kullanıcı görüntüsü ohsome sekmesinde Stats 249/250 ve Extraction
 Güvenli hata sürücüsü istek planına dokunmadan yalnız kategori ve sayısal
 kota metadata'sı tutacak şekilde hazır. 32 ilgili test/çevrimdışı plan
 geçti; yeni gerçek sorgu sonucu henüz yok, 403 nedeni kesinleşmedi.
+
+## E288 — 8 Aralık: 12 yol istatistiği ve eksik tek çizgi
+
+Kullanıcı koşusu `ohsome_controls_download_v1/20261208T184350Z_d3782b99`:
+12 başarılı JSON/2.151 bayt, 13 deneme, tek geometri eksik. State SHA
+`02208918d1b004e94b045d73f0b5b556b1da483082e9cd69b304c5829761cd15`.
+Ayrı kontrol bütün hash/tarih/clip ve aynı-alan Polygon/BBOX eşitliğini
+doğruladı; ham eşit değer 318715, küçük alan ham 8057. İnceleme makbuz SHA
+`906ee3e377e6ade832b6c7f47af9d595b177a918405b8e6062dfd1308ce006d6`.
+Boş HTTP hata listesi tam başarı değil. Son 30,64 saniyelik süre kısa
+soket sınırıyla uyumlu, kesin neden değil. Birim/geometri kontrolü açık.
+Yalnız son dosya için tek yeni istek/1,5 MB ve 270s bekleme planı hazır;
+beş yeni test/çevrimdışı kaynak denetimi geçti. Yeni gerçek son dosya,
+yol özelliği, etiket, model, 2025 final değeri veya merge kabulü yok.
+[Kanıt, kaynak ve sınır](../PROJECT_CONTINUATION_2026-12-08.md#yol-kontrollerinde-12-istatistik-alındı-tek-çizgi-dosyası-kaldı).

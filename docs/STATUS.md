@@ -5,6 +5,19 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**8 Aralık son yol sonucu: 12/13 parça alındı.** Yeni kullanıcı koşusunda
+dört ilin seçilmiş yerleşim hücreleri iki tarihte pozitif ham istatistik
+verdi. Eşdeğer Polygon/BBOX aynı sonucu verdi; 12 JSON/2.151 bayt ayrı
+hash/tarih/alan denetiminden geçti. Orman hücresi iki tarihte sıfır; gerçek
+yol yokluğu sayılmadı. Birim/jeodezik karşılaştırma için tek çizgi dosyası
+eksik. Paket genel yanıt/ağ kontrolünde durmuş; boş HTTP hata listesi tam
+başarı değil. Son 30,64 saniye kısa istemci sınırıyla uyumlu, kesin neden
+eski logdan çıkarılamıyor. Yalnız son dosya için tek istek/1,5 MB ve 270
+saniye soket beklemesiyle ayrı komut hazır; beş yeni test/çevrimdışı plan
+geçti. Kişisel anahtar girişi kullanıcıda. Yeni yol özelliği/etiket/model/
+nihai merge yok.
+[Kısmi sonuç ve son parça](PROJECT_CONTINUATION_2026-12-08.md#yol-kontrollerinde-12-istatistik-alındı-tek-çizgi-dosyası-kaldı).
+
 **8 Aralık tarihsel yol kontrolü:** İlk kişisel sorgunun yerel yanıtı
 doğrulandı: C550/R879, 2017 sonu, sıfır haritalanmış uzunluk. Yol yokluğu
 veya ölçü birimi kanıtı değildir. Dört il/tarih ve küçük çizgi denetimi

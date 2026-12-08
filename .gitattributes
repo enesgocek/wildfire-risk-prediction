@@ -86,3 +86,6 @@ scripts/quality/run_ohsome_road_controls_diagnostic.py -text whitespace=cr-at-eo
 src/wildfire_risk_prediction/ohsome_error_diagnostics.py -text whitespace=cr-at-eol
 tests/test_ohsome_error_diagnostics.py -text whitespace=cr-at-eol
 tests/test_ohsome_error_driver.py -text whitespace=cr-at-eol
+scripts/quality/review_ohsome_controls_partial.py -text whitespace=cr-at-eol
+scripts/quality/finish_ohsome_geometry.py -text whitespace=cr-at-eol
+tests/test_ohsome_geometry_finish.py -text whitespace=cr-at-eol

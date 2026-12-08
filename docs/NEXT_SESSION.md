@@ -6,6 +6,24 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**En son:** `ohsome_controls_download_v1/20261208T184350Z_d3782b99`
+12 başarılı JSON/13 deneme ile `stopped_network_or_response_check` durumunda.
+`Guvenli hata sinifi: []` tam aktarım değildir. Dört il kontrol hücreleri
+iki tarihte pozitif; eşdeğer Polygon/BBOX raw 318715. Birim bağımsız
+doğrulanmadı; küçük alan raw 8057, ham çizgi dosyası yok. 12 parça/tarih/
+hash/clip kontrolü `ohsome_controls_review_v1/20261208T193429Z_0a7f134d`.
+Kaynak state SHA `02208918d1b004e94b045d73f0b5b556b1da483082e9cd69b304c5829761cd15`.
+
+Son parça için `scripts/quality/finish_ohsome_geometry.py --prompt-key`
+hazır: tek yeni istek/1.500.000 bayt, 270s soket/330s ilerleme kontrolü;
+başarılı 12 parça tekrar istenmez, eski checkpoint değişmez. Beş yeni test
+ve gerçek kaynakla --plan-only geçti. Kullanıcı komut için yönlendirildi.
+`ohsome_geometry_finish_v1` altında yeni sonucu önce durum/hash ile incele;
+Parquet gelince yalnız gerekli geom/edit-time/tag alanlarıyla yerel
+jeodezik uzunluğu hesapla, contributor adlarını içerik taramasında yazdırma.
+API raw 8057 ile ölçüyü ve clipping/zamanı karşılaştırmadan birim kabulü
+yapma; geometrik/sınıflama doğruluğu ve fiziksel yol yokluğu genellenmez.
+
 **Son yol durumu:** İlk yanıt `ohsome_road_probe_v1/20261208T175844Z_239c17bb`
 yerel olarak doğrulandı; 2017-12-31, C550/R879, raw değer 0. Sıfır fiziksel
 yol yokluğu veya birim doğrulaması değildir. Ayrı review makbuz SHA
