@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Çalışan yerel Atlas ve son kaynak kontrolü:** 10–16 Aralık için
+28 EFFIS nokta yanıtı ve 18 Aralık'a kadar katalog tarihleri doğrulandı.
+Model koşu/yayın saati kanıtı olmadığı için sınıflar gri. Sonbahar
+uydu kontrolünde üç il tamamlandı. İzmir'de sabit modelin çıktısı
+0,021001 NDMI değişti. USGS'de iki sahne bulunurken Planetary Computer
+aynı aramada boş döndü. Genel uydu kaynağı geçişi açık. Muğla'nın
+29 Kasım–29 Aralık deneysel çıktısı yerel sitede yalnız kendi
+hücresinde gösteriliyor. 94 ilgili test geçti.
+[Kaynak ayrıntıları ve EFFIS soru taslağı](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md).
+
 **Orman Atlası yağış ve arazi güncellemesi:** 28 canlı günlük yağış
 özeti ve 2.889 hücrenin tarihli örtü profili bağlandı. 14 hücrede
 arazi desteği yetersiz olduğundan yükselti/eğim saklı. 69 ilgili

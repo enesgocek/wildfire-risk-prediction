@@ -1,0 +1,12 @@
+{
+  "report": "outputs/reports/dataset/atlas_effis_week_v1/20261209T230535Z_247440fc/readback.json",
+  "report_sha256": "645d68cf8750a61a826d0d9f911b72c413529c439040ae9df148da1578e123fd",
+  "points_longitude_latitude": {
+    "Antalya": [30.6, 37.05],
+    "Izmir": [27.1, 38.35],
+    "Mersin": [34.5, 36.9],
+    "Mugla": [28.3, 37.1]
+  },
+  "purpose": "display point availability while model run and publication remain unverified",
+  "production_admission": false
+}

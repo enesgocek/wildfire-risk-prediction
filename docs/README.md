@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Orman Atlası günlük ve aylık kaynak kontrolü](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md) | 28 EFFIS yanıtı, sonbahar uydu yöntemi farkı, Muğla deney kartı ve EFFIS metadata sorusu |
 | [Orman Atlası arazi, yağış ve FWI kontrolü](FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md) | 28 günlük yağış özeti, tarihli arazi/örtü kartı ve üç NASA FWI dosyasının çalışma alanı kapsamı |
 | [Orman Atlası canlı hava ve yer araması](FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md) | Saat damgalı ECMWF hava tahmini, 117 yer referansı, dört il ve tarayıcı kontrolleri, açık EFFIS kaynak koşulu |
 | [Orman Atlası web önizlemesi](FOREST_ATLAS_WEB_2026-12-09.md) | Açık topoğrafik harita, mobil takvim, kaynak ve örnek senaryo ayrımı, tarayıcı kontrolleri ve yayına geçiş koşulları |

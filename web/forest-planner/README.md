@@ -21,6 +21,8 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
+Muğla'nın seçili örnek hücresinde kayıtlı NDMI deneyi, özgün dönem ve
+son görüntü tarihiyle gösterilir. Diğer konumlarda aylık değer yoktur.
 
 Arazi görseli Natural Earth 1:50m Gray Earth rölyefi ve kıyı geometrisinden
 üretildi. EPSG:3857'ye dönüştürülmüş 24,3–38° D ve 34,3–41,4° K bölgesini
@@ -35,4 +37,4 @@ ve kaynak arşivleri yerelde üretilen dosyalardır. Sunucunun konum ve kaynak
 kontrolü için mevcut proje veri ve denetim çıktıları gerekir.
 
 Çalışma için [tasarım kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md)
-ve [yağış, arazi ve FWI doğrulaması](../../docs/FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md).
+ve [günlük ve aylık kaynak doğrulaması](../../docs/FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md).

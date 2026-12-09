@@ -16,6 +16,8 @@ const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: '
 const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const coordinate = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const metric = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
+const indexValue = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const monthlyDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'UTC' });
 const localRun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
 
 function calendarDays() {
@@ -60,6 +62,21 @@ function showWeather() {
   byId('weather-status').textContent = `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
 }
 
+function showMonthly() {
+  const entry = plan?.monthly_context;
+  const example = mode === 'source' && entry?.state === 'single_cell_experimental_example';
+  byId('vegetation').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
+  byId('monthly-example').hidden = !example;
+  byId('vegetation-message').textContent = entry?.message ??
+    (plan?.state === 'loading' ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
+  if (!example) return;
+  const stamp = (value) => monthlyDate.format(new Date(value));
+  byId('monthly-observed').textContent = indexValue.format(entry.past_ndmi);
+  byId('monthly-prediction').textContent = indexValue.format(entry.experimental_ndmi);
+  byId('monthly-period').textContent = `Tahmin dönemi ${stamp(entry.target_start_utc)} – ${stamp(entry.target_end_utc)}`;
+  byId('monthly-image').textContent = `Son görüntü ${stamp(entry.last_image_utc)} · Model girdileri ${entry.reference_age_days} gün önceki kesime ait`;
+}
+
 function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
   byId('date-label').textContent = dayFormat.format(stamp);
@@ -81,7 +98,9 @@ function showDate() {
   byId('condition').dataset.level = day?.danger_class ?? 'unknown';
   byId('day-condition').textContent = state === 'unavailable' && mode === 'source' ? 'Sınıf yok' : day?.label ?? label[state];
   byId('day-message').textContent = note[state];
-  byId('vegetation-message').textContent = plan?.monthly_context?.message ?? 'Bitki örtüsü değerlendirmesi hazır olduğunda burada gösterilecek.';
+  const received = day?.source?.retrieved_at_utc;
+  byId('effis-checked').hidden = mode !== 'source' || !received || state !== 'freshness_unknown';
+  if (received) byId('effis-checked').textContent = `EFFIS kaydına erişim ${localRun.format(new Date(received))}`;
   showWeather();
   byId('days').querySelectorAll('button').forEach((button, n) => {
     const selected = n === chosen;
@@ -168,6 +187,7 @@ function render() {
   if (focusedIndex >= 0) buttons[focusedIndex]?.focus({ preventScroll: true });
   showDate();
   showLandscape();
+  showMonthly();
 }
 
 async function refresh() {

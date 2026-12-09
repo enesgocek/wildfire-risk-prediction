@@ -18,6 +18,12 @@ kapsama sonuçları veri erişimini tanımlar. Ürün başarımı veya bağıms�
 yangın olayı doğrulaması olarak sunulmadı.
 [NASA ve arazi kontrolü](../FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md).
 
+Günlük ve aylık kaynak devamında asistan 28 nokta yanıtını
+denetledi, 2022 sonbaharında üç tamamlanmış uydu yöntem
+karşılaştırmasını çalıştırdı ve Muğla deney kartını uyguladı.
+Sabit modeldeki fark yöntem duyarlılığı olarak raporlandı.
+[Günlük ve aylık doğrulama](../FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md).
+
 9 Aralık eğitim yürütme değişikliği. Araştırmacı model eğitimleri,
 deneyler ve puanlama komutlarını açıkça asistana devretti. İlk iki
 XGBoost eğitimi ve ilk 2023 değerlendirmesini araştırmacının çalıştırdığı

@@ -78,6 +78,7 @@
           <div><p>Hava kaynaklı yangın tehlikesi</p><h3 id="day-condition">Veri kontrol ediliyor</h3></div>
         </div>
         <p id="day-message" class="day-message" aria-live="polite"></p>
+        <p id="effis-checked" class="effis-checked" hidden></p>
         <section id="weather" class="weather" aria-labelledby="weather-title">
           <div class="weather-heading"><h3 id="weather-title">Günün hava tahmini</h3><button id="weather-refresh" type="button">Yenile</button></div>
           <dl id="weather-values" hidden>
@@ -89,7 +90,22 @@
           <p id="weather-status" role="status"></p>
           <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
         </section>
-        <div class="vegetation"><span aria-hidden="true" class="leaf-mark"></span><div><h3>Bitki örtüsü</h3><p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p></div></div>
+        <section id="vegetation" class="vegetation" aria-labelledby="vegetation-title">
+          <span aria-hidden="true" class="leaf-mark"></span>
+          <div class="vegetation-content">
+            <h3 id="vegetation-title">Uydu bitki nemi endeksi</h3>
+            <p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p>
+            <div id="monthly-example" hidden>
+              <dl class="monthly-values">
+                <div><dt>Önceki 30 gün</dt><dd id="monthly-observed"></dd></div>
+                <div><dt>Deneysel aylık tahmin</dt><dd id="monthly-prediction"></dd></div>
+              </dl>
+              <p id="monthly-period"></p>
+              <p id="monthly-image"></p>
+              <p class="monthly-note">Güncel uydu ve hava işleme yöntemleri eğitimdekinden farklı. Bu değer Muğla’daki tek hücre için deneysel NDMI sonucudur.</p>
+            </div>
+          </div>
+        </section>
       </section>
       <section class="map-card" aria-labelledby="map-title">
         <div class="card-heading">
@@ -124,6 +140,7 @@
       <summary>Yangın tehlikesi nasıl okunur?</summary>
       <p>EFFIS sınıfı, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Hava tahmini yaklaşık 9 km çözünürlüktedir. Saatler Türkiye saatidir. Yağış toplamı, günün 24 saatinin tamamı mevcutsa gösterilir.</p>
       <p>Arazi ve bitki örtüsü kartı harita kaynaklarından gelen alan özetlerini gösterir. Örtü oranları 2017’ye aittir. Seçtiğin günün bitki nemi, arazi kartından ayrı değerlendirilir.</p>
+      <p>NDMI, uydu yansımalarından hesaplanan bir bitki nemi endeksidir. Aylık örnekteki iki sayı geçmiş uydu özetini ve belirtilen dönem için model çıktısını gösterir.</p>
       <p>Haritada seçtiğin koordinat hava tahmini için Open-Meteo’ya iletilir. Yer araması cihazında çalışır. <a href="https://www.geonames.org/">Yer adları: GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
     </details>

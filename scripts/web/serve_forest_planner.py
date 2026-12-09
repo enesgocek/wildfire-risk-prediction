@@ -16,6 +16,7 @@ from wildfire_risk_prediction.atlas_landscape import (
     landscape_for_point,
     landscape_profiles,
 )
+from wildfire_risk_prediction.atlas_monthly import load_monthly_example, monthly_for_point
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
@@ -43,6 +44,37 @@ def load(path, expected=None):
     if expected is not None and digest(path) != expected:
         raise ValueError(f"Preview source identity mismatch: {path.name}")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_week_point_evidence():
+    receipt = load(ROOT / "configs/atlas_effis_week_receipt_v1.json")
+    report_path = ROOT / receipt["report"]
+    report = load(report_path, receipt["report_sha256"])
+    if report["source_run_verified"] is not False or report["production_admission"] is not False:
+        raise ValueError("Unexpected evidence admission")
+    evidence = []
+    for record in report["records"]:
+        if record["state"] != "numeric_point_unverified_run":
+            continue
+        province, day = record["province"], record["requested_catalog_day"]
+        raw = report_path.parent / f"{province}_{day}.html"
+        if digest(raw) != record["point_response_sha256"]:
+            raise ValueError("Week point evidence digest mismatch")
+        indices = parse_indices(raw.read_text(encoding="utf-8"))
+        if indices != record["indices"]:
+            raise ValueError("Week point evidence changed")
+        longitude, latitude = receipt["points_longitude_latitude"][province]
+        evidence.append(
+            DayEvidence(
+                longitude,
+                latitude,
+                day,
+                indices["fwi"],
+                record["retrieved_at_utc"],
+                record["point_response_sha256"],
+            )
+        )
+    return evidence
 
 
 def build_planner():
@@ -83,10 +115,19 @@ def build_planner():
                 record["response_sha256"],
             )
         )
+    try:
+        more_recent = load_week_point_evidence()
+    except (OSError, ValueError, TypeError, KeyError):
+        more_recent = []
+        print("The recent EFFIS point audit could not be verified.", flush=True)
+    new_keys = {(row.longitude, row.latitude, row.provider_day) for row in more_recent}
+    evidence = [
+        row for row in evidence if (row.longitude, row.latitude, row.provider_day) not in new_keys
+    ] + more_recent
     return ForestPlanner(location_index, evidence), profiles
 
 
-def handler_for(planner, weather, profiles):
+def handler_for(planner, weather, profiles, example):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -140,9 +181,11 @@ def handler_for(planner, weather, profiles):
                 data["weather"] = weather.for_days(
                     longitude, latitude, [day["requested_day"] for day in data["days"]], now
                 )
-                data["landscape"] = landscape_for_point(
-                    planner.locations.resolve(longitude, latitude), profiles
-                )
+                location = planner.locations.resolve(longitude, latitude)
+                data["landscape"] = landscape_for_point(location, profiles)
+                monthly = monthly_for_point(location, example, now)
+                if monthly:
+                    data["monthly_context"] = monthly
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
                 data = {"message": "Geçerli bir konum, tarih ve gün sayısı belirt."}
@@ -164,8 +207,13 @@ def main():
     if any(not asset.is_file() for asset in ASSETS.values()):
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
     planner, profiles = build_planner()
+    try:
+        example = load_monthly_example(ROOT)
+    except (OSError, ValueError, TypeError, KeyError, StopIteration):
+        example = None
+        print("The recorded Muğla example could not be verified.", flush=True)
     with ThreadingHTTPServer(
-        ("127.0.0.1", args.port), handler_for(planner, AtlasWeather(), profiles)
+        ("127.0.0.1", args.port), handler_for(planner, AtlasWeather(), profiles, example)
     ) as server:
         print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)
         try:

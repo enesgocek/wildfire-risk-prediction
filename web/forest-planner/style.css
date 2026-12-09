@@ -83,6 +83,7 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .condition-symbol span:nth-child(2){height:69%}.condition-symbol span:nth-child(3){height:100%}
 .day-message,.vegetation p{font-size:.9rem;color:var(--muted);line-height:1.55}
 .day-message{margin:11px 0 15px;min-height:2.8em}
+.effis-checked{margin:-9px 0 12px;color:var(--muted);font-size:.77rem}
 .weather{margin-bottom:14px;padding:12px;border:1px solid #d5e1dd;border-radius:13px;background:#f6faf8}
 .weather h3{margin:0;color:var(--green);font-size:.96rem}
 .weather-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -103,6 +104,12 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .landscape-source{margin:0 16px;color:var(--muted);font-size:.78rem}
 .vegetation{display:flex;gap:11px;align-items:start;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .vegetation h3{font-size:.93rem}.vegetation p{margin:3px 0 0}
+.vegetation-content{min-width:0;flex:1}
+.monthly-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:10px 0}
+.monthly-values div{padding:8px;border:1px solid #dce7de;border-radius:9px;background:#fff}
+.monthly-values dt{color:var(--muted);font-size:.78rem;font-weight:700}
+.monthly-values dd{margin:1px 0 0;color:var(--green);font-size:1.2rem;font-weight:800}
+.vegetation .monthly-note{margin-top:7px;font-size:.78rem}
 .leaf-mark{display:block;flex:0 0 17px;height:17px;margin-top:3px;border-radius:75% 0 75% 0;background:#9ec19c;border:1px solid #638c64}
 .calendar-card{padding-bottom:4px}
 .calendar-range{font-weight:700;color:var(--muted);font-size:.9rem}
