@@ -31,6 +31,13 @@ Paket kabulü: `monthly_ndmi_training_package_audit_v1/20261209T011330Z_571b6ac7
 
 ## Sonraki çalışma sınırı
 
+İlk manuel adım dosyası `scripts/training/01_open_monthly_data.py`.
+Antigravity PowerShell terminalinde proje kökünden mevcut .venv Python'u
+ile çalıştırılması anlatıldı. Asistan yalnız teknik veri-okuma provası
+yaptı: X 357.962 × 28, y 357.962. Kullanıcının çalıştırdığı henüz
+bildirilmedi; bunu yapılmış eğitim/değerlendirme olarak kaydetme.
+Bu dosyada model/tahmin yok; 2022/2023 verileri de okunmuyor.
+
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni
 sayma. Eğitim ortamını ve ilk deney adımını kullanıcıyla birlikte ilerlet.

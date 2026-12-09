@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık manuel eğitim hazırlığı:** Antigravity'de kullanıcı tarafından
+çalıştırılacak ilk veri açma adımı `scripts/training/01_open_monthly_data.py`
+hazır. Asistanın teknik veri-okuma provası 357.962 × 28 X ve 357.962 y
+üretti; fit/tahmin yok, ayar/değerlendirme dosyaları açılmadı. Kullanıcının
+bu komutu çalıştırdığı veya eğitim yaptığı henüz bildirilmedi.
+
 **9 Aralık teslim: aylık gözlenen NDMI veri seti manuel eğitime hazır.**
 Açık rapor onayıyla birleşim yapıldı; bağımsız veri/paket denetimi geçti.
 Dört kapanış tamam. Ana grup 357.962 öğrenme/86.655 ayar/86.498 ayrı
