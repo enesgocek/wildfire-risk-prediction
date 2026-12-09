@@ -1,5 +1,11 @@
 # Aylık veri seti — son kontrol ve birleştirme kararı
 
+**9 Aralık sonraki durum:** kullanıcı bu belirli rapora nihai onay verdi.
+Değişmeyen kimliklerle birleşim yapıldı, bağımsız veri/paket denetimi geçti.
+[Tamamlanan teslim](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
+Aşağıdaki içerik, onaya sunulduğu andaki rapor ve koşulların kaydıdır;
+hash bağlı JSON inceleme dosyası değiştirilmedi.
+
 9 Aralık 2026. **İlk iki kapanış işi tamamlandı:** seçilen yıl/kalite
 kuralları uygulandı, beş parça güncel olarak denetlendi. Henüz nihai
 birleştirme veya eğitim yapılmadı; gerçek kullanıcı onay makbuzu yok.

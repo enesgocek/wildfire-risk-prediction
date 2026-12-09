@@ -2328,3 +2328,17 @@ yeni göreve sürümlü onay kapısı ve birleştirici hazırlandı; 42 test ge�
 Gerçek rapor onaysız denenince çıktı üretmeden reddetti. Sentetik birim
 testi makbuzları gerçek onay yapılmadı. Açık nihai onay alınmadığından
 birleştirme, eğitim ve puanlama başlatılmadı.
+
+## 9 Aralık — açık onay sonrasında veri teslimi
+
+Araştırmacı belirli rapora bağlı nihai birleştirmeyi açıkça onayladı.
+Asistan, değişmeyen dosya/rapor/kod kimliklerini korumalı kapıdan geçirip
+birleşimi çalıştırdı. Ayrı denetçi bütün 1.011.150 satırdaki 29.323.350
+girdi/hedef değerini kaynaklarla, üç ana CSV'yi Parquet ile karşılaştırdı.
+Yeni kabul raporu hazır durumunu kaydetti; eski üretim manifesti geriye
+dönük değiştirilmedi. 40 sütun sözlüğü ve manuel başlangıçla 19 dosyalık
+paket oluşturuldu; kopya/ZIP baytları ve gerçek ön kontrol doğrulandı.
+10 ilgili test geçti. Onay ve kayıt saatinin kapsamı açık tutuldu;
+otomatik mühendislik denetimi saha doğrulaması veya model başarımı
+sayılmadı. Model/puanlama, web veya Power BI çalıştırılmadı; eğitim
+araştırmacının manuel sonraki aşamasıdır, 2025 final kapalıdır.

@@ -5,6 +5,20 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık teslim: aylık gözlenen NDMI veri seti manuel eğitime hazır.**
+Açık rapor onayıyla birleşim yapıldı; bağımsız veri/paket denetimi geçti.
+Dört kapanış tamam. Ana grup 357.962 öğrenme/86.655 ayar/86.498 ayrı
+değerlendirme; 28 girdi ve bir sürekli hedef. 1.011.150 satırlık tam havuz
+boşlar/nedenlerle korundu. 29.323.350 sayı kaynakla birebir; üç CSV–Parquet
+karşılaştırmasında en büyük fark 0. ZIP'in 19 üyesi ve taşınabilir ön
+kontrol doğrulandı. Yeni 10 ilgili test geçti. Teslim:
+`monthly_ndmi_training_package_v1/20261209T011203Z_9d24bdcc/package`.
+Bağımsız kabul SHA `e84f550efd7ab260cbf2476fc6910fe1075c5bf5885cdde493c6980e41cdf23c`.
+Sıradaki iş araştırmacının manuel eğitimi; asistan fit/puanlama çalıştırmadı.
+Canlı günlük hava tehlikesi ürünü ayrı doğrulama gerektirir, 2025 kapalı.
+Üretim manifesti tarihsel durumuyla korundu; hazır kabulü ayrı rapordadır.
+[Teslim dosyaları ve kabul kanıtı](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
+
 **9 Aralık son: ilk iki kapanış işi tamam; rapora bağlı birleştirme onayı bekleniyor.**
 Araştırmacı 0,80 ana uydu destek/tam hava kuralını, 0,50/0,95 yardımcı
 maskeleri seçti. 1.011.150 kayıt için yıl/kalite işaretleri hazır;

@@ -7,6 +7,12 @@ kapalı 2025 final testi değişmedi. Karar nihai birleştirme/eğitim izni değ
 `configs/monthly_ndmi_split_direction_v1.json` karar kaydıdır. Hash bağlı
 önceki hazırlık sözleşmesi ve veri parçaları değiştirilmedi.
 
+**9 Aralık teslim güncellemesi:** dört iş paketi de tamamlandı. Açık son
+rapor onayı alındı, birleşim/bağımsız geri okuma ve ZIP denetimi geçti.
+Kullanıcının manuel eğitimine hazır veri teslim edildi.
+[Sonuç ve dosyalar](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
+Aşağıdaki plan/ara durumlar kendi gerçekleşme anlarının kaydıdır.
+
 **9 Aralık aynı gün ilerleme:** 0,80 ana kalite/tam hava ve 0,50/0,95
 yardımcı seçiminden sonra aşağıdaki 1 ve 2 tamamlandı. Son rapor
 `MNDMI-20261209T004857Z_b761c843`; gerçek onay yok. Şimdi 3'te açık

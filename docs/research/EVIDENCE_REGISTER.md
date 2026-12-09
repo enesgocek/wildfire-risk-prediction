@@ -2809,3 +2809,18 @@ makbuzu gerçek onay değildir. İlk iki kapanış tamam; gerçek onay/
 birleşim/eğitim/puanlama veya 2025 final erişimi yok. Retrospektif
 indeks kapsamı canlı yangın olasılığı kabulü sayılmadı.
 [Son ölçüler ve onay kapsamı](../MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
+## E297 — 9 Aralık: açık onaylı birleşim ve bağımsız veri/paket kabulü
+
+Kullanıcı belirli son rapora açık nihai onay verdi; onay SHA
+`651d1b820b2967ae402c3b43b365cac76eda8bf8797a817b8e8cc99d8b105caf`.
+Güncel kimlikler önce/sonra uyuştu. Yeni birleşim 1.011.150 satır; ana
+357.962/86.655/86.498, 28 girdi. 29.323.350 sayı kaynakla birebir;
+üç CSV/Parquet en çok 0 fark. Bağımsız kabul SHA
+`e84f550efd7ab260cbf2476fc6910fe1075c5bf5885cdde493c6980e41cdf23c`.
+19 ZIP üyesi/13 kabul edilmiş dosya kopyası doğrulandı; paket kabul SHA
+`add7cf308fdd73defe1feed3e6f15edc059bdb655e42d7e64ed36f3f457b5652`.
+10 yeni ilgili test ve gerçek taşınabilir ön kontrol geçti. Aylık
+retrospektif indeks veri seti manuel eğitime hazır; model/yangın başarımı
+veya canlı ürün kabulü değil. 2025 kapalı; üretim manifesti korunuyor.
+[Teslim ve kapsam](../MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).

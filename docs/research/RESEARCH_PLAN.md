@@ -7,6 +7,12 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık veri kapanışı: seçilen geriye dönük aylık gözlenen NDMI veri
+seti açık nihai onayla üretildi ve bağımsız veri/taşıma denetimini geçti.
+Manuel eğitim için hazır; bu model başarımı veya canlı yangın riski
+doğrulaması değildir. Eğitim araştırmacıda, 2025 kapalı.
+[Güncel teslim ve kanıt](../MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
+
 9 Aralık son: araştırmacı 0,80 ana uydu destek/tam hava ve 0,50/0,95
 yardımcı maskeleri seçti. Seçilen yeni yıl/kalite protokolü uygulandı;
 güncel beş parça son kontrolü tamamlandı. Kapsam geriye dönük gözlenen

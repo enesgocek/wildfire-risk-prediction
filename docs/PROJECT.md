@@ -32,6 +32,12 @@ yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` için
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
 ## 8 Aralık 2026 ürün amacı ve önceliği
 
+9 Aralık teslim durumu: seçilen aylık gözlenen NDMI araştırma veri seti
+açık rapor onayıyla birleştirildi, bağımsız değer/paket denetimleri geçti.
+28 girdili üç ana rol kullanıcının manuel eğitimine hazır; bu eski gerçek
+yangın etiketi veya canlı ürün doğrulaması değildir.
+[Güncel veri teslimi](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
+
 9 Aralık son yöntem kaydı: yeni aylık indeks için 2018–2021 öğrenme,
 2022 ayar/2023 ayrı değerlendirme; 0,80 ana destek/tam hava ve 0,50/0,95
 yardımcı kuralları seçildi. `monthly_ndmi_dataset_protocol_v1.json`
