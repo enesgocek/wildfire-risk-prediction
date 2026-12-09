@@ -166,3 +166,7 @@ tests/test_monthly_ndmi_training.py -text whitespace=cr-at-eol
 configs/monthly_ndmi_xgboost_600_v1.json -text whitespace=cr-at-eol
 scripts/training/04_train_xgboost_600.py -text whitespace=cr-at-eol
 tests/test_monthly_ndmi_xgboost_cap.py -text whitespace=cr-at-eol
+configs/monthly_ndmi_frozen_selection_v1.json -text whitespace=cr-at-eol
+scripts/training/05_assess_frozen_model_2023.py -text whitespace=cr-at-eol
+src/wildfire_risk_prediction/monthly_ndmi_assessment.py -text whitespace=cr-at-eol
+tests/test_monthly_ndmi_assessment.py -text whitespace=cr-at-eol

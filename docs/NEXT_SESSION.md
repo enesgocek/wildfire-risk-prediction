@@ -51,14 +51,22 @@ Aynı 2022 satırlarında basit referansa göre hata azalması %17,57583/%17,380
 300 ağacın sonuncusu en iyi, süre 13,716 saniye. Dosya/kod/girdi hash'leri
 ve kayıt aritmetiği doğrulandı; asistan gerçek veri puanlaması yapmadı.
 
-Şimdi dördüncü adım kullanıcıda: `scripts/training/04_train_xgboost_600.py --run`.
-Plan `configs/monthly_ndmi_xgboost_600_v1.json`; yalnız n_estimators 600'e
-çıkarıldı, diğer ayarlar/girdiler/yıllar aynı. İlk plan/kod hash'leri sabit.
-Bu bir ek denemedir, otomatik devam eden sınırsız arama değil. Sonuç gelince
-düşük 2022 MAE'li modeli seç (eşitse ilk 300 sınırı); seçimi sabitleyip
-2023 ayrı değerlendirmesini kullanıcı için hazırla. 2023/2025 açılmadı.
-600 sınırı için henüz gerçek sonuç bildirilmedi; asistan eğitim/puanlama
-başlatmaz. 2022 ayar sonuçları final başarı diye sunulmaz.
+Dördüncü adımı araştırmacı çalıştırdı:
+`monthly_ndmi_xgboost_600_v1/20261209T135651Z_c3bcaeef`.
+2022 MAE 0,01957636557/RMSE 0,02743031320 NDMI; basit referansa göre
+%20,17994/%19,86480 hata azalması. 600 ağaç/süre 19,628 saniye; aynı
+ilk 300 eğri noktası doğrulandı. Kaynak/model/sonuç hash'leri uyuşuyor.
+Önceden belirtilen kuralla düşük 2022 MAE'li bu model seçilip sabitlendi:
+`configs/monthly_ndmi_frozen_selection_v1.json`. Daha fazla ayar arama.
+
+Beşinci adım kullanıcıda: `scripts/training/05_assess_frozen_model_2023.py --run`.
+Sabit model yeniden eğitilmeden 2023'ün 86.498 ana satırında değerlendirilecek;
+referans aynı 2023 satırlarında hesaplanacak. Genel ve kesim ayına göre
+MAE/RMSE, ham tahminler ve hash kaydı üretilecek. Henüz gerçek 2023 sonucu
+yok; asistan kendi fit/predict/puanlama işlemini başlatmaz. Sonuç geldikten
+sonra genel ve aylık tabloyu incele; 2023'e göre modeli sessizce ayarlama.
+2023 teknik QA'da daha önce görüldü; kör/önceden hiç açılmamış test deme.
+2025 kapalı. Seçim ve değerlendirme canlı yangın olasılığı doğrulaması değil.
 
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni

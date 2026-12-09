@@ -5,6 +5,28 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık 600 ağaçlı model seçildi; 2023 değerlendirmesi kullanıcıda:**
+Araştırmacının çalıştırdığı `monthly_ndmi_xgboost_600_v1/20261209T135651Z_c3bcaeef`
+2022'de aynı 86.655 ayar satırında MAE 0,01957636557/RMSE 0,02743031320
+NDMI verdi. Basit referansa göre hata azalması %20,17994/%19,86480;
+300 sınırına göre MAE ayrıca %3,15940 azaldı. Süre 19,628 saniye.
+600'üncü ağaç en iyi; bu, daha yüksek sınırın faydasız veya modelin
+en iyi olası model olduğunu kanıtlamaz. Önceden kaydedilmiş iki denemeli
+seçim kuralıyla bu model sabitlendi; yeni ayar araması yapılmıyor.
+Sonuç/dosya/kod/girdi hash'leri ve ilk 300 turun eğri eşitliği doğrulandı.
+Seçilen sonuç SHA `44654082b76cba30ca152c35e37ca66f11e5134e3db5cf8b35aa632d3d8f205b`.
+
+`configs/monthly_ndmi_frozen_selection_v1.json` model ve seçim kaydını
+hash ile sabitler. `scripts/training/05_assess_frozen_model_2023.py --run`
+hazır: kullanıcı kayıtlı modeli yeniden eğitmeden 2023'ün 86.498 ana
+satırında puanlayacak; basit referans aynı 2023 satırlarında hesaplanacak.
+Genel MAE/RMSE ile kesim ayına göre sonuçlar kaydedilecek. 2023 sonuçları
+bu hazırlıkta hesaplanmadı; asistan fit/predict/gerçek veri puanlaması
+yapmadı. 2023 önceden teknik veri QA'sında görüldü; kör test iddiası yok.
+2025 kapalı, canlı yangın olasılığı/ürün doğrulaması hâlâ ayrı.
+27 ilgili test geçti. Kayıtlı modelin yüklenmesi ve 600 ağaç/28 girdi
+bilgisi tahmin üretmeden denetlendi; yardım/varsayılan yol veri okumuyor.
+
 **9 Aralık ilk manuel XGBoost tamamlandı:** Araştırmacının çalıştırdığı
 `monthly_ndmi_first_xgboost_v1/20261209T135053Z_e71737cd` sonucu, 2022'nin
 86.655 ayar satırında MAE 0,02021503899/RMSE 0,02828078861 NDMI verdi.
