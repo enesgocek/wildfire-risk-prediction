@@ -1,0 +1,54 @@
+{
+  "version": "era5_land_source_pilot_v1",
+  "status": "prepared_not_submitted",
+  "prepared_client_day": "2026-12-09",
+  "purpose": "Same-source compatibility before admitting current weather to the frozen NDMI model",
+  "catalogue": "https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=download",
+  "dataset": "reanalysis-era5-land-timeseries",
+  "public_process_schema": "https://cds.climate.copernicus.eu/api/retrieve/v1/processes/reanalysis-era5-land-timeseries",
+  "api_request_executed_or_fully_verified": false,
+  "download_method": "user_authenticated_catalogue_form",
+  "variable": [
+    "2m_temperature",
+    "2m_dewpoint_temperature",
+    "10m_u_component_of_wind",
+    "10m_v_component_of_wind",
+    "volumetric_soil_water_level_1",
+    "total_precipitation"
+  ],
+  "location": {"latitude": 37.1, "longitude": 28.3},
+  "data_format": "netcdf",
+  "parts": [
+    {"name": "historical_same_source", "date": "2022-05-18/2022-05-31", "reference_cutoff_utc": "2022-06-01T00:00:00Z"},
+    {"name": "recent_same_source", "date": "2026-11-15/2026-11-28", "reference_cutoff_utc": "2026-11-29T00:00:00Z"}
+  ],
+  "maximum_manual_requests": 2,
+  "expected_hours_per_variable_per_part": 336,
+  "maximum_accepted_total_download_bytes": 10485760,
+  "raw_destination": "data/raw/external/era5_land_current_pilot_v1",
+  "grid_id": "E6933_5K_V1_C546_R883",
+  "existing_weight_pixel_index": 2254,
+  "point_scope_reason": "This particular retained AOI overlaps one native 0.1-degree cell with unit weight; not a general point-to-AOI equivalence.",
+  "credential_in_chat_permitted": false,
+  "paid_cloud_or_requester_pays": false,
+  "model_execution": false,
+  "new_training": false,
+  "final_2025_requested": false,
+  "source_admission": false,
+  "checks_after_receipt": [
+    "native_coordinate_identity_and_units",
+    "six_variables_and_336_unique_UTC_hours",
+    "precipitation_already_deaccumulated_no_second_differencing",
+    "temperature_K_to_C_and_precipitation_m_to_mm",
+    "per_hour_sqrt_u_squared_plus_v_squared_before_24h_mean_and_max",
+    "rain_timestamp_interval_ends_one_hour_before_reference",
+    "historical_values_against_existing_native_source_not_automatic_acceptance",
+    "current_publication_retrieval_time_and_unknowns_recorded"
+  ],
+  "limitations": [
+    "ERA5-Land is delayed reanalysis, not future weather forecasting",
+    "Latest available days can change; retrieval success is not promised",
+    "Recent reference is an access diagnostic, not a fully future monthly prediction issued today",
+    "Do not replace incomplete fields with ERA5, IFS or zero without a new validated protocol"
+  ]
+}

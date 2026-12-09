@@ -3,6 +3,51 @@
 Güncelleme: 9 Aralık 2026. Aylık gözlenen NDMI veri setinin dört kapanış işi
 bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçerli.
 
+## Son teknik iş — modelin kullanım girdileri
+
+
+Son devam: kullanıcı CDS'ye giriş yaptı; asistan iki küçük isteği
+formdan gönderdi. Tarihsel ZIP 86.749 bayt/dört NetCDF; altı ham
+değişkenin 336'şar tam UTC saati/koordinatı/birimi yerelde kontrol
+edildi. 11 eski özetle en büyük sıcaklık farkı 0,00001564 °C; genel
+kaynak kabulü yapılmadı. h5py==3.15.1 ek okuyucu olarak kuruldu,
+model paketleri değiştirilmedi. İkinci küçük istek son olarak Accepted.
+Kullanıcı Escape ile tarayıcı denetimini durdurdu; başka UI işlemi
+yapılmadı. İkinci dosya henüz doğrulanmadı. Sonuç klasörü:
+`outputs/reports/dataset/era5_land_source_pilot_v1/20261209T155027Z_e50f7d14`.
+43 ilgili test geçti. Eğitim veri seti ve seçilmiş model korunur.
+
+Aşağıdaki gönderilmemiş/giriş bekleniyor notu önceki hazırlıktır;
+güncel küçük JSON kaydı son durumu içerir.
+
+`configs/monthly_ndmi_inference_readiness_v1.json` güncel küçük kayıttır.
+`monthly_ndmi_inference.py` iç hazırlanmış girdi paketi için 28 sütun,
+birim, zaman, alan, 0,80 geçmiş uydu desteği ve aylık takvim kontrolüdür;
+keyfî dış iddiayı kaynak doğrulaması sayma. 16 davranış testi geçti.
+`monthly_ndmi_inference_replay_v1/20261209T153106Z_0e05606a`: üç ilde
+altı 2022 anahtarı, 168 girdi ve altı sabit-model tahmininde fark 0.
+İzmir referansının iki günü ana satırlarda olmadığı için atlandı.
+Hedef/gelecek kalite sütunları ile 2023/2025 açılmadı; yeni eğitim yok.
+
+Güncel kaynak provasında açık ERA5-Land aynası rüzgâr/yağışı tamamen,
+son günü kısmen boş döndürdü. Yerine başka model veya sıfır koyma.
+Landsat aynasında son edinim 16 Kasım 2026; bu bütün kataloglara ilişkin
+yokluk kanıtı değil. Resmî USGS denemesi ilk 200-dışı yanıtta durdu;
+yeniden deneme/kimlik zorlaması veya Requester Pays indirmesi açma.
+
+CDS hesabıyla giriş sorusu kullanıcıya iletildi. İki küçük resmî kaynak
+isteğinin somut planı `configs/era5_land_source_pilot_v1.json`, yönergesi
+`docs/ERA5_LAND_SMALL_DOWNLOAD_2026-12-09.md`. Henüz gönderilmedi.
+İlk bölüm 18–31 Mayıs 2022, ikinci 15–28 Kasım 2026; 37,1/28,3 tek
+yerel piksel, altı değişken, 336'şar saat. API anahtarını sohbetten isteme.
+Dosyalar `data/raw/external/era5_land_current_pilot_v1` altına gelecek.
+Önce koordinat/birim/tamlık ve eski kaynakla uyum kontrolü; ARCO yağışı
+zaten saatlik artış, ikinci fark alma. CDS güncellik gecikmesi var;
+eski kesimden hesaplanan hedef penceresini tamamen gelecek ay deme.
+Rapor: `docs/MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md`.
+Eğitim veri seti hazır; mevcut iş canlı kullanım girdileri, yeni kapanış
+döngüsü değil. Kullanıcı hesabı beklenirken bağımsız teknik işler sürer.
+
 ## Son iş bölümü değişikliği — 9 Aralık 2026
 
 Kullanıcı eğitim/deney/puanlama yürütmesini açıkça asistana devretti.
@@ -152,3 +197,7 @@ web ve manuel Power BI işleri ayrı aşamalar; şu an başlatılmadı.
 [Son teslim ve bütün kimlikler](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md).
 Önceki devam notlarının tarihsel bulguları ilgili raporlarda ve Git
 geçmişinde korunur; eski yol/indirme/ön onay talimatları aktif görev değil.
+
+İkinci CDS istek kimliği: 8a1afff5-024d-4a34-a686-de5b7331562e.
+Bu turdaki kullanıcı Escape durdurması sonrası CUA çağrılmadı; sonraki
+oturumda mevcut isteği incele. Giriş sorusunu tekrar sorma.

@@ -151,3 +151,41 @@ mülakatta hangi sürümün sonucunu anlattığını belirtmek gerekir.
 Canlı kullanımda geçmiş verinin gerçekten o tarihte yayımlanmış olması,
 uydu gözlem yaşı ve güncel girdi yöntemi ayrıca doğrulanmalıdır. Geçmiş
 yeniden analizle alınmış iyi sonuç, bu kontrollerin yerine geçmez.
+
+## Eğitimden sonra aynı girdiyi hazırlamak
+
+`fit(X, y)` geçmiş örneklerden ağaçları öğrenir. Kayıtlı ağaçları
+yükleyip `predict(X_yeni)` çalıştırmak yeniden eğitim değildir. Ancak
+`X_yeni` yalnız aynı isimli 28 sütun olmakla yetinmez: sütunların birimi,
+tarih aralığı ve alan ortalaması da eğitimle aynı anlamı taşımalıdır.
+
+Örneğin model rüzgârı m/s ile öğrendiyse 36 km/saat değerini 36 diye
+vermek yerine 10 m/s'ye çevirmek gerekir. Model önceki 24 saatin
+ortalamasını öğrendiyse yarının tek saatlik tahminini o sütuna yazamayız.
+Hava servisinin boş yağışı, yağışın gerçekten sıfır olduğu anlamına
+gelmez. Bunlar için eksik girdide tahmini durduran bir kontrol yazıldı.
+
+Kodun bu aşamadaki yolu:
+
+```python
+kontrol = prepare_features(hazirlanmis_kaynak_paketi, izinli_hucreler)
+if kontrol["ready"]:
+    # Bu model değişimi öğrenmişti; geçmiş NDMI geri eklenir.
+    degisim = kayitli_model.predict(kontrol["frame"])
+    gelecek_ndmi = degisim + kontrol["frame"]["vegetation_30d_ndmi"]
+```
+
+Bu kısa örnek yöntemi gösterir; gerçek kodda ayrıca sabit ağaç sayısı,
+model/dosya kimliği ve kaynak kanıtı kontrolü bulunur. Modeli internete
+bağlamak, bir API'den gelen her sayıyı modele vermek değildir.
+
+9 Aralık provasındaki altı geçmiş örnekte, ayrı hava/uydu/arazi
+parçalarından hazırlanan 168 sayı eğitim tablosuyla birebir eşleşti.
+Bu, hazırlama kodunun o örneklerde doğru çalıştığını gösterir; güncel
+verinin mevcut olduğunu veya modelin her koşulda doğru olduğunu
+göstermez. Güncel kaynakta eksik rüzgâr/yağış görülünce model çalışmadı.
+
+Mülakatta kısa anlatım: “Modeli zaman ayrımıyla eğittikten sonra,
+kullanım girdilerinin eğitimdeki birim, zaman ve alan hesaplarıyla
+uyumunu kontrol eden ayrı bir katman hazırladık. Eksik veriyi sıfır
+saymadık; uygun girdi oluşmadan tahmin üretmedik.”

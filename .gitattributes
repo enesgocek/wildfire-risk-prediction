@@ -1,4 +1,12 @@
 *.geojson -text
+# Preserve the 9 December inference/source-probe receipts.
+src/wildfire_risk_prediction/monthly_ndmi_inference.py -text whitespace=cr-at-eol
+scripts/quality/replay_monthly_ndmi_inference.py -text whitespace=cr-at-eol
+scripts/quality/probe_monthly_ndmi_current_sources.py -text whitespace=cr-at-eol
+scripts/quality/probe_official_landsat_freshness.py -text whitespace=cr-at-eol
+configs/monthly_ndmi_inference_readiness_v1.json -text whitespace=cr-at-eol
+configs/era5_land_source_pilot_v1.json -text whitespace=cr-at-eol
+tests/test_monthly_ndmi_inference.py -text whitespace=cr-at-eol
 # Preserve exact bytes of the hash-bound 25 November Landsat pilot producers.
 configs/local_landsat_compatibility_continuation_v1.json -text whitespace=cr-at-eol
 configs/local_landsat_compatibility_pilot_execution_v1.json -text whitespace=cr-at-eol

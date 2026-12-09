@@ -5,6 +5,42 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+
+Son devam: kullanıcı CDS'ye giriş yaptı; asistan iki küçük isteği
+formdan gönderdi. Tarihsel ZIP 86.749 bayt/dört NetCDF; altı ham
+değişkenin 336'şar tam UTC saati/koordinatı/birimi yerelde kontrol
+edildi. 11 eski özetle en büyük sıcaklık farkı 0,00001564 °C; genel
+kaynak kabulü yapılmadı. h5py==3.15.1 ek okuyucu olarak kuruldu,
+model paketleri değiştirilmedi. İkinci küçük istek son olarak Accepted.
+Kullanıcı Escape ile tarayıcı denetimini durdurdu; başka UI işlemi
+yapılmadı. İkinci dosya henüz doğrulanmadı. Sonuç klasörü:
+`outputs/reports/dataset/era5_land_source_pilot_v1/20261209T155027Z_e50f7d14`.
+43 ilgili test geçti. Eğitim veri seti ve seçilmiş model korunur.
+
+Aşağıdaki gönderilmemiş/giriş bekleniyor notu önceki hazırlıktır;
+güncel küçük JSON kaydı son durumu içerir.
+
+**9 Aralık modelin kullanım girdileri için ilk prova geçti; güncel kaynak
+kabulü açık:** Hazırlanmış 28 girdi için birim, zaman, yerel alan desteği,
+geçmiş uydu penceresi ve takvim kontrolü eklendi; 16 davranış testi geçti.
+Kabul edilmiş ayrı hava/uydu/arazi parçalarından 2022'nin altı anahtarı
+hazırlandı: 168 girdide ve altı sabit-model tahmininde fark 0. İzmir'deki
+seçilmiş iki gün ana kabul tablosunda yoktu, atlandı; prova üç ilde kaldı.
+Hedef/gelecek kalite, 2023 veya 2025 değerleri açılmadı; yeni eğitim ve
+nihai birleştirme yok. Bu, eğitim veri setini yeniden hazırlama işi değildir.
+
+Güncel Muğla örneği için açık ERA5-Land aynasında 336 saatin sıcaklık/
+çiy noktası/toprak suyunda 312'si dolu, rüzgâr/yağışta sıfırı dolu çıktı.
+Eksikler sıfır yapılmadı. Landsat 8/T1 aynası beş sahne verdi; en yeni
+edinim 16 Kasım 2026, henüz raster/yerel destek kabulü yok. Resmî USGS
+metadata denemesi ilk 200-dışı yanıtta durdu; nedeni tahmin edilmedi.
+CDS'de aynı kaynağın tek yerel pikseli için iki küçük 14 günlük/altı
+değişkenli kontrol hazır, gönderilmedi. Kullanıcı hesap girişi bekleniyor.
+Geciken yeniden analiz bugünün tahmini yapılmaz; güncel model henüz
+üretime kabul edilmedi. [İş ve kanıt](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md),
+`configs/monthly_ndmi_inference_readiness_v1.json`. Hava tehlikesi ayrı
+EFFIS yolu; eğitim veri/model seçimi korunur, web başlatılmadı.
+
 **9 Aralık açık eğitim devri ve kontrollü iyileştirme tamamlandı:** Kullanıcı
 yeni eğitim/deney/puanlama yürütmesini asistana devretti. Önceki manuel
 çalışmalar korunur; yeni iş bölümü AGENTS ve ayrı yetki planında kayıtlı.

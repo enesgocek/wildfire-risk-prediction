@@ -2360,3 +2360,16 @@ paket oluşturuldu; kopya/ZIP baytları ve gerçek ön kontrol doğrulandı.
 otomatik mühendislik denetimi saha doğrulaması veya model başarımı
 sayılmadı. Model/puanlama, web veya Power BI çalıştırılmadı; eğitim
 araştırmacının manuel sonraki aşamasıdır, 2025 final kapalıdır.
+
+## 9 Aralık — model girdisinin kullanım sözleşmesi
+
+Asistan 28 girdinin birim/zaman/alan kontrolünü ve yalnız geçmiş girdi
+parçalarından altı gerçek 2022 örneğinin tahmin provasını yürüttü.
+168 girdi ve altı tahminde fark sıfır bulundu; iki İzmir örneği ana
+kabul tablosunda olmadığı için atlandı. Otomatik denetim insan/saha
+doğrulaması sayılmadı. Yeni eğitim, nihai birleştirme veya 2025 erişimi
+yapılmadı. Üç küçük açık kaynak yanıtında güncel hava eksikliği
+belirlendi; resmî küçük istek hazırlandı fakat kişisel hesap girişi
+araştırmacıda kaldı. Eksik veriden tahmin üretilmedi. Bu kayıt ilk
+manuel eğitimlerin kapsamını geriye dönük değiştirmez; sonraki açık
+eğitim devri ayrı yetki planında korunur.

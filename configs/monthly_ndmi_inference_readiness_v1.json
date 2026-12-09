@@ -1,0 +1,57 @@
+{
+  "version": "monthly_ndmi_inference_readiness_v1",
+  "client_day": "2026-12-09",
+  "status": "historical_prepared_input_replay_passed_current_source_not_admitted",
+  "research_model_selection": "configs/monthly_ndmi_assistant_selection_v1.json",
+  "selection_sha256": "f3549f2ed2bcfa40a45fcdf02fabe6c329b1e58300367ac5dc9349658f24fac3",
+  "inference_code": "src/wildfire_risk_prediction/monthly_ndmi_inference.py",
+  "inference_code_sha256": "90c558b561f4e8807e71c16b87f4a13912681f7c23284e42deab679ee0f06ab0",
+  "replay_report": "outputs/reports/dataset/monthly_ndmi_inference_replay_v1/20261209T153106Z_0e05606a/readback.json",
+  "replay_sha256": "7b8242f434ade74e589fd010fcc1d837650bd957fb5eeec0a70cb6baa46d35f2",
+  "replay_audit": "outputs/reports/dataset/monthly_ndmi_inference_replay_v1/20261209T153106Z_0e05606a/audit.json",
+  "replay_audit_sha256": "7d2ecdf907bbcfe8d9c3a195f03092334b8084a8908c473d8304bdf2db218a2a",
+  "replay_rows": 6,
+  "replay_feature_comparisons": 168,
+  "replay_max_difference": 0,
+  "excluded_requested_cases": [
+    {
+      "province_reference": "Izmir",
+      "grid_id": "E6933_5K_V1_C522_R908",
+      "cutoff": "2022-06-01T00:00:00+00:00",
+      "reason": "not_in_accepted_main_2022_rows"
+    },
+    {
+      "province_reference": "Izmir",
+      "grid_id": "E6933_5K_V1_C522_R908",
+      "cutoff": "2022-09-01T00:00:00+00:00",
+      "reason": "not_in_accepted_main_2022_rows"
+    }
+  ],
+  "live_source_probe": "outputs/reports/dataset/monthly_ndmi_current_sources_v1/20261209T151820Z_3ab43e2f/readback.json",
+  "live_source_probe_sha256": "01ce90809ac3eb531bec3c451489e0349d837e25d862af3f9f304995124db93a",
+  "current_weather_nonnull_counts": {
+    "temperature_2m": 312,
+    "dew_point_2m": 312,
+    "wind_speed_10m": 0,
+    "precipitation": 0,
+    "soil_moisture_0_to_7cm": 312
+  },
+  "official_landsat_probe": "outputs/reports/dataset/official_landsat_freshness_v1/20261209T152114Z_d929dcc3/readback.json",
+  "current_inference_ready": false,
+  "production_admission": false,
+  "forecast_source_substitution_permitted": false,
+  "unknown_to_zero_permitted": false,
+  "future_target_or_future_quality_required_for_inference": false,
+  "input_families": {
+    "weather": 11,
+    "landscape": 12,
+    "vegetation": 4,
+    "known_schedule": 1
+  },
+  "next_official_weather_plan": "configs/era5_land_source_pilot_v1.json",
+  "personal_CDS_sign_in_pending": false,
+  "2025_closed": true,
+  "official_historical_sample_readback": "outputs/reports/dataset/era5_land_source_pilot_v1/20261209T155027Z_e50f7d14/readback.json",
+  "official_historical_sample_sha256": "2815c41836a8c0334664bce20897d3281fae913e464a6bfb116f42c2f65431da",
+  "official_recent_request_last_status": "accepted_not_checked_after_user_stopped_browser"
+}

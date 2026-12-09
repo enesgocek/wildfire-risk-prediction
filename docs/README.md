@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Eğitilmiş modelin kullanım girdileri](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md) | 28 girdi için birim/zaman/alan koruması, altı 2022 örneğinde 168 eşit girdi ve tahmin eşitliği; güncel kaynakta boş rüzgâr/yağış ve hazırlanmış CDS kontrolü |
 | [Eğitim devri sonrası model karşılaştırması](MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) | Asistanın 11 yerel modeli/2022 seçimi, değişim tahmini, girdi çıkarma ve iç tarih tanısı; görülmüş 2023'te %27,44 MAE azalması, yeni kör test iddiası yok |
 | [Model eğitimini ve kodunu anlatabilmek](MODEL_TRAINING_EXPLAINED_2026-12-09.md) | Regresyon, XGBoost/boosting, zaman ayrımı, fit/predict, değişim hedefi, ayarlar ve mülakatta ölçülü sonuç anlatımı |
 | [Günlük hava tehlikesinde sayısal erişim](FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md) | Güncel EFFIS uygulamasından doğrulanan servis, tek Muğla noktasında dokuz gün ve diğer üç il örneği; 13 istek/9 test, açık kaynak zamanı ve gösterim kararı |
