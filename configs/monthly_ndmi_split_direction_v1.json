@@ -1,0 +1,27 @@
+{
+  "version": "monthly_ndmi_split_direction_v1",
+  "decision_date": "2026-12-09",
+  "decision_source": "explicit_user_acceptance_of_recommended_new_monthly_model_year_split",
+  "task": "monthly_future_observed_NDMI_research_only",
+  "direction_accepted": true,
+  "roles": {
+    "learning": {"issue_start_utc": "2018-01-01T00:00:00Z", "issue_end_exclusive_utc": "2022-01-01T00:00:00Z"},
+    "tuning": {"issue_start_utc": "2022-01-01T00:00:00Z", "issue_end_exclusive_utc": "2023-01-01T00:00:00Z"},
+    "separate_assessment": {"issue_start_utc": "2023-01-01T00:00:00Z", "issue_end_exclusive_utc": "2024-01-01T00:00:00Z"}
+  },
+  "purge_rule": "issue_inside_role_and_future_window_end_at_or_before_role_end; retain_crossing_rows_in_audit_but_not_role_training_or_scoring",
+  "support_count_source_receipt_sha256": "a36f16bab1e3a96ed1c06c1b14c14319881aa760bb3e71f2cf25493da03cb5df",
+  "previously_measured_support_before_final_quality_acceptance": {
+    "learning": 543803,
+    "tuning": 132420,
+    "separate_assessment": 133520
+  },
+  "assessment_limit": "2023_issue_dates_end_2023_11_29; target_windows_end_by_2023_12_29; values_seen_for_data_QA_not_an_unopened_test",
+  "old_fire_research_year_roles_changed": false,
+  "2025_final_values_opened": false,
+  "quality_rule_accepted": false,
+  "existing_components_modified": false,
+  "new_model_fit_or_scoring_authorized": false,
+  "final_merge_authorized": false,
+  "final_merge_approval_receipt": null
+}

@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık yeni karar: aylık modelin yıl ayrımı seçildi.** Araştırmacı
+2018–2021 öğrenme/2022 ayar/2023 ayrı değerlendirme önerisini kabul etti.
+Eski yangın ayrımı ve kapalı 2025 korunuyor; nihai birleştirme onayı değil.
+Ayrı parçalar hazır. Kapanış dört iş paketidir: yıl/kalite protokolü,
+güncel son parça denetimi, rapora bağlı kullanıcı onayı, birleştirme ve
+bağımsız geri okuma/eğitim paketi. Bu karar dosyaları değiştirmedi veya
+bu paketleri tamamlamadı. Günlük canlı ürün doğrulamaları ayrıca açık.
+[Dört iş paketi ve hazır tanımı](MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md).
+
 **9 Aralık sonraki işlem: aylık indeksin dört ayrı veri parçası hazır.**
 350 tarih/2.889 hücre: geçmiş uydu girdisi, hedef adayı ve hava parçası
 1.011.150'şer satır; statik bağlam 2.889 satır. 937.824 hedef gözlenmiş,

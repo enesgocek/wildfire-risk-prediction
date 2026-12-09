@@ -7,6 +7,12 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık sonraki karar: yeni aylık model için 2018–2021 öğrenme, 2022 ayar
+karşılaştırması ve 2023 ayrı değerlendirme yönü seçildi. Eski yangın
+araştırmasının ayrımı/kapalı 2025 testi korunur. Kalite protokolü, son
+parça kontrolü ve rapora bağlı nihai merge onayı ayrıca gereklidir.
+[Kapanış işleri ve hazır tanımı](../MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md).
+
 9 Aralık araştırmacı yönü: mevcut seriyle yaklaşık aylık uydu nem indeksi
 tahmini için veri hazırlığı. Tam kaynak kontrolü sonrasında 350 takvim
 eşleşmesi belirlendi; 30–36 gün ufukta gelecekteki 30-gün özetinin tam

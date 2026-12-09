@@ -14,9 +14,13 @@ hedef. `monthly_ndmi_environment_v1/20261209T002123Z_bc6d1294`:
 son audit SHA `a36f16bab1e3a96ed1c06c1b14c14319881aa760bb3e71f2cf25493da03cb5df`.
 Yeniden üretme; kod/config dosyaları hash bağlı. Tüm parçalarda
 eligible_for_training=false, henüz birleştirilmiş X–y yok.
-Araştırmacıya yeni aylık model için 2018–2021 öğrenme/2022 ayar/2023 ayrı
-değerlendirme önerisi soruldu; yanıt gelmeden yıl rollerini değiştirme.
-Alternatif 2024 tam uydu hazırlığı; şu an 2024 snapshot manifest/tablo yok.
+**Araştırmacı yeni aylık model için 2018–2021 öğrenme/2022 ayar/2023 ayrı
+değerlendirme önerisini seçti.** `monthly_ndmi_split_direction_v1.json`
+karar kaydı var; mevcut hash bağlı parçalar henüz değiştirilmedi.
+Sıradaki iş seçilen yıl/kalite protokolünü hazırlamak ve sınamak; sonra
+son parça denetimi, rapora bağlı onay, birleşim/bağımsız okuma/eğitim
+paketi. [Kapanış planı](MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md).
+2024 tam uydu hazırlığı bu yolun ön koşulu değil; eski yangın ayrımı aynı.
 16 hedef/zaman testi geçti. Kalite profili/son kontrol raporu ve nihai
 birleştirme onayı ayrıca gerekir. Eski final_merge_gate yalnız eski
 train_2018_2023 sözleşmesini kabul ediyor; yeni role eski anlam verme.

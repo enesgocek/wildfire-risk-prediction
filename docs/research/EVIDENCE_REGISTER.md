@@ -2784,3 +2784,13 @@ son audit SHA `a36f16bab1e3a96ed1c06c1b14c14319881aa760bb3e71f2cf25493da03cb5df`
 edilmedi; tüm parçalar eğitim uygunluğu false. Eski kaynaklar korundu;
 yeni model/nihai X–y birleştirmesi veya 2025 final erişimi yapılmadı.
 [Sözleşme, ölçüler ve ayrım gerekçesi](../MONTHLY_NDMI_COMPONENTS_2026-12-09.md).
+
+## E295 — 9 Aralık: yeni aylık modelin yıl ayrımı kararı
+
+Araştırmacı 2018–2021 öğrenme/2022 ayar/2023 ayrı değerlendirme önerisini
+seçti. Ayrı karar sürümü kaydedildi; önceki hash bağlı veri/config
+değiştirilmedi. Kapanış dört paketle tanımlandı: yıl/kalite protokolü,
+güncel son kontrol, rapora bağlı onay, birleştirme ve bağımsız eğitim
+paketi kontrolü. Bu kayıt yeni sayısal deney, nihai kalite/merge onayı,
+model başarımı veya canlı ürün kabulü değil; eski yangın ayrımı/2025 aynı.
+[Karar kapsamı ve hazır tanımı](../MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md).
