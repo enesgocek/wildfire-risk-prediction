@@ -5,6 +5,23 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık basit referans tamam, ilk XGBoost kullanıcıda:** Araştırmacının
+çalıştırdığı `monthly_ndmi_persistence_v1/20261209T133801Z_cdc12052` kaydı
+2022'nin 86.655 ayar satırında MAE 0,02452562039 ve RMSE 0,03423004449
+NDMI birimi verdi. Asistan sonuç kaydı ile altı bağlı dosya/kod hash'ini
+doğruladı; gerçek veri üzerinde yeniden puanlama yapmadı. Referans sonuç
+SHA `d9df320f92fc56fed84fcbe75273d0ba2646ca292db2e5caa7b0a86cfd532fe5`.
+Bu hata düzeyi tek başına iyi/kötü model veya gerçek yangın başarımı değil.
+
+İlk manuel eğitim `scripts/training/03_train_first_xgboost.py --run` ile
+hazır: 2018–2021 öğrenme, aynı 2022 satırlarında MAE karşılaştırması;
+en fazla 300 ağaç/derinlik 4/hız 0,05/CPU 4 iş parçacığı/tohum 42.
+2022 MAE'si 30 tur iyileşmezse erken durur; bu nedenle 2022 sonucu
+ayar kanıtıdır, ayrı nihai değerlendirme değildir. Model, ham tahminler,
+öğrenme eğrisi ve kaynak hash'leri yeni deney klasörüne kaydedilecek.
+21 yapay veri testi geçti; gerçek eğitim/puanlama asistan tarafından
+çalıştırılmadı. 2023/2025 değerleri bu hazırlıkta açılmadı.
+
 **9 Aralık manuel öğrenme adımı tamam:** Araştırmacının paylaştığı terminal
 sonucu ilk veri açma adımında 357.962 × 28 X ve 357.962 y gösteriyor;
 dönem 2018–2021. Bu yalnız veri okuma; eğitim veya tahmin değil.

@@ -12,7 +12,8 @@ MNDMI-20261209T004857Z_b761c843; kanonik SHA
 `a01487b446c9801c7f7dfba2e81b35adaaa5e0e87bf61517df9e6f77e1f12378`.
 Güncel parça/kaynak/kod kimlikleri onay kapısında önce/sonra uyuştu.
 Birleştirme ve bağımsız veri/ZIP denetimi tamam. Yeniden üretme veya yeni
-birleştirme onayı isteme. Model eğitimi/puanlama çalıştırılmadı.
+birleştirme onayı isteme. Asistan model eğitimi/puanlama çalıştırmadı;
+araştırmacının tamamladığı basit referans hesabı aşağıda kayıtlı.
 
 Paket: `outputs/reports/dataset/monthly_ndmi_training_package_v1/20261209T011203Z_9d24bdcc/package/`.
 İlk açılacak dosya BASLANGIC.md; gerçek CSV/Parquet'ler veriler/ altında.
@@ -37,12 +38,20 @@ ile çalıştırıldı: araştırmacının paylaştığı sonuç X 357.962 × 28
 y 357.962 (2018–2021). Bu yalnız veri açma, eğitim/değerlendirme değil.
 Bu dosyada model/tahmin yok; 2022/2023 verileri de okunmuyor.
 
-İkinci adım `scripts/training/02_persistence_baseline.py --run` kullanıcıda.
-2022'nin 86.655 ayar kaydında gelecek 30 günlük NDMI özetini geçmiş
-30 günlük özetle karşılaştırıp MAE/RMSE ve hash bağlı sonuç kaydeder.
-Asistan gerçek veri üzerinde çalıştırmadı; sonuç henüz bildirilmedi.
-8 yapay sayı testi ve veri okumayan CLI geçti. 2023/2025 açılmaz.
-Sonucu inceleyip açıklamadan XGBoost eğitimine kendiliğinden geçme.
+İkinci adımı araştırmacı çalıştırdı. Referans sonuç klasörü:
+`outputs/reports/experiments/monthly_ndmi_persistence_v1/20261209T133801Z_cdc12052`.
+2022'nin 86.655 satırında MAE 0,02452562039, RMSE 0,03423004449 NDMI.
+Sonuç ve altı bağlı dosya/kod hash'i asistan tarafından doğrulandı;
+gerçek veri tekrar puanlanmadı.
+
+Üçüncü adım kullanıcıda: `scripts/training/03_train_first_xgboost.py --run`.
+Plan `configs/monthly_ndmi_first_xgboost_v1.json`; öğrenme 2018–2021,
+ayar 2022. En fazla 300 ağaç, derinlik 4, hız 0,05, CPU 4 iş parçacığı,
+tohum 42; 2022 MAE için 30 tur erken durdurma. Aynı anahtar/hedefleri
+referansla kontrol eder; model/tahmin/eğri/hash ve MAE/RMSE kaydeder.
+2022 ağaç sayısını seçtiği için final başarım diye sunulmaz; 2023/2025
+açılmaz. 21 yapay veri testi geçti. Henüz gerçek XGBoost eğitim sonucu
+bildirilmedi; asistan kendi fit/predict/değerlendirme işlemini başlatmaz.
 
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni
