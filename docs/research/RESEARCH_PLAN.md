@@ -7,6 +7,13 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık araştırmacı yönü: mevcut seriyle yaklaşık aylık uydu nem indeksi
+tahmini için veri hazırlığı. Tam kaynak kontrolü sonrasında 350 takvim
+eşleşmesi belirlendi; 30–36 gün ufukta gelecekteki 30-gün özetinin tam
+tanımı, kalite, kaynak bulunurluğu ve zaman bölmeleri protokolde açık
+olacak. Bu yön gerçek yangın hedefi veya nihai eğitim/merge kabulü değil.
+[Tam denetim ve sınırlamalar](../VEGETATION_SOURCE_AUDIT_2026-12-09.md).
+
 Son kapsam açıklığı: ürün yalnız hava koşulları olmayacak. Çok etkenli
 özellik havuzu; hava, bitki/yakıt bağlamı, arazi, insan–orman teması,
 tarihsel yol/yerleşim ve uygun kapsamlı yıldırım/geçmiş tespit adaylarını

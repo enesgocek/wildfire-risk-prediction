@@ -17,13 +17,19 @@ gerçek kesim saatleri eski API planından farklı, yayımlanma/operasyonel
 erişilebilirlik bilinmiyor. İleri tarihli haritayı geriye atama; günlük
 birleştirme veya yeni etiket kabulü yapma.
 
-Sıradaki bağımsız veri hazırlığı: 355 bitki örtüsü manifestine ait tüm
-tablo baytlarını/anahtarlarını ve destek alanlarını incele. Önceki 24
-çeyreklik tablo/139.152 satır örneği bütün 355 tablo kontrolü sayılmaz.
-Yalnız 2018–2023 kaynakları; 2025 final kapalı, eğitim/puanlama kullanıcıda.
-Gelecek NDMI hedefi/ufku kabul edilmedi; 7/14 gün kaydırılmış eski 30/60
-günlük özetler örtüştüğünden yeni hedef etiketi sayılamaz. Teknik hazırlığı
-tamamlayıp somut hedef seçeneği/kanıtı hazır olunca kullanıcıya sor.
+**Bitki örtüsü tam kaynak kontrolü de tamamlandı; tekrar çalıştırma.**
+Makbuz `full_vegetation_source_audit_v1/20261208T235815Z_3fe7713f`, SHA
+`12555904b2b00f92de4b6640eee8cd1016404b8b95f12301b387a18cdc6e349c`.
+355 tarih/32.660 ham parça/2.058.290 satır, 350 gelecek takvim ve ayrı
+21 çift sayımı denetlendi. 882.139 pozitif destekli hücre eşleşmesi son
+eğitim sayısı değildir. 25 yıl-sınırı eşleşmesi ve oran aşımı raporda;
+kapsamda en büyük destek/AOI oranı 1,021187. Değer kırpma/eleme yok.
+Araştırmacı 9 Aralık A ile mevcut seri üzerinden yaklaşık aylık bitki
+örtüsü hedefi hazırlığını seçti. Sıradaki iş yeni zaman/hedef sözleşmesi
+ve ayrı girdi/hedef aday parçaları; eğitim/puanlama kullanıcıda. Canlı
+hava tehlikesi sayısal erişimi ayrıca açık. 2025 final kapalı; nihai merge
+rapora bağlı onay gerektirir. 7/14-gün kaydırılmış eski özetleri kullanma.
+[Tam kaynak ve karar kaydı](VEGETATION_SOURCE_AUDIT_2026-12-09.md).
 [Tam yol kaydı](ROAD_ARCHIVE_RECOVERY_2026-12-09.md).
 
 **Son durum:** `road_regional_diagnostic_v2/20261208T202843Z_d5733cd4`

@@ -5,6 +5,19 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık: bitki örtüsünün 355 tarihi tam denetlendi; aylık hedef hazırlığı seçildi.**
+2018–2023 için 32.660 ham parça, 2.058.290 hücre–pencere satırı, bütün
+hash/anahtar/zaman ve ham integral–CSV hesapları uyuştu. 350 örtüşmeyen
+gelecek takvim eşleşmesi, pozitif destekle 882.139 hücre eşleşmesi var;
+bunlar son eğitim örnekleri değil. Ayrı denetimde 350 takvim/21 çift/42
+tablo ve 12 davranış testi geçti. Destek/AOI oranı kapsam içindeki 60.175
+satırda 1'i aşıyor (en çok 1,021187); yüzde diye sunulmadı, kırpılmadı.
+Araştırmacı mevcut seriyle yaklaşık aylık bitki örtüsü hedefinin hazırlığını
+seçti. Günlük hava tehlikesi ayrı; son hedef/kalite parçaları, 2024 kapsamı,
+operasyonel uyum ve rapora bağlı son birleştirme onayı henüz tamam değil.
+Yeni etiket/model/eğitim/nihai merge ve 2025 final değeri erişimi yok.
+[Tam sayımlar, sınırlar ve karar](VEGETATION_SOURCE_AUDIT_2026-12-09.md).
+
 **9 Aralık: iki tarihli yol bağlamının teknik hazırlığı tamamlandı.**
 Küçük ohsome parçası da eksik footer ile durunca tarihli açık Geofabrik
 arşivlerine geçildi. 2018/2022 OSMHeader saatleriyle iki ayrı 2.889 hücre

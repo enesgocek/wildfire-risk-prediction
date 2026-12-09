@@ -1,6 +1,6 @@
 # Belge dizini ve proje mimarisi
 
-Güncelleme: 8 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
+Güncelleme: 9 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
 tarihsel kayıtların görevleri aşağıda ayrılmıştır. 4 Kasım kararıyla TÜBİTAK
 başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korunur.
 
@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Bitki örtüsü kaynaklarının tam denetimi](VEGETATION_SOURCE_AUDIT_2026-12-09.md) | 355 tarih/32.660 ham parça, 2.058.290 satır, 350 gelecek takvim, destek oranı aşımı ve aylık hedef hazırlığı A kararı |
 | [Tarihli yol arşivleri ve kaynak kurtarma](ROAD_ARCHIVE_RECOVERY_2026-12-09.md) | Tekrarlayan footer hatası sonrası anahtarsız 2018/2022 kaynakları, 2.889 hücre × iki tarih, 50 ayrı uzunluk kontrolü ve açık günlük zaman ataması |
 | [8 Aralık veri–model devamı](PROJECT_CONTINUATION_2026-12-08.md) | Seçilen orman koşulları/elverişlilik ürünü, yeni veri sözleşmesi ve ilk WMS metadata kontrolü; eski yangın/uydu/PU/sunum çalışmaları tarihsel korunur |
 | [Akademik dil ve özet kontrolü](THESIS_LANGUAGE_REVIEW_2026-12-08.md) | Güncel 27 sayfa Word/PDF; Türkçe ve İngilizce özetler ayrı, sohbet/süreç notları ayrıldı; bilimsel tablolar ve katkı geçmişi korunur |

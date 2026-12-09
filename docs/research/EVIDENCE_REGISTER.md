@@ -2753,3 +2753,19 @@ ve günlük atama kabul edilmedi. Fiziksel ağ tamlığı, sıfırdan yokluk,
 değişimden yol yapımı veya yangın başarımı çıkarılmadı. Eski veri/ürün
 yönü korundu; yeni model/etiket/2025 final değeri/nihai merge yok.
 [Kaynak, yöntem ve kontroller](../ROAD_ARCHIVE_RECOVERY_2026-12-09.md).
+
+## E293 — 9 Aralık: tam bitki örtüsü kaynak denetimi ve aylık yön seçimi
+
+2018–2023 355 tarih, 32.660 ham parça, 2.058.290 hücre–pencere satırı
+yerel hash/anahtar/zaman ve integral geri hesabıyla denetlendi. Makbuz SHA
+`12555904b2b00f92de4b6640eee8cd1016404b8b95f12301b387a18cdc6e349c`.
+350 gelecek takvim, 21 çiftte 42 kaynak tabloyla ayrı sayım: makbuz SHA
+`3bb29af558177ad6301cf9b709df85822c66fd7717698e8a66f46bf42b9de2fa`.
+882.139 pozitif destekli eşleşme son eğitim örneği değil. Kapsamdaki
+60.175 satır/231 hücrede oran aşımı var; en çok 1,021187. Ek inceleme SHA
+`18e6ba2c7281880312b2a96a4f918eb7e17e5b8b00370dee6f3bb83cdfba0824`.
+12 test geçti. Araştırmacı mevcut seriyle yaklaşık aylık bitki örtüsü
+hedefi hazırlığı A yönünü seçti; günlük hava tehlikesi ayrı. Kaynak yayın
+zamanı, kalite kuralı ve nihai veri kabulü açık; yeni hedef değeri/model/
+final merge veya 2024/2025 bilimsel değer erişimi yapılmadı.
+[Yöntem, sayımlar ve açık noktalar](../VEGETATION_SOURCE_AUDIT_2026-12-09.md).

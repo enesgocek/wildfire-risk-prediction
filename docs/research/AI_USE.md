@@ -2287,3 +2287,16 @@ makbuzlardan sonra kapatıldı; kabul edilen dosyalar yeniden okundu.
 Araştırmacının limit sıfırlamasından sonra kalan yerel 2022 denetimi
 tamamlandı. Günlük özellik birleştirme/etiket, eğitim veya nihai veri
 seti kabulü yapılmadı; kişisel alanlar sohbet/Git içeriği yapılmadı.
+
+## 9 Aralık — bitki örtüsü kaynakları ve takvim hazırlığı
+
+Asistan yerel tam kaynak denetçisi ve bağımsız takvim sayımı hazırladı;
+355 tarihte 32.660 ham parçayı ve 2.058.290 satırı otomatik karşılaştırdı.
+Boş gözlem, bozuk integral ve ileri tarihleri reddeden 12 test geçti.
+Denetçi geliştirilirken yakalanan zaman indeksi karşılaştırma uyumsuzluğu
+üretimden önce düzeltildi. Tam okumada ortaya çıkan destek oranı aşımı
+ayrıca sayıldı, kırpılarak gizlenmedi; nedeni kanıtlanmış sayılmadı.
+Araştırmacı hedef yönünde mevcut seriyle yaklaşık aylık hazırlığı seçti;
+bu insan kararı bağımsız doğruluk veya model başarımı diye sunulmadı.
+Gelecek görüntü zamanı, kalite ve nihai veri kabulü ayrı tutuldu. Yeni
+model/eğitim ve nihai merge yapılmadı, 2025 final değerleri açılmadı.

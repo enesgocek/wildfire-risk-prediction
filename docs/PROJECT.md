@@ -32,6 +32,12 @@ yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` için
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
 ## 8 Aralık 2026 ürün amacı ve önceliği
 
+9 Aralık ek yön: araştırmacı mevcut uydu serisiyle yaklaşık aylık bitki
+örtüsü tahmini için hazırlığı seçti. 355 tarihin tam kaynak denetimi ve
+350 gelecek takvim önerisi hazır; kalite/split ve nihai veri kabulü değil.
+Günlük hava tehlikesi ayrı kalır, eğitim araştırmacıda.
+[Kaynak denetimi ve yöntem sınırları](VEGETATION_SOURCE_AUDIT_2026-12-09.md).
+
 9 Aralık güncellemesi: güncel özellik aday havuzu
 `configs/multifactor_feature_registry_v2.json` içindedir. 2018/2022 tarihli
 yol uzunluğu/yoğunluğu bağlamı iki ayrı mekânsal tabloda kontrol edildi;
