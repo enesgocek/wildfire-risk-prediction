@@ -1,0 +1,41 @@
+{
+  "version": "monthly_ndmi_xgboost_600_v1",
+  "execution": "user_manual_only",
+  "release": "configs/monthly_ndmi_release_v1.json",
+  "baseline_result": "outputs/reports/experiments/monthly_ndmi_persistence_v1/20261209T133801Z_cdc12052/result.json",
+  "baseline_result_sha256": "d9df320f92fc56fed84fcbe75273d0ba2646ca292db2e5caa7b0a86cfd532fe5",
+  "learning_years": [
+    2018,
+    2019,
+    2020,
+    2021
+  ],
+  "tuning_years": [
+    2022
+  ],
+  "assessment_values_opened": false,
+  "primary_metric": "mae",
+  "secondary_metric": "rmse",
+  "params": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "n_estimators": 600,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 1.0,
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": 4,
+    "random_state": 42,
+    "early_stopping_rounds": 30
+  },
+  "prediction_rule": "best_iteration_without_clipping",
+  "selection_note": "2022 chooses the number of trees; its error is tuning evidence, not final assessment",
+  "reference_api": "https://xgboost.readthedocs.io/en/stable/python/python_api.html#xgboost.XGBRegressor",
+  "previous_result": "outputs/reports/experiments/monthly_ndmi_first_xgboost_v1/20261209T135053Z_e71737cd/result.json",
+  "previous_result_sha256": "d8d0c6ad4968ffa0c3cb1feefeb07885cdfb7f39a73a58a2644dbae18d5287e7",
+  "reason": "First trial selected its last allowed tree (300); examine one higher cap without changing other parameters",
+  "post_trial_rule": "Choose lower 2022 MAE between the 300-cap and 600-cap trials; ties choose 300-cap. Freeze the choice before separate 2023 assessment. No automatic further tuning."
+}

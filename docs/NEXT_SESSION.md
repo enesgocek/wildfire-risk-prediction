@@ -44,14 +44,21 @@ Bu dosyada model/tahmin yok; 2022/2023 verileri de okunmuyor.
 Sonuç ve altı bağlı dosya/kod hash'i asistan tarafından doğrulandı;
 gerçek veri tekrar puanlanmadı.
 
-Üçüncü adım kullanıcıda: `scripts/training/03_train_first_xgboost.py --run`.
-Plan `configs/monthly_ndmi_first_xgboost_v1.json`; öğrenme 2018–2021,
-ayar 2022. En fazla 300 ağaç, derinlik 4, hız 0,05, CPU 4 iş parçacığı,
-tohum 42; 2022 MAE için 30 tur erken durdurma. Aynı anahtar/hedefleri
-referansla kontrol eder; model/tahmin/eğri/hash ve MAE/RMSE kaydeder.
-2022 ağaç sayısını seçtiği için final başarım diye sunulmaz; 2023/2025
-açılmaz. 21 yapay veri testi geçti. Henüz gerçek XGBoost eğitim sonucu
-bildirilmedi; asistan kendi fit/predict/değerlendirme işlemini başlatmaz.
+Üçüncü adımı araştırmacı çalıştırdı. Sonuç:
+`monthly_ndmi_first_xgboost_v1/20261209T135053Z_e71737cd`.
+2018–2021 öğrenme/2022 ayar; MAE 0,02021503899/RMSE 0,02828078861 NDMI.
+Aynı 2022 satırlarında basit referansa göre hata azalması %17,57583/%17,38022.
+300 ağacın sonuncusu en iyi, süre 13,716 saniye. Dosya/kod/girdi hash'leri
+ve kayıt aritmetiği doğrulandı; asistan gerçek veri puanlaması yapmadı.
+
+Şimdi dördüncü adım kullanıcıda: `scripts/training/04_train_xgboost_600.py --run`.
+Plan `configs/monthly_ndmi_xgboost_600_v1.json`; yalnız n_estimators 600'e
+çıkarıldı, diğer ayarlar/girdiler/yıllar aynı. İlk plan/kod hash'leri sabit.
+Bu bir ek denemedir, otomatik devam eden sınırsız arama değil. Sonuç gelince
+düşük 2022 MAE'li modeli seç (eşitse ilk 300 sınırı); seçimi sabitleyip
+2023 ayrı değerlendirmesini kullanıcı için hazırla. 2023/2025 açılmadı.
+600 sınırı için henüz gerçek sonuç bildirilmedi; asistan eğitim/puanlama
+başlatmaz. 2022 ayar sonuçları final başarı diye sunulmaz.
 
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni

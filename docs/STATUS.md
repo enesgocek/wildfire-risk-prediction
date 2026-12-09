@@ -5,6 +5,26 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık ilk manuel XGBoost tamamlandı:** Araştırmacının çalıştırdığı
+`monthly_ndmi_first_xgboost_v1/20261209T135053Z_e71737cd` sonucu, 2022'nin
+86.655 ayar satırında MAE 0,02021503899/RMSE 0,02828078861 NDMI verdi.
+Aynı satırlardaki basit referansa göre hata azalması sırasıyla %17,57583
+ve %17,38022; bu yangın doğruluğu veya final değerlendirme değildir.
+357.962 öğrenme satırı/28 girdi, 13,716 saniye; en iyi tur 299 (300 ağaç).
+Model/tahmin/eğri/başlangıç, kaynak kodu ve girdi hash'leri doğrulandı;
+asistan yeni fit/predict/gerçek veri puanlaması yapmadı. Sonuç SHA
+`d8d0c6ad4968ffa0c3cb1feefeb07885cdfb7f39a73a58a2644dbae18d5287e7`.
+
+Hata eğrisinin en iyi değeri son turda: son 25 tur MAE düşüşü yaklaşık
+0,00009918 NDMI. Daha yüksek sınırın faydası henüz ölçülmedi. Aynı bütün
+ayarlarla yalnız üst sınırı 600 yapan ikinci manuel deneme hazır:
+`scripts/training/04_train_xgboost_600.py --run`. İlk plan/kod/dosyalar
+korundu. Bu ek denemeden sonra düşük 2022 MAE'li model (eşitse ilk)
+seçilip seçim sabitlenecek; otomatik yeni ayar araması yapılmayacak.
+Sonra ayrı 2023 değerlendirmesi kullanıcı için hazırlanacak. 2023/2025
+değerleri bu hazırlıkta açılmadı. 600 sınırının gerçek sonucu henüz yok.
+23 ilgili test ve veri okumayan yardım/varsayılan komut kontrolü geçti.
+
 **9 Aralık basit referans tamam, ilk XGBoost kullanıcıda:** Araştırmacının
 çalıştırdığı `monthly_ndmi_persistence_v1/20261209T133801Z_cdc12052` kaydı
 2022'nin 86.655 ayar satırında MAE 0,02452562039 ve RMSE 0,03423004449
