@@ -5,11 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
-**9 Aralık manuel eğitim hazırlığı:** Antigravity'de kullanıcı tarafından
-çalıştırılacak ilk veri açma adımı `scripts/training/01_open_monthly_data.py`
-hazır. Asistanın teknik veri-okuma provası 357.962 × 28 X ve 357.962 y
-üretti; fit/tahmin yok, ayar/değerlendirme dosyaları açılmadı. Kullanıcının
-bu komutu çalıştırdığı veya eğitim yaptığı henüz bildirilmedi.
+**9 Aralık manuel öğrenme adımı tamam:** Araştırmacının paylaştığı terminal
+sonucu ilk veri açma adımında 357.962 × 28 X ve 357.962 y gösteriyor;
+dönem 2018–2021. Bu yalnız veri okuma; eğitim veya tahmin değil.
+2022'de geçmiş 30 günlük NDMI özetini gelecek özet yerine kullanan basit
+referans için `scripts/training/02_persistence_baseline.py` hazırlandı.
+Araştırmacı `--run` ile çalıştıracak; gerçek veri hata sonucu henüz yok.
+Asistan yalnız yapay küçük sayılarla 8 test ve veri okumayan CLI kontrolü
+yaptı. 2023/2025 değerleri bu adımda açılmadı; yeni model kurulmadı.
 
 **9 Aralık teslim: aylık gözlenen NDMI veri seti manuel eğitime hazır.**
 Açık rapor onayıyla birleşim yapıldı; bağımsız veri/paket denetimi geçti.

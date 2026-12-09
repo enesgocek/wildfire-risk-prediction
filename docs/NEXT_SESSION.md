@@ -33,10 +33,16 @@ Paket kabulü: `monthly_ndmi_training_package_audit_v1/20261209T011330Z_571b6ac7
 
 İlk manuel adım dosyası `scripts/training/01_open_monthly_data.py`.
 Antigravity PowerShell terminalinde proje kökünden mevcut .venv Python'u
-ile çalıştırılması anlatıldı. Asistan yalnız teknik veri-okuma provası
-yaptı: X 357.962 × 28, y 357.962. Kullanıcının çalıştırdığı henüz
-bildirilmedi; bunu yapılmış eğitim/değerlendirme olarak kaydetme.
+ile çalıştırıldı: araştırmacının paylaştığı sonuç X 357.962 × 28,
+y 357.962 (2018–2021). Bu yalnız veri açma, eğitim/değerlendirme değil.
 Bu dosyada model/tahmin yok; 2022/2023 verileri de okunmuyor.
+
+İkinci adım `scripts/training/02_persistence_baseline.py --run` kullanıcıda.
+2022'nin 86.655 ayar kaydında gelecek 30 günlük NDMI özetini geçmiş
+30 günlük özetle karşılaştırıp MAE/RMSE ve hash bağlı sonuç kaydeder.
+Asistan gerçek veri üzerinde çalıştırmadı; sonuç henüz bildirilmedi.
+8 yapay sayı testi ve veri okumayan CLI geçti. 2023/2025 açılmaz.
+Sonucu inceleyip açıklamadan XGBoost eğitimine kendiliğinden geçme.
 
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni

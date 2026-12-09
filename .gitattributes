@@ -156,3 +156,6 @@ scripts/quality/verify_monthly_ndmi_training_package.py -text whitespace=cr-at-e
 tests/test_monthly_ndmi_readback.py -text whitespace=cr-at-eol
 tests/test_monthly_ndmi_dictionary.py -text whitespace=cr-at-eol
 configs/monthly_ndmi_release_v1.json -text whitespace=cr-at-eol
+scripts/training/02_persistence_baseline.py -text whitespace=cr-at-eol
+src/wildfire_risk_prediction/monthly_ndmi_baseline.py -text whitespace=cr-at-eol
+tests/test_monthly_ndmi_baseline.py -text whitespace=cr-at-eol
