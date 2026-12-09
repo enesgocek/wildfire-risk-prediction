@@ -1,0 +1,104 @@
+# Günlük hava tehlikesi için sayısal erişim kontrolü
+
+9 Aralık 2026. NDMI modelinin ilk ayrı yıl değerlendirmesi tamamlandıktan
+sonra takvimli ürünün ayrı hava tehlikesi veri yolu incelendi. Bu işlem
+model eğitimi/değerlendirmesi veya yangın etiketi üretimi değildir.
+
+## Bulunan güncel yol
+
+[EFFIS'in indirme belgesi](https://forest-fire.emergency.copernicus.eu/downloads-instructions)
+eski `/effis` adresini örnekliyor. Önceki metadata incelemesinde bu
+uçtaki `mf010.fwi`/`mf010.ffmc` katmanları sorguya kapalıydı. Yeniden
+okumada ayrı `mf010.query` katmanının sorgulanabilir olduğu görüldü.
+Bu uçtan alınan metin yanıtında alanlar boş, HTML yanıtında ise `[FWI]`
+gibi doldurulmamış şablonlar vardı; bunlar sayısal veri sayılmadı.
+
+[Eski görüntüleyici](https://forest-fire.emergency.copernicus.eu/apps/effis_current_situation/index.html)
+kullanımdan kaldırıldığını ve yeni sürüme geçişi bildiriyor.
+[Güncel resmî uygulamanın](https://forest-fire.emergency.copernicus.eu/apps/effis.csv/)
+herkese açık giriş ve yapılandırma kodu okunarak gerçek istek yolu izlendi:
+
+- Servis: `https://maps.effis.emergency.copernicus.eu/gwis/wms`.
+- Harita katmanı `ecmwf.fwi`, ayrı nokta katmanı `ecmwf.query`.
+- WMS 1.1.1; EPSG:4326 boylam/enlem; `GetFeatureInfo`, HTML yanıtı.
+- Geçerlilik günü `TIME` parametresinde ayrı gönderilir.
+
+Sorgu katmanının `queryable=1` olduğu güncel metadata ile kontrol edildi.
+Tek Muğla noktasında 10 Aralık için sekiz sayısal indeks geldi. Bu yol
+resmî uygulamanın kaynak kodundan doğrulandı; erişim engeli aşılmadı,
+anahtar/hesap/ücretli servis kullanılmadı. İlk yerel deneme HTTP yanıtına
+ulaşmadan bağlantıda durdu; izinli ağ yürütmesiyle sınırlandırılmış
+okuma yapıldı. Eski başarısız/boş kayıtlar değiştirilmedi.
+
+## Küçük takvim ve konum kontrolü
+
+13 istek, toplam 6.565 yanıt gövde baytı ve 8,64 saniyelik ayrı kontrolde
+12 tam sayısal yanıt, bir destek dışı/boş kontrol yanıtı alındı.
+
+| Muğla örnek noktası için istenen kaynak günü | Dönen FWI |
+|---|---:|
+| 10 Aralık 2026 | 3,8755062 |
+| 11 Aralık 2026 | 0,0092166299 |
+| 12 Aralık 2026 | 0,000000031421358 |
+| 13 Aralık 2026 | 0,000040297306 |
+| 14 Aralık 2026 | 0,07196185 |
+| 15 Aralık 2026 | 0,18884476 |
+| 16 Aralık 2026 | 0,36005363 |
+| 17 Aralık 2026 | 0,62474996 |
+| 18 Aralık 2026 | 1,2838101 |
+| 15 Ocak 2027 — uzak tarih kontrolü | Kullanılabilir sayısal yanıt yok |
+
+Muğla örneği 28,3° D/37,1° K'dır. Diğer üç ilde birer örnek nokta için
+10 Aralık yanıtı da alındı: Antalya 30,6° D/37,05° K → 9,7049932;
+İzmir 27,1° D/38,35° K → 4,3211083; Mersin 34,5° D/36,9° K → 0,37175256.
+Bunlar il ortalaması, orman konumu kabulü veya konut ölçeği ölçümü değil.
+Sayısal alanları boş olan tarih sıfıra veya düşük sınıfa çevrilmedi.
+
+Dokuz farklı günün farklı sayısal değer vermesi ve uzak tarih kontrolünün
+boş dönmesi, bu örnekte tarih parametresinin çalıştığını destekliyor.
+Bu örnek, her konum/her gün kesintisiz erişim veya bütün zamanlar için
+sabit dokuz günlük sözleşme değildir. Metadata'nın geniş tarih aralığı
+ve varsayılan günü tek başına erişilebilir takvim sayılmıyor.
+
+## Zaman, ölçek ve gösterim sınırları
+
+Yanıt tarihi 9 Aralık 2026 14:25 UTC civarında kaydedildi. HTTP `Date`
+alma saatini destekler; tahminin başlatılma/yayımlanma saati değildir.
+`Last-Modified` yoktur; başlatılma ve yayımlanma zamanı henüz bilinmiyor.
+Kaynak gününün Türkiye yerel günüyle eşleştirilmesi ayrıca açık.
+İndeks için kullanılan nem durumları bu projede yeniden başlatılmadı;
+değerler üreticinin mevcut indeks hesabından alındı.
+
+[Üreticinin yöntem açıklaması](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast)
+ECMWF katmanını yaklaşık 8 km ve altı tehlike sınıfıyla tanımlar. Bu bilgi
+5 km hücrede veya dağ evi konumunda aynı doğruluğu kanıtlamaz. FWI bir
+yangın tutuşma olasılığı yüzdesi değildir. Bu kontrolde gelecekteki gerçek
+hava/yangın sonuçlarıyla tahmin doğruluğu ölçülmedi.
+
+Kaynağın altı sınıfını koruma veya üç renge indirgeme gösterim tercihi
+araştırmacıya soruldu; yanıt gelmeden sınıf/renk eşlemesi uygulanmadı.
+Aylık NDMI tahmini ile günlük kaynak indeksi ayrı kalacak. Güncel uydu ve
+11 geçmiş hava girdisinin eğitilmiş aylık modelle canlı uyumu henüz bu
+kontrolle çözülmüş sayılmıyor. Web uygulaması/publikasyon yapılmadı.
+
+[Veri lisansı](https://forest-fire.emergency.copernicus.eu/about-effis/data-license)
+kaynak belirtme ve değişiklikleri bildirme koşulunu açıklar; ürün içinde
+üretici/katman/geçerlilik günü/alma zamanı ve belirsiz zaman alanları
+görünür tutulacak. Boş veya güncelliği bilinmeyen veri güvenli/yeşil sayılmaz.
+
+## Kod ve kanıt
+
+- Yeni kaynak özeti: `configs/fire_weather_service_access_v1.json`.
+- Sayısal yanıtlara güvenli okuyucu: `src/wildfire_risk_prediction/fire_weather_service.py`.
+- Eski servis ilk sorgu: `fire_weather_point_probe_v1/20261209T141705Z_8b989fb5`.
+- Eski HTML biçim kontrolü: `fire_weather_point_format_probe_v1/20261209T141945Z_0055894c`.
+- Güncel servis ilk sorgu: `fire_weather_gwis_point_probe_v1/20261209T142154Z_0f6739cd`.
+- Takvim kontrolü: `fire_weather_calendar_probe_v1/20261209T142505Z_e1d7cbe5`.
+- Takvim makbuz SHA: `c95807e88a2394e99fa59e12fcbe151e30c36c4a3f0a8458e6d2ac73b214df58`.
+- Resmî yapılandırma modülü SHA: `de847022a380bc4902a9d85b0397e43d119edb2c27bf6d5955214b9cc8c8c23a`.
+
+Dokuz yapay HTML/koordinat testi geçti: gerçek sıfır, boş/şablon/sonsuz
+değerler, negatif anomali, yinelenen alan ve boylam/enlem merkezi kontrol
+edildi. 13 ham yanıta ayrı geri okuma, hash ve yeniden ayrıştırma kontrolü
+yapıldı; bu model puanlaması değildir. Ham HTML/JS dosyaları ve veri
+yanıtları Git'e gönderilmiyor; küçük kod, yapılandırma ve rapor izleniyor.

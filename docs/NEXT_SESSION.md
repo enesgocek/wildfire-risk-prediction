@@ -81,6 +81,26 @@ kullanıcıda. Mevsimsel referans/ablasyon/kalite duyarlılığı tamamlandı de
 2023 teknik QA'da daha önce görüldü; kör/önceden hiç açılmamış test deme.
 2025 kapalı. Seçim ve değerlendirme canlı yangın olasılığı doğrulaması değil.
 
+## Ürün veri yolunda güncel devam noktası
+
+Güncel EFFIS görüntüleyicisinin açık kodundan `/gwis/wms` + `ecmwf.query`
+bulundu. Eski `/effis` örneğini tekrar tekrar sorgulama. Geçmişteki boş/
+şablon yanıtlar sayısal sıfır değil. `configs/fire_weather_service_access_v1.json`
+ve `docs/FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md` güncel kanıttır.
+`fire_weather_calendar_probe_v1/20261209T142505Z_e1d7cbe5`: 13 istek;
+Muğla örneğinde 10–18 Aralık dokuz gün + diğer üç ilde birer 10 Aralık
+sayısal yanıtı; 15 Ocak 2027 kontrolü boş. 9 test/13 geri okuma geçti.
+Bu sürekli veya bütün konumlarda dokuz günlük hizmet kabulü değil.
+
+Sonraki teknik açıklar: kaynak tahmininin başlatılma/yayımlanma zamanı,
+kaynak günü/Türkiye günü, günlük tazelik/cache davranışı; ayrıca aylık
+modelin güncel 28 girdi okuyucusu. Alma saati kaynak koşu saati değil.
+Rutin ağ/şema kontrolleri asistanda, eğitim/puanlama kullanıcıda.
+Altı resmî sınıfı koruma veya üç renge birleştirme tercihi async soruldu;
+yanıt gelmeden renk/sınıf eşlemesini kullanıcı adına kesinleştirme.
+Bu gösterim kararı NDMI modelini veya ağırlıklı birleşik risk puanını
+onaylamaz. Günlük FWI ve aylık NDMI ayrı; web özelleştirmesi kullanıcıda.
+
 Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
 verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni
 sayma. Eğitim ortamını ve ilk deney adımını kullanıcıyla birlikte ilerlet.

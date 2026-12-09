@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Günlük hava tehlikesinde sayısal erişim](FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md) | Güncel EFFIS uygulamasından doğrulanan servis, tek Muğla noktasında dokuz gün ve diğer üç il örneği; 13 istek/9 test, açık kaynak zamanı ve gösterim kararı |
 | [Aylık modelin ilk eğitim ve ayrı yıl sonuçları](MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md) | Kullanıcının manuel iki XGBoost eğitimi, sabit modelin 2023'te 86.498 satır/11 ay değerlendirmesi, %20,60 MAE hata azalması ve canlı ürün öncesi ayrı işler |
 | [Aylık veri seti teslimi — eğitime hazır](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md) | Açık onaylı birleşim, 531.115 ana kayıt/28 girdi, 29.323.350 değer karşılaştırması, eşdeğer CSV/Parquet ve 19 dosyalık doğrulanmış ZIP |
 | [Aylık veri setinin son kontrol ve onay raporu](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md) | İlk iki kapanış tamam; 531.115 ana kayıt/28 girdi, güncel beş parça denetimi ve kimliği belirli rapora bağlı nihai birleştirme kararı |

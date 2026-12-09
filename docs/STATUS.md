@@ -5,6 +5,26 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık ürün verisinde ilerleme: güncel sayısal FWI yolu bulundu.**
+Eski `/effis` sorgusu boş/şablon alanlar döndürdü. Güncel resmî EFFIS
+uygulamasının açık yapılandırması `/gwis/wms` ve `ecmwf.query` yolunu
+gösterdi; bu uçtan sekiz sayısal indeks alındı. Ayrı 13 istekli kontrolde
+Muğla örneği için 10–18 Aralık 2026'nın dokuz gününde sayısal değerler,
+diğer üç ilde birer örnek için 10 Aralık değeri geldi. 15 Ocak 2027 uzak
+tarih kontrolü boş; sıfır/yeşil yapılmadı. Takvim yanıtları toplam 6.565
+bayt/8,64 saniye; 12 sayısal yanıt ve bir boş kontrol.
+
+9 yapay okuyucu/koordinat testi ve 13 ham yanıtta ayrı hash/ayrıştırma
+kontrolü geçti. Model çalıştırılmadı; 2025 araştırma verisi istenmedi.
+Bu belirli gün/noktalarda erişim kanıtıdır; bütün konumlarda sürekli
+dokuz gün veya gerçek tahmin doğruluğu kanıtı değildir. Başlatılma/
+yayımlanma saati ve kaynak gününün Türkiye gününe karşılığı hâlâ açık;
+alma saati bunların yerine konmadı. Altı sınıf/üç renk gösterim yönü
+kullanıcıya soruldu; seçim henüz uygulanmadı. Güncel uydu/geçmiş hava
+girdilerinin aylık modelle uyumu da ayrı teknik iştir. Web başlatılmadı.
+[Sayısal erişim ve sınırlar](FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md),
+`configs/fire_weather_service_access_v1.json` güncel kaynak kaydıdır.
+
 **9 Aralık ilk eğitim ve 2023 ayrı değerlendirme tamamlandı:** Araştırmacı
 sabit 600 ağaçlı modeli yeniden eğitmeden 86.498 ana satırda değerlendirdi.
 MAE 0,02164154659/RMSE 0,03113771508 NDMI; aynı satırlarda basit referans

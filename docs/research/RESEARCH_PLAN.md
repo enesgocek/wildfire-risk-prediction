@@ -7,6 +7,14 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık günlük veri ilerlemesi: güncel resmî EFFIS uygulamasından
+izlenen servisle Muğla örneğinde 10–18 Aralık sayısal indeksleri ve
+diğer üç ilde birer ertesi gün yanıtı alındı; uzak tarih boş kaldı.
+Bu kaynak erişim kontrolüdür, tahmin doğruluğu deneyi değil. Kaynak
+koşu/yayın saati ve yerel gün karşılığı henüz doğrulanmadı. Gösterimde
+resmî altı sınıfı koruma/üç renge birleştirme tercihi kullanıcıda.
+[Küçük kontrol ve sınırlar](../FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md).
+
 9 Aralık model sonucu: araştırmacının iki manuel eğitiminden 2022 MAE'siyle
 seçilen sabit modelin 2023 ayrı değerlendirmesi tamamlandı. 86.498 ana
 satırda basit referansa göre MAE %20,60/RMSE %19,65 daha düşük; kapsam
