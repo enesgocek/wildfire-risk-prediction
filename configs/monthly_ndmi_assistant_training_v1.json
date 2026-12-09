@@ -1,0 +1,42 @@
+{
+  "version": "monthly_ndmi_assistant_training_v1",
+  "authorization_date": "2026-12-09",
+  "authorization_source": "explicit_user_delegation_of_training_experiments_and_evaluation_to_assistant",
+  "assistant_local_fit_predict_and_score_authorized": true,
+  "supersedes": "manual_execution_only_for_future_runs",
+  "immutable_release": "configs/monthly_ndmi_release_v1.json",
+  "immutable_release_sha256": "0165203381c139f5e71cb3b5aecfb25c7df98fa5a13f4be51823a95c48834f4e",
+  "dataset_manifest_sha256": "b5ec322666226e2bdef83c29b8e52add7f27f1f05ddfc657c1c700df0f8ba3b2",
+  "learning_years": [2018, 2019, 2020, 2021],
+  "selection_years": [2022],
+  "primary_metric": "mae",
+  "secondary_metric": "rmse",
+  "max_fit_predict_seconds": 900,
+  "max_model_fits": 11,
+  "n_jobs": 4,
+  "paid_cloud_permitted": false,
+  "2025_values_permitted": false,
+  "2023_values_in_search_permitted": false,
+  "2023_is_already_seen_benchmark": true,
+  "preexisting_frozen_model_preserved": true,
+  "raw_dataset_or_final_merge_changes": false,
+  "output_modes": ["direct", "delta_from_past_30d_ndmi"],
+  "base_params": {
+    "objective": "reg:squarederror", "eval_metric": "mae",
+    "tree_method": "hist", "device": "cpu", "n_jobs": 4,
+    "n_estimators": 1200, "learning_rate": 0.05,
+    "subsample": 0.8, "colsample_bytree": 0.9,
+    "random_state": 42, "early_stopping_rounds": 50
+  },
+  "profiles": [
+    {"name": "depth4", "max_depth": 4, "min_child_weight": 1, "reg_lambda": 1.0},
+    {"name": "depth6_regularized", "max_depth": 6, "min_child_weight": 10, "reg_lambda": 5.0},
+    {"name": "depth3_regularized", "max_depth": 3, "min_child_weight": 5, "reg_lambda": 5.0},
+    {"name": "depth8_regularized", "max_depth": 8, "min_child_weight": 20, "reg_lambda": 10.0, "learning_rate": 0.03}
+  ],
+  "references": ["persistence", "learning_only_grid_issue_month_mean_with_global_month_fallback"],
+  "diagnostics_after_search": ["best_profile_without_weather", "best_profile_vegetation_and_lead_only", "fixed_tree_chronological_2018_2020_to_2021_with_boundary_purge"],
+  "selection_rule": "lowest_2022_MAE_among_completed_core_candidates_and_existing_600_model; diagnostics_not_selection_candidates; tie_fewer_trees",
+  "stopping_rule": "complete_declared_candidates_or_stop_at_local_time_budget; no_automatic_2023_driven_search",
+  "claim_limit": "post_existing_2023_result_exploratory_comparison_not_new_blind_test_or_live_fire_accuracy"
+}

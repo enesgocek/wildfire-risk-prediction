@@ -74,6 +74,20 @@ kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 9 Aralık 2026 açık iş bölümü değişikliği: model eğitimi,
+  deney ve puanlama komutlarının yürütülmesi asistana devredildi. Bu karar
+  aşağıdaki 8 Aralık manuel eğitim zorunluluğunun ve eski elle çalıştırma
+  sınırlarının güncel uygulamada yerini alır. Eski hash-bağlı veri/kod/
+  onay kayıtları değiştirilmez; yeni yetki ve deneyler ayrı sürümlenir.
+  Yerel ve ücretsiz kaynaklarla kontrollü model karşılaştırmaları yapılır;
+  daha önce görülen 2023 başarımı tekrar tekrar ayar hedefi yapılmaz,
+  2025 final kapalı kalır. En iyi sonuç, sınırları belirli karşılaştırma
+  içinde raporlanır; bütün olası modellerin en iyisi iddiası kurulmaz.
+  Yapılan işlem, kod akışı ve sonuç burada öğrenci düzeyinde açıklanır;
+  mülakatta anlatılabilecek gerekçeler ve küçük kod örnekleri hazırlanır.
+  Web özelleştirmesi ve Power BI'ın kullanıcıda olması değişmedi. Bu
+  yetki ücretli bulut, yeni nihai veri birleştirmesi veya dış mesaj izni değil.
+
 - Kullanıcının 8 Aralık son ürün seçimi: takvimli konumsal yangına
   elverişlilik ürünü hazırlanır. Gelecek gün hesabı hava tahminine dayanır;
   gerçek tutuşma olasılığı veya yüzde yangın riski diye sunulmaz. Hava

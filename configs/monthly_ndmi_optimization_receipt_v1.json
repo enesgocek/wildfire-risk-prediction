@@ -1,0 +1,68 @@
+{
+  "version": "monthly_ndmi_optimization_receipt_v1",
+  "date": "2026-12-09",
+  "status": "completed_bounded_exploratory_search_and_post_benchmark_confirmation",
+  "execution_operator": "assistant_under_explicit_user_delegation",
+  "new_core_models": 8,
+  "new_diagnostic_models": 3,
+  "fit_predict_save_elapsed_seconds": 541.125,
+  "current_research_candidate": "delta_from_past_30d_ndmi_depth8_regularized",
+  "output_mode": "delta_from_past_30d_ndmi",
+  "params": {
+    "objective": "reg:squarederror",
+    "eval_metric": "mae",
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": 4,
+    "n_estimators": 1200,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.9,
+    "random_state": 42,
+    "early_stopping_rounds": 50,
+    "max_depth": 8,
+    "min_child_weight": 20,
+    "reg_lambda": 10.0
+  },
+  "metrics_2022": {
+    "rows": 86655,
+    "mae": 0.017941444183499564,
+    "rmse": 0.025262536190061285,
+    "unit": "NDMI_index_units"
+  },
+  "metrics_2023_seen_benchmark": {
+    "model": {
+      "rows": 86498,
+      "mae": 0.019778374309861093,
+      "rmse": 0.028892161524858535,
+      "unit": "NDMI_index_units"
+    },
+    "baseline": {
+      "rows": 86498,
+      "mae": 0.027257932366608426,
+      "rmse": 0.03875217170799201,
+      "unit": "NDMI_index_units"
+    },
+    "error_reduction_percent": {
+      "mae": 27.439931819296604,
+      "rmse": 25.443761597237156
+    }
+  },
+  "new_fresh_independent_final_test": false,
+  "2023_used_for_candidate_selection": false,
+  "2025_final_values_closed": true,
+  "original_data_and_models_preserved": true,
+  "live_product_admission": false,
+  "global_optimal_model_claimed": false,
+  "next_priority": "operational_input_compatibility_before_product_integration",
+  "search_summary": "outputs/reports/experiments/monthly_ndmi_assistant_search_v1/20261209T144120Z_435d1954/summary.json",
+  "search_summary_sha256": "a12263c94f1a76b6fb36664a0aa959ef33e19f31f46b3c7c265548dc018082b4",
+  "candidate_selection": "configs/monthly_ndmi_assistant_selection_v1.json",
+  "candidate_selection_sha256": "f3549f2ed2bcfa40a45fcdf02fabe6c329b1e58300367ac5dc9349658f24fac3",
+  "post_benchmark_confirmation": "outputs/reports/experiments/monthly_ndmi_candidate_confirmation_v1/20261209T145343Z_c22cba47/result.json",
+  "post_benchmark_confirmation_sha256": "6ceded56fb0d4c965caee16adbf5afee8bcd39791033b5f703c254e84d61fef0",
+  "search_audit": "outputs/reports/experiments/monthly_ndmi_assistant_search_audit_v1/20261209T145311Z_d72e2770/readback.json",
+  "search_audit_sha256": "8d0292b5e149a04ab91e6dd45aee3b10f3fcac06e0cc369e89e29a53693163d8",
+  "confirmation_review": "outputs/reports/experiments/monthly_ndmi_optimization_review_v1/20261209T145551Z_8c78b17b/readback.json",
+  "confirmation_review_sha256": "f7560d4c7ab8fbede1c58ec9ea55ca68c33c1279ca47a6828283b6592ac2b3f6"
+}

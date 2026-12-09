@@ -5,6 +5,35 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık açık eğitim devri ve kontrollü iyileştirme tamamlandı:** Kullanıcı
+yeni eğitim/deney/puanlama yürütmesini asistana devretti. Önceki manuel
+çalışmalar korunur; yeni iş bölümü AGENTS ve ayrı yetki planında kayıtlı.
+Asistan 2018–2021/2022 ayrımında sekiz aday + üç tanı modelini yerelde
+4 CPU iş parçacığıyla 541,125 saniyede tamamladı. Veri yeniden birleşmedi;
+eski 600 ağaçlı model ve onay kayıtları değişmedi.
+
+2022'de seçilen aday geçmiş 30 günlük NDMI'ye göre değişimi öğrenen,
+derinlik 8/düzenlemeli 1.200 ağaçlı XGBoost: MAE 0,01794144418,
+RMSE 0,02526253619. Sabit geçmişe göre MAE azalması %26,85; eski modele
+göre %8,35. Havasız tanı MAE 0,01915359622, yalnız dört uydu+takvim tanısı
+0,02218826758; sabit ayarlarda tam model daha düşük hata verdi. Nedensellik
+veya bütün ayarların en iyisi iddiası yok. İç 2021 kontrolünde MAE
+0,01914783246; 264.541 öğrenme/88.969 değerlendirme ve 4.452 sınır temizliği.
+
+Seçim 2022 ile sabitlendikten sonra daha önce görülmüş 2023 benchmark'ı
+bir kez yeniden karşılaştırıldı: MAE 0,01977837431/RMSE 0,02889216152;
+sabit geçmişe göre %27,44/%25,44 hata azalması. İlk modele göre MAE %8,61
+daha düşük. Bu yeni kör final test değildir; 2023'e göre yeni ayar yapılmadı.
+2025 kapalı. Aktif araştırma adayı `configs/monthly_ndmi_assistant_selection_v1.json`;
+ham model çıktısı değişim olduğu için geçmiş NDMI tekrar eklenmelidir.
+11 denemenin hash/anahtar/hedef/hata geri okuması ve 2023 devam kontrolü
+geçti; grafikler incelendi. [Sonuçlar](MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md),
+[kod ve mülakat rehberi](MODEL_TRAINING_EXPLAINED_2026-12-09.md).
+Canlı girdi uyumu/ürün kabulü ayrı; web özelleştirmesi ve Power BI kullanıcıda.
+32 ilgili test ve lint geçti. Model/şema, hedef dönüşümü, geçmişten
+hesaplanan referans ve tarih sınırı kontrolleri korundu. Güncel sonuç
+kimliği `configs/monthly_ndmi_optimization_receipt_v1.json` içindedir.
+
 **9 Aralık ürün verisinde ilerleme: güncel sayısal FWI yolu bulundu.**
 Eski `/effis` sorgusu boş/şablon alanlar döndürdü. Güncel resmî EFFIS
 uygulamasının açık yapılandırması `/gwis/wms` ve `ecmwf.query` yolunu

@@ -7,6 +7,22 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık sonraki iş bölümü: araştırmacı eğitim/deney/puanlama yürütmesini
+asistana devretti. Yeni yerel karşılaştırma 2018–2021 öğrenme/2022 ayar
+ile sınırlı sekiz aday ve üç tanıdan oluşur; en fazla 15 dakika/11 model.
+Doğrudan hedef ve geçmiş NDMI'ye göre değişim hedefi aynı gerçek NDMI
+ölçüsünde kıyaslanır. İlk sabit model ve 2023 sonucu korunur; yeni arama
+2023'ü açmaz. Sonradan yapılacak aynı 2023 karşılaştırması yeni kör test
+olarak sunulamaz. 2025 kapalı. Yeni yetki bilimsel başarı veya canlı
+ürün kabulü değildir. Eğitim açıklamaları sohbet ve öğretici kodda verilir.
+
+Bu sınırlı plan tamamlandı: 11 model/541,125 saniye; seçilen değişim
+modelinin 2022 MAE'si 0,017941. Seçim sabitlendikten sonraki görülmüş
+2023 devamında MAE 0,019778, sabit geçmişe göre hata azalması %27,44.
+2023'e göre yeni ayar yapılmadı. Girdi çıkarma ve iç tarih tanıları,
+kimlik/hata geri okuması ve 32 ilgili test tamamlandı.
+[Tam sonuç ve sınırlamalar](../MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md).
+
 9 Aralık günlük veri ilerlemesi: güncel resmî EFFIS uygulamasından
 izlenen servisle Muğla örneğinde 10–18 Aralık sayısal indeksleri ve
 diğer üç ilde birer ertesi gün yanıtı alındı; uzak tarih boş kaldı.

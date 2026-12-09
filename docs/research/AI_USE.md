@@ -6,6 +6,24 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+9 Aralık eğitim yürütme değişikliği. Araştırmacı model eğitimleri,
+deneyler ve puanlama komutlarını açıkça asistana devretti. İlk iki
+XGBoost eğitimi ve ilk 2023 değerlendirmesini araştırmacının çalıştırdığı
+kaydı korunur. Yeni kontrollü 2022 karşılaştırması yerelde asistan
+tarafından yürütülür; kod, kaynak kimlikleri ve operatör ayrı kaydedilir.
+Yeni eğitimler araştırmacının elle yaptığı iş diye sunulmaz. Öğrenme
+amacıyla hedef, zaman ayrımı, boosting, hedef dönüşümü ve hata ölçüleri
+örnek kodla açıklanır. 2023'ün görülmüş benchmark olduğu ve 2025'in
+kapalı kaldığı sınırı değişmez.
+[Kod ve yöntem açıklaması](../MODEL_TRAINING_EXPLAINED_2026-12-09.md).
+
+Bu devirle asistan 11 yerel XGBoost eğitimini ve 2022 değerlendirmesini
+tamamladı; 2022 ile seçim sabitlendikten sonra görülmüş 2023 benchmark'ında
+tek devam karşılaştırması yaptı. Dosya/hata geri okuması ve grafik üretimi
+de otomatik yürütüldü. 2023'e göre ek ayar veya yeni kör test iddiası yok;
+2025 açılmadı. Sonuçlar ve bilimsel sınırlar ayrı raporlandı.
+[Deney sonucu](../MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md).
+
 23 Kasım teknik iş bölümü düzeltmesi. Araştırmacının açıklığıyla
 rutin kullanıcı ekran kontrolü talebi geri çekildi. Yapay zekâ
 desteğiyle gerçek HTML/JS ve kayıtlı payload üzerinde çevrimdışı

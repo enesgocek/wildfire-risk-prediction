@@ -3,6 +3,41 @@
 Güncelleme: 9 Aralık 2026. Aylık gözlenen NDMI veri setinin dört kapanış işi
 bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçerli.
 
+## Son iş bölümü değişikliği — 9 Aralık 2026
+
+Kullanıcı eğitim/deney/puanlama yürütmesini açıkça asistana devretti.
+Önceki manuel zorunluluk yeni çalışmalar için geçersiz; hash bağlı eski
+kayıtlar korunur. `configs/monthly_ndmi_assistant_training_v1.json`
+bu yetkiyi ve sınırlı yeni planı kaydeder: 2018–2021 öğrenme/2022 ayar,
+sekiz aday + üç tanı kontrolü, toplam en fazla 15 dakika/4 CPU iş parçacığı.
+2023 daha önce görülmüş benchmark; bu aramada açılmaz ve ayar hedefi olmaz.
+2025 kapalı. Sonraki deney sonuçları elle yapılmış kullanıcı işi sayılmaz.
+Kullanıcı kodun yapısını ve yöntemi mülakatta anlatabilecek şekilde
+öğrenmek istiyor; her anlamlı sonuç sade Türkçeyle ve küçük kodla açıklanır.
+Bu değişiklik Power BI/web özelleştirmesini asistana devretmedi.
+
+Bu plan tamamlandı: `monthly_ndmi_assistant_search_v1/20261209T144120Z_435d1954`;
+8 aday + 3 tanı/541,125 saniye, tümü tamam. Arama 2023/2025'i açmadı.
+Seçilen değişim adayı: derinlik 8, hız 0,03, min_child_weight 20,
+reg_lambda 10, 1.200 ağaç. 2022 MAE 0,01794144418/RMSE 0,02526253619.
+Havasız/yalnız uydu+takvim MAE 0,01915359622/0,02218826758. İç 2021 MAE
+0,01914783246; 4.452 sınır geçen satır ayrıldı. 11 model ayrı geri okundu.
+
+Aktif araştırma adayı: `configs/monthly_ndmi_assistant_selection_v1.json`.
+Seçim 2022 ile dondurulduktan sonra 2023 devamı çalıştı:
+`monthly_ndmi_candidate_confirmation_v1/20261209T145343Z_c22cba47`.
+MAE 0,01977837431/RMSE 0,02889216152; sabit geçmişe göre %27,44/%25,44
+hata azalması; ilk 600 modeline göre MAE %8,61 daha düşük. Bu, daha önce
+görülmüş benchmark'tır; yeni bağımsız kör test deme veya 2023'e bakarak
+ayar taramasını sürdürme. 2025 kapalı. Eski seçim/modeli koru.
+Yeni modelin ham çıktısı NDMI değişimidir; `DecodedPredictor` ile geçmiş
+değer eklenir. Ürün bağlantısında bu dönüşümü atlama.
+Sonuç kimlikleri `configs/monthly_ndmi_optimization_receipt_v1.json`;
+okunabilir rapor `docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md`.
+Kullanıcı öğrenme açıklaması istedi: `docs/MODEL_TRAINING_EXPLAINED_2026-12-09.md`;
+sohbette de küçük kod ve somut sayılarla öğret. Yeni model aramasını
+2023'e göre açma; sıradaki ürün önceliği güncel 28 girdi uyumudur.
+
 ## Güncel durum — ilk manuel eğitim ve ayrı yıl değerlendirmesi tamam
 
 Tek sürümlü yol/kabul kaydı: `configs/monthly_ndmi_release_v1.json`.
@@ -95,16 +130,17 @@ Bu sürekli veya bütün konumlarda dokuz günlük hizmet kabulü değil.
 Sonraki teknik açıklar: kaynak tahmininin başlatılma/yayımlanma zamanı,
 kaynak günü/Türkiye günü, günlük tazelik/cache davranışı; ayrıca aylık
 modelin güncel 28 girdi okuyucusu. Alma saati kaynak koşu saati değil.
-Rutin ağ/şema kontrolleri asistanda, eğitim/puanlama kullanıcıda.
+Rutin ağ/şema kontrolleri asistanda. 9 Aralık sonraki açık devirle yeni
+eğitim/deney/puanlama da asistanda; yukarıdaki yeni yürütme planını kullan.
 Altı resmî sınıfı koruma veya üç renge birleştirme tercihi async soruldu;
 yanıt gelmeden renk/sınıf eşlemesini kullanıcı adına kesinleştirme.
 Bu gösterim kararı NDMI modelini veya ağırlıklı birleşik risk puanını
 onaylamaz. Günlük FWI ve aylık NDMI ayrı; web özelleştirmesi kullanıcıda.
 
-Kullanıcı eğitimleri öğrenerek kendisi elle yürütecek; asistan yönerge
-verecek. Genel devam ifadesini asistanın fit/puanlama çalıştırma izni
-sayma. Eğitim ortamını ve ilk deney adımını kullanıcıyla birlikte ilerlet.
-Başlangıç yönergesindeki kod yalnız veriyi açar; model çalıştırmaz.
+İlk beş adımın manuel geçmişi korunur; sonraki eğitimleri kullanıcı adına
+elle yapılmış iş diye kaydetme. 9 Aralık açık devir yeni yerel eğitimleri
+asistana yetkilendiriyor. Küçük kod ve sade açıklamalarla öğrenme amacı
+korunur; Power BI ve web özelleştirmesi hâlâ kullanıcıdadır.
 
 Hedef 30–36 gün ileri kesimdeki 30 günlük gözlenen NDMI özetidir; gerçek
 yangın olasılığı veya mutlak yakıt nemi değil. Retrospektif yeniden analiz/
