@@ -7,6 +7,14 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık model sonucu: araştırmacının iki manuel eğitiminden 2022 MAE'siyle
+seçilen sabit modelin 2023 ayrı değerlendirmesi tamamlandı. 86.498 ana
+satırda basit referansa göre MAE %20,60/RMSE %19,65 daha düşük; kapsam
+Ocak–Kasım kesimleri. Bu aylık NDMI araştırma sonucu, canlı yangın
+olasılığı veya bütün ürünün doğrulanması değil. Sonraki teknik öncelik
+güncel girdi uyumu ve ayrı hava tehlikesi veri erişimidir.
+[Sonuç, aylık tablo ve sınırlar](../MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md).
+
 9 Aralık veri kapanışı: seçilen geriye dönük aylık gözlenen NDMI veri
 seti açık nihai onayla üretildi ve bağımsız veri/taşıma denetimini geçti.
 Manuel eğitim için hazır; bu model başarımı veya canlı yangın riski

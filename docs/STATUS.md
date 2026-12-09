@@ -5,6 +5,28 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık ilk eğitim ve 2023 ayrı değerlendirme tamamlandı:** Araştırmacı
+sabit 600 ağaçlı modeli yeniden eğitmeden 86.498 ana satırda değerlendirdi.
+MAE 0,02164154659/RMSE 0,03113771508 NDMI; aynı satırlarda basit referans
+0,02725793237/0,03875217171. Hata azalması %20,60459/%19,64911.
+Kesimler 1 Ocak–29 Kasım 2023, 2.385 farklı hücre ve 11 ay; Aralık yok.
+Mevcut 11 ayın hepsinde hem MAE hem RMSE basit yöntemden düşük.
+MAE katkısı Mart %6,39, Temmuz %31,19, Ağustos %33,32; modelin en yüksek
+aylık MAE'si Mart'ta. Gelecek yıllar/yeni bölgeler/canlı ürün için genel
+doğruluk veya bağımsız örnek anlamlılığı iddiası yapılmadı.
+
+Sonuç/model/kod/girdi/çıktı hash'leri, JSON–CSV aylık değerleri, toplamlar,
+ağırlıklı MAE/RMSE aritmetiği ve tahmin anahtarlarının ay sayıları uyuştu.
+Asistan yeni fit/predict veya ham tahminlerden puanlama yapmadı; 2023'e
+göre ayar değiştirilmedi. Sonuç SHA
+`aec55a54e3237e444b633641733fd168035bb87a1b1c72091fdb120937969521`.
+[Sonuç raporu](MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md) ve
+`configs/monthly_ndmi_experiment_receipt_v1.json` güncel kapanış kaydıdır.
+Sıradaki öncelik: aylık modelin güncel girdi uyumu ile ayrı günlük hava
+tehlikesi kaynağının sayısal erişim/ufuk kontrolü. İlk araştırma deneyi
+tamam; canlı ürün kabulü değil. Yeni eğitim komutu gerekmiyor; web/Power BI
+iş bölümü korunuyor. 2023 önceden teknik QA'da görüldü; 2025 kapalı.
+
 **9 Aralık 600 ağaçlı model seçildi; 2023 değerlendirmesi kullanıcıda:**
 Araştırmacının çalıştırdığı `monthly_ndmi_xgboost_600_v1/20261209T135651Z_c3bcaeef`
 2022'de aynı 86.655 ayar satırında MAE 0,01957636557/RMSE 0,02743031320

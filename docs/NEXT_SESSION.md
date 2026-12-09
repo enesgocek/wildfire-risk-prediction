@@ -3,7 +3,7 @@
 Güncelleme: 9 Aralık 2026. Aylık gözlenen NDMI veri setinin dört kapanış işi
 bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçerli.
 
-## Güncel durum — veri hazır, eğitim kullanıcıda
+## Güncel durum — ilk manuel eğitim ve ayrı yıl değerlendirmesi tamam
 
 Tek sürümlü yol/kabul kaydı: `configs/monthly_ndmi_release_v1.json`.
 
@@ -59,12 +59,25 @@ ilk 300 eğri noktası doğrulandı. Kaynak/model/sonuç hash'leri uyuşuyor.
 Önceden belirtilen kuralla düşük 2022 MAE'li bu model seçilip sabitlendi:
 `configs/monthly_ndmi_frozen_selection_v1.json`. Daha fazla ayar arama.
 
-Beşinci adım kullanıcıda: `scripts/training/05_assess_frozen_model_2023.py --run`.
-Sabit model yeniden eğitilmeden 2023'ün 86.498 ana satırında değerlendirilecek;
-referans aynı 2023 satırlarında hesaplanacak. Genel ve kesim ayına göre
-MAE/RMSE, ham tahminler ve hash kaydı üretilecek. Henüz gerçek 2023 sonucu
-yok; asistan kendi fit/predict/puanlama işlemini başlatmaz. Sonuç geldikten
-sonra genel ve aylık tabloyu incele; 2023'e göre modeli sessizce ayarlama.
+Beşinci adımı araştırmacı çalıştırdı. Sonuç:
+`monthly_ndmi_assessment_2023_v1/20261209T140716Z_0a015947`.
+Sabit model 86.498 ana satırda MAE 0,02164154659/RMSE 0,03113771508 NDMI;
+aynı satırlarda basit referans 0,02725793237/0,03875217171. Hata azalması
+%20,60459/%19,64911. 1 Ocak–29 Kasım 2023/2.385 hücre/11 ay; Aralık yok.
+11 ayın tümünde iki hata da düşük. En yüksek model MAE'si Mart'ta;
+MAE katkısı Mart %6,39, Temmuz %31,19, Ağustos %33,32.
+Hash'ler, JSON/CSV, ağırlıklı aritmetik ve anahtarların ay sayıları doğrulandı;
+asistan yeni fit/predict veya ham tahminlerden puanlama yapmadı.
+`configs/monthly_ndmi_experiment_receipt_v1.json` ve
+`docs/MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md` güncel sonuç kaydıdır.
+İlk eğitim ve ayrı yıl karşılaştırması tamam; yeni genel eğitim komutu verme.
+2023'e göre modeli sessizce ayarlama. Sonraki bağımsız teknik öncelik aylık
+modelin 28 girdisinin canlı erişim/zaman/ölçek uyumu ve ayrı günlük hava
+tehlikesi katmanının sayısal erişim/ufuk doğrulaması. forecast_inputs.py
+mevcut nokta/saatlik staging kontrolüdür; bu modelin hazır canlı adaptörü değil.
+EFFIS önceki metadata incelemesi tek başına sayısal veri kabulü değil.
+Web tasarımını bu açık konular kapanmadan kendi başına başlatma; Power BI
+kullanıcıda. Mevsimsel referans/ablasyon/kalite duyarlılığı tamamlandı deme.
 2023 teknik QA'da daha önce görüldü; kör/önceden hiç açılmamış test deme.
 2025 kapalı. Seçim ve değerlendirme canlı yangın olasılığı doğrulaması değil.
 

@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Aylık modelin ilk eğitim ve ayrı yıl sonuçları](MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md) | Kullanıcının manuel iki XGBoost eğitimi, sabit modelin 2023'te 86.498 satır/11 ay değerlendirmesi, %20,60 MAE hata azalması ve canlı ürün öncesi ayrı işler |
 | [Aylık veri seti teslimi — eğitime hazır](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md) | Açık onaylı birleşim, 531.115 ana kayıt/28 girdi, 29.323.350 değer karşılaştırması, eşdeğer CSV/Parquet ve 19 dosyalık doğrulanmış ZIP |
 | [Aylık veri setinin son kontrol ve onay raporu](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md) | İlk iki kapanış tamam; 531.115 ana kayıt/28 girdi, güncel beş parça denetimi ve kimliği belirli rapora bağlı nihai birleştirme kararı |
 | [Aylık veri setinin dört kapanış işi](MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md) | Seçilen 2018–2021/2022/2023 ayrımı, kalite ve son denetim, rapora bağlı onay, birleştirme ve bağımsız eğitim paketi kontrolü |

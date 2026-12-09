@@ -1,0 +1,49 @@
+{
+  "version": "monthly_ndmi_experiment_receipt_v1",
+  "record_date": "2026-12-09",
+  "status": "initial_retrospective_training_and_separate_year_assessment_completed",
+  "execution_source": "user_manual_runs_with_local_artifact_checks",
+  "selection": "configs/monthly_ndmi_frozen_selection_v1.json",
+  "selection_sha256": "1c53183f4745550092517c713caa19dccbdbfcd1395d361f648a6bffc4ffc5ac",
+  "assessment_result": "outputs/reports/experiments/monthly_ndmi_assessment_2023_v1/20261209T140716Z_0a015947/result.json",
+  "assessment_result_sha256": "aec55a54e3237e444b633641733fd168035bb87a1b1c72091fdb120937969521",
+  "assessment_prediction_sha256": "8f5e3f1fb26aa4d86c878a7737dca109bbc7e621299e8cf70118d89d886b81c9",
+  "assessment_monthly_csv_sha256": "5c4d3d212309e9cf008683bf1c6ee79c33065961f6f1fcb149689531f9140b93",
+  "model_sha256": "66d5172f94e087809b76376cc20275abf0affb54bd80222e9305366aa8c80de8",
+  "assessment": {
+    "role": "separate_assessment",
+    "issue_start_utc": "2023-01-01T00:00:00Z",
+    "issue_end_utc": "2023-11-29T00:00:00Z",
+    "rows": 86498,
+    "distinct_grids": 2385,
+    "issue_month_count": 11,
+    "december_issue_performance_available": false,
+    "model_mae": 0.021641546585525178,
+    "model_rmse": 0.031137715078826348,
+    "baseline_mae": 0.027257932366608426,
+    "baseline_rmse": 0.03875217170799201,
+    "mae_error_reduction_percent": 20.60459210751967,
+    "rmse_error_reduction_percent": 19.64910943970477,
+    "unit": "NDMI_index_units",
+    "both_errors_lower_in_each_available_month": true
+  },
+  "review": {
+    "source_model_input_and_output_hashes_checked": true,
+    "csv_and_json_monthly_values_checked": true,
+    "monthly_counts_and_weighted_aggregate_arithmetic_checked": true,
+    "prediction_keys_and_month_counts_checked": true,
+    "model_fit_predict_or_raw_prediction_rescoring_by_assistant": false
+  },
+  "limitations": {
+    "2023_previously_seen_for_technical_QA": true,
+    "geographic_holdout_performed": false,
+    "independent_sample_confidence_interval_estimated": false,
+    "seasonal_reference_and_feature_ablation_completed": false,
+    "all_missing_and_excluded_cases_scored": false,
+    "forecast_input_compatibility_validated": false,
+    "live_product_admission": false,
+    "fire_occurrence_or_fuel_moisture_percentage_accuracy": false,
+    "2025_final_values_closed": true
+  },
+  "next_priority": "operational_input_and_separate_fire_weather_layer_readiness_before_product_integration"
+}
