@@ -32,11 +32,26 @@ def test_weather_is_grouped_by_istanbul_dates_not_utc():
         "temperature_max_c": 32,
         "humidity_min_pct": 66,
         "wind_max_kmh": 9,
+        "precipitation_mm": None,
         "hours": 24,
         "first_hour": "00:00",
         "last_hour": "23:00",
     }
     assert data["2026-12-11"]["hours"] == 11
+
+
+def test_midnight_precipitation_ends_the_previous_day_and_missing_is_not_zero():
+    raw = response()
+    raw["hourly_units"]["precipitation"] = "mm"
+    rain = raw["hourly"]["precipitation"] = [None] + [0.0] * 43
+    rain[9] = 13.0  # ending at 10 December 00:00 Turkey time
+    rain[10] = 0.5
+    rain[33] = 2.0  # ending at 11 December 00:00 Turkey time
+    data = read_daily_weather(raw, RUN, *POINT)
+    assert data[DAY]["precipitation_mm"] == pytest.approx(2.5)
+    assert data["2026-12-11"]["precipitation_mm"] is None
+    rain[22] = None
+    assert read_daily_weather(raw, RUN, *POINT)[DAY]["precipitation_mm"] is None
 
 
 @pytest.mark.parametrize(

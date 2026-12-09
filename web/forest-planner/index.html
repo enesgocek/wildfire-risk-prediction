@@ -84,6 +84,7 @@
             <div><dt>Sıcaklık</dt><dd id="weather-temp"></dd></div>
             <div><dt>En düşük nem</dt><dd id="weather-humidity"></dd></div>
             <div><dt>En yüksek saatlik rüzgâr</dt><dd id="weather-wind"></dd></div>
+            <div><dt>Toplam yağış</dt><dd id="weather-precipitation"></dd></div>
           </dl>
           <p id="weather-status" role="status"></p>
           <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
@@ -102,9 +103,27 @@
         <div class="map-footer"><span id="coordinate">37,100° K · 28,300° D</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Harita: Natural Earth</a></div>
       </section>
     </div>
+    <section id="landscape" class="landscape-card" aria-labelledby="landscape-title" hidden>
+      <div class="card-heading">
+        <div><h2 id="landscape-title">Arazi ve bitki örtüsü</h2><p id="landscape-area"></p></div>
+      </div>
+      <dl id="landscape-values" class="landscape-grid">
+        <div><dt>Orman ve çalılık</dt><dd id="landscape-forest"></dd></div>
+        <div><dt>Tarım alanı</dt><dd id="landscape-agriculture"></dd></div>
+        <div><dt>Yapılaşma</dt><dd id="landscape-urban"></dd></div>
+        <div><dt>Ortalama yükselti</dt><dd id="landscape-elevation"></dd></div>
+        <div><dt>Ortalama eğim</dt><dd id="landscape-slope"></dd></div>
+      </dl>
+      <p class="landscape-source" id="landscape-source">
+        <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_Landcover_100m_Proba-V-C3_Global">Copernicus 2017 örtü haritası</a>
+        <span aria-hidden="true"> · </span>
+        <a href="https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003">NASA/USGS SRTM arazi verisi</a>
+      </p>
+    </section>
     <details id="method" class="method">
       <summary>Yangın tehlikesi nasıl okunur?</summary>
-      <p>EFFIS sınıfı, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Hava tahmini, koşu başlangıç saatiyle birlikte yaklaşık 9 km çözünürlükte sunulur. Saatler Türkiye saatidir.</p>
+      <p>EFFIS sınıfı, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Hava tahmini yaklaşık 9 km çözünürlüktedir. Saatler Türkiye saatidir. Yağış toplamı, günün 24 saatinin tamamı mevcutsa gösterilir.</p>
+      <p>Arazi ve bitki örtüsü kartı harita kaynaklarından gelen alan özetlerini gösterir. Örtü oranları 2017’ye aittir. Seçtiğin günün bitki nemi, arazi kartından ayrı değerlendirilir.</p>
       <p>Haritada seçtiğin koordinat hava tahmini için Open-Meteo’ya iletilir. Yer araması cihazında çalışır. <a href="https://www.geonames.org/">Yer adları: GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
     </details>

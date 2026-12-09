@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Orman Atlası arazi, yağış ve FWI kontrolü](FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md) | 28 günlük yağış özeti, tarihli arazi/örtü kartı ve üç NASA FWI dosyasının çalışma alanı kapsamı |
 | [Orman Atlası canlı hava ve yer araması](FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md) | Saat damgalı ECMWF hava tahmini, 117 yer referansı, dört il ve tarayıcı kontrolleri, açık EFFIS kaynak koşulu |
 | [Orman Atlası web önizlemesi](FOREST_ATLAS_WEB_2026-12-09.md) | Açık topoğrafik harita, mobil takvim, kaynak ve örnek senaryo ayrımı, tarayıcı kontrolleri ve yayına geçiş koşulları |
 | [Son kullanıcı ürünü ve ilk iki aşama](CONSUMER_PRODUCT_PLAN_2026-12-09.md) | Geçmiş analizden ayrı konum/gün ürünü; günlük resmî tehlike ve aylık AI rollerinin sınırı; 2.889 temsil noktası/yedi kullanım senaryosu ve 55 test, açık kaynak zamanı |

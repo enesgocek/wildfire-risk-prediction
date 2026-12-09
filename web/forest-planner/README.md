@@ -9,7 +9,8 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 
 İlk açılış **Güncel görünüm** ekranıdır. Konum ve gün seçilince
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
-sıcaklık, bağıl nem, saatlik rüzgâr ve modelin başlangıç saati yer alır.
+sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
+saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
 Sunucu EFFIS kayıtlarını ayrıca inceler. Kullanılabilir bir sınıf
 bulunmadığında veya güncellik doğrulanamadığında kart gri görünür.
 **Örnek senaryo** düğmesi, altı sınıfın görünüşünü göstermek için sabit
@@ -18,6 +19,8 @@ denetimini kullanır. Yer dizini tarayıcıda aranır ve 117 il/ilçe/yerleşim
 referansı içerir. GeoNames arşivinin kimliği `places.json` içinde
 kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
+Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
+özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
 
 Arazi görseli Natural Earth 1:50m Gray Earth rölyefi ve kıyı geometrisinden
 üretildi. EPSG:3857'ye dönüştürülmüş 24,3–38° D ve 34,3–41,4° K bölgesini
@@ -32,4 +35,4 @@ ve kaynak arşivleri yerelde üretilen dosyalardır. Sunucunun konum ve kaynak
 kontrolü için mevcut proje veri ve denetim çıktıları gerekir.
 
 Çalışma için [tasarım kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md)
-ve [canlı hava doğrulaması](../../docs/FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md).
+ve [yağış, arazi ve FWI doğrulaması](../../docs/FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md).

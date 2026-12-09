@@ -51,7 +51,7 @@ h1{font-size:clamp(1.55rem,3.4vw,2.55rem);font-weight:800;line-height:1.13;lette
 .demo-note{margin:0 0 14px;padding:12px 16px;background:#fff0d6;color:#694419;border:1px solid #e8d1a6;border-radius:11px;font-weight:700;font-size:.9rem}
 .workspace{display:grid;grid-template-columns:minmax(0,2.13fr) minmax(0,1fr);grid-template-areas:'calendar calendar' 'map detail';gap:15px;margin-bottom:16px}
 .map-card{grid-area:map}.detail-card{grid-area:detail}.calendar-card{grid-area:calendar}
-.map-card,.detail-card,.calendar-card{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow);min-width:0}
+.map-card,.detail-card,.calendar-card,.landscape-card{border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow);min-width:0}
 .card-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 18px}
 .card-heading h2,.method h2{font-size:1.13rem;margin:0;letter-spacing:-.025em}
 .card-heading p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
@@ -88,13 +88,19 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .weather-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .weather-heading button{min-height:44px;padding:0 8px;border:0;background:none;text-decoration:underline;color:var(--green);font-size:.78rem;font-weight:800}
 .weather-heading button:disabled{visibility:hidden}
-.weather dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:7px;margin:9px 0}
+.weather dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
 .weather dl div{padding:6px;border-radius:8px;background:#eaf2ee}
 .weather dt{color:var(--muted);font-size:.72rem;font-weight:700}
 .weather dd{margin:1px 0 0;font-size:.92rem;font-weight:800;overflow-wrap:anywhere}
 .weather p,.weather a{font-size:.76rem;color:var(--muted)}
 .weather p{margin:6px 0 2px}
 .weather a{font-weight:750}
+.landscape-card{margin:0 0 16px;padding-bottom:12px}
+.landscape-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:0 16px 10px}
+.landscape-grid div{padding:10px 12px;border:1px solid #dde8df;border-radius:12px;background:#f6faf6}
+.landscape-grid dt{color:var(--muted);font-size:.82rem;font-weight:700}
+.landscape-grid dd{margin:3px 0 0;color:var(--ink);font-size:1.05rem;font-weight:800}
+.landscape-source{margin:0 16px;color:var(--muted);font-size:.78rem}
 .vegetation{display:flex;gap:11px;align-items:start;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .vegetation h3{font-size:.93rem}.vegetation p{margin:3px 0 0}
 .leaf-mark{display:block;flex:0 0 17px;height:17px;margin-top:3px;border-radius:75% 0 75% 0;background:#9ec19c;border:1px solid #638c64}
@@ -140,6 +146,8 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
   .day-button{min-height:98px;padding:7px 2px 5px;gap:4px}
   .day-button .day-status{padding-inline:4px}
   .calendar-footer{margin-inline:10px;align-items:start}
+  .landscape-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:11px}
+  .landscape-source{margin-inline:11px}
   .footer{flex-wrap:wrap}.map-footer{padding-inline:10px}
 }
 @media(max-width:370px){.trip-control{column-gap:4px;grid-template-columns:24px minmax(0,1fr);padding-left:8px}.trip-control #selected-date{font-size:.9rem}.calendar-heading{flex-wrap:wrap;gap:8px}.day-button .day-status{font-size:.84rem}.calendar-footer{flex-wrap:wrap;gap:0}.map-footer{flex-wrap:wrap}}

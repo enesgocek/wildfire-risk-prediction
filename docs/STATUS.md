@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Orman Atlası yağış ve arazi güncellemesi:** 28 canlı günlük yağış
+özeti ve 2.889 hücrenin tarihli örtü profili bağlandı. 14 hücrede
+arazi desteği yetersiz olduğundan yükselti/eğim saklı. 69 ilgili
+test ve üç tarayıcı genişliği geçti. NASA'nın 7 Aralık koşusundan
+10, 11 ve 15 Aralık dosyaları tarihli FWI sayısı verdi. Üç dosyada
+temsil noktalarının %43,3–57,1'i kapsandı ve Mersin örneği boş kaldı.
+Bu bulgu ana günlük kaynak değişimini desteklemiyor.
+[Veri ve ekran kontrolleri](FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md).
+
 **Orman Atlası yerel önizlemesinde canlı hava:** 117 yer adı araması,
 harita ve takvim birbirine bağlı. 10–16 Aralık için dört il örneğinde
 yedişer gün sıcaklık, nem ve rüzgâr geldi. Kaynak ECMWF IFS/Open-Meteo;

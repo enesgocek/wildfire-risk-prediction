@@ -54,6 +54,8 @@ function showWeather() {
   byId('weather-temp').textContent = `${metric.format(daily.temperature_min_c)} – ${metric.format(daily.temperature_max_c)} °C`;
   byId('weather-humidity').textContent = `%${metric.format(daily.humidity_min_pct)}`;
   byId('weather-wind').textContent = `${metric.format(daily.wind_max_kmh)} km/sa`;
+  byId('weather-precipitation').textContent = daily.precipitation_mm == null ?
+    'Veri yok' : `${metric.format(daily.precipitation_mm)} mm`;
   const hoursLabel = daily.hours === 24 ? '24 saat' : `${daily.first_hour}–${daily.last_hour} arası`;
   byId('weather-status').textContent = `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
 }
@@ -92,6 +94,29 @@ function selectDay(index, focus = false) {
   chosen = Math.max(0, Math.min(index, dates.length - 1));
   showDate();
   if (focus) byId('days').children[chosen]?.focus();
+}
+
+function showLandscape() {
+  const profile = plan?.landscape;
+  const available = profile?.state === 'mapped';
+  const atBoundary = profile?.state === 'multiple_support_cells';
+  byId('landscape').hidden = mode !== 'source' || !(available || atBoundary);
+  byId('landscape-values').hidden = !available;
+  byId('landscape-source').hidden = !available;
+  if (!available) {
+    byId('landscape-area').textContent = 'Nokta iki çalışma hücresinin sınırında. Arazi özeti için haritada yanındaki alanı seç.';
+    return;
+  }
+  const area = profile.mapped_area_km2 < 0.1 ? '<0,1' : metric.format(profile.mapped_area_km2);
+  byId('landscape-area').textContent = `5 km’lik hücrede haritalanan ${area} km² alan · Örtü yılı ${profile.landcover_year}`;
+  const { forest_pct, shrub_pct, agriculture_pct, urban_pct } = profile.landcover;
+  byId('landscape-forest').textContent = `%${metric.format(forest_pct + shrub_pct)}`;
+  byId('landscape-agriculture').textContent = `%${metric.format(agriculture_pct)}`;
+  byId('landscape-urban').textContent = `%${metric.format(urban_pct)}`;
+  byId('landscape-elevation').textContent = profile.terrain ?
+    `${metric.format(profile.terrain.elevation_m)} m` : 'Kapsam yetersiz';
+  byId('landscape-slope').textContent = profile.terrain ?
+    `${metric.format(profile.terrain.slope_deg)}°` : 'Kapsam yetersiz';
 }
 
 function render() {
@@ -142,6 +167,7 @@ function render() {
   byId('days').replaceChildren(...buttons);
   if (focusedIndex >= 0) buttons[focusedIndex]?.focus({ preventScroll: true });
   showDate();
+  showLandscape();
 }
 
 async function refresh() {

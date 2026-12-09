@@ -35,6 +35,26 @@ def valid_number(value, minimum, maximum):
     return type(value) in (float, int) and math.isfinite(value) and minimum <= value <= maximum
 
 
+def precipitation_by_day(data, run, length):
+    precipitation = data["hourly"].get("precipitation")
+    if (
+        data["hourly_units"].get("precipitation") != "mm"
+        or not isinstance(precipitation, list)
+        or len(precipitation) != length
+    ):
+        return {}
+    totals = {}
+    for i, value in enumerate(precipitation[1:], start=1):
+        # The value at midnight belongs to the previous day's final hour.
+        hour_start = (run + (i - 1) * HOUR).astimezone(ZONE)
+        totals.setdefault(hour_start.date().isoformat(), []).append(value)
+    return {
+        day: math.fsum(values)
+        for day, values in totals.items()
+        if len(values) == 24 and all(valid_number(value, 0, 500) for value in values)
+    }
+
+
 def read_daily_weather(data, run, longitude, latitude):
     if data["utc_offset_seconds"] != 0 or any(
         data["hourly_units"].get(key) != unit for key, unit in UNITS.items()
@@ -49,6 +69,7 @@ def read_daily_weather(data, run, longitude, latitude):
     times = hourly["time"]
     if not 1 <= len(times) <= MAX_HOURS or any(len(hourly[key]) != len(times) for key in UNITS):
         raise ValueError("unexpected forecast length")
+    precipitation = precipitation_by_day(data, run, len(times))
 
     days = {}
     for i, timestamp in enumerate(times):
@@ -75,6 +96,7 @@ def read_daily_weather(data, run, longitude, latitude):
             "temperature_max_c": max(temperature),
             "humidity_min_pct": min(humidity),
             "wind_max_kmh": max(wind),
+            "precipitation_mm": precipitation.get(day),
             "hours": len(rows),
             "first_hour": rows[0][0].strftime("%H:%M"),
             "last_hour": rows[-1][0].strftime("%H:%M"),
@@ -87,7 +109,7 @@ def fetch_weather(longitude, latitude, run):
         {
             "latitude": latitude,
             "longitude": longitude,
-            "hourly": ",".join(UNITS),
+            "hourly": ",".join((*UNITS, "precipitation")),
             "models": "ecmwf_ifs",
             "run": run.strftime("%Y-%m-%dT%H:%M"),
             "timezone": "GMT",

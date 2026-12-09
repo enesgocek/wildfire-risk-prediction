@@ -11,6 +11,11 @@ from urllib.parse import parse_qs, urlsplit
 
 import pyarrow.parquet as pq
 
+from wildfire_risk_prediction.atlas_landscape import (
+    PROFILE_COLUMNS,
+    landscape_for_point,
+    landscape_profiles,
+)
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
@@ -50,8 +55,9 @@ def build_planner():
     )
     if digest(ROOT / static_name) != audit["input_hashes"][static_name]:
         raise ValueError("Preview retained grid identity mismatch")
-    ids = pq.read_table(ROOT / static_name, columns=["grid_id"]).column("grid_id").to_pylist()
-    location_index = LocationIndex(features, ids)
+    rows = pq.read_table(ROOT / static_name, columns=list(PROFILE_COLUMNS)).to_pylist()
+    profiles = landscape_profiles(rows)
+    location_index = LocationIndex(features, profiles)
 
     access = load(ROOT / "configs/fire_weather_service_access_v1.json")
     report_path = ROOT / access["calendar_probe"]
@@ -77,10 +83,10 @@ def build_planner():
                 record["response_sha256"],
             )
         )
-    return ForestPlanner(location_index, evidence)
+    return ForestPlanner(location_index, evidence), profiles
 
 
-def handler_for(planner, weather):
+def handler_for(planner, weather, profiles):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -94,7 +100,11 @@ def handler_for(planner, weather):
                 "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
             )
             self.end_headers()
-            self.wfile.write(payload)
+            try:
+                self.wfile.write(payload)
+            except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                # A different selection may have cancelled this browser request.
+                pass
 
         def do_GET(self):
             url = urlsplit(self.path)
@@ -130,6 +140,9 @@ def handler_for(planner, weather):
                 data["weather"] = weather.for_days(
                     longitude, latitude, [day["requested_day"] for day in data["days"]], now
                 )
+                data["landscape"] = landscape_for_point(
+                    planner.locations.resolve(longitude, latitude), profiles
+                )
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
                 data = {"message": "Geçerli bir konum, tarih ve gün sayısı belirt."}
@@ -150,8 +163,9 @@ def main():
     args = parser.parse_args()
     if any(not asset.is_file() for asset in ASSETS.values()):
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
+    planner, profiles = build_planner()
     with ThreadingHTTPServer(
-        ("127.0.0.1", args.port), handler_for(build_planner(), AtlasWeather())
+        ("127.0.0.1", args.port), handler_for(planner, AtlasWeather(), profiles)
     ) as server:
         print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)
         try:

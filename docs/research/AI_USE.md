@@ -12,6 +12,12 @@ testleri ve tarayıcı kontrollerini yürüttü. Canlı hava erişimi tahmin
 doğruluğu deneyi veya EFFIS kaynak kabulü olarak raporlanmadı.
 [Kaynak ve ekran kontrolleri](../FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md).
 
+Aynı gün asistan yağış zaman eşlemesini, harita bağlamı kodunu, NASA
+NetCDF okumasını ve yerel tarayıcı kontrollerini yürüttü. Sayısal
+kapsama sonuçları veri erişimini tanımlar. Ürün başarımı veya bağımsız
+yangın olayı doğrulaması olarak sunulmadı.
+[NASA ve arazi kontrolü](../FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md).
+
 9 Aralık eğitim yürütme değişikliği. Araştırmacı model eğitimleri,
 deneyler ve puanlama komutlarını açıkça asistana devretti. İlk iki
 XGBoost eğitimi ve ilk 2023 değerlendirmesini araştırmacının çalıştırdığı
