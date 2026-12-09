@@ -2373,3 +2373,34 @@ belirlendi; resmî küçük istek hazırlandı fakat kişisel hesap girişi
 araştırmacıda kaldı. Eksik veriden tahmin üretilmedi. Bu kayıt ilk
 manuel eğitimlerin kapsamını geriye dönük değiştirmez; sonraki açık
 eğitim devri ayrı yetki planında korunur.
+
+## 9 Aralık — güncel kaynaklar ve açıkça sınırlı model deneyi
+
+Asistan ikinci başarılı CDS indirmesini aldı; iki resmî paketteki 4.032
+ham sayıyı ve 22 hava özetini katı okuyucuyla kontrol etti. Altı Landsat
+sahnesinden tek Muğla hücresinin güncel iki yerel uydu özetini üretti ve
+ayrı yeniden hesapladı. Dört geçmiş girdide sabit modelin kaynak yöntemi
+farkına duyarlılığını ölçtü. İnsan/saha doğrulaması veya genel kaynak
+eşdeğerliği olarak raporlanmadı; veri eksikleri sıfıra çevrilmedi.
+
+Araştırmacı son hazır referansın açık dönemle gösterimini, ardından
+yalnız hazırlanan Muğla hücresinde ayrı deneysel aylık çıktı incelemesini
+seçti. Asistan kayıtlı modeli bir kez çağırıp 0,24157285 NDMI sonucunu
+üretirken eski kaynak kontrolünün reddini korudu. Bu, kullanıcı tarafından
+manuel eğitim veya doğrulanmış canlı yangın ürünü değildir. Yeni model
+öğrenmesi, 2025 erişimi, genel üretim kabulü ve ücretli bulut olmadı.
+91 ilgili test, ayrı dosya/hash ve aritmetik geri okuması otomatik
+mühendislik denetimidir. Kullanıcı rutin terminal/test görevi üstlenmedi.
+
+Asistan günlük FWI servisin ilan ettiği iki metadata XML'ini de okuyup
+ayrı hash'lerle denetledi. Üretim saati bulunmadı; HTTP saatini model
+saati yapmadı ve genel dönemden tahmin ufku çıkarmadı. Kaynak zamanının
+belirsizliği açık bırakıldı. İki ek tarih testiyle son odaklı 26 test
+geçti. Görünüm/sınıf tercihi kullanıcı adına kesinleştirilmedi.
+
+Araştırmacı daha sonra altı kaynak sınıfını korumayı seçti. Asistan
+eksik veya güncelliği doğrulanamayan sayısal verinin gri kalmasını kodladı;
+19 yeni davranış testi ve dokuz mevcut okuyucu testi geçti. 13 gerçek
+eski yanıt çevrimdışı yeniden ayrıştırıldı, güncel kaynak kanıtı olmadan
+hiçbirine renkli tehlike sınıfı atanmadı. Bu otomatik teknik prova olup
+kullanıcı/saha incelemesi, yayın veya tahmin doğrulaması değildir.

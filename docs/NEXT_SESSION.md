@@ -5,6 +5,51 @@ bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçer
 
 ## Son teknik iş — modelin kullanım girdileri
 
+**Son tamamlanan:** iki CDS ZIP'i yerelde doğrulandı; dosya başına altı
+değişken × 336 saat, toplam 4.032 ham değer/22 özet. İkinci istek/indirme
+artık beklenmiyor. Yeni `era5_land_arco_point.py` ve sekiz test eklendi;
+91 ilgili test geçti. İsteğe bağlı kurulum `uv sync --extra current-inputs`;
+kilitte h5py dışında mevcut paket sürümü değişmedi.
+
+Muğla C546/R883'te altı Landsat sahnesi/30–60 gün özeti hazır; alan desteği
+1,0. 28 aday girdide eksik yok. Dört 2022 anahtarında yerel uydu yöntemi
+farkının sabit tahmine etkisi 0,00002945–0,00064654 NDMI; genel kaynak
+eşdeğerliği kabul edilmedi. Eski kaynak kapısı iki yöntem farkını reddeder.
+
+Araştırmacının iki yeni A kararı AGENTS'tadır: son hazır referans/gerçek
+dönemi göster; yalnız hazırlanan Muğla hücresinde yöntem farkı belirtilen
+tek deneysel çıktı incele. Deney yapıldı, yeniden çalıştırma gerekmiyor:
+`monthly_ndmi_current_diagnostic_v1/20261209T162005Z_38217a72`.
+Referans 29 Kasım; hedef 29 Kasım–29 Aralık 2026; geçmiş 0,22425389,
+deneysel gelecek dönem 0,24157285 NDMI. Bu yangın/nem yüzdesi veya
+9 Aralık'tan başlayan 30 günlük tahmin değildir. Genel/üretim kabulü yok.
+
+Güncel iz kaydı `configs/monthly_ndmi_current_source_receipt_v1.json`;
+tek deneme planı `configs/monthly_ndmi_current_diagnostic_v1.json`.
+Sıradaki bağımsız iş günlük FWI kaynağının zaman/gün metadata'sını
+netleştirmek; kaynak reddini sessizce kaldırma veya tek konum kararını
+bütün konumlara genişletme. Veri seti/model hazır durumu korunur, yeniden
+birleştirme/eğitim açma. 2025 kapalı; web/Power BI iş bölümü aynı.
+
+Bu sonraki metadata kontrolü de tamamlandı: iki ilan edilmiş XML'de
+dateStamp boş, 2018–2099 genel dönem ve üretim/geçerli saat bilgisi yok.
+`configs/fire_weather_time_metadata_receipt_v1.json` sonucu kaydeder.
+Aynı iki isteği yeniden yapma; HTTP Date'ten run saati çıkarma. Günlük
+gösterimde kaynak günü/alma saati ve bilinmeyen zaman alanları ayrılacak.
+Bu kontrolde sınıf/renk tercihi henüz bekleniyordu. Kaynak zamanının
+bulunamamış olması veri setini yeniden hazırlama gerekçesi değildir.
+İki ek gecikme/sona erme testiyle son odaklı grupta 26 test geçti.
+
+**Daha sonra gösterim kararı geldi ve uygulandı:** altı kaynak sınıfı
+korunacak; üç renge indirgenmeyecek. `fire_danger_presentation.py`
+veri yok/güncellik doğrulanmadı durumlarını gri bırakır. 19 yeni test,
+eski okuyucuyla 28 test geçti. `fire_danger_calendar_preview_v1/20261209T163044Z_d0688cdc`
+13 eski yanıtı çevrimdışı işledi; 12 sayısal/belirsiz ve bir boş, hepsi
+gri. Bu gerçek kaynak zamanını çözmedi veya yayına kabul etmedi.
+`configs/fire_danger_presentation_v1.json` güncel karar kaydıdır.
+Yeni web/palet özelleştirmesi yapılmadı. Kullanıcıdan rutin test isteme.
+
+### Aşağıdaki aynı gün önceki notlar tarihsel; yeniden yürütülmeyecek
 
 Son devam: kullanıcı CDS'ye giriş yaptı; asistan iki küçük isteği
 formdan gönderdi. Tarihsel ZIP 86.749 bayt/dört NetCDF; altı ham

@@ -1,0 +1,21 @@
+{
+  "version": "fire_danger_presentation_v1",
+  "decision_date": "2026-12-09",
+  "decision_source": "explicit_user_selection_keep_all_six_source_classes",
+  "display_direction": "six_source_classes_not_three_colour_groups",
+  "ordered_classes": ["low", "moderate", "high", "very_high", "extreme", "very_extreme"],
+  "labels_tr": ["Düşük", "Orta", "Yüksek", "Çok yüksek", "Aşırı", "Çok aşırı"],
+  "FWI_edges": [11.2, 21.3, 38.0, 50.0, 70.0],
+  "boundary_convention": "upper_band_at_shared_edges_except_70_remains_extreme_as_source_very_extreme_is_strictly_greater_than_70",
+  "missing_display": "neutral_gray_unavailable",
+  "freshness_unknown_display": "neutral_gray_no_danger_band",
+  "current_source_state": "freshness_unknown",
+  "source_state_attestation": "must_come_from_trusted_source_adapter_not_user_input",
+  "source_time_receipt": "configs/fire_weather_time_metadata_receipt_v1.json",
+  "official_classes_source": "https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast",
+  "official_source_pixel_tie_equivalence_tested": false,
+  "colour_hex_customization": "not_selected_no_UI_implemented",
+  "monthly_NDMI_changes_daily_class": false,
+  "fire_occurrence_probability": false,
+  "production_admission": false
+}

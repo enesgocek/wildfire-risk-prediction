@@ -1,0 +1,30 @@
+{
+  "version": "fire_weather_time_metadata_receipt_v1",
+  "client_day": "2026-12-09",
+  "status": "two_advertised_metadata_links_read_no_run_or_valid_hour_evidence",
+  "report_path": "outputs/reports/dataset/fire_weather_time_metadata_v1/20261209T162441Z_0ee4337e/readback.json",
+  "report_sha256": "f52692d7cd3443da0b3b6d515edd7a737a84089810c870b48314da1dc4510093",
+  "producer_path": "scripts/quality/probe_fire_weather_time_metadata.py",
+  "producer_sha256": "b6c8777f6825823acdc566badf5493aa17c827b48aa4145a7812bf5115da1aea",
+  "public_documents": 2,
+  "response_body_bytes": 24983,
+  "elapsed_seconds": 0.953999999910593,
+  "metadata_temporal_extent": [
+    "2018-01-01",
+    "2099-12-31"
+  ],
+  "extent_is_observed_forecast_horizon": false,
+  "provider_run_initialization_utc": null,
+  "provider_publication_time_utc": null,
+  "provider_valid_hour_utc": null,
+  "provider_timezone": null,
+  "provider_day_to_Turkey_civil_day_verified": false,
+  "http_date_is_model_initialization": false,
+  "last_modified_present": false,
+  "source_class_display_decision": "pending_user_choice",
+  "production_admission": false,
+  "official_method_sources": [
+    "https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast",
+    "https://gwis.jrc.ec.europa.eu/about-gwis/technical-background/fire-danger-forecast"
+  ]
+}

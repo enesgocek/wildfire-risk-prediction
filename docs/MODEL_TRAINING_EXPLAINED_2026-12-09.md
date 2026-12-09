@@ -189,3 +189,23 @@ Mülakatta kısa anlatım: “Modeli zaman ayrımıyla eğittikten sonra,
 kullanım girdilerinin eğitimdeki birim, zaman ve alan hesaplarıyla
 uyumunu kontrol eden ayrı bir katman hazırladık. Eksik veriyi sıfır
 saymadık; uygun girdi oluşmadan tahmin üretmedik.”
+
+## Tek güncel örnekte ne öğrendik?
+
+İki resmî hava dosyasından aynı zaman/birim hesabı üretildi; yerel uydu
+okuyucusu da bir hücrenin 30/60 günlük indekslerini hazırladı. Bu kodun
+temel sırası `ham dosya → kalite ve zaman kontrolü → 28 girdi → kayıtlı
+model` şeklindedir. Model tekrar `fit` edilmedi; yalnız `predict` çağrıldı.
+
+Eski ve yerel uydu işlemi birebir eşdeğer kabul edilmedi. Dört geçmiş
+örnekte iki tür girdiyi aynı sabit modele vererek yalnız bu farkın
+tahmine etkisini karşılaştırdık. Gerçek hedefi okumadığımız için bu bir
+MAE doğruluk ölçümü değildir. Araştırmacının ayrı kararıyla tek Muğla
+örneğinin deneysel çıktısı incelendi; genel ürün kontrolü kapalı kaldı.
+
+Somut hesap: geçmiş NDMI `0.22425389`, modelin öğrendiği değişim yaklaşık
+`+0.01731895`; geri toplandığında hedef dönem özeti `0.24157285` olur.
+NDMI fiziksel su yüzdesi değildir. Hedef dönem 29 Kasım–29 Aralık olduğu
+için 9 Aralık'ta “önümüzdeki 30 gün” de diyemeyiz. Mülakatta önemli
+nokta: başarılı geçmiş değerlendirme, farklı güncel kaynağın otomatik
+kabulü değildir; hem yöntemi hem verinin yaşını ayrıca açıklamak gerekir.

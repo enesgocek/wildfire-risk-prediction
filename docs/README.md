@@ -8,10 +8,10 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
-| [Eğitilmiş modelin kullanım girdileri](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md) | 28 girdi için birim/zaman/alan koruması, altı 2022 örneğinde 168 eşit girdi ve tahmin eşitliği; güncel kaynakta boş rüzgâr/yağış ve hazırlanmış CDS kontrolü |
+| [Eğitilmiş modelin kullanım girdileri](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md) | İki resmî CDS paketi/4.032 ham değer, altı güncel Landsat sahnesi/28 aday girdi, dört eski kaynak-farkı tanısı ve açık A ile tek Muğla deneysel sonucu; genel kaynak/üretim kabulü ayrı |
 | [Eğitim devri sonrası model karşılaştırması](MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) | Asistanın 11 yerel modeli/2022 seçimi, değişim tahmini, girdi çıkarma ve iç tarih tanısı; görülmüş 2023'te %27,44 MAE azalması, yeni kör test iddiası yok |
 | [Model eğitimini ve kodunu anlatabilmek](MODEL_TRAINING_EXPLAINED_2026-12-09.md) | Regresyon, XGBoost/boosting, zaman ayrımı, fit/predict, değişim hedefi, ayarlar ve mülakatta ölçülü sonuç anlatımı |
-| [Günlük hava tehlikesinde sayısal erişim](FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md) | Güncel EFFIS uygulamasından doğrulanan servis, tek Muğla noktasında dokuz gün ve diğer üç il örneği; 13 istek/9 test, açık kaynak zamanı ve gösterim kararı |
+| [Günlük hava tehlikesinde sayısal erişim](FIRE_WEATHER_NUMERIC_ACCESS_2026-12-09.md) | Dokuz günlük örnek erişim, iki metadata belgesinde bulunamayan kaynak saati; seçilmiş altı sınıf, güncellik-belirsiz/eksik veride gri durum ve 28 test/13 gerçek yanıt provası |
 | [Aylık modelin ilk eğitim ve ayrı yıl sonuçları](MONTHLY_NDMI_MODEL_RESULTS_2026-12-09.md) | Kullanıcının manuel iki XGBoost eğitimi, sabit modelin 2023'te 86.498 satır/11 ay değerlendirmesi, %20,60 MAE hata azalması ve canlı ürün öncesi ayrı işler |
 | [Aylık veri seti teslimi — eğitime hazır](MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md) | Açık onaylı birleşim, 531.115 ana kayıt/28 girdi, 29.323.350 değer karşılaştırması, eşdeğer CSV/Parquet ve 19 dosyalık doğrulanmış ZIP |
 | [Aylık veri setinin son kontrol ve onay raporu](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md) | İlk iki kapanış tamam; 531.115 ana kayıt/28 girdi, güncel beş parça denetimi ve kimliği belirli rapora bağlı nihai birleştirme kararı |

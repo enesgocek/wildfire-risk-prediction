@@ -74,6 +74,23 @@ kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 9 Aralık 2026 iki ayrı A kararı: aylık model son hazır
+  referansla, referans yaşı ve gerçek hedef dönemi açıkça gösterilerek
+  yardımcı bağlam olarak hazırlanır. Örneğin 29 Kasım–29 Aralık dönemi,
+  9 Aralık'tan başlayan 30 günlük tahmin diye sunulmaz. Günlük ileri hava
+  tehlikesi ayrı kalır. Ayrıca kaynak yöntemindeki fark korunarak yalnız
+  hazırlanmış Muğla C546/R883 hücresinde tek deneysel aylık model çıktısı
+  incelenmesi seçildi. Bu dar deney, yeni kaynakların genel eşdeğerliği,
+  bütün konumlarda kullanım veya üretim kabulü değildir. Eski kaynak
+  kontrolü değiştirilmez; eğitim veri seti/model ve kapalı 2025 korunur.
+
+- Kullanıcının 9 Aralık 2026 günlük gösterim kararı: düşük, orta, yüksek,
+  çok yüksek, aşırı ve çok aşırı olmak üzere altı kaynak sınıfı korunur;
+  üç renge birleştirme yapılmaz. Eksik veya güncelliği doğrulanamayan
+  kaynak ayrı gri durumda kalır. Bu seçim kaynak zamanı, genel üretim
+  kabulü veya yangın olasılığı doğrulaması değildir. Karar ve sınır
+  uygulaması `configs/fire_danger_presentation_v1.json` içindedir.
+
 - Kullanıcının 9 Aralık 2026 açık iş bölümü değişikliği: model eğitimi,
   deney ve puanlama komutlarının yürütülmesi asistana devredildi. Bu karar
   aşağıdaki 8 Aralık manuel eğitim zorunluluğunun ve eski elle çalıştırma

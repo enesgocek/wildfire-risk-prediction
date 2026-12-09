@@ -1,4 +1,9 @@
 *.geojson -text
+scripts/quality/probe_current_landsat_support.py -text whitespace=cr-at-eol
+# Preserve the bounded CDS point-reader and audit identities.
+src/wildfire_risk_prediction/era5_land_arco_point.py -text whitespace=cr-at-eol
+scripts/quality/audit_era5_land_source_pilot.py -text whitespace=cr-at-eol
+tests/test_era5_land_arco_point.py -text whitespace=cr-at-eol
 # Preserve the 9 December inference/source-probe receipts.
 src/wildfire_risk_prediction/monthly_ndmi_inference.py -text whitespace=cr-at-eol
 scripts/quality/replay_monthly_ndmi_inference.py -text whitespace=cr-at-eol
@@ -196,3 +201,12 @@ configs/monthly_ndmi_assistant_selection_v1.json -text whitespace=cr-at-eol
 scripts/quality/audit_monthly_ndmi_search.py -text whitespace=cr-at-eol
 scripts/quality/report_monthly_ndmi_optimization.py -text whitespace=cr-at-eol
 configs/monthly_ndmi_optimization_receipt_v1.json -text whitespace=cr-at-eol
+scripts/quality/audit_current_input_bundle.py -text whitespace=cr-at-eol
+scripts/quality/build_monthly_recent_context.py -text whitespace=cr-at-eol
+scripts/quality/run_current_monthly_diagnostic.py -text whitespace=cr-at-eol
+configs/monthly_ndmi_current_diagnostic_v1.json -text whitespace=cr-at-eol
+scripts/quality/probe_fire_weather_time_metadata.py -text whitespace=cr-at-eol
+scripts/quality/build_fire_danger_calendar_preview.py -text whitespace=cr-at-eol
+src/wildfire_risk_prediction/fire_danger_presentation.py -text whitespace=cr-at-eol
+tests/test_fire_danger_presentation.py -text whitespace=cr-at-eol
+configs/fire_danger_presentation_v1.json -text whitespace=cr-at-eol

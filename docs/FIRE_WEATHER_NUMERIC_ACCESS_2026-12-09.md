@@ -102,3 +102,64 @@ değerler, negatif anomali, yinelenen alan ve boylam/enlem merkezi kontrol
 edildi. 13 ham yanıta ayrı geri okuma, hash ve yeniden ayrıştırma kontrolü
 yapıldı; bu model puanlaması değildir. Ham HTML/JS dosyaları ve veri
 yanıtları Git'e gönderilmiyor; küçük kod, yapılandırma ve rapor izleniyor.
+
+## 9 Aralık devamı: kaynak zamanı için resmî metadata kontrolü
+
+Gözlenen GWIS WMS belgesinin ilan ettiği `ecmwf.query` ve `ecmwf.fwi`
+metadata bağlantıları okundu: iki başarılı XML, **24.983 bayt**, yaklaşık
+**0,954 saniye**. Ham gövdeler ayrı hash kontrolünden geçirildi. Yeni
+meteorolojik değer/2025 verisi veya model çıktısı istenmedi.
+
+İki XML'de de `dateStamp` boş, dönem 2018-01-01/2099-12-31 ve HTTP
+Last-Modified yok. Bu geniş dönem gerçek tahmin ufku değildir. HTTP Date,
+cevabın sunucu saatidir; modelin başlatılma/yayımlanma saati yapılmadı.
+Geçerli günün saat dilimi veya Türkiye sivil günüyle ilişkisi bu XML'lerde
+açıklanmıyor. Kaynak saati bulunamadı; bulunmuş gibi kabul edilmedi.
+
+`ecmwf.fwi` XML özeti “reanalysis” ifadesi kullanırken güncel
+[EFFIS yöntem sayfası](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast)
+ve [GWIS yöntem sayfası](https://gwis.jrc.ec.europa.eu/about-gwis/technical-background/fire-danger-forecast)
+ECMWF bölümünü ileri tehlike tahmini olarak tanımlar. Bu genel metadata
+metni tek başına her TIME yanıtının üretim türünü veya başlangıcını
+doğrulamaz. Önceki takvim yanıtlarında 10–18 Aralık Muğla FWI değerleri
+günlere göre değişir; uzak tarih boş döner. Bunlar erişim kanıtıdır,
+forecast-run kimliği kanıtı değildir.
+
+Hazırlanan teknik gösterim sınırı: kaynağın verdiği tarih ve **alma
+saati** ayrı alanlarda tutulur; bilinmeyen **üretim saati/geçerli saat/
+saat dilimi** boş kalır. Kullanıcıya veri yeni üretildi veya belirli bir
+saatte geçerli denmez. Boş yanıt düşük sınıf/yeşil olmaz. Üretime kabul
+ve sınıf/renk gösterimi henüz uygulanmış değildir.
+
+Sonuç: `outputs/reports/dataset/fire_weather_time_metadata_v1/20261209T162441Z_0ee4337e`.
+Küçük iz kaydı `configs/fire_weather_time_metadata_receipt_v1.json`;
+okuyucu `scripts/quality/probe_fire_weather_time_metadata.py`.
+
+## Altı sınıf kararı ve belirsizlik gösteriminin teknik hazırlığı
+
+Araştırmacı altı kaynak sınıfını korumayı seçti; üç renk gruplaması
+uygulanmadı. `fire_danger_presentation.py`, FWI sayısından kaynak bandını
+ayırırken **gösterilen durumu** ayrıca kontrol eder. Üretim/güncellik
+kanıtı olmayan mevcut adaptör `freshness_unknown` kullanır; sayısal FWI
+düşük olsa bile gösterim gri ve "Güncellik doğrulanmadı" kalır. Eksik
+değer gri "Veri yok" olur. Model/kaynak doğrulama işini bu küçük gösterim
+fonksiyonu yapmaz; güvenilir adaptörün bildirdiği durum ayrıca kanıt ister.
+
+Resmî tablodaki ortak sınırlar için üst bant kullanılır: 11,2 orta;
+21,3 yüksek; 38 çok yüksek; 50 aşırı. Metin çok aşırıyı **70'ten büyük**
+tanımladığından tam 70 aşırı kalır. Bu açık uygulama kuralıdır; üretici
+haritasının tam sınır pikseliyle eşdeğerlik testi yapılmış değildir.
+İndeks eşikleri gerçek tutuşma olasılığı değildir; NDMI bunlara katılmaz.
+Kesin renk kodları ve web görünümü henüz seçilmedi/oluşturulmadı.
+
+19 yeni sınır/eksiklik/yanlış değer/güncellik testi ve mevcut okuyucunun
+dokuz testi birlikte **28 geçti**. Eski 13 ham takvim yanıtı yeni koda
+çevrimdışı aktarıldı; hash'ler ve sekiz ham indeks yeniden ayrıştırılıp
+karşılaştırıldı. **12 sayısal fakat güncelliği belirsiz, bir boş kayıt**
+korundu; 13'ünde de gösterilen sınıf boş/gri kaldı. Yeni HTTP isteği,
+aylık model çağrısı veya web uygulaması yoktur.
+
+Gösterim kararı `configs/fire_danger_presentation_v1.json` içindedir;
+önceki erişim kaydındaki bekleyen tercih bu karar öncesinin durumudur.
+Çevrimdışı çıktı:
+`outputs/reports/dataset/fire_danger_calendar_preview_v1/20261209T163044Z_d0688cdc`.

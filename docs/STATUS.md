@@ -5,6 +5,55 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık son devam — iki resmî hava paketi ve tek güncel deney tamam:**
+İkinci CDS isteği başarılı oldu ve dosya alındı. İki ZIP toplam 173.498
+bayt; dosya başına altı değişken × 336 saat, toplam 4.032 ham sayı ve
+22 hava özeti denetlendi. Sekiz yeni okuyucu testi ve toplam 91 ilgili
+test geçti. Model paketleri değişmedi; h5py 3.15.1 ayrı `current-inputs`
+ek bağımlılığına ve kilit dosyasına alındı.
+
+Muğla C546/R883 için altı Landsat sahnesinden 30/60 günlük iki yerel
+özet hazırlandı: destek/AOI oranları 1,0; NDMI 0,22425389 / 0,22411755.
+İndirme 5.523.410 bayt/137 istek/24,89 saniye; ücretli bulut yok.
+28 aday girdide eksik yok. Dört 2022 örneğinde yalnız yerel uydu
+özetleri değiştirilince sabit model tahminindeki en büyük fark
+0,00064654 NDMI; genel kaynak eşdeğerliği kanıtlanmış değildir.
+
+Araştırmacı önce son hazır referansın açık gösterimini, ardından yalnız
+bu Muğla hücresinde yöntem farkı belirtilen deneysel çıktıyı seçti.
+Tek sabit-model çağrısı: geçmiş NDMI **0,22425389**, 29 Kasım–29 Aralık
+2026 hedef döneminin deneysel NDMI çıktısı **0,24157285**; fark
+**+0,01731895 indeks birimi**. Referans 29 Kasım; 9 Aralık'ta veri yaşı
+yaklaşık 10,68 gün. Bu bugünden başlayan 30 günlük tahmin, gerçek nem
+yüzdesi, yangın olasılığı veya bu dönemde ölçülmüş doğruluk değildir.
+
+Eski kaynak kontrolü iki yöntem farkını hâlâ reddeder; dar deney ayrı
+yetki planıyla çalıştı. Üretime/bütün konumlara kabul ve yeni eğitim yok.
+Eğitim veri seti hazır ve seçilmiş model korunuyor; bu, veri hazırlığını
+baştan açma işi değildir. Yeni küçük kayıt:
+`configs/monthly_ndmi_current_source_receipt_v1.json`.
+[Kanıt ve sonraki sınır](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md#9-aralık-son-devam-iki-resmî-paket-ve-güncel-tek-konum-deneyi).
+
+Günlük FWI için ilan edilen iki resmî metadata XML'i de incelendi:
+24.983 bayt/0,954 saniye. `dateStamp` boş; geniş 2018–2099 dönemi gerçek
+ufuk sayılmadı, HTTP Date model saati yapılmadı. Kaynağın gün/saat dilimi
+ve üretim saati hâlâ belirsiz. Kaynak tarihi/alma saati ayrı; bilinmeyen
+alanlar boş tutulacak. Sınıf/renk gösterimi kullanıcı kararını bekliyor.
+`configs/fire_weather_time_metadata_receipt_v1.json` yeni kanıttır.
+İki ek tarih testi, gecikmeli referansın hedef dönemini korumasını ve
+süresi dolmuş hedefi reddetmesini sınadı; son odaklı 26 test geçti.
+
+**Son gösterim kararı:** araştırmacı altı kaynak tehlike sınıfını korumayı
+seçti. Sınıf sınırları ve eksik/güncellik-belirsiz veride gri durum için
+kod eklendi; 19 yeni test, mevcut okuyucuyla birlikte 28 test geçti.
+13 eski takvim yanıtı çevrimdışı işlendi: 12 sayısal ama güncelliği
+doğrulanmamış, bir boş; hepsi gri kaldı. Düşük FWI değerinden güvenli
+renk türetilmedi. Güncel gösterim kaydı `configs/fire_danger_presentation_v1.json`;
+önceki "seçim bekleniyor" notları bu karardan öncedir. Web ekranı ve
+kesin renk tonları henüz oluşturulmadı; yöntem/ürün kabulü ayrı kalır.
+
+Aşağıdaki Accepted/giriş/indirme bekleniyor notları aynı günün önceki
+adımlarının tarihsel durumudur; ikinci dosya artık yerelde doğrulanmıştır.
 
 Son devam: kullanıcı CDS'ye giriş yaptı; asistan iki küçük isteği
 formdan gönderdi. Tarihsel ZIP 86.749 bayt/dört NetCDF; altı ham

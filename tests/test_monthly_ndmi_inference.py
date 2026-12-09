@@ -18,8 +18,8 @@ from wildfire_risk_prediction.monthly_ndmi_inference import (
 )
 
 
-def payload():
-    cutoff = pd.Timestamp("2026-12-08T00:00:00Z")
+def payload(cutoff="2026-12-08T00:00:00Z"):
+    cutoff = pd.Timestamp(cutoff)
     sources = {}
     for group, fields in (
         ("weather", WEATHER),
@@ -149,3 +149,22 @@ def test_future_target_cannot_be_smuggled_into_the_feature_dictionary():
     data = payload()
     data["sources"]["vegetation"]["values"]["target_future_30d_ndmi"] = 0.4
     assert not prepare_features(data, {"A"})["ready"]
+
+
+@pytest.mark.parametrize(
+    "issued,ready", [("2026-12-09T15:00:00Z", True), ("2026-12-29T00:00:00Z", False)]
+)
+def test_delayed_reference_keeps_real_target_period_and_rejects_expiry(issued, ready):
+    data = payload("2026-11-29T00:00:00Z")
+    data["target_endpoint_utc"] = "2026-12-29T00:00:00Z"
+    data["issued_at_utc"] = issued
+    result = prepare_features(data, {"A"})
+    assert result["ready"] is ready
+    assert result["target_window_start_utc"] == "2026-11-29T00:00:00+00:00"
+    assert result["target_endpoint_utc"] == "2026-12-29T00:00:00+00:00"
+    assert result["target_window_has_started_at_issue"]
+    if ready:
+        assert result["reference_age_days"] == pytest.approx(10.625)
+    else:
+        assert "target_endpoint_not_in_future" in result["errors"]
+        assert result["frame"] is None

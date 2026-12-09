@@ -1,0 +1,45 @@
+{
+  "version": "monthly_ndmi_current_source_receipt_v1",
+  "client_day": "2026-12-09",
+  "status": "two_official_weather_samples_and_one_authorized_current_model_diagnostic_complete",
+  "time_presentation_decision": "A_last_ready_reference_explicit_period",
+  "current_execution_decision": "A_one_Mugla_cell_experimental_method_only",
+  "artifacts": {
+    "weather_report": {
+      "path": "outputs/reports/dataset/era5_land_source_audit_v1/20261209T160419Z_e4b011c1/readback.json",
+      "sha256": "8fa54358161465a8453b8093e4e4d22e9f224562b976e0021068a99f0b70c38e"
+    },
+    "satellite_report": {
+      "path": "outputs/reports/dataset/current_landsat_support_v1/20261209T160631Z_642e36e7/readback.json",
+      "sha256": "c34dea53fe85450fea201e37d9a6b0b34595459790910c4970f5c2b9a00ccb4b"
+    },
+    "candidate_audit": {
+      "path": "outputs/reports/dataset/current_input_bundle_audit_v1/20261209T161359Z_35820b37/readback.json",
+      "sha256": "8e0f594419837abb34d72d50eea1eb880e036fa49d9905980890e771ae03d8a3"
+    },
+    "recent_context": {
+      "path": "outputs/reports/dataset/monthly_recent_context_v1/20261209T161725Z_856d5ee1/readback.json",
+      "sha256": "94073e84f14ef188a8eeb2d1a0786fb8057244bb734e6aa15831ecabee089398"
+    },
+    "diagnostic_report": {
+      "path": "outputs/reports/experiments/monthly_ndmi_current_diagnostic_v1/20261209T162005Z_38217a72/readback.json",
+      "sha256": "a74533790744d92694f4d624b6a9001e188ee7c4bf3cfc74c3d23425eb7ad7ff"
+    }
+  },
+  "candidate_features": 28,
+  "candidate_missing": 0,
+  "historical_source_shift_pairs": 4,
+  "maximum_observed_historical_prediction_shift_ndmi": 0.0006465425764629208,
+  "reference_cutoff_utc": "2026-11-29T00:00:00+00:00",
+  "target_window_start_utc": "2026-11-29T00:00:00+00:00",
+  "target_endpoint_utc": "2026-12-29T00:00:00+00:00",
+  "experimental_predicted_future_30d_ndmi": 0.24157284706749066,
+  "past_30d_ndmi": 0.2242538923761998,
+  "source_equivalence_accepted": false,
+  "general_current_source_admission": false,
+  "production_admission": false,
+  "new_training": false,
+  "final_2025_values_opened": false,
+  "old_source_gate_unchanged": true,
+  "current_input_optional_extra": "current-inputs"
+}
