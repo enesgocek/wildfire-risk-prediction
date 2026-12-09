@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Orman çevresinde gün planlamak için bölgesel yangına elverişlilik takvimi.">
-  <meta name="theme-color" content="#f5f6f0">
+  <meta name="theme-color" content="#f3f5f1">
   <title>Orman Atlası · Yangına elverişlilik takvimi</title>
   <link rel="preload" href="/atlas.webp" as="image">
   <link rel="stylesheet" href="/vendor/leaflet.css">
@@ -17,45 +17,44 @@
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/" aria-label="Orman Atlası ana sayfa"><span class="brand-icon" aria-hidden="true">▲</span> Orman Atlası</a>
-      <nav aria-label="Sayfa bölümleri"><a href="#planner">Planlayıcı</a><a href="#method">Nasıl okunur?</a></nav>
-      <span class="edition">Bitirme projesi önizlemesi</span>
+      <a class="help-link" href="#method">Gösterge rehberi</a>
     </div>
   </header>
   <main id="planner" class="wrap">
-    <div class="intro">
-      <div>
-        <p class="eyebrow">EGE VE AKDENİZ</p>
-        <h1>Orman çevresinde<br>gününü planla.</h1>
-        <p class="intro-copy">Gideceğin yeri seç, önündeki günlerin yangına elverişli hava koşullarını karşılaştır.</p>
-      </div>
+    <div class="planner-header">
+      <h1>Yangına elverişlilik takvimi</h1>
       <div class="mode" aria-label="Veri görünümü">
         <button id="source-mode" type="button" aria-pressed="true">Kaynak durumu</button>
         <button id="demo-mode" type="button" aria-pressed="false">Örnek senaryo</button>
       </div>
     </div>
+    <div class="trip-controls" aria-label="Yer ve gün seçimi">
+      <label class="trip-control place-label">
+        <span class="control-icon pin-icon" aria-hidden="true"></span>
+        <span class="control-label">Nerede?</span>
+        <select id="place" aria-label="Konum seç"><option value="mugla">Muğla</option><option value="izmir">İzmir</option><option value="antalya">Antalya</option><option value="mersin">Mersin</option></select>
+      </label>
+      <button id="jump-to-day" class="trip-control date-control" type="button">
+        <span class="control-icon calendar-icon" aria-hidden="true"></span>
+        <span class="control-label">Ne zaman?</span>
+        <span id="selected-date">Bugün</span>
+      </button>
+    </div>
     <div id="demo-note" class="demo-note" hidden>Örnek senaryo · Renkli kartlar temsili verilerle gösteriliyor. Gezi kararı için kullanma.</div>
     <noscript><p class="demo-note">Harita ve gün seçimini kullanmak için tarayıcıda JavaScript’i etkinleştir.</p></noscript>
     <div class="workspace">
-      <section class="map-card" aria-labelledby="map-title">
-        <div class="card-heading">
-          <div><h2 id="map-title">Bölgeyi seç</h2><p>Haritaya dokun veya listeden bir konum seç.</p></div>
-          <label class="place-label"><span class="sr-only">Örnek konum</span><select id="place" aria-label="Konum seç"><option value="mugla">Muğla</option><option value="izmir">İzmir</option><option value="antalya">Antalya</option><option value="mersin">Mersin</option></select></label>
-        </div>
-        <div class="map-frame">
-          <div id="map" aria-label="Ege ve Akdeniz bölge haritası"></div>
-          <div class="map-key"><span class="map-pin-key" aria-hidden="true"></span> Seçili konum</div>
-          <button id="reset-map" class="map-reset" type="button" title="Haritayı başlangıç görünümüne getir">Bölgeye dön</button>
-        </div>
-        <div class="map-footer"><span id="coordinate">37,100° K · 28,300° D</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Harita: Natural Earth</a></div>
-      </section>
       <section class="calendar-card" aria-labelledby="calendar-title">
-        <div class="card-heading">
-          <div><h2 id="calendar-title">Günleri karşılaştır</h2><p id="period-summary">Takvim hazırlanıyor.</p></div>
-          <span id="calendar-range" class="calendar-range"></span>
+        <div class="card-heading calendar-heading">
+          <div><h2 id="calendar-title">Önümüzdeki 7 gün</h2><p id="calendar-range" class="calendar-range"></p></div>
+          <div class="day-navigation" aria-label="Günler arasında gezin">
+            <button id="previous-day" type="button" aria-label="Önceki gün" disabled>Önceki</button>
+            <button id="next-day" type="button" aria-label="Sonraki gün">Sonraki</button>
+          </div>
         </div>
         <div id="days" class="days" role="group" aria-label="Gün seçimi"></div>
+        <div class="calendar-footer"><p id="period-summary">Takvim hazırlanıyor.</p><a href="#day-detail">Gün ayrıntısı</a></div>
       </section>
-      <section class="detail-card" aria-labelledby="location-name">
+      <section id="day-detail" class="detail-card" aria-labelledby="location-name" tabindex="-1">
         <div class="detail-top">
           <p class="eyebrow">SEÇİLİ KONUM</p>
           <h2 id="location-name">Muğla</h2>
@@ -68,11 +67,23 @@
         <p id="day-message" class="day-message" aria-live="polite"></p>
         <div class="vegetation"><span aria-hidden="true" class="leaf-mark"></span><div><h3>Bitki örtüsü</h3><p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p></div></div>
       </section>
+      <section class="map-card" aria-labelledby="map-title">
+        <div class="card-heading">
+          <div><h2 id="map-title">Bölge haritası</h2><p>Yeni bir nokta seçmek için haritaya dokun.</p></div>
+        </div>
+        <div class="map-frame">
+          <div id="map" aria-label="Ege ve Akdeniz bölge haritası"></div>
+          <div class="map-key"><span class="map-pin-key" aria-hidden="true"></span> Seçili konum</div>
+          <button id="reset-map" class="map-reset" type="button" title="Haritayı başlangıç görünümüne getir">Bölgeye dön</button>
+        </div>
+        <div class="map-footer"><span id="coordinate">37,100° K · 28,300° D</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Harita: Natural Earth</a></div>
+      </section>
     </div>
-    <section id="method" class="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">GÖSTERGE REHBERİ</p><h2 id="method-title">Yangın tehlikesi nasıl okunur?</h2><p>Günlük sınıf, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Bitki örtüsü eğilimi ayrı değerlendirilir.</p></div>
+    <details id="method" class="method">
+      <summary>Yangın tehlikesi nasıl okunur?</summary>
+      <p>Günlük sınıf, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Bitki örtüsü eğilimi ayrı değerlendirilir.</p>
       <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
-    </section>
+    </details>
   </main>
   <footer class="wrap footer"><span>Orman Atlası · Bitirme projesi</span><a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">EFFIS yangın tehlikesi yöntemi</a></footer>
 </body>

@@ -38,6 +38,9 @@ const mapArea = [[34.3, 24.3], [41.4, 38.0]];
 function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
   byId('date-label').textContent = dayFormat.format(stamp);
+  byId('selected-date').textContent = chosen === 0 ? `Bugün, ${shortDate.format(stamp)}` : shortDate.format(stamp);
+  byId('previous-day').disabled = chosen === 0;
+  byId('next-day').disabled = chosen === dates.length - 1;
   const day = plan?.days?.find((row) => row.requested_day === dates[chosen]);
   const state = plan?.coverage === 'outside_supported_area' ? 'outside' : day?.state ?? plan?.state ?? 'unavailable';
   const label = { loading: 'Veri kontrol ediliyor', outside: 'Kapsam dışında', error: 'Bağlantı kurulamadı', unavailable: 'Veri yok' };
@@ -55,8 +58,16 @@ function showDate() {
   byId('day-message').textContent = note[state];
   byId('vegetation-message').textContent = plan?.monthly_context?.message ?? 'Bitki örtüsü değerlendirmesi hazır olduğunda burada gösterilecek.';
   byId('days').querySelectorAll('button').forEach((button, n) => {
-    button.setAttribute('aria-pressed', String(n === chosen));
+    const selected = n === chosen;
+    button.setAttribute('aria-pressed', String(selected));
+    button.tabIndex = selected ? 0 : -1;
   });
+}
+
+function selectDay(index, focus = false) {
+  chosen = Math.max(0, Math.min(index, dates.length - 1));
+  showDate();
+  if (focus) byId('days').children[chosen]?.focus();
 }
 
 function render() {
@@ -64,7 +75,7 @@ function render() {
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
-  byId('period-summary').textContent = mode === 'demo' ? 'Örnek kartlara dokunarak günler arasında geçiş yap.' :
+  byId('period-summary').textContent = mode === 'demo' ? 'Altı tehlike sınıfı ve bir boş gün örneği.' :
     plan?.state === 'loading' ? 'Kaynak kayıtları kontrol ediliyor.' :
     plan?.coverage === 'outside_supported_area' ? 'Bu nokta desteklenen çalışma alanında yer almıyor.' :
     plan?.period_summary?.message ?? 'Günü seçerek veri durumunu gör.';
@@ -78,13 +89,16 @@ function render() {
     button.className = 'day-button';
     button.dataset.level = entry?.danger_class || 'unknown';
     button.setAttribute('aria-label', `${dayFormat.format(stamp)}, ${status}`);
-    for (const [tag, value, cls] of [['span', weekday.format(stamp)], ['strong', stamp.getUTCDate()], ['span', status, 'day-status']]) {
+    const dayName = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : weekday.format(stamp);
+    for (const [tag, value, cls] of [
+      ['span', dayName, 'day-weekday'], ['strong', stamp.getUTCDate(), 'day-number'], ['span', status, 'day-status'],
+    ]) {
       const element = document.createElement(tag);
       element.textContent = value;
-      if (cls) element.className = cls;
+      element.className = cls;
       button.append(element);
     }
-    button.addEventListener('click', () => { chosen = n; showDate(); });
+    button.addEventListener('click', () => selectDay(n));
     return button;
   });
   const focusedIndex = [...byId('days').children].indexOf(document.activeElement);
@@ -193,6 +207,20 @@ function startMap() {
 byId('place').addEventListener('change', ({ target }) => {
   if (places[target.value]) pick(places[target.value], target.value, true);
 });
+byId('jump-to-day').addEventListener('click', () => selectDay(chosen, true));
+for (const [id, direction] of [['previous-day', -1], ['next-day', 1]]) {
+  byId(id).addEventListener('click', () => {
+    selectDay(chosen + direction);
+    if (byId(id).disabled) selectDay(chosen, true);
+  });
+}
+byId('days').addEventListener('keydown', (event) => {
+  const requested = { ArrowLeft: chosen - 1, ArrowRight: chosen + 1, Home: 0, End: dates.length - 1 }[event.key];
+  if (requested === undefined) return;
+  event.preventDefault();
+  selectDay(requested, true);
+});
+document.querySelector('.help-link').addEventListener('click', () => { byId('method').open = true; });
 for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', 'demo']]) {
   byId(buttonId).addEventListener('click', () => {
     mode = chosenMode;

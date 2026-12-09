@@ -57,3 +57,16 @@ Android cihaz ve bağımsız Firefox doğrulaması henüz yapılmadı. Yerel
 API'de kapsam içi/kapsam dışı, hatalı istek ve ham dosya yoluna erişim
 kontrolleri yapıldı. Önizleme çalışma bilgisayarının loopback adresinde
 sunulur. Başka fiziksel cihazdan erişim için ayrıca yayın ortamı gerekir.
+
+## Takvim odaklı tasarım turu
+
+Araştırmacının ürün görünümü geri bildirimiyle uzun karşılama bölümü
+kaldırıldı. Yer ve seçili gün, “Nerede?” ve “Ne zaman?” alanlarında bir
+araya geldi. Yedi gün ilk ekranda yer alır. Tarih, seçili gün ve tehlike
+sınıfı ayrı görsel öğelerle okunur. Önceki ve sonraki gün düğmeleri ile
+sol/sağ, Home ve End tuşları aynı gün ayrıntısını günceller. Telefonda
+gün ayrıntısı takvimin hemen altında, masaüstünde haritanın yanında yer
+alır. Gösterge rehberi açılır bir bölüm oldu.
+
+Tarayıcıda 320, 390 ve 1440 piksel genişliklerde sayfa taşması, gün
+seçimi, son gün sınırı, konum değişikliği ve gri kaynak görünümü sınandı.

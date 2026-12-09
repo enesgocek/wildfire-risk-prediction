@@ -5,6 +5,11 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Takvim odaklı web güncellemesi:** uzun girişin yerini doğrudan yer ve
+gün seçimi aldı. Daha belirgin tarih kartları, klavye gezinmesi ve
+mobilde takvimin altında gün ayrıntısı eklendi. 320/390/1440 piksel
+tarayıcı kontrolleri geçti. Yerel önizleme ve kaynak kabul durumu ayrıdır.
+
 **3. aşamanın yerel web önizlemesi çalışıyor.** Kullanıcı açık topoğrafik
 atlası seçti. Harita, dört örnek konum, nokta seçimi, yedi günlük takvim ve
 gün açıklaması ilk arayüzde birleştirildi. Sağlayıcı zamanı doğrulanmayan
