@@ -5,6 +5,13 @@ bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçer
 
 ## Son teknik iş — modelin kullanım girdileri
 
+**En son web önizlemesi:** `web/forest-planner` ilk yerel ürün ekranıdır.
+Kullanıcı açık topoğrafik atlası seçti. Çalıştırma komutu
+`.\.venv\Scripts\python.exe scripts/web/serve_forest_planner.py`.
+Kaynak durumu gri, örnek senaryoda altı temsili sınıf ve boş gün görünür.
+Sağlayıcı zamanı, genellenmiş aylık kaynak ve yayın kapısı açık.
+Tasarım ve test kaydı `docs/FOREST_ATLAS_WEB_2026-12-09.md`.
+
 **Önce son kullanıcı ürününü esas al:** web, geçmiş veri tarayıcısı
 olmayacak. Geçmiş analiz Power BI'da; ürün seçilen yerde gelecek günlerin
 yangına elverişli koşullarını sade şekilde anlatacak. Önceki harita ana

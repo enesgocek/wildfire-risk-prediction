@@ -24,6 +24,7 @@ models/**
 *.pkl
 *.joblib
 node_modules/
+web/forest-planner/atlas.webp
 .DS_Store
 Thumbs.db
 

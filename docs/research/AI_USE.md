@@ -2421,3 +2421,11 @@ yapılmadı. Üç sınır testiyle birlikte 55 ilgili test geçti. Kaynak
 güncelliği belirsiz kayıtlar gri, kapsam dışı/boşlar veri yok kaldı.
 Yeni model çağrısı, geniş aylık kullanım kabulü, web, Power BI, nihai
 birleştirme veya 2025 erişimi yapılmadı. Son UI kararları kullanıcıda kaldı.
+
+## 9 Aralık — Orman Atlası yerel arayüzü
+
+Araştırmacı açık topoğrafik yönü seçti. Asistan harita seçeneklerini ve
+erişilebilirlik belgelerini inceledi, kamu malı arazi/kıyı verisini yerel
+görsele işledi, web görünümünü ve yerel Python bağlantısını kurdu. Tarayıcı
+ve kaynak durumları otomatik sınandı. Ekrandaki altı renk örnek senaryoda
+temsili veridir. Güncel kaynak kabulü ve yayına geçiş ayrı kalır.

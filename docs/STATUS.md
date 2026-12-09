@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**3. aşamanın yerel web önizlemesi çalışıyor.** Kullanıcı açık topoğrafik
+atlası seçti. Harita, dört örnek konum, nokta seçimi, yedi günlük takvim ve
+gün açıklaması ilk arayüzde birleştirildi. Sağlayıcı zamanı doğrulanmayan
+günler kaynak görünümünde gri kalıyor. Ayrı örnek senaryoda altı sınıf ve
+boş gün gösteriliyor. Canlı yayın ve kaynak kabulü açık. Web araştırması,
+kurulum ve cihaz kontrolü [tasarım kaydında](FOREST_ATLAS_WEB_2026-12-09.md).
+
 **Son ürün açıklaması ve ilk iki aşamada yeni ilerleme:** web, seçilen yer
 ve gelecek gün için son kullanıcı ürünüdür; geçmiş analiz Power BI'dadır.
 Öneri: yer seçimi → desteklenen günleri karşılaştırma → sade açıklama;
