@@ -7,11 +7,17 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 .\.venv\Scripts\python.exe scripts/web/serve_forest_planner.py
 ```
 
-İlk açılış **Kaynak durumu** görünümüdür. Sunucu yerel olarak denetlenmiş
-veri kayıtlarını okur. Güncelliği doğrulanamayan kayıtlar gri görünür.
+İlk açılış **Güncel görünüm** ekranıdır. Konum ve gün seçilince
+ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
+sıcaklık, bağıl nem, saatlik rüzgâr ve modelin başlangıç saati yer alır.
+Sunucu EFFIS kayıtlarını ayrıca inceler. Kullanılabilir bir sınıf
+bulunmadığında veya güncellik doğrulanamadığında kart gri görünür.
 **Örnek senaryo** düğmesi, altı sınıfın görünüşünü göstermek için sabit
-temsili günler yükler. Harita işaretine tıklamak veya konum listesinden
-seçmek yer bilgisini, gün kartı seçmek açıklamayı günceller.
+temsili günler yükler. Harita, il listesi ve yer adı araması aynı konum
+denetimini kullanır. Yer dizini tarayıcıda aranır ve 117 il/ilçe/yerleşim
+referansı içerir. GeoNames arşivinin kimliği `places.json` içinde
+kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
+`scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 
 Arazi görseli Natural Earth 1:50m Gray Earth rölyefi ve kıyı geometrisinden
 üretildi. EPSG:3857'ye dönüştürülmüş 24,3–38° D ve 34,3–41,4° K bölgesini
@@ -25,4 +31,5 @@ adreslerinde bulunur. Üretici iki dosyanın kimliğini doğrular. Harita görse
 ve kaynak arşivleri yerelde üretilen dosyalardır. Sunucunun konum ve kaynak
 kontrolü için mevcut proje veri ve denetim çıktıları gerekir.
 
-Çalışma için [tasarım ve doğrulama kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md).
+Çalışma için [tasarım kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md)
+ve [canlı hava doğrulaması](../../docs/FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md).

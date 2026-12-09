@@ -24,21 +24,34 @@
     <div class="planner-header">
       <h1>Yangına elverişlilik takvimi</h1>
       <div class="mode" aria-label="Veri görünümü">
-        <button id="source-mode" type="button" aria-pressed="true">Kaynak durumu</button>
+        <button id="source-mode" type="button" aria-pressed="true">Güncel görünüm</button>
         <button id="demo-mode" type="button" aria-pressed="false">Örnek senaryo</button>
       </div>
     </div>
-    <div class="trip-controls" aria-label="Yer ve gün seçimi">
-      <label class="trip-control place-label">
-        <span class="control-icon pin-icon" aria-hidden="true"></span>
-        <span class="control-label">Nerede?</span>
-        <select id="place" aria-label="Konum seç"><option value="mugla">Muğla</option><option value="izmir">İzmir</option><option value="antalya">Antalya</option><option value="mersin">Mersin</option></select>
-      </label>
-      <button id="jump-to-day" class="trip-control date-control" type="button">
-        <span class="control-icon calendar-icon" aria-hidden="true"></span>
-        <span class="control-label">Ne zaman?</span>
-        <span id="selected-date">Bugün</span>
-      </button>
+    <div class="planning-controls">
+      <div class="trip-controls" aria-label="Yer ve gün seçimi">
+        <label class="trip-control place-label">
+          <span class="control-icon pin-icon" aria-hidden="true"></span>
+          <span class="control-label">Nerede?</span>
+          <select id="place" aria-label="Konum seç"><option value="mugla">Muğla</option><option value="izmir">İzmir</option><option value="antalya">Antalya</option><option value="mersin">Mersin</option></select>
+        </label>
+        <button id="jump-to-day" class="trip-control date-control" type="button">
+          <span class="control-icon calendar-icon" aria-hidden="true"></span>
+          <span class="control-label">Ne zaman?</span>
+          <span id="selected-date">Bugün</span>
+        </button>
+      </div>
+      <form id="place-search" class="place-search" role="search" aria-label="Yer adıyla konum ara">
+        <label for="place-query">Yer adıyla ara</label>
+        <div class="search-row">
+          <input id="place-query" type="search" placeholder="Fethiye, Kaş, Çeşme…" autocomplete="off" aria-controls="place-results">
+          <button type="submit" aria-label="Yer ara">Ara</button>
+        </div>
+        <div id="place-results" class="place-results" hidden>
+          <p id="place-status" role="status"></p>
+          <ul id="place-matches" aria-label="Bulunan yerler"></ul>
+        </div>
+      </form>
     </div>
     <div id="demo-note" class="demo-note" hidden>Örnek senaryo · Renkli kartlar temsili verilerle gösteriliyor. Gezi kararı için kullanma.</div>
     <noscript><p class="demo-note">Harita ve gün seçimini kullanmak için tarayıcıda JavaScript’i etkinleştir.</p></noscript>
@@ -65,6 +78,16 @@
           <div><p>Hava kaynaklı yangın tehlikesi</p><h3 id="day-condition">Veri kontrol ediliyor</h3></div>
         </div>
         <p id="day-message" class="day-message" aria-live="polite"></p>
+        <section id="weather" class="weather" aria-labelledby="weather-title">
+          <div class="weather-heading"><h3 id="weather-title">Günün hava tahmini</h3><button id="weather-refresh" type="button">Yenile</button></div>
+          <dl id="weather-values" hidden>
+            <div><dt>Sıcaklık</dt><dd id="weather-temp"></dd></div>
+            <div><dt>En düşük nem</dt><dd id="weather-humidity"></dd></div>
+            <div><dt>En yüksek saatlik rüzgâr</dt><dd id="weather-wind"></dd></div>
+          </dl>
+          <p id="weather-status" role="status"></p>
+          <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
+        </section>
         <div class="vegetation"><span aria-hidden="true" class="leaf-mark"></span><div><h3>Bitki örtüsü</h3><p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p></div></div>
       </section>
       <section class="map-card" aria-labelledby="map-title">
@@ -81,10 +104,11 @@
     </div>
     <details id="method" class="method">
       <summary>Yangın tehlikesi nasıl okunur?</summary>
-      <p>Günlük sınıf, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Bitki örtüsü eğilimi ayrı değerlendirilir.</p>
+      <p>EFFIS sınıfı, havanın yangının başlamasına ve yayılmasına ne kadar elverişli olduğunu açıklar. Hava tahmini, koşu başlangıç saatiyle birlikte yaklaşık 9 km çözünürlükte sunulur. Saatler Türkiye saatidir.</p>
+      <p>Haritada seçtiğin koordinat hava tahmini için Open-Meteo’ya iletilir. Yer araması cihazında çalışır. <a href="https://www.geonames.org/">Yer adları: GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
     </details>
   </main>
-  <footer class="wrap footer"><span>Orman Atlası · Bitirme projesi</span><a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">EFFIS yangın tehlikesi yöntemi</a></footer>
+  <footer class="wrap footer"><span>Orman Atlası · Bitirme projesi</span><a href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/">Resmî EFFIS haritası</a></footer>
 </body>
 </html>

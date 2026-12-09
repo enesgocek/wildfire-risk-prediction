@@ -3,11 +3,11 @@
 :root{color-scheme:light;--ink:#172b22;--muted:#465d51;--green:#214c3a;--paper:#f3f5f1;--line:#d8e2d9;--shadow:0 8px 24px #203e2d0a;--display:Georgia,'Times New Roman',serif;font-family:Manrope,system-ui,sans-serif;font-size:16px}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink)}
-button,select,summary{font:inherit;color:inherit}
+button,input,select,summary{font:inherit;color:inherit}
 a{color:inherit;text-underline-offset:.23em}
 button{cursor:pointer}
 button, select{min-height:44px}
-button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,#map:focus-visible{outline:3px solid #126d4f;outline-offset:3px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,#map:focus-visible{outline:3px solid #126d4f;outline-offset:3px}
 [hidden]{display:none!important}
 .wrap{width:min(100% - 64px,1320px);margin-inline:auto}
 .sr-only,.skip:not(:focus){position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
@@ -24,7 +24,18 @@ h1{font-size:clamp(1.55rem,3.4vw,2.55rem);font-weight:800;line-height:1.13;lette
 .mode{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:#ebf0e8;flex-shrink:0}
 .mode button{border:0;background:none;border-radius:9px;padding:0 12px;font-size:.875rem;font-weight:800}
 .mode button[aria-pressed='true']{background:#214c3a;color:#fff}
-.trip-controls{display:grid;grid-template-columns:1fr 1fr;max-width:485px;min-height:58px;margin-bottom:15px;overflow:hidden;border:1px solid #cddad0;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.planning-controls{display:grid;grid-template-columns:minmax(0,485px) minmax(0,380px);gap:10px;margin-bottom:15px}
+.trip-controls{display:grid;grid-template-columns:1fr 1fr;min-height:62px;overflow:hidden;border:1px solid #cddad0;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.place-search{position:relative;min-width:0;padding:4px 5px 4px 13px;border:1px solid #cddad0;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.place-search label{display:block;color:var(--muted);font-size:.8rem;font-weight:700}
+.search-row{display:flex;align-items:center;gap:5px}
+.search-row input{min-width:0;width:100%;min-height:34px;padding:0 5px;border:0;background:none;color:var(--green);font-weight:750}
+.search-row button{min-height:36px;padding:0 14px;border:0;border-radius:12px;background:var(--green);color:white;font-weight:800}
+.place-results{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:600;padding:7px;border:1px solid var(--line);border-radius:14px;background:white;box-shadow:0 8px 24px #203e2d25}
+.place-results p{margin:2px 7px;color:var(--muted);font-size:.8rem}
+.place-results ul{list-style:none;padding:0;margin:0}
+.place-results button{width:100%;padding:0 7px;border:0;border-radius:8px;background:none;text-align:left;font-weight:700}
+.place-results button:hover,.place-results button:focus-visible{background:#edf4ee}
 .trip-control{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);grid-template-rows:auto auto;column-gap:9px;align-content:center;text-align:left;padding:8px 11px 8px 13px;min-width:0}
 .trip-control:hover,.trip-control:focus-within{background:#edf4ee}
 .control-label{grid-column:2;font-size:.875rem;font-weight:650;color:var(--muted)}
@@ -72,6 +83,18 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .condition-symbol span:nth-child(2){height:69%}.condition-symbol span:nth-child(3){height:100%}
 .day-message,.vegetation p{font-size:.9rem;color:var(--muted);line-height:1.55}
 .day-message{margin:11px 0 15px;min-height:2.8em}
+.weather{margin-bottom:14px;padding:12px;border:1px solid #d5e1dd;border-radius:13px;background:#f6faf8}
+.weather h3{margin:0;color:var(--green);font-size:.96rem}
+.weather-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.weather-heading button{min-height:44px;padding:0 8px;border:0;background:none;text-decoration:underline;color:var(--green);font-size:.78rem;font-weight:800}
+.weather-heading button:disabled{visibility:hidden}
+.weather dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:7px;margin:9px 0}
+.weather dl div{padding:6px;border-radius:8px;background:#eaf2ee}
+.weather dt{color:var(--muted);font-size:.72rem;font-weight:700}
+.weather dd{margin:1px 0 0;font-size:.92rem;font-weight:800;overflow-wrap:anywhere}
+.weather p,.weather a{font-size:.76rem;color:var(--muted)}
+.weather p{margin:6px 0 2px}
+.weather a{font-weight:750}
 .vegetation{display:flex;gap:11px;align-items:start;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .vegetation h3{font-size:.93rem}.vegetation p{margin:3px 0 0}
 .leaf-mark{display:block;flex:0 0 17px;height:17px;margin-top:3px;border-radius:75% 0 75% 0;background:#9ec19c;border:1px solid #638c64}
@@ -89,6 +112,7 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .day-button .day-number{display:grid;place-items:center;min-width:38px;min-height:36px;border-radius:50%;font-size:1.35rem;line-height:1;font-variant-numeric:tabular-nums}
 .day-button[aria-pressed='true'] .day-number{background:var(--green);color:white}
 .day-button .day-status{display:inline-block;padding:3px 7px;border-radius:7px;background:var(--tone,#eef1ee);color:var(--accent,#35483e);font-size:.875rem;font-weight:800;line-height:1.25;text-align:center;max-width:100%;overflow-wrap:anywhere}
+.day-button .day-temp{color:var(--green);font-size:.83rem;font-weight:800}
 .calendar-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 16px 0;color:var(--muted);font-size:.875rem}
 .calendar-footer p{margin:6px 0}
 .calendar-footer a{display:inline-flex;align-items:center;min-height:44px;flex-shrink:0;font-weight:800;color:var(--green)}
@@ -108,7 +132,7 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 @media(max-width:700px){
   .wrap{width:calc(100% - 24px)}.topbar-inner{min-height:55px}
   .planner-header{display:grid;gap:11px;padding:16px 0 12px}
-  .mode{width:fit-content;max-width:100%}.trip-controls{max-width:none;margin-bottom:11px}
+  .mode{width:fit-content;max-width:100%}.planning-controls{grid-template-columns:1fr;margin-bottom:11px}
   .workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:'calendar' 'detail' 'map';gap:11px}
   #map{height:clamp(260px,68vw,400px)}
   .card-heading,.detail-card{padding:12px}

@@ -1,6 +1,6 @@
 # Belge dizini ve proje mimarisi
 
-Güncelleme: 9 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
+Güncelleme: 10 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
 tarihsel kayıtların görevleri aşağıda ayrılmıştır. 4 Kasım kararıyla TÜBİTAK
 başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korunur.
 
@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Orman Atlası canlı hava ve yer araması](FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md) | Saat damgalı ECMWF hava tahmini, 117 yer referansı, dört il ve tarayıcı kontrolleri, açık EFFIS kaynak koşulu |
 | [Orman Atlası web önizlemesi](FOREST_ATLAS_WEB_2026-12-09.md) | Açık topoğrafik harita, mobil takvim, kaynak ve örnek senaryo ayrımı, tarayıcı kontrolleri ve yayına geçiş koşulları |
 | [Son kullanıcı ürünü ve ilk iki aşama](CONSUMER_PRODUCT_PLAN_2026-12-09.md) | Geçmiş analizden ayrı konum/gün ürünü; günlük resmî tehlike ve aylık AI rollerinin sınırı; 2.889 temsil noktası/yedi kullanım senaryosu ve 55 test, açık kaynak zamanı |
 | [Eğitilmiş modelin kullanım girdileri](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md) | İki resmî CDS paketi/4.032 ham değer, altı güncel Landsat sahnesi/28 aday girdi, dört eski kaynak-farkı tanısı ve açık A ile tek Muğla deneysel sonucu; genel kaynak/üretim kabulü ayrı |

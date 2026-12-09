@@ -6,6 +6,12 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+10 Aralık Orman Atlası geliştirmesinde asistan açık kaynak belgelerini
+inceledi, konum aramasını ve saatlik hava okuyucusunu uyguladı, yerel
+testleri ve tarayıcı kontrollerini yürüttü. Canlı hava erişimi tahmin
+doğruluğu deneyi veya EFFIS kaynak kabulü olarak raporlanmadı.
+[Kaynak ve ekran kontrolleri](../FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md).
+
 9 Aralık eğitim yürütme değişikliği. Araştırmacı model eğitimleri,
 deneyler ve puanlama komutlarını açıkça asistana devretti. İlk iki
 XGBoost eğitimi ve ilk 2023 değerlendirmesini araştırmacının çalıştırdığı

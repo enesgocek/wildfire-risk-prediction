@@ -11,6 +11,7 @@ from urllib.parse import parse_qs, urlsplit
 
 import pyarrow.parquet as pq
 
+from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
 from wildfire_risk_prediction.forest_planner import DayEvidence, ForestPlanner, LocationIndex
@@ -23,6 +24,7 @@ ASSETS = {
     "/style.css": WEB / "style.css",
     "/app.js": WEB / "app.js",
     "/atlas.webp": WEB / "atlas.webp",
+    "/places.json": WEB / "places.json",
     "/vendor/leaflet.js": MODULES / "leaflet/dist/leaflet.js",
     "/vendor/leaflet.css": MODULES / "leaflet/dist/leaflet.css",
     "/vendor/manrope.woff2": MODULES
@@ -78,7 +80,7 @@ def build_planner():
     return ForestPlanner(location_index, evidence)
 
 
-def handler_for(planner):
+def handler_for(planner, weather):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -115,12 +117,18 @@ def handler_for(planner):
                     raise ValueError("unexpected query")
                 if any(len(items) != 1 for items in values.values()):
                     raise ValueError("repeated query")
+                longitude = float(values["longitude"][0])
+                latitude = float(values["latitude"][0])
+                now = datetime.now(UTC)
                 data = planner.plan(
-                    float(values["longitude"][0]),
-                    float(values["latitude"][0]),
+                    longitude,
+                    latitude,
                     values["start"][0],
                     int(values["days"][0]),
-                    now_utc=datetime.now(UTC).isoformat(),
+                    now_utc=now.isoformat(),
+                )
+                data["weather"] = weather.for_days(
+                    longitude, latitude, [day["requested_day"] for day in data["days"]], now
                 )
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
@@ -142,7 +150,9 @@ def main():
     args = parser.parse_args()
     if any(not asset.is_file() for asset in ASSETS.values()):
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), handler_for(build_planner())) as server:
+    with ThreadingHTTPServer(
+        ("127.0.0.1", args.port), handler_for(build_planner(), AtlasWeather())
+    ) as server:
         print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()

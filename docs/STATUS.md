@@ -1,9 +1,20 @@
-# Proje durum raporu — 9 Aralık 2026
+# Proje durum raporu — 10 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**Orman Atlası yerel önizlemesinde canlı hava:** 117 yer adı araması,
+harita ve takvim birbirine bağlı. 10–16 Aralık için dört il örneğinde
+yedişer gün sıcaklık, nem ve rüzgâr geldi. Kaynak ECMWF IFS/Open-Meteo;
+model başlangıcı ve gün aralığı ekranda. 320/390/1440 piksel genişlikte
+tarayıcı kontrolü tamamlandı. 63 ilgili test geçti.
+
+Güncel GWIS TIFF'inde koşu ve yayın saati yoktu. EFFIS tehlike sınıfları
+kaynak doğrulanıncaya kadar gri, örnek senaryonun altı sınıfı temsili.
+Aylık uydu katmanının genel kullanım doğrulaması ve herkese açık yayın
+bekliyor. [Canlı kaynak ve ekran kontrolü](FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md).
 
 **Takvim odaklı web güncellemesi:** uzun girişin yerini doğrudan yer ve
 gün seçimi aldı. Daha belirgin tarih kartları, klavye gezinmesi ve

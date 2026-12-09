@@ -1,0 +1,1177 @@
+{
+  "source": "https://download.geonames.org/export/dump/TR.zip",
+  "source_sha256": "35653ccfb2488072bcd51c3f7db8e159291da2db039fa8996a6b69e79582f60c",
+  "license": "CC BY 4.0",
+  "places": [
+    {
+      "id": 323777,
+      "name": "Antalya",
+      "ascii_name": "Antalya",
+      "province": "Antalya",
+      "kind": "PPLA",
+      "latitude": 36.90812,
+      "longitude": 30.69556,
+      "priority": 0
+    },
+    {
+      "id": 304531,
+      "name": "Mersin",
+      "ascii_name": "Mersin",
+      "province": "Mersin",
+      "kind": "PPLA",
+      "latitude": 36.81196,
+      "longitude": 34.63886,
+      "priority": 0
+    },
+    {
+      "id": 304184,
+      "name": "Muğla",
+      "ascii_name": "Mugla",
+      "province": "Muğla",
+      "kind": "PPLA",
+      "latitude": 37.21807,
+      "longitude": 28.3665,
+      "priority": 0
+    },
+    {
+      "id": 311046,
+      "name": "İzmir",
+      "ascii_name": "Izmir",
+      "province": "İzmir",
+      "kind": "PPLA",
+      "latitude": 38.41273,
+      "longitude": 27.13838,
+      "priority": 0
+    },
+    {
+      "id": 324486,
+      "name": "Akseki",
+      "ascii_name": "Akseki",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 37.04861,
+      "longitude": 31.79,
+      "priority": 1
+    },
+    {
+      "id": 324190,
+      "name": "Alanya",
+      "ascii_name": "Alanya",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.54375,
+      "longitude": 31.99982,
+      "priority": 1
+    },
+    {
+      "id": 324106,
+      "name": "Aliağa",
+      "ascii_name": "Aliaga",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.79975,
+      "longitude": 26.97203,
+      "priority": 1
+    },
+    {
+      "id": 323828,
+      "name": "Anamur",
+      "ascii_name": "Anamur",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.07508,
+      "longitude": 32.83691,
+      "priority": 1
+    },
+    {
+      "id": 321743,
+      "name": "Bayraklı",
+      "ascii_name": "Bayrakli",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.46717,
+      "longitude": 27.16384,
+      "priority": 1
+    },
+    {
+      "id": 320995,
+      "name": "Bodrum",
+      "ascii_name": "Bodrum",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.03833,
+      "longitude": 27.42917,
+      "priority": 1
+    },
+    {
+      "id": 320857,
+      "name": "Bornova",
+      "ascii_name": "Bornova",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.47921,
+      "longitude": 27.2399,
+      "priority": 1
+    },
+    {
+      "id": 320528,
+      "name": "Buca",
+      "ascii_name": "Buca",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.3983,
+      "longitude": 27.16662,
+      "priority": 1
+    },
+    {
+      "id": 447273,
+      "name": "Dalaman",
+      "ascii_name": "Dalaman",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 36.76591,
+      "longitude": 28.8028,
+      "priority": 1
+    },
+    {
+      "id": 295781,
+      "name": "Demre",
+      "ascii_name": "Demre",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.24444,
+      "longitude": 29.985,
+      "priority": 1
+    },
+    {
+      "id": 316726,
+      "name": "Dikili",
+      "ascii_name": "Dikili",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 39.071,
+      "longitude": 26.89017,
+      "priority": 1
+    },
+    {
+      "id": 315697,
+      "name": "Elmalı",
+      "ascii_name": "Elmali",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.73583,
+      "longitude": 29.91775,
+      "priority": 1
+    },
+    {
+      "id": 315515,
+      "name": "Erdemli",
+      "ascii_name": "Erdemli",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.60498,
+      "longitude": 34.30836,
+      "priority": 1
+    },
+    {
+      "id": 314967,
+      "name": "Fethiye",
+      "ascii_name": "Fethiye",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 36.64038,
+      "longitude": 29.12758,
+      "priority": 1
+    },
+    {
+      "id": 314923,
+      "name": "Finike",
+      "ascii_name": "Finike",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.295,
+      "longitude": 30.14056,
+      "priority": 1
+    },
+    {
+      "id": 314903,
+      "name": "Foça",
+      "ascii_name": "Foca",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.6703,
+      "longitude": 26.75656,
+      "priority": 1
+    },
+    {
+      "id": 314826,
+      "name": "Gaziemir",
+      "ascii_name": "Gaziemir",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.32392,
+      "longitude": 27.12918,
+      "priority": 1
+    },
+    {
+      "id": 314812,
+      "name": "Gazipaşa",
+      "ascii_name": "Gazipasa",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.26942,
+      "longitude": 32.31792,
+      "priority": 1
+    },
+    {
+      "id": 313669,
+      "name": "Gülnar",
+      "ascii_name": "Guelnar",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.34148,
+      "longitude": 33.39921,
+      "priority": 1
+    },
+    {
+      "id": 313526,
+      "name": "Gündoğmuş",
+      "ascii_name": "Guendogmus",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.81107,
+      "longitude": 32.00004,
+      "priority": 1
+    },
+    {
+      "id": 310200,
+      "name": "Karaburun",
+      "ascii_name": "Karaburun",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.6364,
+      "longitude": 26.51094,
+      "priority": 1
+    },
+    {
+      "id": 308988,
+      "name": "Karşıyaka",
+      "ascii_name": "Karsiyaka",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.45772,
+      "longitude": 27.1142,
+      "priority": 1
+    },
+    {
+      "id": 308776,
+      "name": "Kavaklıdere",
+      "ascii_name": "Kavaklidere",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.44463,
+      "longitude": 28.36276,
+      "priority": 1
+    },
+    {
+      "id": 308224,
+      "name": "Kemalpaşa",
+      "ascii_name": "Kemalpasa",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.42621,
+      "longitude": 27.41731,
+      "priority": 1
+    },
+    {
+      "id": 10377367,
+      "name": "Kepez",
+      "ascii_name": "Kepez",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.91579,
+      "longitude": 30.70782,
+      "priority": 1
+    },
+    {
+      "id": 307727,
+      "name": "Kiraz",
+      "ascii_name": "Kiraz",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.23056,
+      "longitude": 28.20444,
+      "priority": 1
+    },
+    {
+      "id": 306570,
+      "name": "Konyaaltı",
+      "ascii_name": "Konyaalti",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.86644,
+      "longitude": 30.63031,
+      "priority": 1
+    },
+    {
+      "id": 306474,
+      "name": "Korkuteli",
+      "ascii_name": "Korkuteli",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 37.06498,
+      "longitude": 30.19565,
+      "priority": 1
+    },
+    {
+      "id": 305681,
+      "name": "Kumluca",
+      "ascii_name": "Kumluca",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.37028,
+      "longitude": 30.28694,
+      "priority": 1
+    },
+    {
+      "id": 307786,
+      "name": "Kınık",
+      "ascii_name": "Kinik",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 39.08722,
+      "longitude": 27.38333,
+      "priority": 1
+    },
+    {
+      "id": 304854,
+      "name": "Manavgat",
+      "ascii_name": "Manavgat",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.78672,
+      "longitude": 31.44086,
+      "priority": 1
+    },
+    {
+      "id": 304782,
+      "name": "Marmaris",
+      "ascii_name": "Marmaris",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 36.855,
+      "longitude": 28.27417,
+      "priority": 1
+    },
+    {
+      "id": 317851,
+      "name": "Menderes",
+      "ascii_name": "Menderes",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.24963,
+      "longitude": 27.13429,
+      "priority": 1
+    },
+    {
+      "id": 304612,
+      "name": "Menemen",
+      "ascii_name": "Menemen",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.60754,
+      "longitude": 27.06938,
+      "priority": 1
+    },
+    {
+      "id": 319977,
+      "name": "Menteşe",
+      "ascii_name": "Mentese",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.11667,
+      "longitude": 28.26667,
+      "priority": 1
+    },
+    {
+      "id": 304418,
+      "name": "Mezitli",
+      "ascii_name": "Mezitli",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.74541,
+      "longitude": 34.52256,
+      "priority": 1
+    },
+    {
+      "id": 304355,
+      "name": "Milas",
+      "ascii_name": "Milas",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.31639,
+      "longitude": 27.78389,
+      "priority": 1
+    },
+    {
+      "id": 8074174,
+      "name": "Muratpaşa",
+      "ascii_name": "Muratpasa",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.89157,
+      "longitude": 30.76498,
+      "priority": 1
+    },
+    {
+      "id": 304013,
+      "name": "Mut",
+      "ascii_name": "Mut",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.64389,
+      "longitude": 33.43885,
+      "priority": 1
+    },
+    {
+      "id": 303354,
+      "name": "Ortaca",
+      "ascii_name": "Ortaca",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 36.83915,
+      "longitude": 28.76457,
+      "priority": 1
+    },
+    {
+      "id": 301350,
+      "name": "Seferihisar",
+      "ascii_name": "Seferihisar",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.1975,
+      "longitude": 26.83881,
+      "priority": 1
+    },
+    {
+      "id": 301101,
+      "name": "Serik",
+      "ascii_name": "Serik",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 36.91748,
+      "longitude": 31.10463,
+      "priority": 1
+    },
+    {
+      "id": 300808,
+      "name": "Silifke",
+      "ascii_name": "Silifke",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.37778,
+      "longitude": 33.93444,
+      "priority": 1
+    },
+    {
+      "id": 299817,
+      "name": "Tarsus",
+      "ascii_name": "Tarsus",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 36.91766,
+      "longitude": 34.89277,
+      "priority": 1
+    },
+    {
+      "id": 299137,
+      "name": "Tire",
+      "ascii_name": "Tire",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.08877,
+      "longitude": 27.73508,
+      "priority": 1
+    },
+    {
+      "id": 298935,
+      "name": "Torbalı",
+      "ascii_name": "Torbali",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.182,
+      "longitude": 27.335,
+      "priority": 1
+    },
+    {
+      "id": 298485,
+      "name": "Ula",
+      "ascii_name": "Ula",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.10491,
+      "longitude": 28.41667,
+      "priority": 1
+    },
+    {
+      "id": 298316,
+      "name": "Urla",
+      "ascii_name": "Urla",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.32292,
+      "longitude": 26.76403,
+      "priority": 1
+    },
+    {
+      "id": 297564,
+      "name": "Yatağan",
+      "ascii_name": "Yatagan",
+      "province": "Muğla",
+      "kind": "PPLA2",
+      "latitude": 37.34025,
+      "longitude": 28.14279,
+      "priority": 1
+    },
+    {
+      "id": 319591,
+      "name": "Çamlıyayla",
+      "ascii_name": "Camliyayla",
+      "province": "Mersin",
+      "kind": "PPLA2",
+      "latitude": 37.16652,
+      "longitude": 34.59296,
+      "priority": 1
+    },
+    {
+      "id": 318755,
+      "name": "Çeşme",
+      "ascii_name": "Cesme",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.32614,
+      "longitude": 26.30574,
+      "priority": 1
+    },
+    {
+      "id": 303700,
+      "name": "Ödemiş",
+      "ascii_name": "OEdemis",
+      "province": "İzmir",
+      "kind": "PPLA2",
+      "latitude": 38.2278,
+      "longitude": 27.96955,
+      "priority": 1
+    },
+    {
+      "id": 322817,
+      "name": "İbradı",
+      "ascii_name": "Ibradi",
+      "province": "Antalya",
+      "kind": "PPLA2",
+      "latitude": 37.09694,
+      "longitude": 31.59917,
+      "priority": 1
+    },
+    {
+      "id": 9542422,
+      "name": "Akdeniz",
+      "ascii_name": "Akdeniz",
+      "province": "Mersin",
+      "kind": "ADM2",
+      "latitude": 36.86424,
+      "longitude": 34.67731,
+      "priority": 2
+    },
+    {
+      "id": 9535333,
+      "name": "Aksu",
+      "ascii_name": "Aksu",
+      "province": "Antalya",
+      "kind": "ADM2",
+      "latitude": 36.92794,
+      "longitude": 30.82352,
+      "priority": 2
+    },
+    {
+      "id": 8632145,
+      "name": "Aydıncık",
+      "ascii_name": "Aydincik",
+      "province": "Mersin",
+      "kind": "ADM2",
+      "latitude": 36.15358,
+      "longitude": 33.30397,
+      "priority": 2
+    },
+    {
+      "id": 9543301,
+      "name": "Balçova",
+      "ascii_name": "Balcova",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.3991,
+      "longitude": 27.04174,
+      "priority": 2
+    },
+    {
+      "id": 8632420,
+      "name": "Bayındır",
+      "ascii_name": "Bayindir",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.227,
+      "longitude": 27.65522,
+      "priority": 2
+    },
+    {
+      "id": 7732716,
+      "name": "Bergama",
+      "ascii_name": "Bergama",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 39.17088,
+      "longitude": 27.18918,
+      "priority": 2
+    },
+    {
+      "id": 7733239,
+      "name": "Beydağ",
+      "ascii_name": "Beydag",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.08241,
+      "longitude": 28.21609,
+      "priority": 2
+    },
+    {
+      "id": 8632138,
+      "name": "Bozyazı",
+      "ascii_name": "Bozyazi",
+      "province": "Mersin",
+      "kind": "ADM2",
+      "latitude": 36.11329,
+      "longitude": 32.97886,
+      "priority": 2
+    },
+    {
+      "id": 8631963,
+      "name": "Datça",
+      "ascii_name": "Datca",
+      "province": "Muğla",
+      "kind": "ADM2",
+      "latitude": 36.76885,
+      "longitude": 27.66295,
+      "priority": 2
+    },
+    {
+      "id": 9535332,
+      "name": "Döşemealtı",
+      "ascii_name": "Doesemealti",
+      "province": "Antalya",
+      "kind": "ADM2",
+      "latitude": 37.02366,
+      "longitude": 30.5904,
+      "priority": 2
+    },
+    {
+      "id": 9544174,
+      "name": "Güzelbahçe",
+      "ascii_name": "Guezelbahce",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.37046,
+      "longitude": 26.8693,
+      "priority": 2
+    },
+    {
+      "id": 9543231,
+      "name": "Karabağlar",
+      "ascii_name": "Karabaglar",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.36912,
+      "longitude": 27.12696,
+      "priority": 2
+    },
+    {
+      "id": 8632166,
+      "name": "Kaş",
+      "ascii_name": "Kas",
+      "province": "Antalya",
+      "kind": "ADM2",
+      "latitude": 36.21207,
+      "longitude": 29.65605,
+      "priority": 2
+    },
+    {
+      "id": 7732191,
+      "name": "Kemer",
+      "ascii_name": "Kemer",
+      "province": "Antalya",
+      "kind": "ADM2",
+      "latitude": 36.60249,
+      "longitude": 30.48039,
+      "priority": 2
+    },
+    {
+      "id": 7732725,
+      "name": "Konak",
+      "ascii_name": "Konak",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.41448,
+      "longitude": 27.14412,
+      "priority": 2
+    },
+    {
+      "id": 8631961,
+      "name": "Köyceğiz",
+      "ascii_name": "Koeycegiz",
+      "province": "Muğla",
+      "kind": "ADM2",
+      "latitude": 36.97798,
+      "longitude": 28.72418,
+      "priority": 2
+    },
+    {
+      "id": 9543771,
+      "name": "Narlıdere",
+      "ascii_name": "Narlidere",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.38957,
+      "longitude": 27.02431,
+      "priority": 2
+    },
+    {
+      "id": 8632426,
+      "name": "Selçuk",
+      "ascii_name": "Selcuk",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 37.95765,
+      "longitude": 27.38072,
+      "priority": 2
+    },
+    {
+      "id": 9548757,
+      "name": "Seydikemer",
+      "ascii_name": "Seydikemer",
+      "province": "Muğla",
+      "kind": "ADM2",
+      "latitude": 36.64308,
+      "longitude": 29.34929,
+      "priority": 2
+    },
+    {
+      "id": 9542263,
+      "name": "Toroslar",
+      "ascii_name": "Toroslar",
+      "province": "Mersin",
+      "kind": "ADM2",
+      "latitude": 36.87083,
+      "longitude": 34.60299,
+      "priority": 2
+    },
+    {
+      "id": 9542118,
+      "name": "Yenişehir",
+      "ascii_name": "Yenisehir",
+      "province": "Mersin",
+      "kind": "ADM2",
+      "latitude": 36.81602,
+      "longitude": 34.57621,
+      "priority": 2
+    },
+    {
+      "id": 7732714,
+      "name": "Çiğli",
+      "ascii_name": "Cigli",
+      "province": "İzmir",
+      "kind": "ADM2",
+      "latitude": 38.48802,
+      "longitude": 26.96596,
+      "priority": 2
+    },
+    {
+      "id": 324052,
+      "name": "Alifakı",
+      "ascii_name": "Alifaki",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.88309,
+      "longitude": 34.995,
+      "priority": 3
+    },
+    {
+      "id": 323559,
+      "name": "Arpaçbahşiş",
+      "ascii_name": "Arpacbahsis",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.64552,
+      "longitude": 34.35077,
+      "priority": 3
+    },
+    {
+      "id": 388145,
+      "name": "Atakent",
+      "ascii_name": "Atakent",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.40067,
+      "longitude": 34.0579,
+      "priority": 3
+    },
+    {
+      "id": 10632124,
+      "name": "Atayurt",
+      "ascii_name": "Atayurt",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.38364,
+      "longitude": 34.02232,
+      "priority": 3
+    },
+    {
+      "id": 322887,
+      "name": "Avsallar",
+      "ascii_name": "Avsallar",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.62448,
+      "longitude": 31.76941,
+      "priority": 3
+    },
+    {
+      "id": 321580,
+      "name": "Belek",
+      "ascii_name": "Belek",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.8631,
+      "longitude": 31.06541,
+      "priority": 3
+    },
+    {
+      "id": 305680,
+      "name": "Beykonak",
+      "ascii_name": "Beykonak",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.32573,
+      "longitude": 30.30302,
+      "priority": 3
+    },
+    {
+      "id": 320986,
+      "name": "Boğazkent",
+      "ascii_name": "Bogazkent",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.85319,
+      "longitude": 31.16388,
+      "priority": 3
+    },
+    {
+      "id": 8069036,
+      "name": "Cikcilli",
+      "ascii_name": "Cikcilli",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.55403,
+      "longitude": 32.02962,
+      "priority": 3
+    },
+    {
+      "id": 317681,
+      "name": "Dalyan",
+      "ascii_name": "Dalyan",
+      "province": "Muğla",
+      "kind": "PPL",
+      "latitude": 36.83429,
+      "longitude": 28.6446,
+      "priority": 3
+    },
+    {
+      "id": 316214,
+      "name": "Düğrek",
+      "ascii_name": "Duegrek",
+      "province": "Muğla",
+      "kind": "PPL",
+      "latitude": 37.20617,
+      "longitude": 28.4097,
+      "priority": 3
+    },
+    {
+      "id": 313900,
+      "name": "Göynük",
+      "ascii_name": "Goeynuek",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.66,
+      "longitude": 30.55,
+      "priority": 3
+    },
+    {
+      "id": 312422,
+      "name": "Hasyurt",
+      "ascii_name": "Hasyurt",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.32415,
+      "longitude": 30.22285,
+      "priority": 3
+    },
+    {
+      "id": 8378719,
+      "name": "Kadriye",
+      "ascii_name": "Kadriye",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.88655,
+      "longitude": 31.00608,
+      "priority": 3
+    },
+    {
+      "id": 6692513,
+      "name": "Kargıcak",
+      "ascii_name": "Kargicak",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.47817,
+      "longitude": 32.10931,
+      "priority": 3
+    },
+    {
+      "id": 308208,
+      "name": "Kemerağzı",
+      "ascii_name": "Kemeragzi",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 37.10647,
+      "longitude": 30.39864,
+      "priority": 3
+    },
+    {
+      "id": 319528,
+      "name": "Kestel",
+      "ascii_name": "Kestel",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.50861,
+      "longitude": 32.08278,
+      "priority": 3
+    },
+    {
+      "id": 306962,
+      "name": "Kocahasanlı",
+      "ascii_name": "Kocahasanli",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.58417,
+      "longitude": 34.27359,
+      "priority": 3
+    },
+    {
+      "id": 306626,
+      "name": "Konaklı",
+      "ascii_name": "Konakli",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.59251,
+      "longitude": 31.89539,
+      "priority": 3
+    },
+    {
+      "id": 304964,
+      "name": "Mahmutlar",
+      "ascii_name": "Mahmutlar",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.49463,
+      "longitude": 32.09085,
+      "priority": 3
+    },
+    {
+      "id": 297130,
+      "name": "Mavikent",
+      "ascii_name": "Mavikent",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.31667,
+      "longitude": 30.35,
+      "priority": 3
+    },
+    {
+      "id": 8068982,
+      "name": "Oba",
+      "ascii_name": "Oba",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.55013,
+      "longitude": 32.0596,
+      "priority": 3
+    },
+    {
+      "id": 302816,
+      "name": "Payallar",
+      "ascii_name": "Payallar",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.6016,
+      "longitude": 31.85057,
+      "priority": 3
+    },
+    {
+      "id": 302496,
+      "name": "Poyracık",
+      "ascii_name": "Poyracik",
+      "province": "İzmir",
+      "kind": "PPL",
+      "latitude": 39.08722,
+      "longitude": 27.35099,
+      "priority": 3
+    },
+    {
+      "id": 299044,
+      "name": "Pınarbaşı",
+      "ascii_name": "Pinarbasi",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.7034,
+      "longitude": 34.3627,
+      "priority": 3
+    },
+    {
+      "id": 6692524,
+      "name": "Sarigerme",
+      "ascii_name": "Sarigerme",
+      "province": "Muğla",
+      "kind": "PPL",
+      "latitude": 36.71549,
+      "longitude": 28.70436,
+      "priority": 3
+    },
+    {
+      "id": 301238,
+      "name": "Side",
+      "ascii_name": "Side",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.76667,
+      "longitude": 31.38889,
+      "priority": 3
+    },
+    {
+      "id": 8068981,
+      "name": "Tosmur",
+      "ascii_name": "Tosmur",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.53201,
+      "longitude": 32.05287,
+      "priority": 3
+    },
+    {
+      "id": 298729,
+      "name": "Turunçova",
+      "ascii_name": "Turuncova",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.36889,
+      "longitude": 30.1375,
+      "priority": 3
+    },
+    {
+      "id": 447025,
+      "name": "Türkler",
+      "ascii_name": "Tuerkler",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.60198,
+      "longitude": 31.82067,
+      "priority": 3
+    },
+    {
+      "id": 298091,
+      "name": "Varsak",
+      "ascii_name": "Varsak",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.99009,
+      "longitude": 30.71648,
+      "priority": 3
+    },
+    {
+      "id": 297838,
+      "name": "Yalıkavak",
+      "ascii_name": "Yalikavak",
+      "province": "Muğla",
+      "kind": "PPL",
+      "latitude": 37.10528,
+      "longitude": 27.29722,
+      "priority": 3
+    },
+    {
+      "id": 325159,
+      "name": "Çamyuva",
+      "ascii_name": "Camyuva",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.55361,
+      "longitude": 30.55957,
+      "priority": 3
+    },
+    {
+      "id": 318749,
+      "name": "Çeşmeli",
+      "ascii_name": "Cesmeli",
+      "province": "Mersin",
+      "kind": "PPL",
+      "latitude": 36.68599,
+      "longitude": 34.42189,
+      "priority": 3
+    },
+    {
+      "id": 6692520,
+      "name": "Çolaklı",
+      "ascii_name": "Colakli",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.83739,
+      "longitude": 31.31842,
+      "priority": 3
+    },
+    {
+      "id": 8068986,
+      "name": "Çıplaklı",
+      "ascii_name": "Ciplakli",
+      "province": "Antalya",
+      "kind": "PPL",
+      "latitude": 36.56266,
+      "longitude": 32.05226,
+      "priority": 3
+    },
+    {
+      "id": 302986,
+      "name": "Özdere",
+      "ascii_name": "OEzdere",
+      "province": "İzmir",
+      "kind": "PPL",
+      "latitude": 38.01611,
+      "longitude": 27.12806,
+      "priority": 3
+    },
+    {
+      "id": 311711,
+      "name": "İçmeler",
+      "ascii_name": "Icmeler",
+      "province": "Muğla",
+      "kind": "PPL",
+      "latitude": 36.79859,
+      "longitude": 28.22635,
+      "priority": 3
+    }
+  ]
+}

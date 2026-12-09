@@ -15,6 +15,8 @@ const dayFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full', timeZone
 const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: 'UTC' });
 const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const coordinate = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const metric = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
+const localRun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
 
 function calendarDays() {
   const formatter = new Intl.DateTimeFormat('en-CA', {
@@ -33,7 +35,28 @@ let plan;
 let request;
 let map;
 let activePin;
+let lastRequestAt = 0;
 const mapArea = [[34.3, 24.3], [41.4, 38.0]];
+
+function showWeather() {
+  const weather = plan?.weather;
+  const daily = weather?.days?.[dates[chosen]];
+  byId('weather').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
+  byId('weather-refresh').disabled = plan?.state === 'loading';
+  byId('weather-values').hidden = !daily;
+  byId('weather-source').hidden = !daily;
+  if (!daily) {
+    byId('weather-status').textContent = plan?.state === 'loading' ? 'Hava tahmini alınıyor.' :
+      weather?.state === 'busy' ? 'Hava servisi meşgul. Biraz sonra yeniden deneyebilirsin.' :
+      'Bu gün için saatlik hava tahmini alınamadı.';
+    return;
+  }
+  byId('weather-temp').textContent = `${metric.format(daily.temperature_min_c)} – ${metric.format(daily.temperature_max_c)} °C`;
+  byId('weather-humidity').textContent = `%${metric.format(daily.humidity_min_pct)}`;
+  byId('weather-wind').textContent = `${metric.format(daily.wind_max_kmh)} km/sa`;
+  const hoursLabel = daily.hours === 24 ? '24 saat' : `${daily.first_hour}–${daily.last_hour} arası`;
+  byId('weather-status').textContent = `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
+}
 
 function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
@@ -47,16 +70,17 @@ function showDate() {
   const note = {
     loading: 'Seçtiğin nokta ve gün kontrol ediliyor.',
     outside: 'Bu nokta çalışma alanının dışında. Haritadan veya listeden başka bir konum seç.',
-    error: 'Önizleme servisine erişilemedi. Konumu yeniden seçerek tekrar deneyebilirsin.',
-    freshness_unknown: 'Kayıtlı kaynak verisinin güncelliği doğrulanamadı. Bu gün için tehlike sınıfı gösterilmiyor.',
-    unavailable: 'Seçtiğin gün için kullanılabilir bir tahmin bulunmuyor.',
+    error: 'Planlayıcıya erişilemedi. Konumu yeniden seçerek tekrar deneyebilirsin.',
+    freshness_unknown: 'EFFIS tahmininin güncelliği doğrulanamadı. Bu günün tehlike sınıfı belirsiz.',
+    unavailable: 'Bu konum ve gün için doğrulanmış EFFIS tehlike sınıfı yok.',
     verified: 'Sınıf, seçtiğin günün bölgesel hava koşullarını açıklar.',
     example: 'Bu sınıf, arayüzü göstermek için hazırlanmış örnek bir değerdir.',
   };
   byId('condition').dataset.level = day?.danger_class ?? 'unknown';
-  byId('day-condition').textContent = day?.label ?? label[state];
+  byId('day-condition').textContent = state === 'unavailable' && mode === 'source' ? 'Sınıf yok' : day?.label ?? label[state];
   byId('day-message').textContent = note[state];
   byId('vegetation-message').textContent = plan?.monthly_context?.message ?? 'Bitki örtüsü değerlendirmesi hazır olduğunda burada gösterilecek.';
+  showWeather();
   byId('days').querySelectorAll('button').forEach((button, n) => {
     const selected = n === chosen;
     button.setAttribute('aria-pressed', String(selected));
@@ -75,15 +99,20 @@ function render() {
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
+  const weatherDays = Object.keys(plan?.weather?.days ?? {}).length;
   byId('period-summary').textContent = mode === 'demo' ? 'Altı tehlike sınıfı ve bir boş gün örneği.' :
     plan?.state === 'loading' ? 'Kaynak kayıtları kontrol ediliyor.' :
     plan?.coverage === 'outside_supported_area' ? 'Bu nokta desteklenen çalışma alanında yer almıyor.' :
-    plan?.period_summary?.message ?? 'Günü seçerek veri durumunu gör.';
+    weatherDays && !plan?.period_summary?.verified_days ?
+      `${weatherDays} gün için hava tahmini hazır. EFFIS tehlike sınıfı belirsiz.` :
+      plan?.period_summary?.message ?? 'Günü seçerek veri durumunu gör.';
   const buttons = dates.map((day, n) => {
     const stamp = new Date(day + 'T00:00:00Z');
     const entry = plan?.days?.find((row) => row.requested_day === day);
+    const weatherToday = plan?.weather?.days?.[day];
     const status = entry?.danger_class ? classes[entry.danger_class] :
-      entry?.state === 'freshness_unknown' ? 'Belirsiz' : plan?.state === 'loading' ? 'Bekleniyor' : 'Veri yok';
+      entry?.state === 'freshness_unknown' ? 'Belirsiz' : plan?.state === 'loading' ? 'Bekleniyor' :
+        mode === 'source' && plan?.days?.length ? 'Sınıf yok' : 'Veri yok';
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'day-button';
@@ -97,6 +126,14 @@ function render() {
       element.textContent = value;
       element.className = cls;
       button.append(element);
+    }
+    if (weatherToday) {
+      const temperature = document.createElement('span');
+      temperature.className = 'day-temp';
+      temperature.textContent = `${Math.round(weatherToday.temperature_max_c)}°`;
+      temperature.setAttribute('aria-hidden', 'true');
+      button.setAttribute('aria-label', `${dayFormat.format(stamp)}, tehlike sınıfı ${status}, en yüksek ${Math.round(weatherToday.temperature_max_c)} derece`);
+      button.append(temperature);
     }
     button.addEventListener('click', () => selectDay(n));
     return button;
@@ -120,6 +157,7 @@ async function refresh() {
   }
   const current = new AbortController();
   request = current;
+  lastRequestAt = Date.now();
   plan = { state: 'loading' };
   render();
   const params = new URLSearchParams({
@@ -144,7 +182,7 @@ async function refresh() {
 function pick(next, key, recenter) {
   place = next;
   byId('place').querySelector('option[value="custom"]')?.remove();
-  if (key === 'custom') byId('place').add(new Option('Haritadaki nokta', 'custom'));
+  if (key === 'custom') byId('place').add(new Option(next.name, 'custom'));
   byId('place').value = key;
   if (activePin) {
     const latlng = [place.latitude, place.longitude];
@@ -152,6 +190,65 @@ function pick(next, key, recenter) {
     if (recenter) map.panInside(latlng, { padding: [65, 65], animate: false });
   }
   refresh();
+}
+
+const search = byId('place-query');
+const searchPanel = byId('place-results');
+const matches = byId('place-matches');
+const normalizePlace = (value) => value.trim().toLocaleLowerCase('tr-TR')
+  .normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
+let placeList;
+let queryRevision = 0;
+
+function closePlaceSearch() {
+  queryRevision++;
+  searchPanel.hidden = true;
+  matches.replaceChildren();
+}
+
+async function findPlaces(focusResult = false) {
+  const revision = ++queryRevision;
+  const query = normalizePlace(search.value);
+  if (query.length < 2) {
+    closePlaceSearch();
+    return;
+  }
+  searchPanel.hidden = false;
+  matches.replaceChildren();
+  byId('place-status').textContent = 'Yerler aranıyor…';
+  try {
+    placeList ??= fetch('/places.json').then(async (response) => {
+      if (!response.ok) throw new Error('places');
+      return (await response.json()).places.map((point) => ({
+        ...point, normalized: normalizePlace(point.name), ascii: normalizePlace(point.ascii_name),
+      }));
+    }).catch(() => { placeList = undefined; return null; });
+    const list = await placeList;
+    if (revision !== queryRevision) return;
+    if (!list) throw new Error('places');
+    const score = (point) => Math.min(...[point.normalized, point.ascii].map((name) =>
+      name === query ? 0 : name.startsWith(query) ? 1 : name.includes(query) ? 2 : 3));
+    const results = list.map((point) => [score(point), point]).filter(([rank]) => rank < 3)
+      .sort(([a], [b]) => a - b).slice(0, 6);
+    byId('place-status').textContent = results.length ? `${results.length} yer gösteriliyor.` : 'Eşleşen yer bulunamadı.';
+    for (const [, point] of results) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = `${point.name} · ${point.province}`;
+      button.addEventListener('click', () => {
+        search.value = '';
+        search.focus();
+        closePlaceSearch();
+        pick(point, 'custom', true);
+      });
+      item.append(button);
+      matches.append(item);
+    }
+    if (focusResult) matches.querySelector('button')?.focus();
+  } catch {
+    if (revision === queryRevision) byId('place-status').textContent = 'Yer listesi yüklenemedi.';
+  }
 }
 
 function startMap() {
@@ -206,6 +303,28 @@ function startMap() {
 
 byId('place').addEventListener('change', ({ target }) => {
   if (places[target.value]) pick(places[target.value], target.value, true);
+});
+search.addEventListener('input', () => findPlaces());
+byId('place-search').addEventListener('submit', (event) => {
+  event.preventDefault();
+  findPlaces(true);
+});
+byId('place-search').addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !searchPanel.hidden) {
+    event.preventDefault();
+    search.focus();
+    closePlaceSearch();
+  }
+});
+byId('place-search').addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !byId('place-search').contains(event.relatedTarget)) closePlaceSearch();
+});
+document.addEventListener('pointerdown', (event) => {
+  if (!byId('place-search').contains(event.target)) closePlaceSearch();
+});
+byId('weather-refresh').addEventListener('click', refresh);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && mode === 'source' && Date.now() - lastRequestAt >= 15 * 60 * 1000) refresh();
 });
 byId('jump-to-day').addEventListener('click', () => selectDay(chosen, true));
 for (const [id, direction] of [['previous-day', -1], ['next-day', 1]]) {
