@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Son kullanıcı ürünü ve ilk iki aşama](CONSUMER_PRODUCT_PLAN_2026-12-09.md) | Geçmiş analizden ayrı konum/gün ürünü; günlük resmî tehlike ve aylık AI rollerinin sınırı; 2.889 temsil noktası/yedi kullanım senaryosu ve 55 test, açık kaynak zamanı |
 | [Eğitilmiş modelin kullanım girdileri](MONTHLY_NDMI_INPUT_READINESS_2026-12-09.md) | İki resmî CDS paketi/4.032 ham değer, altı güncel Landsat sahnesi/28 aday girdi, dört eski kaynak-farkı tanısı ve açık A ile tek Muğla deneysel sonucu; genel kaynak/üretim kabulü ayrı |
 | [Eğitim devri sonrası model karşılaştırması](MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) | Asistanın 11 yerel modeli/2022 seçimi, değişim tahmini, girdi çıkarma ve iç tarih tanısı; görülmüş 2023'te %27,44 MAE azalması, yeni kör test iddiası yok |
 | [Model eğitimini ve kodunu anlatabilmek](MODEL_TRAINING_EXPLAINED_2026-12-09.md) | Regresyon, XGBoost/boosting, zaman ayrımı, fit/predict, değişim hedefi, ayarlar ve mülakatta ölçülü sonuç anlatımı |

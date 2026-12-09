@@ -5,6 +5,30 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Son ürün açıklaması ve ilk iki aşamada yeni ilerleme:** web, seçilen yer
+ve gelecek gün için son kullanıcı ürünüdür; geçmiş analiz Power BI'dadır.
+Öneri: yer seçimi → desteklenen günleri karşılaştırma → sade açıklama;
+önceki harita ana ekran tercihi korunur. Günlük resmî FWI ile kendi aylık
+NDMI modeli ayrı; literatürde ilk ürün veya yangın olasılığı iddiası yok.
+[Ürün ve aşama planı](CONSUMER_PRODUCT_PLAN_2026-12-09.md).
+
+Webden bağımsız konum–tarih çekirdeği yazıldı. 24 yeni planlayıcı testi,
+üç okuma sınırı regresyon testi ve 28 mevcut kaynak/gösterim testiyle
+55 test geçti. Gerçek geometride 2.889 temsil noktası ve yedi kullanım
+senaryosu kontrol edildi; dört il örneği doğru kapsamda, kapsam dışı
+nokta taşınmıyor, komşu noktaya kaynak cevabı kopyalanmıyor. Eksik günlerle
+haftalık düşük sınıf üretilmiyor. Kullanıcı cevabına ham eğitim satırı/
+araştırma puanı konmadı; tek aylık deney genel kullanıma açılmadı.
+
+1. aşamada yeni GML yanıtı üretim saati vermedi. Yeni WMTS yolu boyutta
+durdu: 2 MiB sınırı son okumada 506 bayt aşıldı, bu hata kaydedildi.
+Üretici kodun o anki kopyası korundu; okuyucu kalan bayta göre okuma
+yapacak biçimde düzeltildi ve üç test geçti. Aynı istekler yenilenmedi;
+WMTS belgesi tamamlanmış/yorumlanmış sayılmaz. Güncellik/gün anlamı
+hâlâ açık; gerçek örnekler gri kalıyor. 2. aşamada çevrimdışı mantık
+tamam, canlı kaynak adaptörü kabulü açık. 3. aşama web başlamadı.
+`configs/forest_planner_readiness_v1.json` güncel iz kaydıdır.
+
 **9 Aralık son devam — iki resmî hava paketi ve tek güncel deney tamam:**
 İkinci CDS isteği başarılı oldu ve dosya alındı. İki ZIP toplam 173.498
 bayt; dosya başına altı değişken × 336 saat, toplam 4.032 ham sayı ve

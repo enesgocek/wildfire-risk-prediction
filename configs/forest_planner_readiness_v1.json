@@ -1,0 +1,93 @@
+{
+  "version": "forest_planner_readiness_v1",
+  "client_day": "2026-12-09",
+  "consumer_product_plan": "configs/forest_planner_product_v1.json",
+  "product_plan_sha256": "05b328ffdbfc59aad15c328429f505b3766ff61f07b8a1b899f58ae8c3f1fa86",
+  "stage_1": "open_provider_freshness_and_day_semantics_not_verified",
+  "stage_2": "offline_location_day_core_passed_live_adapters_not_admitted",
+  "stage_3": "web_not_started_user_customization_pending",
+  "offline_audit": {
+    "path": "outputs/reports/dataset/forest_planner_audit_v1/20261209T165622Z_c17b17ad/readback.json",
+    "sha256": "5dc8558ad03eba319d3a9e0c21519a14e9fb6a07b9f9c5d195eb19c7b4ddd00f"
+  },
+  "retained_cells": 2889,
+  "representative_points_checked": 2889,
+  "consumer_cases": {
+    "Antalya_day": {
+      "coverage": "supported",
+      "days": 1,
+      "states": [
+        "freshness_unknown"
+      ]
+    },
+    "Izmir_day": {
+      "coverage": "supported",
+      "days": 1,
+      "states": [
+        "freshness_unknown"
+      ]
+    },
+    "Mersin_day": {
+      "coverage": "supported",
+      "days": 1,
+      "states": [
+        "freshness_unknown"
+      ]
+    },
+    "Mugla_week": {
+      "coverage": "supported",
+      "days": 7,
+      "states": [
+        "freshness_unknown",
+        "freshness_unknown",
+        "freshness_unknown",
+        "freshness_unknown",
+        "freshness_unknown",
+        "freshness_unknown",
+        "freshness_unknown"
+      ]
+    },
+    "nearby_point_not_same_source_point": {
+      "coverage": "supported",
+      "days": 1,
+      "states": [
+        "unavailable"
+      ]
+    },
+    "unavailable_far_day": {
+      "coverage": "supported",
+      "days": 1,
+      "states": [
+        "unavailable"
+      ]
+    },
+    "unsupported_city": {
+      "coverage": "outside_supported_area",
+      "days": 0,
+      "states": []
+    }
+  },
+  "focused_tests_passed": 55,
+  "source_format_probe": {
+    "path": "outputs/reports/dataset/fire_weather_time_formats_v1/20261209T165349Z_3cd8611e/readback.json",
+    "sha256": "9dd20b32fdd23235fb2375f937405dbefbc205a0a3b8fc5f2bde6cd53c7276b0",
+    "status": "stopped",
+    "stop_code": "byte_or_time_budget",
+    "observed_body_bytes": 2097658,
+    "configured_limit_bytes": 2097152,
+    "body_overrun_bytes": 506,
+    "original_producer_snapshot": "outputs/reports/dataset/fire_weather_time_formats_v1/20261209T165349Z_3cd8611e/producer_at_probe.py",
+    "original_producer_sha256": "ff9b4a243b6ade3588639b5eadacd5576f43b3d5ba30d93cd73c82fbce8da966",
+    "corrected_current_producer": "scripts/quality/probe_fire_weather_time_formats.py",
+    "corrected_current_producer_sha256": "d324566904a522356d891a6aee78693743895909b05e15993681a2184920c84c",
+    "same_requests_retried_after_stop": false,
+    "new_bounded_reader_regression_tests_passed": 3
+  },
+  "provider_timestamp_verified": false,
+  "new_model_training_or_prediction": false,
+  "general_monthly_source_admission": false,
+  "production_admission": false,
+  "final_2025_values_opened": false,
+  "website_started": false,
+  "Power_BI_modified": false
+}

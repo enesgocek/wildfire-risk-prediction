@@ -5,6 +5,33 @@ bitti; bu dosya yeni eğitim veya başka iş yetkisi değildir. AGENTS.md geçer
 
 ## Son teknik iş — modelin kullanım girdileri
 
+**Önce son kullanıcı ürününü esas al:** web, geçmiş veri tarayıcısı
+olmayacak. Geçmiş analiz Power BI'da; ürün seçilen yerde gelecek günlerin
+yangına elverişli koşullarını sade şekilde anlatacak. Önceki harita ana
+ekran tercihi korunur; akış/özellikler 3. aşamada kullanıcıyla kesinleşir.
+`docs/CONSUMER_PRODUCT_PLAN_2026-12-09.md` ve
+`configs/forest_planner_product_v1.json` yeni kapsam kaydıdır.
+
+`forest_planner.py` çevrimdışı konum/gün çekirdeği hazır: 2.889 gerçek
+temsil noktası/yedi kullanım senaryosu, 24 yeni planlayıcı testi ve
+kaynak/okuma kontrolleriyle 55 test geçti. Kanıt:
+`forest_planner_audit_v1/20261209T165622Z_c17b17ad`.
+Komşu konuma/şehre veri taşıma, belirsiz haftayı düşük ilan etme ve
+araştırma puanını kullanıcı cevabına koyma yok. Bu canlı HTTP servisi
+veya kaynağın üretime kabulü değildir; web henüz başlamadı.
+
+1. aşamadaki yeni kaynak denemesi:
+`fire_weather_time_formats_v1/20261209T165349Z_3cd8611e`.
+GML'de üretim saati yok. WMTS büyük gövdesi boyutta durdu; son okumada
+506 bayt aşım oldu, kaynak kodu snapshot ile korundu. Yeni okuyucu
+başlık/kalan bayt kontrolüyle düzeltildi ve üç test geçti. Aynı iki
+isteği yenileme; kısmi WMTS'yi kabul edilmiş metadata sayma.
+`configs/forest_planner_readiness_v1.json` tüm sonuçları bağlar.
+Üretim saati/gün eşleştirmesi için farklı doğrulanabilir resmî kanıt
+yolu gerek; HTTP Date veya tarayıcı takviminden çıkarma. Tek Muğla
+aylık deney yetkisi bütün alanlara genişletilmedi. 1. aşama açık;
+2. aşama çevrimdışı mantık tamam/canlı adaptör açık; 3. aşama bekler.
+
 **Son tamamlanan:** iki CDS ZIP'i yerelde doğrulandı; dosya başına altı
 değişken × 336 saat, toplam 4.032 ham değer/22 özet. İkinci istek/indirme
 artık beklenmiyor. Yeni `era5_land_arco_point.py` ve sekiz test eklendi;

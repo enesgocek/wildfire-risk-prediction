@@ -2404,3 +2404,20 @@ eksik veya güncelliği doğrulanamayan sayısal verinin gri kalmasını kodlad�
 eski yanıt çevrimdışı yeniden ayrıştırıldı, güncel kaynak kanıtı olmadan
 hiçbirine renkli tehlike sınıfı atanmadı. Bu otomatik teknik prova olup
 kullanıcı/saha incelemesi, yayın veya tahmin doğrulaması değildir.
+
+## 9 Aralık — son kullanıcı kapsamı ve planlayıcı mantığı
+
+Araştırmacı geçmiş veri ekranı yerine konum ve gelecek gün odaklı ürün
+istediğini netleştirdi. Asistan ürün önerisini günlük resmî FWI ve kendi
+aylık NDMI modelini ayırarak hazırladı; özgünlük veya gerçek yangın
+başarımı kanıtı uydurmadı. Web/arayüz başlatmadan konum–tarih çekirdeğini
+kodladı; 2.889 temsil noktasını ve yedi gerçek cevap senaryosunu otomatik
+kontrol etti. Bu kullanıcı değerlendirmesi veya saha doğrulaması değildir.
+
+Yeni kaynak biçimi denemesinde GML'den üretim zamanı alınamadı. Büyük
+WMTS gövdesinin son okumasında 506 bayt sınır aşımı kaydedildi. Rapor ve
+orijinal kod snapshot'ı korundu; okuyucu düzeltildi, aynı istekler tekrar
+yapılmadı. Üç sınır testiyle birlikte 55 ilgili test geçti. Kaynak
+güncelliği belirsiz kayıtlar gri, kapsam dışı/boşlar veri yok kaldı.
+Yeni model çağrısı, geniş aylık kullanım kabulü, web, Power BI, nihai
+birleştirme veya 2025 erişimi yapılmadı. Son UI kararları kullanıcıda kaldı.

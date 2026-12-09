@@ -74,6 +74,18 @@ kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
 
 ## Yazım ve kayıt
 
+- Kullanıcının 9 Aralık 2026 son ürün açıklaması: web sitesi son
+  kullanıcının seçtiği konum ve gelecek günlerdeki orman koşulları/
+  yangına elverişliliği anlamasına yarayan üründür. Geçmiş veri satırları,
+  model puan tabloları veya araştırma inceleme ekranı ana ürün değildir;
+  geçmiş analiz Power BI'da kalır. Ürün önerisi nesnel sınırlarıyla
+  hazırlanır; günlük resmî FWI ile kendi aylık NDMI modelinin rolleri
+  karıştırılmaz, haftalık tutuşma olasılığı uydurulmaz. Önce 1. aşama
+  güncel kaynak ve 2. aşama konum–tarih servis mantığı ilerletilir;
+  web uygulaması 3. aşamada kullanıcı özelleştirmesiyle ele alınır.
+  Önceki harita ana ekran tercihi kendiliğinden değiştirilmez. Öneri ve
+  mevcut teknik sınır `configs/forest_planner_product_v1.json` içindedir.
+
 - Kullanıcının 9 Aralık 2026 iki ayrı A kararı: aylık model son hazır
   referansla, referans yaşı ve gerçek hedef dönemi açıkça gösterilerek
   yardımcı bağlam olarak hazırlanır. Örneğin 29 Kasım–29 Aralık dönemi,
