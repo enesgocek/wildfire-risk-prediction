@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Aylık veri setinin son kontrol ve onay raporu](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md) | İlk iki kapanış tamam; 531.115 ana kayıt/28 girdi, güncel beş parça denetimi ve kimliği belirli rapora bağlı nihai birleştirme kararı |
 | [Aylık veri setinin dört kapanış işi](MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md) | Seçilen 2018–2021/2022/2023 ayrımı, kalite ve son denetim, rapora bağlı onay, birleştirme ve bağımsız eğitim paketi kontrolü |
 | [Aylık indeks için ayrı veri parçaları](MONTHLY_NDMI_COMPONENTS_2026-12-09.md) | 1.011.150'şer uydu girdi/hedef/hava satırı, 2.889 statik hücre, 11.122.650 bağımsız hava sayısı ve henüz kabul edilmemiş yeni yıl ayrımı |
 | [Bitki örtüsü kaynaklarının tam denetimi](VEGETATION_SOURCE_AUDIT_2026-12-09.md) | 355 tarih/32.660 ham parça, 2.058.290 satır, 350 gelecek takvim, destek oranı aşımı ve aylık hedef hazırlığı A kararı |

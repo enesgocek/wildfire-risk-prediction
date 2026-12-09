@@ -5,6 +5,20 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık son: ilk iki kapanış işi tamam; rapora bağlı birleştirme onayı bekleniyor.**
+Araştırmacı 0,80 ana uydu destek/tam hava kuralını, 0,50/0,95 yardımcı
+maskeleri seçti. 1.011.150 kayıt için yıl/kalite işaretleri hazır;
+ana grup 357.962 öğrenme/86.655 ayar/86.498 ayrı değerlendirme kaydı.
+Beş parçanın güncel baytları, bütün satırları ve kaynak defterleri;
+14.871.220 sonlu ana girdi değeri, maskeler/nedenler doğrulandı.
+42 test ve gerçek raporla onaysız yazmayı reddetme kontrolü geçti.
+Rapor `MNDMI-20261209T004857Z_b761c843`, kanonik SHA
+`a01487b446c9801c7f7dfba2e81b35adaaa5e0e87bf61517df9e6f77e1f12378`.
+Gerçek onay/birleşik veri klasörü yok. Kalan: açık onay, ardından
+birleştirme/bağımsız okuma ve manuel eğitim paketi. Eğitim, puanlama,
+web veya 2025 final değeri erişimi yapılmadı.
+[Son kontrol ve onay kapsamı](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
 **9 Aralık yeni karar: aylık modelin yıl ayrımı seçildi.** Araştırmacı
 2018–2021 öğrenme/2022 ayar/2023 ayrı değerlendirme önerisini kabul etti.
 Eski yangın ayrımı ve kapalı 2025 korunuyor; nihai birleştirme onayı değil.

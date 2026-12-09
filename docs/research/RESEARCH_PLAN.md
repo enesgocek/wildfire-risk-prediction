@@ -7,6 +7,12 @@ Araştırma kabul ölçütleri ve akademik dürüstlük koşulları korunur;
 
 ## 8 Aralık seçilen ürün — orman koşulları ve yangına elverişlilik
 
+9 Aralık son: araştırmacı 0,80 ana uydu destek/tam hava ve 0,50/0,95
+yardımcı maskeleri seçti. Seçilen yeni yıl/kalite protokolü uygulandı;
+güncel beş parça son kontrolü tamamlandı. Kapsam geriye dönük gözlenen
+aylık indekstir, canlı yangın olasılığı değil. Birleştirme onayı bekleniyor.
+[Son kontrol ve onay kapsamı](../MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
 9 Aralık sonraki karar: yeni aylık model için 2018–2021 öğrenme, 2022 ayar
 karşılaştırması ve 2023 ayrı değerlendirme yönü seçildi. Eski yangın
 araştırmasının ayrımı/kapalı 2025 testi korunur. Kalite protokolü, son

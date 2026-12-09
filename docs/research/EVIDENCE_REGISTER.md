@@ -2794,3 +2794,18 @@ güncel son kontrol, rapora bağlı onay, birleştirme ve bağımsız eğitim
 paketi kontrolü. Bu kayıt yeni sayısal deney, nihai kalite/merge onayı,
 model başarımı veya canlı ürün kabulü değil; eski yangın ayrımı/2025 aynı.
 [Karar kapsamı ve hazır tanımı](../MONTHLY_NDMI_CLOSURE_PLAN_2026-12-09.md).
+
+## E296 — 9 Aralık: seçilen kalite ve bütün satırlarda son kontrol
+
+Araştırmacı 0,80 ana/tam hava, 0,50/0,95 yardımcı yönünü seçti. Kurallar
+1.011.150 satırda uygulandı; ana sayılar 357.962/86.655/86.498. Güncel
+beş parça/kaynak kimlikleri doğrulandı; bütün satırlar, maskeler/nedenler
+ve 14.871.220 sonlu ana girdi değeri tekrar kontrol edildi. Son rapor
+`MNDMI-20261209T004857Z_b761c843`, kanonik SHA
+`a01487b446c9801c7f7dfba2e81b35adaaa5e0e87bf61517df9e6f77e1f12378`.
+42 test geçti. Eski yangın kapısı korunarak yeni hedefe sürümlü kapı
+hazırlandı; gerçek raporla onaysız çağrı reddedildi. Sentetik test
+makbuzu gerçek onay değildir. İlk iki kapanış tamam; gerçek onay/
+birleşim/eğitim/puanlama veya 2025 final erişimi yok. Retrospektif
+indeks kapsamı canlı yangın olasılığı kabulü sayılmadı.
+[Son ölçüler ve onay kapsamı](../MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).

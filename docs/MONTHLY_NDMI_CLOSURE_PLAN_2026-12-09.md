@@ -7,6 +7,12 @@ kapalı 2025 final testi değişmedi. Karar nihai birleştirme/eğitim izni değ
 `configs/monthly_ndmi_split_direction_v1.json` karar kaydıdır. Hash bağlı
 önceki hazırlık sözleşmesi ve veri parçaları değiştirilmedi.
 
+**9 Aralık aynı gün ilerleme:** 0,80 ana kalite/tam hava ve 0,50/0,95
+yardımcı seçiminden sonra aşağıdaki 1 ve 2 tamamlandı. Son rapor
+`MNDMI-20261209T004857Z_b761c843`; gerçek onay yok. Şimdi 3'te açık
+karar bekleniyor, ardından 4 yürütülecek.
+[Son kontrol ve birleştirme kapsamı](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
 ## Hazır olanlar
 
 Geçmiş uydu, gelecek indeks adayı ve hava parçaları ayrı ayrı 1.011.150
@@ -45,8 +51,8 @@ bu yıl önceden açılmamış test diye sunulmayacak.
 Bu dört iş paketi yüzlerce yeni veri toplama aşaması değildir; alt
 kontroller kapanış paketlerinin içinde izlenecek. Yeni somut hata çıkarsa
 ilgili pakette çözülür; sırf daha fazla kontrol yapılabilir diye kapsam
-sürekli büyütülmez. Şu anda ilk paket başlatılabilir; ikinci tamamlanmadan
-üçüncüde onay istenmez. Hiçbiri bu karar kaydıyla bitmiş sayılmadı.
+sürekli büyütülmez. Bu ilk plan kaydı tek başına paketleri tamamlamadı;
+aynı gün gerçekleşen tamamlanma yukarıdaki ayrı raporla belgelendi.
 
 ## Ne zaman "hazır" denebilir?
 

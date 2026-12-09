@@ -1,0 +1,62 @@
+{
+  "version": "monthly_ndmi_dataset_protocol_v1",
+  "decision_date": "2026-12-09",
+  "task": "retrospective_monthly_observed_NDMI",
+  "researcher_method_choices_accepted": true,
+  "independent_scientific_validation_demonstrated": false,
+  "parent_preparation_sha256": "6f095c70f251bf43c7d9bd6b38488608bb9f77f412e3aaed0ee97c237ee65ca6",
+  "year_direction_sha256": "1e4fb33fd7026971b2cda8b205040fc44fe61467c52420a004e824ec106950f3",
+  "quality_decision_source": "explicit_user_A_main_0p80_auxiliary_0p50_0p95_full_weather",
+  "split_id": "monthly_learning_2018_2021_tuning_2022_assessment_2023",
+  "roles": {"learning": [2018, 2019, 2020, 2021], "tuning": [2022], "separate_assessment": [2023]},
+  "purge_future_target_crossing_role_boundary": true,
+  "same_role_year_change_alone_is_purge": false,
+  "target": {
+    "name": "future_observed_30d_NDMI",
+    "unit": "unitless_index",
+    "aggregation": "area_weighted_mean_of_valid_nonwater_land_pixel_temporal_medians",
+    "window_days": 30,
+    "endpoint_lead_days": [30, 31, 32, 35, 36],
+    "endpoint_selected_from_calendar_before_future_QA": true,
+    "image_time_overlap_with_inputs_permitted": false,
+    "forest_only_pixel_mask_proven": false,
+    "missing_is_zero": false,
+    "is_fire_ignition_probability_or_measured_fuel_moisture": false
+  },
+  "main_quality": {
+    "vegetation_support_to_aoi_minimum_all_three_windows": 0.8,
+    "weather_primary_eligible_required": true,
+    "all_28_primary_features_finite_required": true,
+    "target_observed_required": true,
+    "within_selected_role_boundary_required": true,
+    "support_ratio_above_one": "retain_without_clipping_with_explicit_flag",
+    "support_ratio_is_exact_fraction": false,
+    "universal_validated_quality_threshold_claimed": false,
+    "same_valid_pixel_footprint_in_input_and_target_proven": false
+  },
+  "auxiliary_quality_thresholds": [0.5, 0.95],
+  "features": {
+    "weather_count": 11, "landscape_count": 12, "vegetation_index_count": 4,
+    "known_calendar_lead_count": 1, "primary_total": 28,
+    "future_observation_quality_as_feature": false,
+    "future_observed_weather_as_feature": false,
+    "observation_age_or_missingness_flags_as_primary_model_features": false,
+    "roads_forced_into_this_NDMI_model": false
+  },
+  "output_rules": {
+    "retain_all_1011150_cohort_rows": true,
+    "retain_boundary_purged_and_missing_rows_with_reasons": true,
+    "only_selected_main_mask_is_main_analysis": true,
+    "raw_components_modified": false,
+    "final_merge_requires_fresh_review_and_explicit_user_approval": true,
+    "training_and_scoring_execution_by_assistant_authorized": false
+  },
+  "limitations": {
+    "historical_publication_and_live_input_compatibility_proven": false,
+    "assessment_2023_values_seen_for_technical_QA": true,
+    "assessment_issue_period": "2023-01-01_to_2023-11-29",
+    "old_fire_research_changed": false,
+    "2025_final_values_closed": true,
+    "daily_live_weather_layer_is_separate_and_still_requires_numeric_access_validation": true
+  }
+}

@@ -2315,3 +2315,16 @@ kontrolüne ek 21 çiftlik ayrı örnekle denetlendi. Statik eksiklik koruması
 Yıl ayrımı ve kalite profilleri asistan kararıyla bilimsel kabul edilmedi;
 somut alternatif araştırmacıya soruldu. Eğitim/puanlama ve final merge
 başlatılmadı; yeni ürünün yangın başarımı veya canlı uyumu uydurulmadı.
+
+## 9 Aralık — seçilen yıl/kalite kuralları ve nihai ön kontrol
+
+Araştırmacı yeni yıl ayrımı ile 0,80 ana/tam hava ve 0,50/0,95 yardımcı
+kurallarını seçti. Asistan kararları ayrı protokole ve 1.011.150 satırlık
+kalite/rol bileşenine uyguladı; kayıtlar ve nedenleri korundu. Son denetim
+beş güncel parçayı, kaynak kimliklerini, bütün maskeleri ve 14.871.220
+sonlu ana girdiyi otomatik kontrol etti. Saha/uzman doğrulaması veya
+model başarımı olarak sunulmadı. Eski yangın kapısını değiştirmeden
+yeni göreve sürümlü onay kapısı ve birleştirici hazırlandı; 42 test geçti.
+Gerçek rapor onaysız denenince çıktı üretmeden reddetti. Sentetik birim
+testi makbuzları gerçek onay yapılmadı. Açık nihai onay alınmadığından
+birleştirme, eğitim ve puanlama başlatılmadı.

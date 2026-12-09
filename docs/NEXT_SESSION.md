@@ -6,6 +6,22 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**En güncel: kalite kararı alındı, ilk iki kapanış işi tamamlandı.**
+0,80 ana/tam hava, 0,50 ve 0,95 yardımcı. Beş parça güncel kontrolü
+`monthly_ndmi_final_review_v1/MNDMI-20261209T004857Z_b761c843` altında.
+Kanonik review SHA `a01487b446c9801c7f7dfba2e81b35adaaa5e0e87bf61517df9e6f77e1f12378`.
+İncelenen dosyalar/kod hash bağlı; değiştirme. 42 test ve gerçek
+raporla onaysız birleştirmeyi reddetme kontrolü geçti. Henüz gerçek
+onay makbuzu/birleşik veri klasörü yok; kullanıcı bu rapora bağlı açık
+kararı vermeden `merge_monthly_ndmi_dataset.py` üretim çalıştırma.
+Onay gelince kaynağın bu rapor kimliğiyle açık kullanıcı mesajı olduğunu
+doğrula ve UTC onay makbuzu kaydet; sonra bütün güncel kimlikleri
+`monthly_ndmi_final_merge_gate.require_final_merge_approval` ile kontrol
+eden birleştiriciyi kullan. Eski yangın kapısı değiştirilmedi. Birleşim
+sonrası bağımsız CSV/Parquet/girdi/hedef/rol okuması ve manuel eğitim
+paketi olmadan hazır deme. Eğitim/puanlama kullanıcıda.
+[Somut onay kapsamı](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
 **En güncel: aylık indeks için ayrı parçalar üretildi ve denetlendi.**
 `monthly_ndmi_components_v1/20261209T001622Z_2e716caf`:
 1.011.150'şer geçmiş uydu/hedef aday satırı, 937.824 gözlenen/73.326 eksik

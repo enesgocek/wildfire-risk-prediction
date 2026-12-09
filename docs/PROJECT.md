@@ -32,6 +32,13 @@ yedeği `outputs/mlflow/before-layout-backup.db` altında saklanır. `src` için
 paket tanımı, yapılandırma doğrulaması ve veri ayrım kontrolü bulunur.
 ## 8 Aralık 2026 ürün amacı ve önceliği
 
+9 Aralık son yöntem kaydı: yeni aylık indeks için 2018–2021 öğrenme,
+2022 ayar/2023 ayrı değerlendirme; 0,80 ana destek/tam hava ve 0,50/0,95
+yardımcı kuralları seçildi. `monthly_ndmi_dataset_protocol_v1.json`
+geriye dönük indeks kapsamını tanımlar. Güncel son kontrol tamam;
+rapora bağlı nihai birleştirme onayı henüz yok.
+[Somut sonuç ve sınırlar](MONTHLY_NDMI_FINAL_REVIEW_2026-12-09.md).
+
 9 Aralık ek yön: araştırmacı mevcut uydu serisiyle yaklaşık aylık bitki
 örtüsü tahmini için hazırlığı seçti. 355 tarihin tam kaynak denetimi ve
 350 gelecek takvim önerisi hazır; kalite/split ve nihai veri kabulü değil.
