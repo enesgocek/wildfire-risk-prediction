@@ -5,6 +5,18 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**9 Aralık sonraki işlem: aylık indeksin dört ayrı veri parçası hazır.**
+350 tarih/2.889 hücre: geçmiş uydu girdisi, hedef adayı ve hava parçası
+1.011.150'şer satır; statik bağlam 2.889 satır. 937.824 hedef gözlenmiş,
+73.326 eksik; boşlar korunuyor. Tüm parça anahtar/zamanları, 60.669 hücre
+eşleşmesinde uydu sayısal örneği ve bütün 11.122.650 hava sayısı ayrı
+denetlendi. 16 ilgili test geçti. Bu tam X–y birleştirmesi değil;
+kalite/eğitim kabulü ve yeni aylık modelin yıl ayrımı açık. Yeni ayrım
+önerisi 2018–2021 öğrenme/2022 ayar/2023 değerlendirme; 2024 tam uydu
+serisi yok. Araştırmacıya yöntem seçimi soruldu. Eğitim/puanlama/web,
+nihai merge ve 2025 final değeri erişimi yapılmadı.
+[Parçalar, gerçek sayımlar ve ayrım önerisi](MONTHLY_NDMI_COMPONENTS_2026-12-09.md).
+
 **9 Aralık: bitki örtüsünün 355 tarihi tam denetlendi; aylık hedef hazırlığı seçildi.**
 2018–2023 için 32.660 ham parça, 2.058.290 hücre–pencere satırı, bütün
 hash/anahtar/zaman ve ham integral–CSV hesapları uyuştu. 350 örtüşmeyen

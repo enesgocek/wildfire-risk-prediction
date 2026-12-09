@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Aylık indeks için ayrı veri parçaları](MONTHLY_NDMI_COMPONENTS_2026-12-09.md) | 1.011.150'şer uydu girdi/hedef/hava satırı, 2.889 statik hücre, 11.122.650 bağımsız hava sayısı ve henüz kabul edilmemiş yeni yıl ayrımı |
 | [Bitki örtüsü kaynaklarının tam denetimi](VEGETATION_SOURCE_AUDIT_2026-12-09.md) | 355 tarih/32.660 ham parça, 2.058.290 satır, 350 gelecek takvim, destek oranı aşımı ve aylık hedef hazırlığı A kararı |
 | [Tarihli yol arşivleri ve kaynak kurtarma](ROAD_ARCHIVE_RECOVERY_2026-12-09.md) | Tekrarlayan footer hatası sonrası anahtarsız 2018/2022 kaynakları, 2.889 hücre × iki tarih, 50 ayrı uzunluk kontrolü ve açık günlük zaman ataması |
 | [8 Aralık veri–model devamı](PROJECT_CONTINUATION_2026-12-08.md) | Seçilen orman koşulları/elverişlilik ürünü, yeni veri sözleşmesi ve ilk WMS metadata kontrolü; eski yangın/uydu/PU/sunum çalışmaları tarihsel korunur |

@@ -2300,3 +2300,18 @@ Araştırmacı hedef yönünde mevcut seriyle yaklaşık aylık hazırlığı se
 bu insan kararı bağımsız doğruluk veya model başarımı diye sunulmadı.
 Gelecek görüntü zamanı, kalite ve nihai veri kabulü ayrı tutuldu. Yeni
 model/eğitim ve nihai merge yapılmadı, 2025 final değerleri açılmadı.
+
+## 9 Aralık — seçilen aylık hedefin ayrı bileşenleri
+
+Araştırmacının A kararından sonra asistan yeni aylık hazırlık sözleşmesi,
+geçmiş/gelecek ayrımı yapan üretici ve bağımsız denetçileri geliştirdi.
+Gelecekteki sonuç veya kalite değişince geçmiş girdinin değişmediği ve
+eksik hedefin boş kaldığı testlerle sınandı; zaman testleriyle 16 geçti.
+Üç ayrı milyon satırlık uydu girdi/hedef/hava parçası ve statik bağlam
+akış halinde üretildi; tam X–y tablosu oluşturulmadı. Bütün hava sayıları
+kaynak CSV'den bağımsız karşılaştırıldı; uydu değerleri tam kaynak
+kontrolüne ek 21 çiftlik ayrı örnekle denetlendi. Statik eksiklik koruması
+çıktı öncesi gerçek tanımsız yön sözleşmesine uyumlu hale getirildi.
+Yıl ayrımı ve kalite profilleri asistan kararıyla bilimsel kabul edilmedi;
+somut alternatif araştırmacıya soruldu. Eğitim/puanlama ve final merge
+başlatılmadı; yeni ürünün yangın başarımı veya canlı uyumu uydurulmadı.

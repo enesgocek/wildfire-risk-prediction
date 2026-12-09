@@ -6,6 +6,22 @@ AGENTS.md, STATUS ve araştırma sözleşmeleri geçerli.
 
 ## İlk yapılacak iş
 
+**En güncel: aylık indeks için ayrı parçalar üretildi ve denetlendi.**
+`monthly_ndmi_components_v1/20261209T001622Z_2e716caf`:
+1.011.150'şer geçmiş uydu/hedef aday satırı, 937.824 gözlenen/73.326 eksik
+hedef. `monthly_ndmi_environment_v1/20261209T002123Z_bc6d1294`:
+1.011.150 geçmiş hava/2.889 statik satır. İki ayrı audit tamam;
+son audit SHA `a36f16bab1e3a96ed1c06c1b14c14319881aa760bb3e71f2cf25493da03cb5df`.
+Yeniden üretme; kod/config dosyaları hash bağlı. Tüm parçalarda
+eligible_for_training=false, henüz birleştirilmiş X–y yok.
+Araştırmacıya yeni aylık model için 2018–2021 öğrenme/2022 ayar/2023 ayrı
+değerlendirme önerisi soruldu; yanıt gelmeden yıl rollerini değiştirme.
+Alternatif 2024 tam uydu hazırlığı; şu an 2024 snapshot manifest/tablo yok.
+16 hedef/zaman testi geçti. Kalite profili/son kontrol raporu ve nihai
+birleştirme onayı ayrıca gerekir. Eski final_merge_gate yalnız eski
+train_2018_2023 sözleşmesini kabul ediyor; yeni role eski anlam verme.
+[Ayrı parçalar ve yöntem seçimi](MONTHLY_NDMI_COMPONENTS_2026-12-09.md).
+
 **Güncel yol işi tamamlandı; eski ohsome indirmelerini tekrar açma.**
 Geofabrik 2018 ve 2022 ham dosyaları tam alındı ve sıkıştırma kontrolünden
 geçti. Aynı 2.889 hücrede iki aday tablo/5.778 satır ve bağımsız 25'er

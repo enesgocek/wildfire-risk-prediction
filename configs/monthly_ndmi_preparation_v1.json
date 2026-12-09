@@ -1,0 +1,54 @@
+{
+  "version": "monthly_ndmi_preparation_v1",
+  "decision_date": "2026-12-09",
+  "decision_source": "explicit_user_A_existing_series_monthly_vegetation_preparation",
+  "status": "separate_candidate_components_not_final_training_dataset",
+  "authorized": {"component_preparation": true, "new_training": false, "model_scoring": false, "final_merge": false, "new_download": false},
+  "source_years": [2018, 2019, 2020, 2021, 2022, 2023],
+  "source_audit_receipt_sha256": "12555904b2b00f92de4b6640eee8cd1016404b8b95f12301b387a18cdc6e349c",
+  "calendar_audit_receipt_sha256": "3bb29af558177ad6301cf9b709df85822c66fd7717698e8a66f46bf42b9de2fa",
+  "support_audit_receipt_sha256": "18e6ba2c7281880312b2a96a4f918eb7e17e5b8b00370dee6f3bb83cdfba0824",
+  "cohort": {"retained_cells": 2889, "issue_calendar": "all_existing_scheduled_cutoffs_with_future_endpoint_in_2018_2023", "old_fire_conditioned_calendar_reused": false, "minimum_forest_fraction_filter": null},
+  "candidate_target": {
+    "variable": "future_observed_area_weighted_30day_temporal_median_NDMI",
+    "units": "unitless_index",
+    "future_endpoint_rule": "first_prescheduled_cutoff_at_or_after_issue_plus_30_days_not_first_clear_observation",
+    "endpoint_lead_days": [30, 31, 32, 35, 36],
+    "summary_window_days": 30,
+    "start_gap_days": [0, 1, 2, 5, 6],
+    "known_lead_in_input_metadata": true,
+    "exact_30_day_subset_is_all_season_sample": false,
+    "nonoverlap_with_input_images_required": true,
+    "missing_future_value": "null_not_zero_and_endpoint_not_shifted_after_QA",
+    "measured_fuel_moisture_or_fire_probability": false,
+    "spatial_support": "valid_nonwater_land_pixels_within_AOI_not_forest_only_mask"
+  },
+  "input_contract": {
+    "vegetation_windows_days": [30, 60],
+    "input_images": "strictly_before_issue_cutoff",
+    "future_observation_quality_in_predictors": false,
+    "future_observed_weather_in_predictors": false,
+    "past_reanalysis": "retrospective_candidate_only_actual_publication_unknown",
+    "live_input_compatibility_proven": false,
+    "roads_and_human_access_forced_into_NDMI_model": false
+  },
+  "quality": {
+    "threshold_accepted": false,
+    "support_ratio_is_literal_percent": false,
+    "support_above_one": "preserve_raw_ratio_and_flag_no_clipping_or_automatic_deletion",
+    "future_missingness_is_random_assumed": false,
+    "per_pixel_input_target_spatial_support_equality_proven": false
+  },
+  "evaluation": {
+    "candidate_default_roles": {"2018_2023": "training_candidate_only", "2024": "validation_not_opened_by_this_preparation", "2025": "final_closed"},
+    "purge_target_windows_crossing_each_actual_split_boundary": true,
+    "same_role_year_transition_alone_requires_purge": false,
+    "random_row_split_permitted": false,
+    "overlapping_target_windows_and_repeated_cells_need_dependence_control": true,
+    "candidate_baselines": ["last_30day_NDMI_persistence", "training_only_seasonal_reference"],
+    "candidate_metrics": ["MAE_NDMI_units", "RMSE_NDMI_units", "per_province_season_support_and_lead_error"],
+    "metrics_or_models_run": false
+  },
+  "preserved": {"old_fire_PU_data": "unchanged", "daily_observation_status": "unknown", "negative_label_permitted": false, "daily_fire_weather_product_layer": "separate_numeric_access_and_horizon_still_need_verification", "user_manual_training": true, "report_bound_final_merge_approval_required": true},
+  "local_limits": {"max_seconds": 300, "streaming_parquet_no_full_million_row_in_memory_join": true}
+}

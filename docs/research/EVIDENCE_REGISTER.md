@@ -2769,3 +2769,18 @@ hedefi hazırlığı A yönünü seçti; günlük hava tehlikesi ayrı. Kaynak y
 zamanı, kalite kuralı ve nihai veri kabulü açık; yeni hedef değeri/model/
 final merge veya 2024/2025 bilimsel değer erişimi yapılmadı.
 [Yöntem, sayımlar ve açık noktalar](../VEGETATION_SOURCE_AUDIT_2026-12-09.md).
+
+## E294 — 9 Aralık: aylık indeksin ayrı parçaları ve yeni yıl ayrımı önerisi
+
+350 tarih/2.889 hücrede ayrı uydu girdi ve gelecek indeks adayı
+1.011.150'şer satır; 937.824 gözlenen, 73.326 boş hedef. Kaynak/audit SHA
+`48d23d4b1c3759c852ba2f3122260a51acce4cf5836306493c7937f45eea80d8` /
+`69747e02bea86c18f50913837d4b6f701765b76aba4c8d7713d8acc65afb10d8`.
+Geçmiş hava 1.011.150 satır ve statik 2.889 satır ayrı hazırlandı.
+11.122.650 hava sayısı kaynak CSV'den bağımsız karşılaştırıldı;
+son audit SHA `a36f16bab1e3a96ed1c06c1b14c14319881aa760bb3e71f2cf25493da03cb5df`.
+16 test geçti. 2024 tam uydu serisi yok; yeni aylık model için 2018–2021/
+2022/2023 önerisi karara sunuldu. Kalite eşikleri/yıl rolü henüz kabul
+edilmedi; tüm parçalar eğitim uygunluğu false. Eski kaynaklar korundu;
+yeni model/nihai X–y birleştirmesi veya 2025 final erişimi yapılmadı.
+[Sözleşme, ölçüler ve ayrım gerekçesi](../MONTHLY_NDMI_COMPONENTS_2026-12-09.md).
