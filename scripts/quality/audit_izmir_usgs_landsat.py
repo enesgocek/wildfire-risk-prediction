@@ -66,10 +66,18 @@ def expected_paths(product, downloads):
 
 def checked_scene(paths, product, row, stac_hash, geo):
     item = load(STAC / f"{product}_STAC.json", stac_hash)
+    require(product.split("_")[2] == f"181{row:03d}", "Unexpected İzmir product row")
+    return validate_local_product(paths, item, product, geo)
+
+
+def validate_local_product(paths, item, product, geo, *, require_full_footprint=True):
+    footprint = shape(item["geometry"])
     require(
-        item["id"] == product + "_SR" and shape(item["geometry"]).covers(geo),
+        item["id"] == product + "_SR"
+        and (footprint.covers(geo) if require_full_footprint else footprint.intersects(geo)),
         "USGS scene footprint or ID mismatch",
     )
+    _, level, wrs, acquired, _, _, _ = product.split("_")
     metadata = paths["MTL.txt"]
     require(0 < metadata.stat().st_size < 200_000, "MTL size")
     groups = read_mtl(metadata)
@@ -79,10 +87,10 @@ def checked_scene(paths, product, row, stac_hash, geo):
     scale = groups["LEVEL2_SURFACE_REFLECTANCE_PARAMETERS"]
     require(
         contents["LANDSAT_PRODUCT_ID"] == product
-        and contents["PROCESSING_LEVEL"] == "L2SP"
+        and contents["PROCESSING_LEVEL"] == level
         and attrs["SPACECRAFT_ID"] == "LANDSAT_8"
-        and attrs["DATE_ACQUIRED"] == "2022-11-03"
-        and (int(attrs["WRS_PATH"]), int(attrs["WRS_ROW"])) == (181, row)
+        and attrs["DATE_ACQUIRED"] == datetime.strptime(acquired, "%Y%m%d").date().isoformat()
+        and (int(attrs["WRS_PATH"]), int(attrs["WRS_ROW"])) == (int(wrs[:3]), int(wrs[3:]))
         and projection["MAP_PROJECTION"] == "UTM"
         and projection["DATUM"] == "WGS84",
         "MTL acquisition, product or projection mismatch",
@@ -162,11 +170,11 @@ def grid_for(geo):
     return Affine(30, 0, left, 0, -30, top), weights
 
 
-def summarize(dated_arrays, weights, original):
+def summarize(dated_arrays, weights, original, *, reference=REFERENCE):
     rows, candidate = {}, original.copy()
     for days in (30, 60):
-        cutoff = REFERENCE - timedelta(days=days)
-        arrays = [pair for date, pair in dated_arrays if cutoff <= date < REFERENCE]
+        cutoff = reference - timedelta(days=days)
+        arrays = [pair for date, pair in dated_arrays if cutoff <= date < reference]
         require(bool(arrays), "Empty comparison window")
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", RuntimeWarning)

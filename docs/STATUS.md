@@ -5,6 +5,16 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Aylık uydu kaynağı karşılaştırması genişletildi.** Dört ilde altı
+hücre ve üç 2022 kesiminden 17 kabul edilmiş kayıt incelendi.
+Mersin ve Muğla için dört USGS ürünü ve 24 dosya doğrulandı.
+Tamamlanan sahne listeleriyle arşiv tahmininden en büyük mutlak
+fark `0,00004264` NDMI, en düşük pencere alan desteği %92,89 oldu.
+Kesim günü veya sonrasında işlenen ürünleri çıkarınca bir eşleşme
+destek eşiğini kaybetti ve en büyük fark `0,02761630` NDMI oldu.
+Fiilî yayın zamanı ve canlı hava girdilerinin uyumu açık.
+[Çok hücreli ölçüm](FOREST_ATLAS_NDMI_SOURCE_PANEL_2026-12-10.md).
+
 **İzmir USGS karşılaştırması:** 3 Kasım 2022 tarihli 181/033 ve
 181/034 ürünlerinin 12 dosyası indirildi ve yerelde doğrulandı.
 29 Kasım 2022 referansında, yalnız ayna sahneleriyle arşiv girdisine

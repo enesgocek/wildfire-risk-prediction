@@ -1,12 +1,14 @@
 """Catalog completeness and strict time/credential retention guards."""
 
 import importlib.util
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
 from shapely.geometry import box, mapping
 
+from scripts.quality.audit_atlas_ndmi_panel import SUMMER, catalogue
 from wildfire_risk_prediction.landsat_local_pilot import PilotStop
 
 spec = importlib.util.spec_from_file_location(
@@ -56,3 +58,21 @@ def test_catalog_at_cutoff_is_not_past_data():
 def test_signed_query_is_never_in_retained_scientific_catalog():
     rows = module.safe_scenes(response(), box(25, 35, 26, 36), datetime(2022, 7, 1, tzinfo=UTC))
     assert len(rows) == 1 and "private" not in str(rows) and "?" not in str(rows)
+
+
+@pytest.mark.parametrize("matched", [1, 2])
+def test_usgs_next_cursor_requires_proof_that_all_rows_were_returned(tmp_path, matched):
+    archive = tmp_path / "archive"
+    archive.mkdir()
+    data = response()
+    data["features"][0]["id"] = "LC08_L2SP_176034_20220601_20220604_02_T1_SR"
+    data.update(numberMatched=matched, numberReturned=1, links=[{"rel": "next"}])
+    (archive / "usgs_catalog.json").write_text(json.dumps(data), encoding="utf-8")
+    arguments = ("usgs", box(25, 35, 26, 36), (SUMMER,), tmp_path, [archive])
+    if matched == 2:
+        with pytest.raises(PilotStop, match="catalog_incomplete_page"):
+            catalogue(*arguments, local_only=True)
+    else:
+        rows, evidence = catalogue(*arguments, local_only=True)
+        assert list(rows) == ["LC08_L2SP_176034_20220601"]
+        assert evidence["retained"]
