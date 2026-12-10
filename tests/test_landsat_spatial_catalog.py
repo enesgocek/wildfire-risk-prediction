@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from shapely.geometry import box, mapping
 
+from scripts.quality.audit_atlas_ndmi_availability import conservative_timestamp
 from scripts.quality.audit_atlas_ndmi_panel import SUMMER, catalogue
 from wildfire_risk_prediction.landsat_local_pilot import PilotStop
 
@@ -76,3 +77,23 @@ def test_usgs_next_cursor_requires_proof_that_all_rows_were_returned(tmp_path, m
         rows, evidence = catalogue(*arguments, local_only=True)
         assert list(rows) == ["LC08_L2SP_176034_20220601"]
         assert evidence["retained"]
+
+
+def test_catalogue_time_cannot_override_later_band_revision_or_missing_receipt():
+    scene = {
+        "datetime": "2022-06-01T13:00:00Z",
+        "catalog_created": "2022-06-08T08:00:00Z",
+        "catalog_updated": None,
+        "assets": {band: band for band in module.ASSETS},
+    }
+    early = {
+        "status": 200,
+        "storage_created_utc": "2022-06-07T08:00:00Z",
+        "storage_last_modified_utc": "2022-06-07T08:00:00Z",
+    }
+    receipts = {band: early.copy() for band in module.ASSETS}
+    assert conservative_timestamp(scene, receipts) == datetime(2022, 6, 8, 8, tzinfo=UTC)
+    receipts["qa_pixel"]["storage_last_modified_utc"] = "2022-07-02T08:00:00Z"
+    assert conservative_timestamp(scene, receipts) > SUMMER
+    receipts["qa_radsat"] = {"stop": "http_403"}
+    assert conservative_timestamp(scene, receipts) is None

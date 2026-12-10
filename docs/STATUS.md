@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Aylık tahminde erişim zamanı kontrolü.** 2022 panelinde 290 Landsat
+dosyasının başlığı incelendi. Zamanı desteklenen sahnelerle 16/17
+uydu penceresi çifti kalite sınırını geçti. ERA5-Land'ın kesim anında
+hazır olmayan son saatleri nedeniyle tarihsel tahmin üretilmedi.
+Muğla'nın seçili hücresinde 10 Aralık 2026'da, önceki gün doğrulanmış
+28 girdiyle yapılan hesap `0,24157285` NDMI verdi. Hedef dönem
+29 Kasım–29 Aralık. [Erişim zamanı ve yeniden hesaplama](FOREST_ATLAS_NDMI_AVAILABILITY_2026-12-10.md).
+
 **Aylık uydu kaynağı karşılaştırması genişletildi.** Dört ilde altı
 hücre ve üç 2022 kesiminden 17 kabul edilmiş kayıt incelendi.
 Mersin ve Muğla için dört USGS ürünü ve 24 dosya doğrulandı.
