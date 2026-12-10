@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Genişletilmiş GFS aylık NDMI sınaması.** Kayıtlı modeller 22
+yeni 2022 tarihinde, tahmin anında erişilebilen GFS verileriyle
+2.186 hücrede 31.382 ortak tahmin üzerinden karşılaştırıldı.
+Toprak nemi eklendiğinde MAE 0,03956’dan 0,04022’ye çıktı.
+Katkı 22 tarihin 11’inde ve dört ilin birinde olumluydu.
+Mevsim, arazi ve örtü modelinin MAE’si 0,03831. Seçili ERA5-Land
+modeli ve ayrı GFS modelleri korundu.
+[Genişletilmiş deney](FOREST_ATLAS_GFS_NDMI_EXPANDED_2026-12-10.md).
+
 **Ayrı GFS aylık NDMI modeli.** 2021’deki 29.385 kayıtla
 eğitilen model, erişilebilirliği arşiv zamanlarıyla denetlenen
 girdilerle 2022 panelindeki 17 kaydın tamamında tahmin üretti.

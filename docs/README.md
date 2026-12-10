@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Genişletilmiş GFS aylık NDMI sınaması](FOREST_ATLAS_GFS_NDMI_EXPANDED_2026-12-10.md) | 22 yeni kesim, 2.186 hücre, tahmin saati kanıtı ve toprak neminin tarih ve il bazında katkısı |
 | [GFS ile aylık NDMI sınaması](FOREST_ATLAS_GFS_NDMI_PILOT_2026-12-10.md) | 2021 eğitimi, 0–10 cm toprak neminin katkısı ve 17 kaydın tahmin zamanı denetimi |
 | [İzmir USGS sahnelerinin tamamlanması](FOREST_ATLAS_IZMIR_USGS_2026-12-10.md) | İki kesin Level-2 ürün, 12 dosya seçimi ve önceki NDMI farkının ayrı karşılaştırması |
 | [Dört ilde aylık uydu kaynağı karşılaştırması](FOREST_ATLAS_NDMI_SOURCE_PANEL_2026-12-10.md) | Altı hücre, üç tarih, 17 karşılaştırılabilir kayıt ve eksik Landsat sahnelerinin sabit NDMI modeline etkisi |
