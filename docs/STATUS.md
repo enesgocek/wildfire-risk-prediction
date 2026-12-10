@@ -5,6 +5,15 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**Ayrı GFS aylık NDMI modeli.** 2021’deki 29.385 kayıtla
+eğitilen model, erişilebilirliği arşiv zamanlarıyla denetlenen
+girdilerle 2022 panelindeki 17 kaydın tamamında tahmin üretti.
+0–10 cm toprak nemiyle MAE 0,04421, toprak nemi çıkarıldığında
+0,04804 oldu. Mevsim ve arazi/örtü kontrolünün MAE’si 0,04455,
+RMSE’si GFS’li sürümden daha düşük. Üç tarihli bu deneyin modeli
+ayrı saklanıyor. Seçili ERA5-Land modeli korundu.
+[Yöntem ve sonuçlar](FOREST_ATLAS_GFS_NDMI_PILOT_2026-12-10.md).
+
 **2022 alternatif hava kaynağı.** NOAA GFS'nin üç kesimden önce
 arşivlenen saatlik dosyaları bulundu. GFS'nin üst toprak katmanı
 0–10 cm, kayıtlı modelinki 0–7 cm. Open-Meteo IFS arşivi 17 kayda
