@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**2022 alternatif hava kaynağı.** NOAA GFS'nin üç kesimden önce
+arşivlenen saatlik dosyaları bulundu. GFS'nin üst toprak katmanı
+0–10 cm, kayıtlı modelinki 0–7 cm. Open-Meteo IFS arşivi 17 kayda
+ait 11 hava özetini verdi. Özgün koşu ve yayın saatleri doğrulanmadı,
+girdiler arşiv ERA5-Land değerlerinden ayrıştı. 17 eşleşmede aylık
+model çalıştırılmadı. [Kaynak ve uyum ölçümü](FOREST_ATLAS_2022_WEATHER_SOURCES_2026-12-10.md).
+
 **Aylık tahminde erişim zamanı kontrolü.** 2022 panelinde 290 Landsat
 dosyasının başlığı incelendi. Zamanı desteklenen sahnelerle 16/17
 uydu penceresi çifti kalite sınırını geçti. ERA5-Land'ın kesim anında

@@ -11,6 +11,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 | [İzmir USGS sahnelerinin tamamlanması](FOREST_ATLAS_IZMIR_USGS_2026-12-10.md) | İki kesin Level-2 ürün, 12 dosya seçimi ve önceki NDMI farkının ayrı karşılaştırması |
 | [Dört ilde aylık uydu kaynağı karşılaştırması](FOREST_ATLAS_NDMI_SOURCE_PANEL_2026-12-10.md) | Altı hücre, üç tarih, 17 karşılaştırılabilir kayıt ve eksik Landsat sahnelerinin sabit NDMI modeline etkisi |
 | [Aylık tahminde erişim zamanı kontrolü](FOREST_ATLAS_NDMI_AVAILABILITY_2026-12-10.md) | Tarihsel Landsat depolama başlıkları, ERA5-Land gecikmesi ve bir Muğla hücresinin gerçek hesaplama zamanıyla yeniden çalıştırılması |
+| [2022 alternatif hava kaynağı](FOREST_ATLAS_2022_WEATHER_SOURCES_2026-12-10.md) | Üç yayımlanma zamanlı GFS örneği ve 17 IFS–ERA5-Land girdi karşılaştırması |
 | [Orman Atlası günlük ve aylık kaynak kontrolü](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md) | 28 EFFIS yanıtı, sonbahar uydu yöntemi farkı, Muğla deney kartı ve EFFIS metadata sorusu |
 | [Orman Atlası arazi, yağış ve FWI kontrolü](FOREST_ATLAS_LANDSCAPE_AND_FWI_2026-12-10.md) | 28 günlük yağış özeti, tarihli arazi/örtü kartı ve üç NASA FWI dosyasının çalışma alanı kapsamı |
 | [Orman Atlası canlı hava ve yer araması](FOREST_ATLAS_LIVE_PREVIEW_2026-12-10.md) | Saat damgalı ECMWF hava tahmini, 117 yer referansı, dört il ve tarayıcı kontrolleri, açık EFFIS kaynak koşulu |
