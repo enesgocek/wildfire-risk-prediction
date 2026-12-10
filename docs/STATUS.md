@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**İzmir USGS edinimi:** 181/033 ve 181/034 için 3 Kasım 2022
+Level-2 ürün kimlikleri ve tam hücre ayak izi doğrulandı.
+Gerekli USGS dosyaları hesap girişi istiyor. Dokuz kayıtlı sahneden
+önceki ara sonuç yeniden üretildi. İki ürün için 12 dosya geldiğinde
+tekil ve ortak etkilerini ölçen yerel kontrol hazır.
+[Dosya listesi ve karşılaştırma](FOREST_ATLAS_IZMIR_USGS_2026-12-10.md).
+
 **Çalışan yerel Atlas ve son kaynak kontrolü:** 10–16 Aralık için
 28 EFFIS nokta yanıtı ve 18 Aralık'a kadar katalog tarihleri doğrulandı.
 Model koşu/yayın saati kanıtı olmadığı için sınıflar gri. Sonbahar
