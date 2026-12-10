@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**En güncel hazır aylık referans.** Muğla C546/R883 için 1 Aralık
+referansının ERA5-Land ve Landsat girdileri doğrulandı. Kayıtlı
+model 10 Aralık 13.38 Türkiye saatinde 2 Aralık–1 Ocak penceresi
+için `0,25497501` NDMI tahmini üretti. CDS formunun gösterdiği hava
+kapsamı 8 Aralık referansı için yetersiz. GFS araştırma çıktısı
+olarak kalıyor. [Zaman ve kaynak denetimi](FOREST_ATLAS_NDMI_DECEMBER_REFERENCE_2026-12-10.md).
+
 **Genişletilmiş GFS aylık NDMI sınaması.** Kayıtlı modeller 22
 yeni 2022 tarihinde, tahmin anında erişilebilen GFS verileriyle
 2.186 hücrede 31.382 ortak tahmin üzerinden karşılaştırıldı.
