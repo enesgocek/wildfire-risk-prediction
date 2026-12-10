@@ -43,20 +43,40 @@ indirmesi bu iki ürün için tercih edildi.
 | `QA_RADSAT.TIF` | Doymuş ve örtülmüş piksel kontrolü |
 | `MTL.txt` | Ürün kimliği, yansıma ölçeği ve raster geometrisi |
 
-Toplam 12 dosya. Birden fazla indirme başlamazsa seçili dosyaları
-tek tek indir. Dosyalar İndirilenler'de kalabilir. Proje içinde
-`data/raw/external/landsat_izmir_nov2022/` da kabul edilir.
+Portalda iki ürün için toplam 12 dosya tamamlandı. Toplu seçimden
+sonra eksik kalan dosyalar **Product Options** listesinden tekil
+düğmelerle aktarıldı. Proje kopyaları
+`data/raw/external/landsat_izmir_nov2022/` altında tutuluyor.
+12 kopyanın SHA-256 özeti ölçüm kaydıyla eşleşti ve 10 TIFF'in
+tüm raster blokları başarıyla okundu.
 
 ## Yerel kontrol ve model karşılaştırması
 
-Dokuz yerel sahne dizisinden önceki 30/60 günlük özetler yeniden
-hesaplandı ve kayıtlı sonuçlarla eşleşti. Tüm dosyalar geldiğinde
-`scripts.quality.audit_izmir_usgs_landsat` iki USGS ürününün MTL,
-TIFF, projeksiyon, 30 m bant ızgarası ve dosya kimliklerini kontrol
-eder. Kalite maskesinden geçen hücre pikselleri önceki yerel
-yöntemle hesaplanır. Ayna verisi, tek tek yeni sahneli iki durum
-ve iki yeni sahneli durum karşılaştırılır. 0,80 alan desteği
-kuralını geçen iki pencere, diğer girdiler sabitken kayıtlı
-XGBoost modeline verilir. Amaç, 0,021001 NDMI çıktı farkına
-eksik sahnelerin katkısını ölçmek. Bu aşamada 2025 final verisi
-kullanılmaz ve modelin genel canlı kullanımına karar verilmez.
+Dokuz yerel sahne dizisinden önceki 30 ve 60 günlük özetler yeniden
+hesaplandı ve kayıtlı sonuçlarla eşleşti. USGS dosyalarında üstveri,
+bant kimliği, projeksiyon, 30 m piksel ızgarası ve yansıma ölçeği
+kontrol edildi. Kalite maskesinden geçen hücre pikselleri aynı yerel
+yöntemle yeniden hesaplandı. Dört seçenekte de iki zaman penceresinin
+alan desteği `1,00` oldu ve `0,80` kuralını geçti. Alan desteği her
+penceredeki birleşik geçerli gözlemler üzerinden hesaplanır.
+
+29 Kasım 2022 referansıyla `E6933_5K_V1_C526_R902` hücresi için
+kayıtlı XGBoost modelinin yalnız uydu girdileri değiştirildi.
+Arşiv girdileriyle hesaplanan referans tahmin `0,130237` NDMI.
+
+| Uydu girdileri | 30 / 60 günlük sahne sayısı | Model tahmini (NDMI) | Arşiv girdisine göre fark (NDMI) |
+|---|---:|---:|---:|
+| Yalnız ayna | 3 / 9 | 0,151238 | +0,021001 |
+| Ayna ve 181/033 | 4 / 10 | 0,140412 | +0,010175 |
+| Ayna ve 181/034 | 4 / 10 | 0,141170 | +0,010933 |
+| Ayna ve iki USGS sahnesi | 5 / 11 | 0,130263 | +0,000026 |
+
+İki ürün aynı gün 24 saniye arayla kaydedilen komşu sahnelerdir.
+Birlikte eklendiklerinde bu örnekte önceki kaynak farkının
+yaklaşık %99,9'u ortadan kalktı. Ölçüm, sabit modelin aynı hücre
+ve tarihte kaynak seçimine duyarlılığını gösterir. Canlı kaynakların
+eşdeğerliği için başka hücre ve tarihler gerekir.
+
+Yerel ölçüm kaydı
+`outputs/reports/dataset/atlas_izmir_usgs_adjustment_v1/20261210T004850Z_68ebaa12/readback.json`.
+SHA-256 `619d16c19b85db2a5b170aef7b3d831671aec9fd2965483be0e4e4448d8590e6`.

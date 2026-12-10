@@ -5,19 +5,21 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
-**İzmir USGS edinimi:** 181/033 ve 181/034 için 3 Kasım 2022
-Level-2 ürün kimlikleri ve tam hücre ayak izi doğrulandı.
-Gerekli USGS dosyaları hesap girişi istiyor. Dokuz kayıtlı sahneden
-önceki ara sonuç yeniden üretildi. İki ürün için 12 dosya geldiğinde
-tekil ve ortak etkilerini ölçen yerel kontrol hazır.
+**İzmir USGS karşılaştırması:** 3 Kasım 2022 tarihli 181/033 ve
+181/034 ürünlerinin 12 dosyası indirildi ve yerelde doğrulandı.
+29 Kasım 2022 referansında, yalnız ayna sahneleriyle arşiv girdisine
+göre `+0,021001` NDMI olan sabit model farkı, iki resmî sahne eklenince
+`+0,000026` NDMI oldu. İki pencere de `0,80` alan desteğini geçti.
+Bu ölçüm bir İzmir hücresi ve bir tarih içindir. Aylık katmanın canlı
+kaynak eşdeğerliği ayrıca doğrulanmalıdır.
 [Dosya listesi ve karşılaştırma](FOREST_ATLAS_IZMIR_USGS_2026-12-10.md).
 
 **Çalışan yerel Atlas ve son kaynak kontrolü:** 10–16 Aralık için
 28 EFFIS nokta yanıtı ve 18 Aralık'a kadar katalog tarihleri doğrulandı.
 Model koşu/yayın saati kanıtı olmadığı için sınıflar gri. Sonbahar
-uydu kontrolünde üç il tamamlandı. İzmir'de sabit modelin çıktısı
-0,021001 NDMI değişti. USGS'de iki sahne bulunurken Planetary Computer
-aynı aramada boş döndü. Genel uydu kaynağı geçişi açık. Muğla'nın
+uydu kontrolünde üç il tamamlandı. İlk İzmir ölçümünde Planetary Computer
+arşivdeki iki sahneyi döndürmedi. Sonraki USGS karşılaştırması yukarıda.
+Genel uydu kaynağı geçişi açık. Muğla'nın
 29 Kasım–29 Aralık deneysel çıktısı yerel sitede yalnız kendi
 hücresinde gösteriliyor. 94 ilgili test geçti.
 [Kaynak ayrıntıları ve EFFIS soru taslağı](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md).
