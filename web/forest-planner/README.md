@@ -11,7 +11,10 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
-Hava ve yangın tehlikesi bağımsız yüklenir. Takvimde bir hava değişkeni
+Hava tahmini, yangın tehlikesi ve yerel arazi/NDMI bilgileri bağımsız
+yüklenir. Hava panelindeki **Yenile** ile **EFFIS’i yenile** yalnız
+ilgili kaynağı sorgular. Kapsam dışındaki seçim haritanın altında
+belirtilir. Takvimde bir hava değişkeni
 seçildiğinde yedi günün değerleri aynı birimde gösterilir. Yıldız kısmi
 günü, çizgi veri eksikliğini belirtir. Sunucu seçili nokta ve günler için
 EFFIS/GWIS kayıtlarını ayrıca sorgular. Kullanılabilir bir sınıf

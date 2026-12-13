@@ -164,7 +164,7 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
                 }.get(file.suffix, mime)
                 self.reply(HTTPStatus.OK, file.read_bytes(), mime)
                 return
-            if url.path not in ("/api/plan", "/api/fire-weather"):
+            if url.path not in ("/api/plan", "/api/context", "/api/weather", "/api/fire-weather"):
                 self.reply(HTTPStatus.NOT_FOUND, b"Not found", "text/plain; charset=utf-8")
                 return
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
@@ -184,14 +184,16 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
                     data = fire_weather.plan(planner.locations, longitude, latitude, start, count)
                 else:
                     data = planner.plan(longitude, latitude, start, count, now_utc=now.isoformat())
-                    data["weather"] = weather.for_days(
-                        longitude, latitude, [day["requested_day"] for day in data["days"]], now
-                    )
-                    location = planner.locations.resolve(longitude, latitude)
-                    data["landscape"] = landscape_for_point(location, profiles)
-                    data["monthly_points"], monthly = monthly_view(location, monthly_cells, now)
-                    if monthly:
-                        data["monthly_context"] = monthly
+                    if url.path in ("/api/weather", "/api/plan"):
+                        data["weather"] = weather.for_days(
+                            longitude, latitude, [day["requested_day"] for day in data["days"]], now
+                        )
+                    if url.path in ("/api/context", "/api/plan"):
+                        location = planner.locations.resolve(longitude, latitude)
+                        data["landscape"] = landscape_for_point(location, profiles)
+                        data["monthly_points"], monthly = monthly_view(location, monthly_cells, now)
+                        if monthly:
+                            data["monthly_context"] = monthly
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
                 data = {"message": "Geçerli bir konum, tarih ve gün sayısı belirt."}

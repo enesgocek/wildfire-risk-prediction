@@ -88,7 +88,10 @@
         </div>
         <p id="day-message" class="day-message" aria-live="polite"></p>
         <p id="effis-checked" class="effis-checked" hidden></p>
-        <a id="effis-map" class="effis-map" href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/" target="_blank" rel="noopener noreferrer" hidden>Resmî EFFIS haritasını aç ↗</a>
+        <div class="source-actions">
+          <button id="effis-refresh" type="button" hidden>EFFIS’i yenile</button>
+          <a id="effis-map" class="effis-map" href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/" target="_blank" rel="noopener noreferrer" hidden>Resmî EFFIS haritasını aç ↗</a>
+        </div>
         <section id="weather" class="weather" aria-labelledby="weather-title">
           <div class="weather-heading"><h3 id="weather-title">Günün hava tahmini</h3><button id="weather-refresh" type="button">Yenile</button></div>
           <dl id="weather-values" hidden>
@@ -127,6 +130,7 @@
           <button id="reset-map" class="map-reset" type="button" title="Haritayı başlangıç görünümüne getir">Bölgeye dön</button>
         </div>
         <div class="map-footer"><span id="coordinate">37,100° K · 28,300° D</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Harita: Natural Earth</a></div>
+        <p id="map-status" class="map-status" role="status" hidden></p>
         <section id="monthly-nav" class="monthly-nav" aria-labelledby="monthly-nav-title" hidden>
           <h3 id="monthly-nav-title">Aylık bitki nemi · Örnek alanlar</h3>
           <p>Bir alan seçtiğinde harita ve hava tahmini o noktaya geçer. Her örnek yalnızca 5 km genişliğinde bir hücreyi temsil eder.</p>

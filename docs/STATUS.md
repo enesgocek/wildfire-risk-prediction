@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas arayüz denetimi.** Yerel arazi ve aylık NDMI
+kartları hava ve EFFIS sorgularından bağımsız açılıyor. İki dış
+kaynak ayrı ayrı yenilenebiliyor. Kapsam dışı seçim haritanın altında
+bildiriliyor. İzmir 1 Aralık referansıyla gösteriliyor. Canlı tehlike
+sınıfı için EFFIS koşu, yayın ve geçerlilik bilgileri bekleniyor.
+[Takvim denetimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
+
 **13 Aralık, Muğla ve İzmir uydu kontrolü.** Ortak Landsat ürünü
 dosya kimlikleriyle doğrulandı. Muğla’da 30 günlük geçerli alan
 %84,97 ve 8 Aralık referanslı tahmin `0,21868541` NDMI.

@@ -84,12 +84,17 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .day-message,.vegetation p{font-size:.9rem;color:var(--muted);line-height:1.55}
 .day-message{margin:11px 0 15px;min-height:2.8em}
 .effis-checked{margin:-9px 0 12px;color:var(--muted);font-size:.77rem}
-.effis-map{display:inline-flex;align-items:center;min-height:44px;margin:-8px 0 4px;font-size:.86rem;font-weight:750;color:var(--green)}
+.source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.source-actions button,.effis-map{min-height:44px;font-size:.84rem;font-weight:750;color:var(--green)}
+.source-actions button{border:0;background:none;padding:0;text-decoration:underline}
+.source-actions button:disabled{color:var(--muted)}
+.effis-map{display:inline-flex;align-items:center}
+.map-status{margin:0 15px 12px;padding:9px 11px;border-radius:8px;background:#edf0ef;color:#344941;font-size:.875rem}
 .weather{margin-bottom:14px;padding:12px;border:1px solid #d5e1dd;border-radius:13px;background:#f6faf8}
 .weather h3{margin:0;color:var(--green);font-size:.96rem}
 .weather-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .weather-heading button{min-height:44px;padding:0 8px;border:0;background:none;text-decoration:underline;color:var(--green);font-size:.78rem;font-weight:800}
-.weather-heading button:disabled{visibility:hidden}
+.weather-heading button:disabled{color:var(--muted)}
 .weather dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
 .weather dl div{padding:6px;border-radius:8px;background:#eaf2ee}
 .weather dt{color:var(--muted);font-size:.72rem;font-weight:700}

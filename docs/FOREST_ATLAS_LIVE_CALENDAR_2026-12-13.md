@@ -21,9 +21,12 @@ haritaya bağlantı bulunuyor.
 
 ## Canlı bağlantı
 
-`/api/plan` hava ve arazi bilgilerini, `/api/fire-weather` seçilen
-konumun günlük tehlike sorgularını karşılar. İki yanıt bağımsız
-işlenir. Harita veya yer adı değişince önceki yanıtlar atılır.
+`/api/context` yerel arazi ve aylık NDMI kayıtlarını, `/api/weather`
+günlük meteorolojiyi, `/api/fire-weather` günlük tehlike sorgularını
+sağlar. Üç yanıt bağımsız işlenir. Eski `/api/plan` adresi birleşik
+yanıt vermeye devam eder. İki dış kaynağın ayrı yenileme düğmeleri
+vardır. Harita veya yer adı değişince önceki yanıtlar atılır.
+Kapsam dışı seçimler haritanın altında da görünür.
 Türkiye saatine göre gün değişimi ve 15 dakikalık yenileme yalnız
 görünür sayfada denetlenir. Yer listesi cihazda aranır.
 
@@ -62,6 +65,11 @@ Dönemin bir kısmı hesaplama anında geçmişti. Yöntem farkı korunur.
 Yeni eğitim, kapalı final veri okuması veya veri birleştirmesi yapılmadı.
 
 ## Yeniden kontrol
+
+Yerel arazi ve NDMI kartlarının iki dış servis yanıt vermeden
+açılabildiği, ayrı yenileme işlemleri ve kapsam dışı konumun
+haritadaki bildirimi arayüz testlerinde denetlendi. İzmir’in aylık
+NDMI referansı 1 Aralık, diğer üç hücreninki 8 Aralık.
 
 Yerel önizleme için [çalıştırma kılavuzu](../web/forest-planner/README.md).
 Takvim ve ilişkili kaynaklar için 93 Python testi ve 7 JavaScript

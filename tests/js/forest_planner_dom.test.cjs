@@ -58,8 +58,9 @@ const fire = {
 
 test('weather first, switching measures keeps the day and never makes a new request', async t => {
   const { id, deliver, requests } = openAtlas(t);
-  assert.match(requests[0].url, /^\/api\/plan\?/);
+  assert.match(requests[0].url, /^\/api\/weather\?/);
   assert.match(requests[1].url, /^\/api\/fire-weather\?/);
+  assert.match(requests[2].url, /^\/api\/context\?/);
   await deliver(0, weather);
   assert.equal(id('days').children.length, 7);
   const reading = n => id('days').children[n].querySelector('.day-temp').textContent;
@@ -74,7 +75,7 @@ test('weather first, switching measures keeps the day and never makes a new requ
   assert.equal(id('days').children[1].getAttribute('aria-pressed'), 'true');
   id('compare').querySelector('[data-field="wind_max_kmh"]').click();
   assert.equal(reading(1), '42 km/sa');
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 3);
 });
 
 test('late weather failure preserves the grey fire response with its source time', async t => {
@@ -110,9 +111,10 @@ test('late responses for another province never replace the new selection', asyn
   const { window, id, requests, deliver } = openAtlas(t);
   id('place').value = 'izmir';
   id('place').dispatchEvent(new window.Event('change'));
-  assert.ok(requests[0].signal.aborted && requests[1].signal.aborted);
-  await deliver(2, weather);
-  await deliver(3, null);
+  assert.ok(requests.slice(0, 3).every(request => request.signal.aborted));
+  await deliver(3, weather);
+  await deliver(4, null);
+  await deliver(2, { coverage: 'outside_supported_area' });
   await deliver(1, fire);
   await deliver(0, null);
   assert.equal(id('location-name').textContent, 'İzmir');
@@ -126,39 +128,40 @@ test('demo isolates all six illustrative classes from live requests', async t =>
   id('demo-mode').click();
   await deliver(0, weather);
   await deliver(1, fire);
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 3);
   assert.equal(id('weather').hidden, true);
   assert.equal(id('effis-map').hidden, true);
   assert.equal(new Set([...id('days').children].map(b => b.dataset.level)).size, 7);
   id('source-mode').click();
   assert.ok([...id('days').children].every(b => b.dataset.level === 'unknown'));
-  await deliver(2, { coverage: 'outside_supported_area' });
-  await deliver(3, { coverage: 'outside_supported_area', days: [] });
+  await deliver(3, { coverage: 'outside_supported_area' });
+  await deliver(4, { coverage: 'outside_supported_area', days: [] });
   assert.equal(id('weather').hidden, true);
   assert.equal(id('day-condition').textContent, 'Kapsam dışında');
+  assert.equal(id('map-status').hidden, false);
+  assert.match(id('map-status').textContent, /çalışma alanının dışında/);
 });
 
 test('at Istanbul midnight the selected future day becomes today', async t => {
   const { id, requests, midnight } = openAtlas(t);
   id('next-day').click();
   midnight();
-  assert.match(requests[2].url, /start=2026-12-14/);
+  assert.match(requests[3].url, /start=2026-12-14/);
   assert.equal(id('days').children[0].getAttribute('aria-pressed'), 'true');
   assert.match(id('selected-date').textContent, /Bugün/);
 });
 
-test('monthly picks move both queries to the support cell and clear stale numbers', async t => {
+test('monthly picks move every query to the support cell and clear stale numbers', async t => {
   const { id, requests, deliver } = openAtlas(t);
   const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003, active: false };
   const outside = { monthly_points: [point], monthly_context: { state: 'not_admitted' } };
-  await deliver(0, outside);
-  await deliver(1, fire);
+  await deliver(2, outside);
   assert.equal(id('monthly-example').hidden, true);
   id('monthly-points').children[0].click();
-  for (const req of requests.slice(2, 4)) {
+  for (const req of requests.slice(3, 6)) {
     assert.match(req.url, /longitude=27.283672&latitude=38.047003/);
   }
-  await deliver(2, {
+  await deliver(5, {
     monthly_points: [{ ...point, active: true }],
     monthly_context: {
       state: 'single_cell_experimental_example', past_ndmi: 0.25, experimental_ndmi: 0.23654,
@@ -167,7 +170,10 @@ test('monthly picks move both queries to the support cell and clear stale number
       target_end_utc: '2027-01-01T00:00:00Z', reference_age_days: 12,
     },
   });
+  assert.equal(id('monthly-prediction').textContent, '0,2365');
+  assert.match(id('weather-status').textContent, /alınıyor/);
   await deliver(3, null);
+  await deliver(4, null);
   assert.equal(id('monthly-prediction').textContent, '0,2365');
   assert.match(id('monthly-period').textContent, /31 Ara 2026/);
   assert.equal(id('monthly-points').children[0].getAttribute('aria-pressed'), 'true');
@@ -177,8 +183,34 @@ test('monthly picks move both queries to the support cell and clear stale number
   assert.equal(id('monthly-nav').hidden, true);
   assert.equal(id('monthly-prediction').textContent, '');
   id('source-mode').click();
-  await deliver(4, outside);
-  await deliver(5, fire);
+  await deliver(8, outside);
+  await deliver(7, fire);
   assert.equal(id('monthly-example').hidden, true);
   assert.equal(id('monthly-prediction').textContent, '');
+});
+
+test('retrying one source keeps the other source and local layers in view', async t => {
+  const { id, requests, deliver } = openAtlas(t);
+  await deliver(2, {
+    landscape: {
+      state: 'mapped', mapped_area_km2: 25, landcover_year: 2017,
+      landcover: { forest_pct: 50, shrub_pct: 20, agriculture_pct: 10, urban_pct: 0 },
+    },
+  });
+  assert.equal(id('landscape').hidden, false);
+  await deliver(0, weather);
+  assert.equal(id('weather-refresh').disabled, false);
+  id('weather-refresh').click();
+  assert.equal(requests.length, 4);
+  assert.match(requests[3].url, /^\/api\/weather\?/);
+  assert.equal(requests[1].signal.aborted, false);
+  await deliver(3, weather);
+  await deliver(1, null);
+  id('effis-refresh').click();
+  assert.equal(requests.length, 5);
+  assert.match(requests[4].url, /^\/api\/fire-weather\?/);
+  assert.equal(id('weather-values').hidden, false);
+  assert.equal(id('landscape').hidden, false);
+  await deliver(4, fire);
+  assert.equal(id('day-condition').textContent, 'Güncellik doğrulanmadı');
 });

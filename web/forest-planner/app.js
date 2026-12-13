@@ -34,7 +34,7 @@ let place = places.mugla;
 let chosen = 0;
 let mode = 'source';
 let plan;
-let request;
+const requests = new Map();
 let map;
 let activePin;
 let cellOutline;
@@ -70,7 +70,7 @@ function showWeather() {
   const weather = plan?.weather;
   const daily = weather?.days?.[dates[chosen]];
   byId('weather').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
-  byId('weather-refresh').disabled = plan?.state === 'loading' || plan?.weatherLoading;
+  byId('weather-refresh').disabled = Boolean(plan?.weatherLoading);
   byId('weather-values').hidden = !daily;
   byId('weather-source').hidden = !daily;
   if (!daily) {
@@ -127,7 +127,7 @@ function showMonthly() {
   byId('monthly-example').hidden = !example;
   byId('vegetation-message').textContent = entry?.state === 'not_admitted' && monthlyPoints.length ?
     'Bu noktada kayıtlı tahmin yok. Haritanın altındaki örnek alanlardan birini seçebilirsin.' :
-    entry?.message ?? (plan?.weatherLoading ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
+    entry?.message ?? (plan?.contextLoading ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
   if (!example) {
     for (const id of ['monthly-observed', 'monthly-prediction', 'monthly-period', 'monthly-image']) byId(id).textContent = '';
     return;
@@ -153,7 +153,7 @@ function showDate() {
   const note = {
     loading: 'Seçtiğin nokta ve gün kontrol ediliyor.',
     outside: 'Bu nokta çalışma alanının dışında. Haritadan veya listeden başka bir konum seç.',
-    error: 'Planlayıcıya erişilemedi. Konumu yeniden seçerek tekrar deneyebilirsin.',
+    error: 'EFFIS sorgusu tamamlanamadı. EFFIS’i yenile düğmesiyle tekrar deneyebilirsin.',
     freshness_unknown: 'EFFIS kaydı alındı. Tahminin üretim saati ve Türkiye’de hangi günü kapsadığı doğrulanamadı. Gri, düşük tehlike anlamına gelmez.',
     unavailable: 'Bu konum ve gün için doğrulanmış EFFIS tehlike sınıfı yok.',
     source_verified: 'Sınıf, seçtiğin günün bölgesel hava koşullarını açıklar.',
@@ -164,6 +164,8 @@ function showDate() {
   byId('condition-title').textContent = mode === 'demo' ? 'Örnek senaryo · Temsili sınıf' : 'Hava kaynaklı yangın tehlikesi';
   byId('day-condition').textContent = band ? classes[band] : label[state] ?? label.unavailable;
   byId('day-message').textContent = lookupNotes[day?.source?.lookup] ?? note[state] ?? note.unavailable;
+  byId('effis-refresh').hidden = mode !== 'source' || state === 'outside';
+  byId('effis-refresh').disabled = state === 'loading';
   byId('effis-map').hidden = mode !== 'source' || state === 'loading' || state === 'outside';
   const received = day?.source?.retrieved_at_utc;
   byId('effis-checked').hidden = mode !== 'source' || !received || state !== 'freshness_unknown';
@@ -211,6 +213,10 @@ function render() {
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
+  const mapStatus = byId('map-status');
+  const outside = plan?.coverage === 'outside_supported_area';
+  mapStatus.hidden = mode !== 'source' || !outside;
+  mapStatus.textContent = outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' : '';
   const weatherDays = Object.keys(plan?.weather?.days ?? {}).length;
   byId('compare').hidden = mode !== 'source' || !weatherDays;
   const [measure] = measures[field];
@@ -274,11 +280,69 @@ function render() {
   showMonthly();
 }
 
-async function refresh() {
+async function loadLayer(layer) {
+  const current = new AbortController();
+  requests.set(layer, current);
+  const params = new URLSearchParams({
+    longitude: place.longitude, latitude: place.latitude, start: dates[0], days: daysCount,
+  });
+  const timeout = setTimeout(() => current.abort(), 18000);
+  try {
+    const response = await fetch('/api/' + layer + '?' + params, { signal: current.signal, cache: 'no-store' });
+    if (!response.ok) throw new Error('calendar');
+    const result = await response.json();
+    if (requests.get(layer) !== current) return;
+    if (result.coverage) plan.coverage = result.coverage;
+    if (layer === 'fire-weather') {
+      plan.state = 'received';
+      plan.days = result.days;
+      plan.period_summary = result.period_summary;
+    } else if (layer === 'weather') {
+      plan.weather = result.weather;
+    } else {
+      plan.landscape = result.landscape;
+      plan.monthly_context = result.monthly_context;
+      monthlyPoints = result.monthly_points ?? [];
+    }
+  } catch {
+    if (requests.get(layer) !== current) return;
+    if (layer === 'fire-weather') plan.state = 'error';
+    if (layer === 'context') monthlyPoints = [];
+  } finally {
+    clearTimeout(timeout);
+    if (requests.get(layer) === current) {
+      requests.delete(layer);
+      if (layer === 'context') plan.contextLoading = false;
+      if (layer === 'weather') plan.weatherLoading = false;
+      render();
+    }
+  }
+}
+
+function retryLayer(layer) {
+  if (mode !== 'source' || requests.has(layer)) return;
+  if (calendarDays()[0] !== dates[0]) {
+    refresh();
+    return;
+  }
+  if (layer === 'fire-weather') {
+    plan.state = 'loading';
+    plan.days = [];
+    plan.period_summary = undefined;
+  } else {
+    plan.weatherLoading = true;
+    plan.weather = undefined;
+  }
+  render();
+  loadLayer(layer);
+}
+
+function refresh() {
   const previousDate = dates[chosen];
   dates = calendarDays();
   chosen = Math.max(0, dates.indexOf(previousDate));
-  request?.abort();
+  for (const request of requests.values()) request.abort();
+  requests.clear();
   if (mode === 'demo') {
     plan = { days: dates.map((day, index) => ({
       requested_day: day, danger_class: sample[index],
@@ -287,47 +351,10 @@ async function refresh() {
     render();
     return;
   }
-  const current = new AbortController();
-  request = current;
   lastRequestAt = Date.now();
-  plan = { state: 'loading', weatherLoading: true };
+  plan = { state: 'loading', weatherLoading: true, contextLoading: true };
   render();
-  const params = new URLSearchParams({
-    longitude: place.longitude, latitude: place.latitude, start: dates[0], days: daysCount,
-  });
-  // Independent requests keep a slow fire source from blocking the hourly forecast.
-  async function receive(fire) {
-    const route = fire ? '/api/fire-weather?' : '/api/plan?';
-    try {
-      const response = await fetch(route + params, { signal: current.signal, cache: 'no-store' });
-      if (!response.ok) throw new Error('calendar');
-      const result = await response.json();
-      if (request !== current || mode !== 'source') return;
-      plan.coverage = result.coverage;
-      if (fire) {
-        plan.state = 'received';
-        plan.days = result.days;
-        plan.period_summary = result.period_summary;
-      } else {
-        plan.weather = result.weather;
-        plan.landscape = result.landscape;
-        plan.monthly_context = result.monthly_context;
-        monthlyPoints = result.monthly_points ?? [];
-      }
-    } catch {
-      if (request !== current || mode !== 'source') return;
-      if (fire) plan.state = 'error';
-      else monthlyPoints = [];
-    }
-    if (!fire) plan.weatherLoading = false;
-    render();
-  }
-  const timeout = setTimeout(() => current.abort(), 18000);
-  try {
-    await Promise.all([receive(false), receive(true)]);
-  } finally {
-    clearTimeout(timeout);
-  }
+  for (const layer of ['weather', 'fire-weather', 'context']) loadLayer(layer);
 }
 
 function pick(next, key, recenter) {
@@ -480,7 +507,8 @@ byId('place-search').addEventListener('focusout', (event) => {
 document.addEventListener('pointerdown', (event) => {
   if (!byId('place-search').contains(event.target)) closePlaceSearch();
 });
-byId('weather-refresh').addEventListener('click', refresh);
+byId('weather-refresh').addEventListener('click', () => retryLayer('weather'));
+byId('effis-refresh').addEventListener('click', () => retryLayer('fire-weather'));
 byId('compare').addEventListener('click', (event) => {
   const next = event.target.closest('button[data-field]');
   if (!next) return;
