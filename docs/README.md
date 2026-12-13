@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Orman Atlası teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md) | Yeni yangın tahmini, günlük meteorolojik tehlike ve yürüyüş kullanımının sınırları |
 | [8 Aralık uydu ve hava durumu](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md) | Dört hücrenin alan desteği, sahne eksikleri ve iki hava isteği |
 | [Antalya, İzmir ve Mersin 1 Aralık denetimi](FOREST_ATLAS_NDMI_DECEMBER_PROVINCES_2026-12-10.md) | Üç kontrol hücresinin uydu zamanı, alan ağırlıklı hava ve sabit model doğrulaması |
 | [Muğla 1 Aralık aylık tahmini](FOREST_ATLAS_NDMI_DECEMBER_REFERENCE_2026-12-10.md) | En güncel hazır referans, 28 girdinin denetimi ve sabit modelin yeni tahmini |

@@ -179,6 +179,13 @@ kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
   gerektiğinde somut bulgu, seçenek ve gerekçeli öneri hazırlanarak sorulur.
   Ara bildirimler kısa ve anlamlı gelişmelere odaklı tutulur. Bilimsel kabul
   koşulları ve rapora bağlı nihai birleştirme onayı korunur.
+- 13 Aralık 2026 rapor tercihi. Kullanıcı gelinen aşamaya kadar rapor
+  istediğinde kısa ve sade Türkçe bir durum özeti ver. Önce doğrudan
+  hangi aşamada olunduğunu belirt. Veri boyutu ve model girdileri, eğitim
+  ve dönemler, ölçülen başarı ve karşılaştırma, aşamaların durumu ve
+  sıradaki işler için kısa başlıklar ve tablolar kullan. Tahmini takvimi
+  varsa güncelle. Tamamlanan, devam eden ve bekleyen işleri ayır.
+  Teknik ayrıntıları gerektiğinde bağlantıyla sun.
 - Kullanıcının 23 Ekim iletişim tercihi: iş bitiminde sohbet içinde yapılan
   işlem, anlaşılır somut örnek, ölçülen bulgu, veriseti hazırlığına katkı,
   açık kalan konu ve sonraki adım açıklanır. Uzun raporu okumak sonuçları

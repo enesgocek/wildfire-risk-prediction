@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık kapsam incelemesi.** Günlük meteorolojik yangın tehlikesini
+merkezde tutmak, yürüyüş planlamasını kullanım örneği olarak ele almak
+ve aylık bitki nemi tahminini ayrı göstermek önerildi. Dört ilde
+24 saatlik yeni yangın olasılığını doğrulayacak olay kapsamı açık.
+Başlık veya ürün değişikliği yapılmadı.
+[Araştırma ve teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md).
+
 **8 Aralık aylık uydu kontrolü.** Dört sabit hücreden Antalya ve
 Mersin’in uydu girdileri hazır. CDS formu gereken 7 Aralık gününü
 açtı. İki hava paketinde 24 Kasım–7 Aralık döneminin 336 saati

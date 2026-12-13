@@ -6,6 +6,10 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+13 Aralık’ta asistan günlük yangın tehlikesi ve yeni yangın tahmini
+üzerine kaynakları yerel deneylerle karşılaştırıp ürün kapsamı için
+öneri hazırladı. Bu incelemede yeni model eğitilmedi.
+
 10 Aralık Orman Atlası geliştirmesinde asistan açık kaynak belgelerini
 inceledi, konum aramasını ve saatlik hava okuyucusunu uyguladı, yerel
 testleri ve tarayıcı kontrollerini yürüttü. Canlı hava erişimi tahmin
