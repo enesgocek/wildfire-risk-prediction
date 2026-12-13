@@ -2467,3 +2467,7 @@ Asistan dört hücrenin geçmiş girdilerini ve kayıtlı model çıktılarını
 yeniden hesapladı. Yerel sitede konum ve süre denetimleri ile örnek alan
 seçimini hazırladı. Hesapların tekrarlanması tahmin başarısını ölçmez.
 EFFIS için taslak dışında asistan tarafından iletişim kurulmadı.
+
+Araştırmacı 8 Aralık referansı için Antalya ve Mersin hava paketlerini
+indirdi. Asistan paketleri denetledi, kayıtlı modelin tahminlerini
+yeniden üretti ve iki örnek hücreyi Atlas’ta güncelledi.

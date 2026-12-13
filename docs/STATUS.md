@@ -5,12 +5,19 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, 8 Aralık referanslı bitki nemi.** Antalya ve Mersin
+hava paketlerinde gerekli tüm piksellerde 336 saat doğrulandı.
+Kayıtlı XGBoost, 9 Aralık 2026–7 Ocak 2027 UTC dönemi için
+Antalya’da `0,04475666`, Mersin’de `0,01553391` NDMI üretti.
+Her iki sonuç yeniden üretildi ve Atlas’taki ilgili örnek
+hücrelere bağlandı. İzmir ve Muğla’nın 1 Aralık hesapları gösteriliyor.
+[8 Aralık denetimi](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
+
 **13 Aralık, dört ilde aylık bitki nemi.** Yerel Orman Atlası’nda
 Muğla, Antalya, İzmir ve Mersin’de birer örnek hücre açıldı.
 1 Aralık referanslı dört hesabın 28’er girdisi ve kayıtlı model
 çıktısı tekrar üretildi. 2.889 hücrenin her birinde bir nokta
-denendi. Sadece bu dört hücrede aylık değer gösterildi. 8 Aralık
-için Antalya ve Mersin hava paketleri henüz doğrulanmadı.
+denendi. Sadece bu dört hücrede aylık değer gösterildi.
 [Dört hücrenin denetimi](FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
 
 **EFFIS iletişim durumu.** [10 Aralık tarihli metin](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md)
@@ -32,13 +39,8 @@ ve aylık bitki nemi tahminini ayrı göstermek önerildi. Dört ilde
 Başlık veya ürün değişikliği yapılmadı.
 [Araştırma ve teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md).
 
-**8 Aralık aylık uydu kontrolü.** Dört sabit hücreden Antalya ve
-Mersin’in uydu girdileri hazır. CDS formu gereken 7 Aralık gününü
-açtı. İki hava paketinde 24 Kasım–7 Aralık döneminin 336 saati
-kontrol edilecek. İzmir ile Muğla’nın ortak bir sahnesi açık aynada
-eksik. Bu iki hücrede 1 Aralık referansı korunuyor. 8 Aralık
-için henüz model tahmini üretilmedi.
-[Hücre sonuçları ve indirme bilgileri](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
+**8 Aralık uydu kapsamı.** İzmir ile Muğla’nın ortak bir Landsat
+sahnesi açık aynada eksik. Bu iki hücrenin 8 Aralık hesabı bekliyor.
 
 **1 Aralık referansı, üç il.** Antalya, İzmir ve Mersin’de birer
 kontrol hücresinin Landsat pencereleri %80 alan desteğini geçti.

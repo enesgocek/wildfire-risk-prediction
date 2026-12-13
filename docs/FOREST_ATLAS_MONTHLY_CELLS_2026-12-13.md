@@ -2,7 +2,11 @@
 
 13 Aralık 2026 · Yerel araştırma görünümü
 
-## Sonuç
+## 1 Aralık kayıtları
+
+Antalya ve Mersin kartları aynı günün sonraki çalışmasında
+8 Aralık referansına güncellendi. İzmir ve Muğla için aşağıdaki
+1 Aralık kayıtları geçerli. [8 Aralık hesapları](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
 
 Her ilde 5 km genişliğinde bir çalışma hücresi seçildi. Tablodaki
 iki sayı NDMI indeks birimindedir. İl ortalamasını, doğrudan ölçülmüş
@@ -56,9 +60,7 @@ ve [yeniden hesaplama kodu](../scripts/quality/check_atlas_monthly_cells.py).
 Kayıt `outputs/reports/dataset/atlas_monthly_cells_v1/20261213T110551Z_08efa398/replay.json`.
 SHA-256 `172d4295a67ef0e7d315adf7e094e0ecb0562a3ed38fb4346625e9005962868e`.
 
-[8 Aralık veri hazırlığı](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md)
-Antalya ve Mersin’de hava dosyalarını bekliyor. Yeni hesap oluşturulursa
-denetim komutuna `--dec08-candidate` ile yeni `readback.json` yolu
-verilebilir. Denetim yalnız başarılı illerin referansını aday kopyada
-değiştirir. Kayıtlı site yapılandırmasına otomatik yazmaz. İzmir ve
-Muğla için ortak Landsat sahnesinin eksikliği sürüyor.
+Yukarıdaki denetim komutu Atlas’ın mevcut yapılandırmasıyla çalışır.
+İlk dört 1 Aralık hesabının denetimi, yukarıda kimliği verilen
+tarihsel kayıttadır. İzmir ve Muğla için 8 Aralık referansında ortak
+Landsat sahnesinin eksikliği sürüyor.

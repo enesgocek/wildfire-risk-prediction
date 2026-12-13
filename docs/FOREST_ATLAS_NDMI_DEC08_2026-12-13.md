@@ -1,5 +1,30 @@
 # 8 Aralık 2026 referansı için aylık bitki nemi incelemesi
 
+## Antalya ve Mersin sonuçları
+
+Araştırmacının indirdiği NetCDF paketleri 13 Aralık’ta denetlendi.
+Antalya’da bir, Mersin’de iki ERA5-Land pikselinde altı değişkenin
+336’şar saati tam. Son saat 7 Aralık 23.00 UTC. İki hücrenin
+28’er girdisi arşivden tekrar hesaplandığında ilk sonuçla birebir eşleşti.
+
+| Örnek hücre | Geçmiş 30 gün NDMI | 8 Aralık referansından tahmin | Son Landsat görüntüsü |
+|---|---:|---:|---|
+| Antalya C594/R879 | 0,02670648 | 0,04475666 | 9 Kasım |
+| Mersin C652/R878 | 0,00035312 | 0,01553391 | 11 Kasım |
+
+Hesaplama 13 Aralık 14.28 Türkiye saatinde yapıldı. Hedef dönem
+9 Aralık 2026–7 Ocak 2027 UTC. 8 Ocak 00.00 UTC bitişe dahil
+değildir. Dönem gerçekleşmeleri pencere kapandıktan ve yeterli uydu
+gözlemi erişilebilir olduktan sonra değerlendirilebilir. Atlas’taki
+kartlar il başına birer 5 km genişliğinde örnek hücreye aittir.
+
+| Yerel kayıt | SHA-256 |
+|---|---|
+| `outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T112758Z_bf3cfede/readback.json` | `099bbcb30786cb6a093db7fcb58222e30a3178d5e0ac04375ffce1783188ad44` |
+| `outputs/reports/dataset/atlas_monthly_cells_v1/20261213T112848Z_b2dad228/replay.json` | `6288ce7b740d75b262e82a6a4042c374370b35632533b8ab79e2a3fa5148736d` |
+
+## İlk inceleme ve girdi hazırlığı
+
 13 Aralık’ta dört ilin birer kontrol hücresi incelendi. Referans
 8 Aralık 00.00 UTC, modelin hedef dönemi 9 Aralık 2026 00.00 UTC
 ile 8 Ocak 2027 00.00 UTC arasıdır. Bitiş hariçtir. Tahmin üretilirse
