@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas veri görünümü yeniden kontrol edildi.** Antalya,
+İzmir, Mersin ve Muğla örnek alanlarında güncel hava ve tarihli
+aylık NDMI kartları tarayıcıda açıldı. Muğla’da yedi günlük
+takvimin altı gününde hava verisi vardı. Takvim hava verisinin
+bulunduğu gün sayısını EFFIS durumundan ayrı belirtiyor.
+Harita betiği eksik olduğunda konum menüsü ve veri istekleri çalışıyor.
+[Canlı kontrol](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#canlı-veri-görünümünün-yeniden-kontrolü).
+
 **13 Aralık, Atlas kod düzeni ve GitHub önizlemesi.** Leaflet
 harita kodu `map.js` içinde toplanıyor. Canlı Atlas ve çevrimdışı
 sunum aynı arayüz kodunu kullanıyor. Ana README’ye masaüstü ve

@@ -8,7 +8,7 @@ const read = name => readFileSync(join(__dirname, '../../web/forest-planner', na
 const html = read('index.html');
 const script = ['map.js', 'app.js'].map(read).join('\n');
 
-function openAtlas(t, presentation) {
+function openAtlas(t, presentation, source = script) {
   const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
   t.after(() => window.close());
   const requests = [];
@@ -22,7 +22,7 @@ function openAtlas(t, presentation) {
     requests.push({ url, signal, resolve });
   });
   if (presentation) window.atlasPresentation = presentation;
-  window.eval(script);
+  window.eval(source);
   const id = key => window.document.getElementById(key);
   const deliver = async (index, result) => {
     requests[index].resolve({ ok: !!result, json: async () => result });
@@ -88,6 +88,26 @@ test('late weather failure preserves the grey fire response with its source time
   assert.equal(id('weather-values').hidden, true);
   assert.equal(id('weather-refresh').disabled, false);
   assert.match(id('day-message').textContent, /Gri/);
+});
+
+test('a missing map script cannot block independent data requests', async t => {
+  const { id, deliver, requests } = openAtlas(t, undefined, read('app.js'));
+  assert.equal(requests.length, 3);
+  assert.match(id('map-status').textContent, /Konum menüsünden/);
+  assert.equal(id('expand-map').hidden, true);
+  await deliver(0, { weather: { state: 'available', ...weather.weather } });
+  await deliver(1, fire);
+  assert.equal(id('weather-values').hidden, false);
+  assert.match(id('period-summary').textContent, /2 gün için hava verisi var/);
+  assert.match(id('period-summary').textContent, /tehlike sınıfları henüz doğrulanmadı/);
+  assert.equal(id('weather-precipitation').textContent, '24 saatlik toplam yok');
+  id('days').children[2].click();
+  assert.match(id('weather-status').textContent, /Takvimde değeri olan bir gün/);
+  id('place').click();
+  const izmir = [...id('province-list').querySelectorAll('button')].find(button => button.textContent.includes('İzmir'));
+  izmir.click();
+  assert.match(id('location-name').textContent, /İzmir/);
+  assert.match(requests[3].url, /latitude=38.35/);
 });
 
 test('a stray class and label cannot override unverified source status', async t => {

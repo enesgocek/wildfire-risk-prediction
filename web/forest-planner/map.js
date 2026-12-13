@@ -2,12 +2,7 @@
 function createAtlasMap({ places, initialPlace, presentation, placeDirectory, onSelect }) {
   const byId = id => document.getElementById(id);
   const L = window.L;
-  if (!L) {
-    byId('reset-map').hidden = true;
-    byId('expand-map').hidden = true;
-    byId('map-legend').hidden = true;
-    return undefined;
-  }
+  if (!L) return undefined;
 
   const mapArea = [[34.3, 24.3], [41.4, 38.0]];
   const cityPins = new Map();

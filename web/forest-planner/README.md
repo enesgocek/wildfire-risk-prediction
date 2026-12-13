@@ -6,6 +6,10 @@ Windows’ta [Atlas başlatıcısı](../../scripts/web/start_forest_planner.cmd)
 ile yerel canlı arayüz açılır. Açılan komut penceresi oturum boyunca
 açık kalır. İnternet kesintisi için tek HTML dosyası hazırlanabilir.
 
+Güncel veri için başlatıcının açtığı `http://127.0.0.1:…/` adresini
+kullan. Kaynak `index.html` dosyasına çift tıklayarak yerel veri
+sunucusu başlatılamaz.
+
 ```powershell
 .\.venv\Scripts\python.exe -m scripts.web.build_atlas_presentation
 ```

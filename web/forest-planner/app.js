@@ -77,14 +77,15 @@ function showWeather() {
   if (!daily) {
     byId('weather-status').textContent = plan?.weatherLoading ? 'Hava tahmini alınıyor.' :
       weather?.state === 'busy' ? 'Hava servisi meşgul. Biraz sonra yeniden deneyebilirsin.' :
-      'Bu gün için saatlik hava tahmini alınamadı.';
+      weather?.state === 'available' ? 'Bu gün için saatlik veri yok. Takvimde değeri olan bir gün seçebilirsin.' :
+      'Hava tahmini alınamadı. Atlas’ı başlatan komut penceresi açıksa Yenile’yi kullan.';
     return;
   }
   byId('weather-temp').textContent = `${metric.format(daily.temperature_min_c)} – ${metric.format(daily.temperature_max_c)} °C`;
   byId('weather-humidity').textContent = `%${metric.format(daily.humidity_min_pct)}`;
   byId('weather-wind').textContent = `${metric.format(daily.wind_max_kmh)} km/sa`;
   byId('weather-precipitation').textContent = daily.precipitation_mm == null ?
-    'Veri yok' : formatMeasure('precipitation_mm', daily.precipitation_mm);
+    '24 saatlik toplam yok' : formatMeasure('precipitation_mm', daily.precipitation_mm);
   const hoursLabel = daily.hours === 24 ? '24 saat' : `${daily.first_hour}–${daily.last_hour} arası`;
   byId('weather-status').textContent = presentation ? '24 saat · Temsili hava değerleri' :
     `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
@@ -214,7 +215,7 @@ function showLandscape() {
 }
 
 function render() {
-  byId('calendar-title').textContent = mode === 'demo' ? '7 günlük örnek takvim' : '7 günlük yangın tehlikesi';
+  byId('calendar-title').textContent = mode === 'demo' ? '7 günlük örnek takvim' : '7 günlük koşul takvimi';
   const [first, last] = [dates[0], dates.at(-1)].map((day) => shortDate.format(new Date(day + 'T00:00:00Z')));
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
@@ -222,8 +223,9 @@ function render() {
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
   const mapStatus = byId('map-status');
   const outside = plan?.coverage === 'outside_supported_area';
-  mapStatus.hidden = mode !== 'source' || !outside;
-  mapStatus.textContent = outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' : '';
+  mapStatus.textContent = mode === 'source' && outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' :
+    !atlasMap ? 'Harita yüklenemedi. Konum menüsünden il seçebilirsin.' : '';
+  mapStatus.hidden = !mapStatus.textContent;
   const weatherDays = Object.keys(plan?.weather?.days ?? {}).length;
   byId('compare').hidden = (mode !== 'source' && !presentation) || !weatherDays;
   const [measure] = measures[field];
@@ -232,14 +234,15 @@ function render() {
     (partial && field !== 'precipitation_mm' ? ' · * Kısmi gün' : '') +
     (dates.some(day => !Number.isFinite(plan?.weather?.days?.[day]?.[field])) ? ' · — Veri yok' : '');
   const records = plan?.days?.filter(row => row.state === 'freshness_unknown').length ?? 0;
+  const forecastStatus = weatherDays ? `${weatherDays} gün için hava verisi var.` : '';
   byId('period-summary').textContent = mode === 'demo' ? 'Altı tehlike sınıfı ve bir boş gün örneği.' :
     plan?.coverage === 'outside_supported_area' ? 'Bu nokta desteklenen çalışma alanında yer almıyor.' :
     plan?.state === 'loading' ? 'EFFIS takvimi kontrol ediliyor.' :
     plan?.state === 'error' ? 'Yangın tehlikesi kaynağına ulaşılamadı.' :
     records && !plan.period_summary?.verified_days ?
-      `${records} günlük EFFIS kaydı alındı. Tehlike sınıfları henüz doğrulanmadı.` :
+      [forecastStatus, 'EFFIS tehlike sınıfları henüz doğrulanmadı.'].filter(Boolean).join(' ') :
     weatherDays && !plan?.period_summary?.verified_days ?
-      `${weatherDays} gün için hava tahmini hazır. EFFIS tehlike sınıfı belirsiz.` :
+      `${forecastStatus} EFFIS tehlike sınıfı belirsiz.` :
       plan?.period_summary?.message ?? 'Günü seçerek veri durumunu gör.';
   const buttons = dates.map((day, n) => {
     const stamp = new Date(day + 'T00:00:00Z');
@@ -624,7 +627,16 @@ for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', '
     refresh();
   });
 }
-atlasMap = createAtlasMap({ places, initialPlace: place, presentation, placeDirectory, onSelect: pick });
+try {
+  if (typeof createAtlasMap === 'function') {
+    atlasMap = createAtlasMap({ places, initialPlace: place, presentation, placeDirectory, onSelect: pick });
+  }
+} catch (error) {
+  console.warn('Atlas haritası yüklenemedi.', error);
+}
+if (!atlasMap) {
+  for (const id of ['reset-map', 'expand-map', 'map-legend', 'map-switch']) byId(id).hidden = true;
+}
 if (presentation) {
   document.querySelector('.mode').hidden = true;
   document.querySelector('.brand').href = '#planner';

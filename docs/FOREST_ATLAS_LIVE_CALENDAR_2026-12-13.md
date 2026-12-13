@@ -121,3 +121,17 @@ açıldı. Aynı yerel sayfada hava verisi görüntülenirken tehlike durumu
 griydi. Çevrimdışı sunumun örnek tarihleri üretim tarihine sabitlendi.
 Sunumda ikinci güne geçiş ve İzmir’in 1 Aralık referanslı bitki nemi
 kartı tarayıcıda kontrol edildi. 111 Python ve 12 JavaScript testi geçti.
+
+## Canlı veri görünümünün yeniden kontrolü
+
+13 Aralık takviminde Muğla’nın 13–18 Aralık günleri için hava
+değerleri görüldü. 19 Aralık’ta saatlik hava değeri boştu.
+Seçilen model başlangıcı 13 Aralık 09.00 Türkiye saatiydi.
+Antalya, İzmir, Mersin ve Muğla’nın örnek alanlarında sıcaklık ve
+tarihli aylık NDMI kartı ayrı ayrı açıldı. EFFIS, geçerli günün
+doğrulanamadığını gösterdi. Takvimde hava kapsamı ve tehlike sınıfı
+durumu ayrı yazıldı. Kısmi günün yağış kartı 24 saatlik toplamın
+bulunmadığını belirtti.
+
+Harita betiği devre dışı bırakılarak veri isteklerinin çalıştığı
+ve alternatif konum menüsünün kullanılabildiği sınandı.
