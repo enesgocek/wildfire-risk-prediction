@@ -281,6 +281,16 @@ Ortak kütüphane `src/`, görev bazlı giriş noktaları `scripts/`, açık aya
 `configs/`, otomatik kontroller `tests/` altındadır. Ham/ara/işlenmiş veri
 `data/`; rapor, görsel, model deneyi, bulut paketi ve kabul kayıtları
 `outputs/` altındadır. Günlükler `Diary/`, kalıcı açıklamalar `docs/` içinde tutulur.
+`web/forest-planner/` Atlas’ın HTML, CSS ve JavaScript dosyalarını barındırır.
+Yerel başlatıcı ve sunum üreticisi `scripts/web/`, tek dosyalık sunum
+`outputs/presentation/` altındadır.
+
+Tarayıcıdan alınan proje kaynakları içerikleri doğrulanınca ilgili
+`data/raw/` klasörüne taşınır. Önceki bir denetimin kullandığı konum
+veya dosya kimliği için o denetimin kayıtlarına bakılır. Bir kopya
+kaldırılmadan önce saklanan dosyanın SHA-256 değeri karşılaştırılır.
+Geçici test klasörleri yeniden üretilebilir. Veri, model, teslim ve
+araştırma kayıtlarının kullanımı silme öncesinde kontrol edilir.
 
 Mevcut bulut betikleri paket üretimi ve bağımsız yürütme için script modülleri
 arasında bağımlılıklar içerir. Bu yapı tamamlanmış katı bir katmanlı mimari

@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, yerel klasör düzeni ve disk temizliği.** 161 geçici test
+klasöründen 3,32 GB kaldırıldı. İndirilenler’deki 10 proje dosyası
+ham veri altına aktarıldı ve proje içinde SHA-256 değeri aynı olan
+76 kopya kaldırıldı. İndirilenler’de işlem gören 86 dosyanın proje
+kopyaları doğrulandı. Atlas’ın dört örnek alanı ve 12 arayüz testi geçti.
+
 **13 Aralık, Atlas sunum sürümü hazır.** Canlı hava, konum ve gün
 seçimi, dört örnek alan ve çevrimdışı dosya tarayıcıda doğrulandı.
 Çevrimdışı örnek haftası 13 Aralık’a sabitlendi. EFFIS yeniden

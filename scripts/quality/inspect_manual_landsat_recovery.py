@@ -53,7 +53,9 @@ def read_mtl(path):
 
 
 def main():
-    source = Path.home() / "Downloads" / (PRODUCT + "_SR_B5.TIF")
+    dest = DEST / (PRODUCT + "_SR_B5.TIF")
+    download = Path.home() / "Downloads" / dest.name
+    source = dest if dest.is_file() else download
     mtl = DEST / (PRODUCT + "_MTL.txt")
     require(source.is_file() and mtl.is_file(), "Both manual files required")
     source_sha, mtl_sha = digest(source), digest(mtl)
@@ -164,7 +166,6 @@ def main():
             "dtype": raster.dtypes[0],
         }
     require(digest(source) == source_sha and digest(mtl) == mtl_sha, "Input stable during read")
-    dest = DEST / source.name
     if dest.exists():
         require(digest(dest) == source_sha, "Existing destination differs; will not overwrite")
     else:
@@ -192,7 +193,7 @@ def main():
         "nonzero_DN_pixels": nonzero,
         "DN_range": [low, high],
         "DN_nonzero_is_quality_acceptance": False,
-        "original_download_left_in_place": True,
+        "original_download_left_in_place": download.is_file(),
         "new_network_requests": 0,
         "local_file_bytes_are_browser_transfer_measurement": False,
         "old_invalid_mirror_reply_replaced_or_deleted": False,
