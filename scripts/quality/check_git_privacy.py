@@ -1,6 +1,7 @@
 """Check working candidates or exact staged blobs without displaying secret values."""
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -9,6 +10,15 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_BYTES = 2 * 1024 * 1024
+# Only the reviewed browser captures may pass the binary check at these paths.
+REVIEWED_SCREENSHOTS = {
+    "docs/assets/atlas/atlas-desktop.jpg": (
+        "6343dc4d7bf7e448e947fcd9b0bad909b7613fddb7cd47fd4c554a1de388ebb4"
+    ),
+    "docs/assets/atlas/atlas-mobile.jpg": (
+        "5279479758d8ab3b965ccca3e8f3c1f72835af257974371a64e1861ae0e19a65"
+    ),
+}
 RULES = {
     "private_key": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "github_token": re.compile(rb"\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{40,})\b"),
@@ -68,7 +78,7 @@ def findings(name, content):
         result.append({"path": name, "rule": "private_or_bulk_path"})
     if len(content) > MAX_BYTES:
         result.append({"path": name, "rule": "oversized_blob"})
-    if b"\0" in content:
+    if b"\0" in content and hashlib.sha256(content).hexdigest() != REVIEWED_SCREENSHOTS.get(name):
         result.append({"path": name, "rule": "binary_blob_requires_review"})
     for rule, pattern in RULES.items():
         for match in pattern.finditer(content):

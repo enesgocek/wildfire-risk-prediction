@@ -31,6 +31,16 @@ def test_public_hash_and_template_are_not_credentials():
     assert privacy.findings("docs/report.md", b"SHA256 " + b"a" * 64) == []
 
 
+def test_reviewed_screenshot_requires_the_exact_path_and_bytes():
+    path = "docs/assets/atlas/atlas-desktop.jpg"
+    screenshot = (PATH.parents[2] / path).read_bytes()
+    assert privacy.findings(path, screenshot) == []
+    for candidate, blob in ((path, screenshot + b"changed"), ("docs/other.jpg", screenshot)):
+        assert {"path": candidate, "rule": "binary_blob_requires_review"} in privacy.findings(
+            candidate, blob
+        )
+
+
 def test_staged_scan_reads_exact_index_blob(monkeypatch):
     calls = []
 

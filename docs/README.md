@@ -281,9 +281,12 @@ Ortak kütüphane `src/`, görev bazlı giriş noktaları `scripts/`, açık aya
 `configs/`, otomatik kontroller `tests/` altındadır. Ham/ara/işlenmiş veri
 `data/`; rapor, görsel, model deneyi, bulut paketi ve kabul kayıtları
 `outputs/` altındadır. Günlükler `Diary/`, kalıcı açıklamalar `docs/` içinde tutulur.
-`web/forest-planner/` Atlas’ın HTML, CSS ve JavaScript dosyalarını barındırır.
+`web/forest-planner/` Atlas’ın arayüzünü barındırır. Harita çizimi ve
+katmanlar `map.js`, konum ve takvim akışı `app.js` içindedir.
 Yerel başlatıcı ve sunum üreticisi `scripts/web/`, tek dosyalık sunum
 `outputs/presentation/` altındadır.
+Ana README’nin masaüstü ve mobil ekran görüntüleri `docs/assets/atlas/`
+içinde tutulur.
 
 Tarayıcıdan alınan proje kaynakları içerikleri doğrulanınca ilgili
 `data/raw/` klasörüne taşınır. Önceki bir denetimin kullandığı konum

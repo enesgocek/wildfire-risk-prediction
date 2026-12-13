@@ -1,38 +1,54 @@
-# Orman Yangını Risk Tahmini
+# Orman Atlası · Orman yangınları üzerine bitirme projesi
 
-Antalya, Muğla, İzmir ve Mersin'de, sonraki 24 saat içinde yeni bir yangın
-olayının ilk uydu tespitine ilişkin olasılığı modellemeyi amaçlayan bitirme
-araştırmasıdır. Çalışma, meteoroloji, uydu gözlemleri ve arazi özelliklerini
-yaklaşık 25 km² hücreler üzerinde birleştirir. İlk uydu tespiti gerçek tutuşma
-zamanının doğrudan ölçümü değildir.
+Orman Atlası, Antalya, Muğla, İzmir ve Mersin için konum ve gün seçerek
+önümüzdeki yedi günün hava koşullarını incelemeye yarayan yerel bir web
+uygulamasıdır. Harita orman alanlarını, yolları ve yerleşimleri gösterir.
+Dört örnek alanda XGBoost ile hesaplanmış 30 günlük deneysel bitki nemi
+tahmini de görülebilir.
 
-## Araştırma durumu
+## Atlas ekranları
 
-4 Kasım 2026 itibarıyla eğitim dönemi için aday özellikler ve uydu gözlem
-incelemeleri hazırlanmıştır; kabul edilmiş hedef tablosu ve eğitilmiş model
-henüz yoktur. Kurumsal talep açmadan pozitif–belirsiz (PU) öğrenmenin
-uygulanabilirliği araştırılacaktır; yöntem kabulü yapılmamıştır.
-Güncel ilerleme ve kanıt sınırları
-[durum raporunda](docs/STATUS.md) tutulur.
+![Orman Atlası masaüstünde bölge haritası, günlük hava ve yedi günlük örnek takvim](docs/assets/atlas/atlas-desktop.jpg)
 
-4 Kasım 2026 kararıyla TÜBİTAK 2209-A başvurusu planlanmıyor. Çalışma,
-bilimsel doğruluk, kaynak doğrulaması, tekrarlanabilirlik ve açık kabul
-ölçütleri korunarak bitirme araştırması olarak sürdürülür. TÜBİTAK desteği
-veya kabulü iddia edilmez; eski başvuru hazırlıkları tarihsel kayıt olarak tutulur.
+Çevrimdışı sunumun örnek takviminde hava ve tehlike sınıfları temsili,
+uydu kartları ise tarihli proje sonuçlarına dayalıdır.
 
-## Kapsam ve değerlendirme
+![Mobil Orman Atlası ekranında konum, tarih ve gün ayrıntıları](docs/assets/atlas/atlas-mobile.jpg)
 
-- Pilot: Antalya, Muğla, İzmir, Mersin; 2.899 coğrafi hücre.
-- Temel kaynaklar: NASA FIRMS VIIRS, ERA5-Land, bitki örtüsü ve arazi verileri.
-- Veri ayrımı: **2018–2023 eğitim**, **2024 doğrulama**, **2025 kapalı final test**.
-- Tahmin: 00:00 UTC'de, sonraki 24 saat için yeni olayın ilk aktif tespiti.
-- Model karşılaştırmaları: FWI uygunluğu, Random Forest ve XGBoost; ek yöntemler
-  temel karşılaştırmaların sonuçlarına göre değerlendirilir.
-- Değerlendirme: PR-AUC, olasılık kalibrasyonu, olay yakalama ve yanlış alarm yükü.
+Mobil güncel görünüm, zaman bilgisi doğrulanamayan EFFIS kaydını gri gösterir.
+Harita rölyefi ve ana yollar Natural Earth, yer adları GeoNames kaynaklıdır.
+Orman alanları Avrupa Birliği finansmanıyla üretilen CORINE 2018 verisinden
+Atlas için yeniden örneklendi ve renklendirildi.
+[Harita ve kaynaklar](web/forest-planner/README.md#harita).
 
-Eksik uydu gözlemi yangın yokluğu olarak etiketlenmez. Mevcut ERA5-Land tablosu
-geriye dönük yeniden analiz verisidir; canlı tahmin anındaki erişilebilirliği
-henüz doğrulanmamıştır. Bilimsel sözleşme [proje rehberindedir](docs/PROJECT.md).
+## Yerel kullanım
+
+Proje verileri ve bağımlılıklar hazırsa Windows’ta
+[start_forest_planner.cmd](scripts/web/start_forest_planner.cmd) ile Atlas’ı
+aç. Aynı rehberde komut satırı başlangıcı, yerel veri gereksinimleri,
+ayrıntılı harita ve tek HTML dosyasından çalışan çevrimdışı sunum anlatılır.
+[Atlas kullanım rehberi](web/forest-planner/README.md).
+
+Güncel görünümde sıcaklık, nem, rüzgâr ve yağış tahminleri gösterilir.
+EFFIS verisinde üretim zamanı ve geçerli gün doğrulanamadığında tehlike
+kartı gri kalır. Çevrimdışı ve örnek görünümlerde tehlike sınıfları
+senaryoyu göstermek için etiketlenir.
+[Kaynak ve canlı önizleme denetimi](docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
+
+## Araştırma sonuçları
+
+| Aylık bitki nemi deneyi | Sonuç |
+|---|---|
+| Veri | 28 girdi ve 1 hedef. 2018–2021 eğitiminde 357.962, 2022 model seçiminde 86.655, 2023 değerlendirmesinde 86.498 kayıt. |
+| Model | 1.200 ağaçlı XGBoost, gelecekteki 30 günlük NDMI değerini tahmin etmek için geçmiş nem göstergesindeki değişimi öğrenir. |
+| 2023 değerlendirmesi | Ortalama mutlak hata 0,01978 NDMI. Geçmiş NDMI’yi sabit alan referansa göre %27,44 daha düşük hata. |
+
+İlk araştırma sorusu olan 24 saat içinde yeni yangın başlangıcı için
+dört ildeki olay kayıtlarının zaman, konum ve gözlem kapsamı ayrıca
+doğrulama gerektiriyor. Atlas’ın günlük hava verisi ile deneysel aylık
+bitki nemi tahmini iki ayrı bilgi katmanıdır.
+[Model karşılaştırması](docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) ·
+[Güncel durum](docs/STATUS.md).
 
 ## Belgeler
 
@@ -45,16 +61,17 @@ henüz doğrulanmamıştır. Bilimsel sözleşme [proje rehberindedir](docs/PROJ
 
 ## Kurulum
 
-Python 3.12 ve uv ile:
+Python 3.12 ve uv ile kurulum ve test.
 
 ```bash
 uv sync --locked
 uv run --locked pytest
 ```
 
-Windows kurulumu: `scripts/setup.ps1`. Büyük kaynak verileri, bulut sonuçları
-ve özel bağlantı dosyaları depoya dahil değildir. Gerçek dosya gerektiren
-kontrollerin kapsamı ilgili test ve işlem raporunda belirtilir.
+Windows kurulum betiği `scripts/setup.ps1`. Atlas arayüzü için proje
+kökünde `npm ci` çalıştırılabilir. Arayüz test komutu `npm run test:atlas`.
+Veri arşivleri ve deney çıktıları yerelde tutulur. Yerel Atlas için
+gerekli girdiler web rehberinde açıklanır.
 
 ## Klasör düzeni
 
@@ -64,6 +81,7 @@ kontrollerin kapsamı ilgili test ve işlem raporunda belirtilir.
 | `scripts/` | Görev bazlı hazırlama, yürütme ve doğrulama komutları |
 | `configs/` | Gizli bilgi içermeyen proje ve işlem yapılandırmaları |
 | `tests/` | Davranış, veri sözleşmesi ve hata senaryosu kontrolleri |
+| `web/forest-planner/` | Atlas arayüzü, konum ve takvim akışı ile Leaflet harita katmanı |
 | `data/` | Kaynak, ara ve modelleme verileri |
 | `outputs/` | Üretilmiş raporlar, deneyler, görseller, paketler ve doğrulama çıktıları |
 | `docs/` | Yöntem, uygulama, sonuç ve tarihsel araştırma belgeleri |

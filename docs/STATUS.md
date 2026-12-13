@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas kod düzeni ve GitHub önizlemesi.** Leaflet
+harita kodu `map.js` içinde toplanıyor. Canlı Atlas ve çevrimdışı
+sunum aynı arayüz kodunu kullanıyor. Ana README’ye masaüstü ve
+mobil ekran görüntüleri ile güncel model sonuçları eklendi.
+[Atlas arayüz kodu](../web/forest-planner/README.md#arayüz-kodu).
+
 **13 Aralık, yerel klasör düzeni ve disk temizliği.** 161 geçici test
 klasöründen 3,32 GB kaldırıldı. İndirilenler’deki 10 proje dosyası
 ham veri altına aktarıldı ve proje içinde SHA-256 değeri aynı olan

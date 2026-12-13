@@ -32,6 +32,7 @@ ASSETS = {
     "/": WEB / "index.html",
     "/style.css": WEB / "style.css",
     "/app.js": WEB / "app.js",
+    "/map.js": WEB / "map.js",
     "/atlas.webp": WEB / "atlas.webp",
     "/atlas-roads.json": WEB / "atlas-roads.json",
     "/places.json": WEB / "places.json",

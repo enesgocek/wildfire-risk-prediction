@@ -64,7 +64,9 @@ def standalone_html(presentation):
         atlas_css = atlas_css.replace(asset, data_url(ASSETS[asset]))
     leaflet = ASSETS["/vendor/leaflet.js"].read_text(encoding="utf-8")
     leaflet = leaflet.split("//# sourceMappingURL=", 1)[0]
-    app = (WEB / "app.js").read_text(encoding="utf-8")
+    planner_js = "\n".join(
+        ASSETS[asset].read_text(encoding="utf-8") for asset in ("/map.js", "/app.js")
+    )
     data = json.dumps(presentation, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     data = data.replace("<", "\\u003c")
     tags = {
@@ -72,6 +74,7 @@ def standalone_html(presentation):
         '<link rel="stylesheet" href="/vendor/leaflet.css">': f"<style>{leaflet_css}</style>",
         '<link rel="stylesheet" href="/style.css">': f"<style>{atlas_css}</style>",
         '<script src="/vendor/leaflet.js" defer></script>': f"<script>{leaflet}</script>",
+        '<script src="/map.js" defer></script>': "",
         '<script src="/app.js" type="module"></script>': "",
     }
     for tag, replacement in tags.items():
@@ -96,7 +99,7 @@ def standalone_html(presentation):
     notices = notices.replace("--", "—")
     return html.replace(
         "</body>",
-        f"<script>window.atlasPresentation={data};\n(() => {{\n{app}\n}})();</script>\n"
+        f"<script>window.atlasPresentation={data};\n(() => {{\n{planner_js}\n}})();</script>\n"
         f"<!-- Bundled asset licenses\n{notices}\n-->\n</body>",
     )
 

@@ -74,6 +74,20 @@ ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../..
 **Bölgeye dön** otomatik geçişi yeniden açar. Büyütülen haritada fare
 tekerleğiyle yakınlaştırma, Esc ile küçültme kullanılabilir.
 
+## Arayüz kodu
+
+| Dosya | Sorumluluk |
+|---|---|
+| `index.html` ve `style.css` | Ekranın yapısı ve masaüstü ile mobil yerleşimi |
+| `app.js` | Konum ve gün seçimi, veri istekleri ve bilgi kartları |
+| `map.js` | Leaflet haritası, yakınlaştırma, katmanlar ve seçilen hücrenin sınırı |
+
+Harita konum seçimini arayüze iletir. `app.js` seçimi uygular ve
+veri isteklerini yönetir. Canlı önizleme iki betiği ayrı sunar.
+Sunum üreticisi aynı betikleri tek HTML içine yerleştirir.
+
+## Harita kaynakları
+
 Sokak görünümü görünen bölgeyi OpenStreetMap’ten ister. Çevrimdışı
 dosyaya yalnız yerel bölge haritası, ana yollar ve yer adları eklenir.
 [OpenStreetMap kullanım kuralları](https://operations.osmfoundation.org/policies/tiles/).

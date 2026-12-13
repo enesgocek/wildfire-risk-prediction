@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 const read = name => readFileSync(join(__dirname, '../../web/forest-planner', name), 'utf8');
 const html = read('index.html');
-const script = read('app.js');
+const script = ['map.js', 'app.js'].map(read).join('\n');
 
 function openAtlas(t, presentation) {
   const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
