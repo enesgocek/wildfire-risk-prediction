@@ -94,6 +94,7 @@ function showMonthlyPoints(example, entry) {
   const nav = byId('monthly-nav');
   const group = byId('monthly-points');
   nav.hidden = (mode !== 'source' && !presentation) || !monthlyPoints.length;
+  byId('map-examples').hidden = nav.hidden;
   byId('monthly-jump').hidden = !example;
   if (cellOutline) {
     cellOutline.remove();
@@ -128,7 +129,7 @@ function showMonthly() {
   byId('vegetation').hidden = (mode === 'demo' && !presentation) || plan?.coverage === 'outside_supported_area';
   byId('monthly-example').hidden = !example;
   byId('vegetation-message').textContent = entry?.state === 'not_admitted' && monthlyPoints.length ?
-    'Bu noktada kayıtlı tahmin yok. Haritanın altındaki örnek alanlardan birini seçebilirsin.' :
+    'Bu noktada kayıtlı tahmin yok. Aşağıdaki örnek alanlardan birini seçebilirsin.' :
     entry?.message ?? (plan?.contextLoading ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
   if (!example) {
     for (const id of ['monthly-observed', 'monthly-prediction', 'monthly-period', 'monthly-image']) byId(id).textContent = '';

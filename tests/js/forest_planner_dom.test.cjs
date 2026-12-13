@@ -158,6 +158,7 @@ test('monthly picks move every query to the support cell and clear stale numbers
   const outside = { monthly_points: [point], monthly_context: { state: 'not_admitted' } };
   await deliver(2, outside);
   assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('map-examples').hidden, false);
   id('monthly-points').children[0].click();
   for (const req of requests.slice(3, 6)) {
     assert.match(req.url, /longitude=27.283672&latitude=38.047003/);
@@ -182,6 +183,7 @@ test('monthly picks move every query to the support cell and clear stale numbers
   assert.equal(id('monthly-prediction').textContent, '0,2365');
   id('demo-mode').click();
   assert.equal(id('monthly-nav').hidden, true);
+  assert.equal(id('map-examples').hidden, true);
   assert.equal(id('monthly-prediction').textContent, '');
   id('source-mode').click();
   await deliver(8, outside);
@@ -233,6 +235,7 @@ test('offline presentation offers sample weather, dated local records and local 
     directory: [{ ...point, name: 'Çeşme', ascii_name: 'Cesme', province: 'İzmir' }],
   });
   assert.match(id('demo-note').textContent, /Çevrimdışı.*temsilidir/);
+  assert.equal(id('map-examples').hidden, false);
   assert.match(id('weather-title').textContent, /Temsili/);
   assert.equal(id('weather-values').hidden, false);
   assert.equal(id('weather-source').hidden, true);

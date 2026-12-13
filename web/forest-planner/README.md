@@ -26,6 +26,8 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
+Takvim haritanın altındadır. Seçili günün ayrıntısı geniş ekranda
+haritanın yanında, telefonda takvimin altında açılır.
 Hava tahmini, yangın tehlikesi ve yerel arazi/NDMI bilgileri bağımsız
 yüklenir. Hava panelindeki **Yenile** ile **EFFIS’i yenile** yalnız
 ilgili kaynağı sorgular. Kapsam dışındaki seçim haritanın altında
@@ -42,7 +44,8 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
-Haritanın altındaki **Aylık bitki nemi · Örnek alanlar** bölümünde
+Haritadaki **Örnek alanlar** bağlantısı, günlük ayrıntılardaki
+**Aylık bitki nemi · Örnek alanlar** bölümünü açar. Burada
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
 günlük hava konumunu da değiştirir. **Seçili alanın aylık tahminine git**
 bağlantısı model kartına götürür. Kart her hücrenin referansını,

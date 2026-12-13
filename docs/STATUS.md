@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas arayüz yenilemesi.** Harita öne alındı, takvim
+altına yerleşti. Seçili günün ayrıntıları geniş ekranda yanda,
+telefonda takvimin altında. Çevrimdışı sunum aynı düzenle yeniden
+üretildi. Tarayıcı kontrolleri ve 10 arayüz testi tamamlandı.
+[Atlas kullanım rehberi](../web/forest-planner/README.md).
+
 **14 Aralık danışman görüşmesi için sunum.** Tek dosyalık
 çevrimdışı Atlas üretildi. Harita, arama ve günlük karşılaştırma
 dosyada çalışıyor. Tehlike ve hava değerleri temsili. Dört bölgenin
