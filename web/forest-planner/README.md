@@ -11,7 +11,10 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
-Sunucu EFFIS kayıtlarını ayrıca inceler. Kullanılabilir bir sınıf
+Hava ve yangın tehlikesi bağımsız yüklenir. Takvimde bir hava değişkeni
+seçildiğinde yedi günün değerleri aynı birimde gösterilir. Yıldız kısmi
+günü, çizgi veri eksikliğini belirtir. Sunucu seçili nokta ve günler için
+EFFIS/GWIS kayıtlarını ayrıca sorgular. Kullanılabilir bir sınıf
 bulunmadığında veya güncellik doğrulanamadığında kart gri görünür.
 **Örnek senaryo** düğmesi, altı sınıfın görünüşünü göstermek için sabit
 temsili günler yükler. Harita, il listesi ve yer adı araması aynı konum
@@ -21,8 +24,14 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
-Muğla'nın seçili örnek hücresinde kayıtlı NDMI deneyi, özgün dönem ve
-son görüntü tarihiyle gösterilir. Diğer konumlarda aylık değer yoktur.
+Muğla'nın seçili örnek hücresinde kayıtlı NDMI deneyi 1 Aralık
+referansı, 10 Aralık hesaplama tarihi ve 2–31 Aralık 2026 dönemiyle
+gösterilir. Diğer hücrelerde aylık değer yoktur.
+
+Sunucu yalnız `127.0.0.1` üzerinde dinler. Desteklenen koordinat ve
+tarihler için dış kaynaklara istek yapılır. Önceki EFFIS arşivleri
+canlı veri yerine kullanılmaz. Arayüz testleri `npm run test:atlas`
+ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../../docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
 
 Arazi görseli Natural Earth 1:50m Gray Earth rölyefi ve kıyı geometrisinden
 üretildi. EPSG:3857'ye dönüştürülmüş 24,3–38° D ve 34,3–41,4° K bölgesini

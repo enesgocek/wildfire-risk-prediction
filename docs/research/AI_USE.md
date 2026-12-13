@@ -2451,3 +2451,11 @@ erişilebilirlik belgelerini inceledi, kamu malı arazi/kıyı verisini yerel
 görsele işledi, web görünümünü ve yerel Python bağlantısını kurdu. Tarayıcı
 ve kaynak durumları otomatik sınandı. Ekrandaki altı renk örnek senaryoda
 temsili veridir. Güncel kaynak kabulü ve yayına geçiş ayrı kalır.
+
+## 13 Aralık — Orman Atlası kaynak ve arayüz denetimi
+
+Araştırmacı güncel yangın tehlikesini önceliklendirdi. Asistan seçili
+noktanın EFFIS sorgularını, haftalık hava karşılaştırmasını ve kayıtlı
+Muğla deneyi için tarih kontrollerini uyguladı. Yerel testleri ve
+tarayıcı kontrollerini yürüttü. Kaynak zamanları doğrulanmadığı için
+canlı sınıf gösterilmedi. Model yeniden eğitilmedi.

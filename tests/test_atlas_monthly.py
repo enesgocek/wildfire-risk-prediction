@@ -6,6 +6,7 @@ import pytest
 from wildfire_risk_prediction.atlas_monthly import (
     CELL,
     SOURCE_WARNINGS,
+    dated_example,
     monthly_example,
     monthly_for_point,
 )
@@ -90,3 +91,86 @@ def test_example_rejects_insufficient_observation_support(records):
     satellite["summaries"][0]["support_to_AOI_ratio"] = 0.7
     with pytest.raises(ValueError):
         monthly_example(estimate, satellite)
+
+
+@pytest.fixture
+def december():
+    cutoff = "2026-12-01T00:00:00Z"
+    observed = "2026-12-10T06:01:00Z"
+    receipt = {"reference_utc": cutoff, "model_sha256": "a" * 64, "inputs_sha256": "b" * 64}
+    report = {
+        **receipt,
+        "grid_id": CELL,
+        "reference_cutoff_utc": cutoff,
+        "issue_utc": "2026-12-10T06:02:00Z",
+        "target_start_utc": "2026-12-02T00:00:00Z",
+        "target_end_utc": "2027-01-01T00:00:00Z",
+        "latest_input_observed_by_utc": observed,
+        "production_admission": False,
+        "target_observation_used": False,
+        "past_30d_ndmi": 0.1,
+        "predicted_30d_ndmi": 0.2,
+        "weather": {
+            "hours_per_variable": 336,
+            "observed_by_utc": observed,
+            "derived": {"point_values_complete": True, "window_end_exclusive_utc": cutoff},
+        },
+        "satellite": {
+            "observed_by_utc": observed,
+            "windows": {k: {"support": 0.9, "scenes": 1, "ndmi": 0.1} for k in ("30", "60")},
+            "selected_scenes": [
+                {
+                    "id": "LC08_L2SP_179034_20261116_02_T1",
+                    "latest_timestamp_utc": "2026-11-28T01:00:00Z",
+                }
+            ],
+            "official_scene_decisions": [
+                {
+                    "id": "LC08_L2SP_179034_20261116_20261125_02_T1_SR",
+                    "processing_date_before_reference": True,
+                    "acquired_utc": "2026-11-16T08:40:00Z",
+                },
+                {"id": "LC08_L2SP_180034_20261123_20261202_02_T1_SR"},
+            ],
+        },
+    }
+    return report, receipt
+
+
+def test_dated_example_only_visible_from_real_issue_until_exclusive_end(december):
+    example = dated_example(*december)
+    cell = {"unique_monthly_cell": CELL}
+    assert example["last_image_utc"].startswith("2026-11-16")
+    assert monthly_for_point(cell, example, datetime(2026, 12, 9, tzinfo=UTC)) is None
+    assert (
+        monthly_for_point(cell, example, datetime(2026, 12, 13, tzinfo=UTC))["reference_age_days"]
+        == 12
+    )
+    assert (
+        monthly_for_point(cell, example, datetime(2027, 1, 1, tzinfo=UTC))["state"]
+        == "expired_example"
+    )
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"model_sha256": "c" * 64},
+        {"grid_id": "other"},
+        {"target_observation_used": True},
+        {"issue_utc": "2026-12-10T06:00:00Z"},
+        {"past_30d_ndmi": 0.9},
+        {"target_start_utc": "2026-12-01T00:00:00Z"},
+    ],
+)
+def test_dated_example_checks_identity_and_timing(december, change):
+    record, receipt = december
+    with pytest.raises(ValueError):
+        dated_example(record | change, receipt)
+
+
+def test_selected_scene_available_after_cutoff_is_rejected(december):
+    record, receipt = december
+    record["satellite"]["selected_scenes"][0]["latest_timestamp_utc"] = "2026-12-02T00:00:00Z"
+    with pytest.raises(ValueError):
+        dated_example(record, receipt)

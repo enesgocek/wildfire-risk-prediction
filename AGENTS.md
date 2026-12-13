@@ -74,6 +74,10 @@ kullanıcı tarafından manuel; son birleştirme rapora bağlı onay gerektirir.
 
 ## Yazım ve kayıt
 
+- 13 Aralık 2026 ürün önceliği. Orman Atlası’nın ana odağı günlük
+  meteorolojik yangın tehlikesidir. Yürüyüş ve kamp planlaması, temel
+  web ürünü tamamlandıktan sonra ayrıca değerlendirilecek.
+
 - Kullanıcının 9 Aralık 2026 son ürün açıklaması: web sitesi son
   kullanıcının seçtiği konum ve gelecek günlerdeki orman koşulları/
   yangına elverişliliği anlamasına yarayan üründür. Geçmiş veri satırları,

@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Orman Atlası.** Günlük yangın tehlikesi önceliği seçildi.
+Yürüyüş ve kamp kapsamı ertelendi. Yerel haritada seçilen destekli
+konum için hava tahmini ve EFFIS ayrı sorgulanıyor. 13–19 Aralık için
+dört kontrol noktasında 28 yanıt okundu. Kaynak zamanı ve Türkiye günü
+doğrulanan sınıf sayısı sıfır. Altı renk örnek görünümünde.
+Muğla'daki tek deneysel hücrede 1 Aralık referansı kullanılıyor.
+[Canlı takvim ve kabul sınırı](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
+
 **13 Aralık kapsam incelemesi.** Günlük meteorolojik yangın tehlikesini
 merkezde tutmak, yürüyüş planlamasını kullanım örneği olarak ele almak
 ve aylık bitki nemi tahminini ayrı göstermek önerildi. Dört ilde

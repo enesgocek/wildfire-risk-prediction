@@ -1,0 +1,7 @@
+{
+  "path": "outputs/reports/dataset/mugla_ndmi_december_reference_v1/20261210T103823Z_7b898617/readback.json",
+  "sha256": "63f65c8777663c806fabbefeb01894a883bad247c0379e0ea2973dd4f63ec24a",
+  "model_sha256": "97c3330a5c0a604c9b8121aafcab0a972e2af4a11616adde90aaecd85fc9c66b",
+  "inputs_sha256": "0bc48364dfa27ff2055747d95f2583b2aed0d319e37d0c27208fdf18a72bee6d",
+  "reference_utc": "2026-12-01T00:00:00+00:00"
+}

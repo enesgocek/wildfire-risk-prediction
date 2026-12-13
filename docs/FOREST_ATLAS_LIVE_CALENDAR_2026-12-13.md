@@ -1,0 +1,80 @@
+# Orman Atlası günlük yangın tehlikesi takvimi
+
+13 Aralık 2026 · Yerel önizleme
+
+Araştırmacı günlük meteorolojik yangın tehlikesini ana kullanım olarak
+seçti. Yürüyüş ve kamp planlaması sonraya bırakıldı.
+
+## Hangi bilgi gösteriliyor?
+
+| Katman | Kontrol | Sonuç |
+|---|---|---|
+| EFFIS/GWIS | Antalya, İzmir, Mersin ve Muğla’da birer nokta, 13–19 Aralık | 28 sayısal yanıt, zaman bilgisi doğrulanan 0 sınıf |
+| Hava | Muğla ve Fethiye’de tarayıcı kontrolü | Sıcaklık, nem, rüzgâr ve yağış karşılaştırması. Kısmi güne yıldız, eksik değere çizgi |
+| Aylık bitki nemi | Muğla C546/R883 hücresi | 1 Aralık referansı, 10 Aralık hesaplaması, 2–31 Aralık 2026 UTC dönemine ait 0,254975 NDMI |
+
+Günlük tehlike, bir noktada yangın çıkma olasılığını vermez.
+[EFFIS sınıfları](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast)
+ile hava değişkenleri ve aylık uydu indeksi ayrı tutulur.
+Altı renk yalnız temsili örneklerde görüldü. Gri günler için resmî
+haritaya bağlantı bulunuyor.
+
+## Canlı bağlantı
+
+`/api/plan` hava ve arazi bilgilerini, `/api/fire-weather` seçilen
+konumun günlük tehlike sorgularını karşılar. İki yanıt bağımsız
+işlenir. Harita veya yer adı değişince önceki yanıtlar atılır.
+Türkiye saatine göre gün değişimi ve 15 dakikalık yenileme yalnız
+görünür sayfada denetlenir. Yer listesi cihazda aranır.
+
+Konum kapsamı kontrolünden sonra WMTS kataloğunda listelenen günler
+için WMS nokta yanıtları incelenir. Yerel önbelleğin süresi katalog
+için 60 dakika, başarılı nokta sorgusu için 15 dakika, başarısız
+nokta sorgusu için 1 dakikadır. Süreler tahmin güncelliği kanıtı
+olarak kullanılmaz. Sunucu işleminde aynı anda en fazla üç nokta
+isteği çalışır. Dakikada 35, kayan 24 saatte 700 nokta isteği sınırı
+yerel trafik tercihidir. Sınırda bilinmeyen sınıf korunur.
+
+## Kanıt ve açık konu
+
+Yerel denetim dizini
+`outputs/reports/dataset/atlas_live_calendar_v1/20261213T103551Z_8e4a0f6a`.
+`report.json` SHA-256 değeri
+`6d3051eb045b7e368b8d2a2260f63ad6736dc40161f798f22275300b71c8c639`.
+Bir katalog ile 28 nokta yanıtının toplam gövde boyutu 3.436.389 bayt.
+Boyutlar ve içerik kimlikleri yeniden denetlendi. Her nokta yanıtında
+sekiz sayısal alan okundu. Katalogda son gün 22 Aralık. Bu bilgi
+tahminin üretildiği saati veya geçerlilik süresini belirlemiyor.
+İlk denetim yanıt özetlerini topluca kaydetti. Sonraki çalıştırmalarda
+her yanıt kimliğinin yanına açık kontrol noktasının istek adresi de yazılır.
+
+Canlı sınıflar için model başlangıcı, yayın zamanı, günün Türkiye
+takvimine karşılığı ve güncelliğin hangi ana kadar doğrulanabildiği
+belgelenmeli. [CEMS veri erişimi](https://confluence.ecmwf.int/spaces/CEMS/pages/382667784/CEMS-Fire%2BData%2Baccess)
+ve [EFFIS hizmetleri](https://forest-fire.emergency.copernicus.eu/applications/data-and-services)
+incelendi. Bu denemede alınan nokta kayıtlarına özgü zaman bilgisi
+doğrulanamadı. Erişim zamanı bu alanlara kopyalanmadı.
+
+Muğla örneği [kayıtlı deneyin](FOREST_ATLAS_NDMI_DECEMBER_REFERENCE_2026-12-10.md)
+kimliği kontrol edilerek okunur. Son seçili görüntü 16 Kasım.
+Kayıt, hesaplandığı andan 1 Ocak 2027 00.00 UTC’ye kadar gösterilebilir.
+Dönemin bir kısmı hesaplama anında geçmişti. Yöntem farkı korunur.
+Yeni eğitim, kapalı final veri okuması veya veri birleştirmesi yapılmadı.
+
+## Yeniden kontrol
+
+Yerel önizleme için [çalıştırma kılavuzu](../web/forest-planner/README.md).
+Takvim ve ilişkili kaynaklar için 93 Python testi ve 7 JavaScript
+arayüz testi geçti. Testlerdeki doğrulanmış sınıflar yapay örnektir.
+Tarayıcıda 320, 390, 768, 1024 ve 1366 piksel genişliklerde sayfa
+taşması ölçülmedi. Fiziksel telefon kontrolü yapılmadı.
+
+```powershell
+$tests = (Get-ChildItem tests/test_atlas*.py,tests/test_fire_weather*.py,tests/test_forest_planner.py,tests/test_fire_danger_presentation.py).FullName
+.\.venv\Scripts\python.exe -m pytest -q $tests
+npm run test:atlas
+```
+
+Yeni bir canlı denetim gerektiğinde proje kökünden
+`.\.venv\Scripts\python.exe -m scripts.quality.check_atlas_live_calendar --run`
+çalıştırılır. Bu komut dış kaynaklara istek yapar ve yeni sonuç dizini açar.

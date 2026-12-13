@@ -99,6 +99,78 @@ def load_monthly_example(root):
     )
 
 
+def dated_example(record, receipt):
+    """Validate a saved diagnostic. The reference is not the release time."""
+    cutoff = utc(record["reference_cutoff_utc"])
+    issued = utc(record["issue_utc"])
+    start = utc(record["target_start_utc"])
+    end = utc(record["target_end_utc"])
+    weather, satellite = record["weather"], record["satellite"]
+    windows = satellite["windows"]
+    latest = max(utc(row["observed_by_utc"]) for row in (weather, satellite))
+    past, prediction = record["past_30d_ndmi"], record["predicted_30d_ndmi"]
+    if not (
+        record["grid_id"] == CELL
+        and record["production_admission"] is False
+        and record["target_observation_used"] is False
+        and record["model_sha256"] == receipt["model_sha256"]
+        and record["inputs_sha256"] == receipt["inputs_sha256"]
+        and cutoff == utc(receipt["reference_utc"])
+        and cutoff <= latest == utc(record["latest_input_observed_by_utc"]) <= issued < end
+        and start == cutoff + timedelta(days=1)
+        and end == start + timedelta(days=30)
+        and weather["hours_per_variable"] == 336
+        and weather["derived"]["point_values_complete"] is True
+        and utc(weather["derived"]["window_end_exclusive_utc"]) == cutoff
+        and all(0.8 <= windows[key]["support"] <= 1 + 1e-7 for key in ("30", "60"))
+        and all(
+            type(v) in (int, float) and math.isfinite(v) and -1 <= v <= 1
+            for v in (past, prediction)
+        )
+        and past == windows["30"]["ndmi"]
+    ):
+        raise ValueError("dated monthly example mismatch")
+    # Match only scenes actually used. A later, unavailable acquisition can
+    # still appear in the catalogue of rejected candidates.
+    acquisitions = set()
+    for scene in satellite["selected_scenes"]:
+        fields = scene["id"].split("_")
+        (match,) = [
+            row
+            for row in satellite["official_scene_decisions"]
+            if row["id"].split("_")[:4] == fields[:4] and row["id"].split("_")[5:7] == fields[4:]
+        ]
+        acquired = utc(match["acquired_utc"])
+        if not (
+            match["processing_date_before_reference"] is True
+            and cutoff - timedelta(days=60)
+            <= acquired
+            <= utc(scene["latest_timestamp_utc"])
+            < cutoff
+        ):
+            raise ValueError("invalid scene timing")
+        acquisitions.add(acquired)
+    for key in ("30", "60"):
+        count = sum(t >= cutoff - timedelta(days=int(key)) for t in acquisitions)
+        if not count or count != windows[key]["scenes"]:
+            raise ValueError("monthly scene count mismatch")
+    return {
+        "state": "single_cell_experimental_example",
+        "reference_utc": cutoff.isoformat(),
+        "target_start_utc": start.isoformat(),
+        "target_end_utc": end.isoformat(),
+        "generated_utc": issued.isoformat(),
+        "last_image_utc": max(acquisitions).isoformat(),
+        "past_ndmi": past,
+        "experimental_ndmi": prediction,
+    }
+
+
+def load_dated_example(root):
+    receipt = json.loads((root / "configs/atlas_monthly_example_v2.json").read_bytes())
+    return dated_example(read_artifact(root, receipt), receipt)
+
+
 def monthly_for_point(location, example, now):
     if (
         not example

@@ -3,6 +3,7 @@
 import argparse
 import json
 import mimetypes
+from contextlib import closing
 from datetime import UTC, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -11,12 +12,13 @@ from urllib.parse import parse_qs, urlsplit
 
 import pyarrow.parquet as pq
 
+from wildfire_risk_prediction.atlas_fire_weather import AtlasFireWeather
 from wildfire_risk_prediction.atlas_landscape import (
     PROFILE_COLUMNS,
     landscape_for_point,
     landscape_profiles,
 )
-from wildfire_risk_prediction.atlas_monthly import load_monthly_example, monthly_for_point
+from wildfire_risk_prediction.atlas_monthly import load_dated_example, monthly_for_point
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
@@ -77,7 +79,7 @@ def load_week_point_evidence():
     return evidence
 
 
-def build_planner():
+def build_planner(*, recorded_evidence=True):
     current = load(ROOT / "configs/forest_planner_readiness_v1.json")
     audit = load(ROOT / current["offline_audit"]["path"], current["offline_audit"]["sha256"])
     cells_path = "data/interim/grid_aoi_parts.geojson"
@@ -90,6 +92,9 @@ def build_planner():
     rows = pq.read_table(ROOT / static_name, columns=list(PROFILE_COLUMNS)).to_pylist()
     profiles = landscape_profiles(rows)
     location_index = LocationIndex(features, profiles)
+    if not recorded_evidence:
+        # The live preview must never fall back to the archived point samples.
+        return ForestPlanner(location_index, []), profiles
 
     access = load(ROOT / "configs/fire_weather_service_access_v1.json")
     report_path = ROOT / access["calendar_probe"]
@@ -127,7 +132,7 @@ def build_planner():
     return ForestPlanner(location_index, evidence), profiles
 
 
-def handler_for(planner, weather, profiles, example):
+def handler_for(planner, weather, profiles, example, fire_weather):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -159,8 +164,11 @@ def handler_for(planner, weather, profiles, example):
                 }.get(file.suffix, mime)
                 self.reply(HTTPStatus.OK, file.read_bytes(), mime)
                 return
-            if url.path != "/api/plan":
+            if url.path not in ("/api/plan", "/api/fire-weather"):
                 self.reply(HTTPStatus.NOT_FOUND, b"Not found", "text/plain; charset=utf-8")
+                return
+            if self.headers.get("Sec-Fetch-Site") == "cross-site":
+                self.reply(HTTPStatus.FORBIDDEN, b"Local only", "text/plain")
                 return
             try:
                 values = parse_qs(url.query, strict_parsing=True, max_num_fields=4)
@@ -170,22 +178,20 @@ def handler_for(planner, weather, profiles, example):
                     raise ValueError("repeated query")
                 longitude = float(values["longitude"][0])
                 latitude = float(values["latitude"][0])
+                start, count = values["start"][0], int(values["days"][0])
                 now = datetime.now(UTC)
-                data = planner.plan(
-                    longitude,
-                    latitude,
-                    values["start"][0],
-                    int(values["days"][0]),
-                    now_utc=now.isoformat(),
-                )
-                data["weather"] = weather.for_days(
-                    longitude, latitude, [day["requested_day"] for day in data["days"]], now
-                )
-                location = planner.locations.resolve(longitude, latitude)
-                data["landscape"] = landscape_for_point(location, profiles)
-                monthly = monthly_for_point(location, example, now)
-                if monthly:
-                    data["monthly_context"] = monthly
+                if url.path == "/api/fire-weather":
+                    data = fire_weather.plan(planner.locations, longitude, latitude, start, count)
+                else:
+                    data = planner.plan(longitude, latitude, start, count, now_utc=now.isoformat())
+                    data["weather"] = weather.for_days(
+                        longitude, latitude, [day["requested_day"] for day in data["days"]], now
+                    )
+                    location = planner.locations.resolve(longitude, latitude)
+                    data["landscape"] = landscape_for_point(location, profiles)
+                    monthly = monthly_for_point(location, example, now)
+                    if monthly:
+                        data["monthly_context"] = monthly
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
                 data = {"message": "Geçerli bir konum, tarih ve gün sayısı belirt."}
@@ -206,15 +212,19 @@ def main():
     args = parser.parse_args()
     if any(not asset.is_file() for asset in ASSETS.values()):
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
-    planner, profiles = build_planner()
+    planner, profiles = build_planner(recorded_evidence=False)
     try:
-        example = load_monthly_example(ROOT)
+        example = load_dated_example(ROOT)
     except (OSError, ValueError, TypeError, KeyError, StopIteration):
         example = None
         print("The recorded Muğla example could not be verified.", flush=True)
-    with ThreadingHTTPServer(
-        ("127.0.0.1", args.port), handler_for(planner, AtlasWeather(), profiles, example)
-    ) as server:
+    with (
+        closing(AtlasFireWeather()) as fire_weather,
+        ThreadingHTTPServer(
+            ("127.0.0.1", args.port),
+            handler_for(planner, AtlasWeather(), profiles, example, fire_weather),
+        ) as server,
+    ):
         print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)
         try:
             server.serve_forever()
