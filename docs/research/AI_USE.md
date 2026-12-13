@@ -2459,3 +2459,11 @@ noktanın EFFIS sorgularını, haftalık hava karşılaştırmasını ve kayıtl
 Muğla deneyi için tarih kontrollerini uyguladı. Yerel testleri ve
 tarayıcı kontrollerini yürüttü. Kaynak zamanları doğrulanmadığı için
 canlı sınıf gösterilmedi. Model yeniden eğitilmedi.
+
+## 13 Aralık — Aylık bitki nemi örnekleri
+
+Araştırmacı aylık incelemenin diğer illere genişletilmesini istedi.
+Asistan dört hücrenin geçmiş girdilerini ve kayıtlı model çıktılarını
+yeniden hesapladı. Yerel sitede konum ve süre denetimleri ile örnek alan
+seçimini hazırladı. Hesapların tekrarlanması tahmin başarısını ölçmez.
+EFFIS için taslak dışında asistan tarafından iletişim kurulmadı.

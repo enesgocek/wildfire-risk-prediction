@@ -100,7 +100,7 @@
           <p id="weather-status" role="status"></p>
           <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
         </section>
-        <section id="vegetation" class="vegetation" aria-labelledby="vegetation-title">
+        <section id="vegetation" class="vegetation" aria-labelledby="vegetation-title" tabindex="-1">
           <span aria-hidden="true" class="leaf-mark"></span>
           <div class="vegetation-content">
             <h3 id="vegetation-title">Uydu bitki nemi endeksi</h3>
@@ -112,7 +112,7 @@
               </dl>
               <p id="monthly-period"></p>
               <p id="monthly-image"></p>
-              <p class="monthly-note">Güncel uydu ve hava işleme yöntemleri eğitimdekinden farklı. Bu değer Muğla’daki tek hücre için deneysel NDMI sonucudur.</p>
+              <p class="monthly-note">Yalnız bu alan için deneysel NDMI tahmini. Uydu ve hava verilerinin işlenişi eğitimdekinden farklı. Günlük yangın tehlikesini belirlemez.</p>
             </div>
           </div>
         </section>
@@ -127,6 +127,12 @@
           <button id="reset-map" class="map-reset" type="button" title="Haritayı başlangıç görünümüne getir">Bölgeye dön</button>
         </div>
         <div class="map-footer"><span id="coordinate">37,100° K · 28,300° D</span><a href="https://www.naturalearthdata.com/about/terms-of-use/">Harita: Natural Earth</a></div>
+        <section id="monthly-nav" class="monthly-nav" aria-labelledby="monthly-nav-title" hidden>
+          <h3 id="monthly-nav-title">Aylık bitki nemi · Örnek alanlar</h3>
+          <p>Bir alan seçtiğinde harita ve hava tahmini o noktaya geçer. Her örnek yalnızca 5 km genişliğinde bir hücreyi temsil eder.</p>
+          <div id="monthly-points" role="group" aria-label="Aylık tahmin için konum seç"></div>
+          <a id="monthly-jump" href="#vegetation" hidden>Seçili alanın aylık tahminine git</a>
+        </section>
         <a class="map-return" href="#day-detail">Seçili günün ayrıntısına dön ↑</a>
       </section>
     </div>
@@ -152,7 +158,7 @@
       <p>EFFIS, hava kaynaklı yangın tehlikesini yaklaşık 8 km ölçeğinde değerlendirir. Gri günlerde sınıf doğrulanamamıştır. Düşük sınıf da yangın çıkmayacağını garanti etmez. Erişim saati kaydın alındığı zamanı gösterir.</p>
       <p>Hava karşılaştırması ayrı bir tahmine dayanır. Saatler Türkiye saatidir. Kısmi günlerde sıcaklık, nem ve rüzgâr yalnız görülen saatleri kapsar. Yağış toplamı için 24 saat gerekir. Çizgi eksik değeri gösterir.</p>
       <p>Arazi ve bitki örtüsü kartı harita kaynaklarından gelen alan özetlerini gösterir. Örtü oranları 2017’ye aittir. Seçtiğin günün bitki nemi, arazi kartından ayrı değerlendirilir.</p>
-      <p>NDMI, uydu yansımalarından hesaplanan bir bitki nemi endeksidir. Aylık örnekteki iki sayı geçmiş uydu özetini ve belirtilen dönem için model çıktısını gösterir.</p>
+      <p>NDMI, uydu yansımalarından hesaplanan ve bitki örtüsünün su içeriğiyle ilişkili bir indekstir. İlk sayı geçmiş uydu özetini, ikincisi belirtilen dönem için model çıktısını gösterir. Aylık değer gün seçimiyle değişmez. Hesaplama tarihinde hedef dönemin bir bölümü geçmiş olabilir.</p>
       <p>Güncel görünümde seçtiğin konum Open-Meteo’ya ve EFFIS/GWIS’e iletilir. Yer araması cihazında çalışır. <a href="https://www.geonames.org/">Yer adları · GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
     </details>

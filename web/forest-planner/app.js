@@ -16,7 +16,7 @@ const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: '
 const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const coordinate = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const metric = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
-const indexValue = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+const indexValue = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const monthlyDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'UTC' });
 const localRun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
 
@@ -37,6 +37,8 @@ let plan;
 let request;
 let map;
 let activePin;
+let cellOutline;
+let monthlyPoints = [];
 let lastRequestAt = 0;
 let field = 'temperature_max_c';
 const measures = {
@@ -86,14 +88,50 @@ function showWeather() {
   byId('weather-status').textContent = `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
 }
 
+function showMonthlyPoints(example, entry) {
+  const nav = byId('monthly-nav');
+  const group = byId('monthly-points');
+  nav.hidden = mode !== 'source' || !monthlyPoints.length;
+  byId('monthly-jump').hidden = !example;
+  if (cellOutline) {
+    cellOutline.remove();
+    cellOutline = undefined;
+  }
+  if (map && example && entry.geometry) {
+    cellOutline = window.L.geoJSON(entry.geometry, {
+      interactive: false, color: '#153f63', weight: 2, fillOpacity: 0.16,
+    }).addTo(map).bringToBack();
+  }
+  if (activePin) activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 5 : 10);
+  if (nav.hidden) return;
+  const buttons = monthlyPoints.map((point, i) => {
+    const button = group.children[i] ?? document.createElement('button');
+    button.type = 'button';
+    button.textContent = point.name;
+    button.setAttribute('aria-label', point.name + ' örnek alanına git');
+    button.setAttribute('aria-pressed', String(example && point.active));
+    button.onclick = () => {
+      pick({ ...point, name: point.name + ' · Örnek alan' }, 'custom', false);
+      map?.setView([point.latitude, point.longitude], 9, { animate: false });
+    };
+    return button;
+  });
+  if (group.children.length !== buttons.length) group.replaceChildren(...buttons);
+}
+
 function showMonthly() {
   const entry = plan?.monthly_context;
   const example = mode === 'source' && entry?.state === 'single_cell_experimental_example';
+  showMonthlyPoints(example, entry);
   byId('vegetation').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
   byId('monthly-example').hidden = !example;
-  byId('vegetation-message').textContent = entry?.message ??
-    (plan?.state === 'loading' ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
-  if (!example) return;
+  byId('vegetation-message').textContent = entry?.state === 'not_admitted' && monthlyPoints.length ?
+    'Bu noktada kayıtlı tahmin yok. Haritanın altındaki örnek alanlardan birini seçebilirsin.' :
+    entry?.message ?? (plan?.weatherLoading ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
+  if (!example) {
+    for (const id of ['monthly-observed', 'monthly-prediction', 'monthly-period', 'monthly-image']) byId(id).textContent = '';
+    return;
+  }
   const stamp = (value) => monthlyDate.format(new Date(value));
   byId('monthly-observed').textContent = indexValue.format(entry.past_ndmi);
   byId('monthly-prediction').textContent = indexValue.format(entry.experimental_ndmi);
@@ -274,10 +312,12 @@ async function refresh() {
         plan.weather = result.weather;
         plan.landscape = result.landscape;
         plan.monthly_context = result.monthly_context;
+        monthlyPoints = result.monthly_points ?? [];
       }
     } catch {
       if (request !== current || mode !== 'source') return;
       if (fire) plan.state = 'error';
+      else monthlyPoints = [];
     }
     if (!fire) plan.weatherLoading = false;
     render();
@@ -404,6 +444,7 @@ function startMap() {
   byId('reset-map').addEventListener('click', fit);
   fit();
   map.on('zoomstart dragstart', () => { navigated = true; });
+  map.on('zoomend', () => activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 5 : 10));
   // Responsive panels can change size after Leaflet has made its first layout measurement.
   if ('ResizeObserver' in window) {
     let pendingFrame;

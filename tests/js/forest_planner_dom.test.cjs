@@ -146,3 +146,39 @@ test('at Istanbul midnight the selected future day becomes today', async t => {
   assert.equal(id('days').children[0].getAttribute('aria-pressed'), 'true');
   assert.match(id('selected-date').textContent, /Bugün/);
 });
+
+test('monthly picks move both queries to the support cell and clear stale numbers', async t => {
+  const { id, requests, deliver } = openAtlas(t);
+  const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003, active: false };
+  const outside = { monthly_points: [point], monthly_context: { state: 'not_admitted' } };
+  await deliver(0, outside);
+  await deliver(1, fire);
+  assert.equal(id('monthly-example').hidden, true);
+  id('monthly-points').children[0].click();
+  for (const req of requests.slice(2, 4)) {
+    assert.match(req.url, /longitude=27.283672&latitude=38.047003/);
+  }
+  await deliver(2, {
+    monthly_points: [{ ...point, active: true }],
+    monthly_context: {
+      state: 'single_cell_experimental_example', past_ndmi: 0.25, experimental_ndmi: 0.23654,
+      reference_utc: '2026-12-01T00:00:00Z', target_start_utc: '2026-12-02T00:00:00Z',
+      generated_utc: '2026-12-10T11:12:00Z', last_image_utc: '2026-11-07T08:00:00Z',
+      target_end_utc: '2027-01-01T00:00:00Z', reference_age_days: 12,
+    },
+  });
+  await deliver(3, null);
+  assert.equal(id('monthly-prediction').textContent, '0,2365');
+  assert.match(id('monthly-period').textContent, /31 Ara 2026/);
+  assert.equal(id('monthly-points').children[0].getAttribute('aria-pressed'), 'true');
+  id('next-day').click();
+  assert.equal(id('monthly-prediction').textContent, '0,2365');
+  id('demo-mode').click();
+  assert.equal(id('monthly-nav').hidden, true);
+  assert.equal(id('monthly-prediction').textContent, '');
+  id('source-mode').click();
+  await deliver(4, outside);
+  await deliver(5, fire);
+  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('monthly-prediction').textContent, '');
+});

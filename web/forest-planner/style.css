@@ -111,6 +111,15 @@ select{appearance:none;max-width:100%;border:1px solid #bdcbbf;background:#f6f9f
 .monthly-values dt{color:var(--muted);font-size:.78rem;font-weight:700}
 .monthly-values dd{margin:1px 0 0;color:var(--green);font-size:1.2rem;font-weight:800}
 .vegetation .monthly-note{margin-top:7px;font-size:.78rem}
+.monthly-nav{margin:0 15px 14px;padding:15px 4px 0;border-top:1px solid var(--line)}
+.monthly-nav h3{font-size:1rem;margin:0}
+.monthly-nav p{font-size:.88rem;line-height:1.5;color:var(--muted);max-width:62ch;margin:6px 0 12px}
+#monthly-points{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:8px}
+#monthly-points button{background:#fcfdfb;border:1px solid #bdd1c5;border-radius:11px;font-weight:750;font-size:.89rem;min-height:44px}
+#monthly-points button:hover{border-color:var(--green);background:#edf4ee}
+#monthly-points button[aria-pressed=true]{background:var(--green);color:white}
+#monthly-jump{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;color:var(--green);font-weight:750}
+#vegetation{scroll-margin-top:12px}
 .leaf-mark{display:block;flex:0 0 17px;height:17px;margin-top:3px;border-radius:75% 0 75% 0;background:#9ec19c;border:1px solid #638c64}
 .calendar-card{padding-bottom:4px}
 .calendar-range{font-weight:700;color:var(--muted);font-size:.9rem}

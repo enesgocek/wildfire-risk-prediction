@@ -24,9 +24,12 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
-Muğla'nın seçili örnek hücresinde kayıtlı NDMI deneyi 1 Aralık
-referansı, 10 Aralık hesaplama tarihi ve 2–31 Aralık 2026 dönemiyle
-gösterilir. Diğer hücrelerde aylık değer yoktur.
+Haritanın altındaki **Aylık bitki nemi · Örnek alanlar** bölümünde
+Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
+günlük hava konumunu da değiştirir. **Seçili alanın aylık tahminine git**
+bağlantısı model kartına götürür. 1 Aralık referansı, 10 Aralık hesaplama
+tarihi ve 2–31 Aralık 2026 UTC dönemi gösterilir. Hücre dışına çıkınca
+aylık değer kaldırılır. [Konum ve dönem kontrolleri](../../docs/FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
 
 Sunucu yalnız `127.0.0.1` üzerinde dinler. Desteklenen koordinat ve
 tarihler için dış kaynaklara istek yapılır. Önceki EFFIS arşivleri

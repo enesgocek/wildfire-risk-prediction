@@ -18,7 +18,7 @@ from wildfire_risk_prediction.atlas_landscape import (
     landscape_for_point,
     landscape_profiles,
 )
-from wildfire_risk_prediction.atlas_monthly import load_dated_example, monthly_for_point
+from wildfire_risk_prediction.atlas_monthly_cells import load_monthly_cells, monthly_view
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
@@ -132,7 +132,7 @@ def build_planner(*, recorded_evidence=True):
     return ForestPlanner(location_index, evidence), profiles
 
 
-def handler_for(planner, weather, profiles, example, fire_weather):
+def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -189,7 +189,7 @@ def handler_for(planner, weather, profiles, example, fire_weather):
                     )
                     location = planner.locations.resolve(longitude, latitude)
                     data["landscape"] = landscape_for_point(location, profiles)
-                    monthly = monthly_for_point(location, example, now)
+                    data["monthly_points"], monthly = monthly_view(location, monthly_cells, now)
                     if monthly:
                         data["monthly_context"] = monthly
                 code = HTTPStatus.OK
@@ -214,15 +214,15 @@ def main():
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
     planner, profiles = build_planner(recorded_evidence=False)
     try:
-        example = load_dated_example(ROOT)
-    except (OSError, ValueError, TypeError, KeyError, StopIteration):
-        example = None
-        print("The recorded Muğla example could not be verified.", flush=True)
+        monthly_cells = load_monthly_cells(ROOT, planner.locations)
+    except (OSError, ValueError, TypeError, KeyError):
+        monthly_cells = {}
+        print("Monthly examples could not be verified.", flush=True)
     with (
         closing(AtlasFireWeather()) as fire_weather,
         ThreadingHTTPServer(
             ("127.0.0.1", args.port),
-            handler_for(planner, AtlasWeather(), profiles, example, fire_weather),
+            handler_for(planner, AtlasWeather(), profiles, monthly_cells, fire_weather),
         ) as server,
     ):
         print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)

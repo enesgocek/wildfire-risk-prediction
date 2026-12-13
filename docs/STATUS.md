@@ -5,6 +5,18 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, dört ilde aylık bitki nemi.** Yerel Orman Atlası’nda
+Muğla, Antalya, İzmir ve Mersin’de birer örnek hücre açıldı.
+1 Aralık referanslı dört hesabın 28’er girdisi ve kayıtlı model
+çıktısı tekrar üretildi. 2.889 hücrenin her birinde bir nokta
+denendi. Sadece bu dört hücrede aylık değer gösterildi. 8 Aralık
+için Antalya ve Mersin hava paketleri henüz doğrulanmadı.
+[Dört hücrenin denetimi](FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
+
+**EFFIS iletişim durumu.** [10 Aralık tarihli metin](FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md)
+taslaktır. Asistan e-posta göndermedi. Araştırmacıdan gönderim
+teyidi alınmadı. Günlük tahminin kaynak zamanı ve yerel gün bilgisi açık.
+
 **13 Aralık, Orman Atlası.** Günlük yangın tehlikesi önceliği seçildi.
 Yürüyüş ve kamp kapsamı ertelendi. Yerel haritada seçilen destekli
 konum için hava tahmini ve EFFIS ayrı sorgulanıyor. 13–19 Aralık için
