@@ -3,6 +3,7 @@
 import argparse
 import json
 import mimetypes
+import webbrowser
 from contextlib import closing
 from datetime import UTC, datetime
 from http import HTTPStatus
@@ -211,6 +212,7 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--open-browser", action="store_true", help="Open the preview when started")
     args = parser.parse_args()
     if any(not asset.is_file() for asset in ASSETS.values()):
         parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
@@ -227,7 +229,10 @@ def main():
             handler_for(planner, AtlasWeather(), profiles, monthly_cells, fire_weather),
         ) as server,
     ):
-        print(f"Local: http://127.0.0.1:{server.server_port}/", flush=True)
+        address = f"http://127.0.0.1:{server.server_port}/"
+        print(f"Local: {address}", flush=True)
+        if args.open_browser:
+            webbrowser.open(address)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -8,7 +8,7 @@ const read = name => readFileSync(join(__dirname, '../../web/forest-planner', na
 const html = read('index.html');
 const script = read('app.js');
 
-function openAtlas(t) {
+function openAtlas(t, presentation) {
   const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
   t.after(() => window.close());
   const requests = [];
@@ -21,6 +21,7 @@ function openAtlas(t) {
   window.fetch = (url, { signal }) => new Promise(resolve => {
     requests.push({ url, signal, resolve });
   });
+  if (presentation) window.atlasPresentation = presentation;
   window.eval(script);
   const id = key => window.document.getElementById(key);
   const deliver = async (index, result) => {
@@ -213,4 +214,38 @@ test('retrying one source keeps the other source and local layers in view', asyn
   assert.equal(id('landscape').hidden, false);
   await deliver(4, fire);
   assert.equal(id('day-condition').textContent, 'Güncellik doğrulanmadı');
+});
+
+test('offline presentation offers sample weather, dated local records and local search', async t => {
+  const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003 };
+  const mugla = { name: 'Muğla', longitude: 28.320089, latitude: 37.112028 };
+  const { id, window, requests } = openAtlas(t, {
+    places: { izmir: point, mugla },
+    cells: [{
+      point,
+      monthly: {
+        state: 'single_cell_experimental_example', past_ndmi: 0.25, experimental_ndmi: 0.23654,
+        reference_utc: '2026-12-01T00:00:00Z', target_start_utc: '2026-12-02T00:00:00Z',
+        generated_utc: '2026-12-10T11:12:00Z', last_image_utc: '2026-11-07T08:00:00Z',
+        target_end_utc: '2027-01-01T00:00:00Z',
+      },
+    }],
+    directory: [{ ...point, name: 'Çeşme', ascii_name: 'Cesme', province: 'İzmir' }],
+  });
+  assert.match(id('demo-note').textContent, /Çevrimdışı.*temsilidir/);
+  assert.match(id('weather-title').textContent, /Temsili/);
+  assert.equal(id('weather-values').hidden, false);
+  assert.equal(id('weather-source').hidden, true);
+  assert.equal(id('monthly-example').hidden, true);
+  id('monthly-points').children[0].click();
+  assert.equal(id('monthly-prediction').textContent, '0,2365');
+  assert.match(id('monthly-image').textContent, /Referans 1 Ara 2026/);
+  id('place-query').value = 'Cesme';
+  id('place-query').dispatchEvent(new window.Event('input'));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(id('place-matches').textContent, /Çeşme/);
+  id('place').value = 'mugla';
+  id('place').dispatchEvent(new window.Event('change'));
+  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(requests.length, 0);
 });

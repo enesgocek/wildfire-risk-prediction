@@ -1,5 +1,20 @@
 # Orman Atlası yerel önizlemesi
 
+## Sunum
+
+Windows’ta [Atlas başlatıcısı](../../scripts/web/start_forest_planner.cmd)
+ile yerel canlı arayüz açılır. Açılan komut penceresi oturum boyunca
+açık kalır. İnternet kesintisi için tek HTML dosyası hazırlanabilir.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.web.build_atlas_presentation
+```
+
+`outputs/presentation/Orman-Atlasi-Sunum.html` dosyasını çift tıklamak
+yeterlidir. Aynı harita, yer araması ve gün seçimi dosyanın içinde
+çalışır. Renkli takvim ve hava karşılaştırması temsili senaryoya,
+dört alanın NDMI ve arazi bilgileri tarihli proje kayıtlarına dayanır.
+
 Projenin kendi çalışma klasöründe `npm ci` ile ön yüz paketlerini kur.
 Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 

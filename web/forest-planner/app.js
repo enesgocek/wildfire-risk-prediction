@@ -1,5 +1,6 @@
 const byId = (id) => document.getElementById(id);
-const places = {
+const presentation = window.atlasPresentation;
+const places = presentation?.places ?? {
   mugla: { name: 'Muğla', latitude: 37.1, longitude: 28.3 },
   izmir: { name: 'İzmir', latitude: 38.35, longitude: 27.1 },
   antalya: { name: 'Antalya', latitude: 37.05, longitude: 30.6 },
@@ -32,7 +33,7 @@ function calendarDays() {
 let dates = calendarDays();
 let place = places.mugla;
 let chosen = 0;
-let mode = 'source';
+let mode = presentation ? 'demo' : 'source';
 let plan;
 const requests = new Map();
 let map;
@@ -69,10 +70,10 @@ function displayBand(day) {
 function showWeather() {
   const weather = plan?.weather;
   const daily = weather?.days?.[dates[chosen]];
-  byId('weather').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
+  byId('weather').hidden = (mode === 'demo' && !presentation) || plan?.coverage === 'outside_supported_area';
   byId('weather-refresh').disabled = Boolean(plan?.weatherLoading);
   byId('weather-values').hidden = !daily;
-  byId('weather-source').hidden = !daily;
+  byId('weather-source').hidden = !daily || Boolean(presentation);
   if (!daily) {
     byId('weather-status').textContent = plan?.weatherLoading ? 'Hava tahmini alınıyor.' :
       weather?.state === 'busy' ? 'Hava servisi meşgul. Biraz sonra yeniden deneyebilirsin.' :
@@ -85,13 +86,14 @@ function showWeather() {
   byId('weather-precipitation').textContent = daily.precipitation_mm == null ?
     'Veri yok' : formatMeasure('precipitation_mm', daily.precipitation_mm);
   const hoursLabel = daily.hours === 24 ? '24 saat' : `${daily.first_hour}–${daily.last_hour} arası`;
-  byId('weather-status').textContent = `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
+  byId('weather-status').textContent = presentation ? '24 saat · Temsili hava değerleri' :
+    `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
 }
 
 function showMonthlyPoints(example, entry) {
   const nav = byId('monthly-nav');
   const group = byId('monthly-points');
-  nav.hidden = mode !== 'source' || !monthlyPoints.length;
+  nav.hidden = (mode !== 'source' && !presentation) || !monthlyPoints.length;
   byId('monthly-jump').hidden = !example;
   if (cellOutline) {
     cellOutline.remove();
@@ -121,9 +123,9 @@ function showMonthlyPoints(example, entry) {
 
 function showMonthly() {
   const entry = plan?.monthly_context;
-  const example = mode === 'source' && entry?.state === 'single_cell_experimental_example';
+  const example = (mode === 'source' || presentation) && entry?.state === 'single_cell_experimental_example';
   showMonthlyPoints(example, entry);
-  byId('vegetation').hidden = mode === 'demo' || plan?.coverage === 'outside_supported_area';
+  byId('vegetation').hidden = (mode === 'demo' && !presentation) || plan?.coverage === 'outside_supported_area';
   byId('monthly-example').hidden = !example;
   byId('vegetation-message').textContent = entry?.state === 'not_admitted' && monthlyPoints.length ?
     'Bu noktada kayıtlı tahmin yok. Haritanın altındaki örnek alanlardan birini seçebilirsin.' :
@@ -137,7 +139,8 @@ function showMonthly() {
   byId('monthly-prediction').textContent = indexValue.format(entry.experimental_ndmi);
   const lastDay = Date.parse(entry.target_end_utc) - 1;
   byId('monthly-period').textContent = `Tahmin dönemi ${stamp(entry.target_start_utc)} – ${stamp(lastDay)} (UTC). Hesaplama ${stamp(entry.generated_utc)}.`;
-  byId('monthly-image').textContent = `Referans ${stamp(entry.reference_utc)} (${entry.reference_age_days} gün önce) · Son görüntü ${stamp(entry.last_image_utc)}`;
+  const age = presentation ? '' : ` (${entry.reference_age_days} gün önce)`;
+  byId('monthly-image').textContent = `Referans ${stamp(entry.reference_utc)}${age} · Son görüntü ${stamp(entry.last_image_utc)}`;
 }
 
 function showDate() {
@@ -155,7 +158,8 @@ function showDate() {
     outside: 'Bu nokta çalışma alanının dışında. Haritadan veya listeden başka bir konum seç.',
     error: 'EFFIS sorgusu tamamlanamadı. EFFIS’i yenile düğmesiyle tekrar deneyebilirsin.',
     freshness_unknown: 'EFFIS kaydı alındı. Tahminin üretim saati ve Türkiye’de hangi günü kapsadığı doğrulanamadı. Gri, düşük tehlike anlamına gelmez.',
-    unavailable: 'Bu konum ve gün için doğrulanmış EFFIS tehlike sınıfı yok.',
+    unavailable: mode === 'demo' ? 'Örnek senaryoda bu gün veri eksikliğini gösterir.' :
+      'Bu konum ve gün için doğrulanmış EFFIS tehlike sınıfı yok.',
     source_verified: 'Sınıf, seçtiğin günün bölgesel hava koşullarını açıklar.',
     example: 'Bu sınıf, arayüzü göstermek için hazırlanmış örnek bir değerdir.',
   };
@@ -188,7 +192,7 @@ function showLandscape() {
   const profile = plan?.landscape;
   const available = profile?.state === 'mapped';
   const atBoundary = profile?.state === 'multiple_support_cells';
-  byId('landscape').hidden = mode !== 'source' || !(available || atBoundary);
+  byId('landscape').hidden = (mode !== 'source' && !presentation) || !(available || atBoundary);
   byId('landscape-values').hidden = !available;
   byId('landscape-source').hidden = !available;
   if (!available) {
@@ -218,7 +222,7 @@ function render() {
   mapStatus.hidden = mode !== 'source' || !outside;
   mapStatus.textContent = outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' : '';
   const weatherDays = Object.keys(plan?.weather?.days ?? {}).length;
-  byId('compare').hidden = mode !== 'source' || !weatherDays;
+  byId('compare').hidden = (mode !== 'source' && !presentation) || !weatherDays;
   const [measure] = measures[field];
   const partial = Object.values(plan?.weather?.days ?? {}).some(row => row.hours < 24);
   byId('compare-caption').textContent = measure +
@@ -266,7 +270,8 @@ function render() {
       reading.textContent = formatted + (limited ? '*' : '');
       reading.setAttribute('aria-hidden', 'true');
       const info = valid ? formatted + (limited ? ', kısmi gün' : '') : 'veri yok';
-      button.setAttribute('aria-label', `${dayFormat.format(stamp)}, tehlike sınıfı ${status}, ${measure} ${info}`);
+      const prefix = presentation ? 'Temsili gün, ' : '';
+      button.setAttribute('aria-label', `${prefix}${dayFormat.format(stamp)}, tehlike sınıfı ${status}, ${measure} ${info}`);
       button.append(reading);
     }
     button.addEventListener('click', () => selectDay(n));
@@ -337,6 +342,25 @@ function retryLayer(layer) {
   loadLayer(layer);
 }
 
+function showPresentationContext() {
+  const matches = (point) => point.latitude === place.latitude && point.longitude === place.longitude;
+  const record = presentation.cells.find(({ point }) => matches(point));
+  plan.landscape = record?.landscape;
+  plan.monthly_context = record?.monthly ?? { state: 'not_admitted' };
+  monthlyPoints = presentation.cells.map(({ point }) => ({ ...point, active: matches(point) }));
+  // Deliberately fixed values for demonstrating the comparison controls.
+  const exampleWeather = [
+    [10, 19, 58, 12, 2.4], [12, 22, 48, 18, 0], [14, 24, 36, 24, 0],
+    [16, 26, 28, 31, 0], [17, 29, 22, 34, 0], [11, 17, 72, 10, 5.2],
+    [10, 16, 67, 15, 1.1],
+  ];
+  plan.weather = { days: Object.fromEntries(dates.map((day, index) => {
+    const [min, max, humidity, wind, rain] = exampleWeather[index];
+    return [day, { temperature_min_c: min, temperature_max_c: max, humidity_min_pct: humidity,
+      wind_max_kmh: wind, precipitation_mm: rain, hours: 24 }];
+  })) };
+}
+
 function refresh() {
   const previousDate = dates[chosen];
   dates = calendarDays();
@@ -348,6 +372,7 @@ function refresh() {
       requested_day: day, danger_class: sample[index],
       state: sample[index] ? 'example' : 'unavailable',
     })) };
+    if (presentation) showPresentationContext();
     render();
     return;
   }
@@ -395,12 +420,12 @@ async function findPlaces(focusResult = false) {
   matches.replaceChildren();
   byId('place-status').textContent = 'Yerler aranıyor…';
   try {
-    placeList ??= fetch('/places.json').then(async (response) => {
+    placeList ??= (presentation ? Promise.resolve(presentation.directory) : fetch('/places.json').then(async (response) => {
       if (!response.ok) throw new Error('places');
-      return (await response.json()).places.map((point) => ({
-        ...point, normalized: normalizePlace(point.name), ascii: normalizePlace(point.ascii_name),
-      }));
-    }).catch(() => { placeList = undefined; return null; });
+      return (await response.json()).places;
+    })).then(rows => rows.map((point) => ({
+      ...point, normalized: normalizePlace(point.name), ascii: normalizePlace(point.ascii_name),
+    }))).catch(() => { placeList = undefined; return null; });
     const list = await placeList;
     if (revision !== queryRevision) return;
     if (!list) throw new Error('places');
@@ -445,7 +470,7 @@ function startMap() {
     map.fitBounds(bounds, { animate: false });
     navigated = false;
   };
-  L.imageOverlay('/atlas.webp', mapArea, { alt: '' }).on('load', () => byId('map').classList.add('map-ready')).addTo(map);
+  L.imageOverlay(presentation?.mapImage ?? '/atlas.webp', mapArea, { alt: '' }).on('load', () => byId('map').classList.add('map-ready')).addTo(map);
   L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(map);
   for (const [key, point] of Object.entries(places)) {
     const marker = L.circleMarker([point.latitude, point.longitude], {
@@ -547,4 +572,14 @@ for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', '
   });
 }
 startMap();
+if (presentation) {
+  document.querySelector('.mode').hidden = true;
+  document.querySelector('.brand').href = '#planner';
+  byId('demo-note').hidden = false;
+  byId('demo-note').textContent = 'Çevrimdışı sunum · Takvim ve hava değerleri temsilidir. Dört örnek alanında tarihli bitki nemi kayıtları gösterilir.';
+  byId('weather-title').textContent = 'Temsili hava koşulları';
+  byId('weather-refresh').hidden = true;
+  document.querySelector('#monthly-nav p').textContent =
+    'Her düğme haritayı 5 km’lik örnek alana götürür ve o alana ait tarihli bitki nemi kaydını açar.';
+}
 refresh();

@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**14 Aralık danışman görüşmesi için sunum.** Tek dosyalık
+çevrimdışı Atlas üretildi. Harita, arama ve günlük karşılaştırma
+dosyada çalışıyor. Tehlike ve hava değerleri temsili. Dört bölgenin
+bitki nemi ve arazi kartları tarihli proje sonuçlarından geliyor.
+Windows başlatıcısı canlı önizlemeyi açıyor. Canlı EFFIS renkleri
+için koşu ve geçerlilik kanıtı gerekiyor.
+[Sunum ve başlatma rehberi](../web/forest-planner/README.md#sunum).
+
 **13 Aralık, Atlas arayüz denetimi.** Yerel arazi ve aylık NDMI
 kartları hava ve EFFIS sorgularından bağımsız açılıyor. İki dış
 kaynak ayrı ayrı yenilenebiliyor. Kapsam dışı seçim haritanın altında
