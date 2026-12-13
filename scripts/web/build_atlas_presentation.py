@@ -6,6 +6,7 @@ import re
 from base64 import b64encode
 from datetime import UTC, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from scripts.web.serve_forest_planner import ASSETS, ROOT, WEB, build_planner, load
 from wildfire_risk_prediction.atlas_landscape import landscape_for_point
@@ -41,6 +42,7 @@ def snapshot(now):
     if set(places) != set(PLACE_KEYS.values()):
         raise ValueError("The presentation requires the four validated sample areas")
     return {
+        "snapshotDate": now.astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat(),
         "places": places,
         "cells": saved,
         "directory": load(WEB / "places.json")["places"],

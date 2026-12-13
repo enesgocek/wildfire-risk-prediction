@@ -258,7 +258,8 @@ test('retrying one source keeps the other source and local layers in view', asyn
 test('offline presentation offers sample weather, dated local records and local search', async t => {
   const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003 };
   const mugla = { name: 'Muğla', longitude: 28.320089, latitude: 37.112028 };
-  const { id, window, requests } = openAtlas(t, {
+  const { id, window, requests, midnight } = openAtlas(t, {
+    snapshotDate: '2026-12-13',
     places: { izmir: point, mugla },
     cells: [{
       point,
@@ -272,6 +273,12 @@ test('offline presentation offers sample weather, dated local records and local 
     directory: [{ ...point, name: 'Çeşme', ascii_name: 'Cesme', province: 'İzmir' }],
   });
   assert.match(id('demo-note').textContent, /Çevrimdışı.*temsilidir/);
+  assert.match(id('demo-note').textContent, /13 Ara 2026/);
+  assert.equal(id('selected-date').textContent, '13 Ara');
+  assert.equal(id('date-options').querySelector('[aria-current="date"]'), null);
+  midnight();
+  assert.match(id('date-label').textContent, /13 Aralık/);
+  assert.doesNotMatch(id('days').textContent, /Bugün|Yarın/);
   assert.equal(id('map-examples').hidden, false);
   assert.match(id('weather-title').textContent, /Temsili/);
   assert.equal(id('weather-values').hidden, false);

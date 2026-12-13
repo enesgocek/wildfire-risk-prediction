@@ -101,3 +101,23 @@ ve takvim aynı temsili rüzgârı gösterdi (18 km/sa). Aylık kartta
 1 Aralık referanslı 0,2365 NDMI okundu. Menülerin klavye ve odak
 davranışını da içeren 12 JavaScript testi geçti. Mobil kontroller
 tarayıcıda yapıldı. EFFIS kaydının zamanına ilişkin belirsizlik sürüyor.
+
+## Sunum sürümü son kontrolü
+
+Yeniden denetimde 13–19 Aralık için dört noktadan 28 sayısal EFFIS
+yanıtı alındı. Her noktada yedi kayıt zaman bilgisi doğrulanamadığı
+için gri kaldı. Denetim dizini
+`outputs/reports/dataset/atlas_live_calendar_v1/20261213T163603Z_122092f4`.
+`report.json` SHA-256 değeri
+`62510349f06aa6ca202612e1b80ae8a898509e23723039bbe71aa3caad7a217e`.
+[ECMWF erişim belgesi](https://confluence.ecmwf.int/spaces/CEMS/pages/382667784/CEMS-Fire%2BData%2Baccess)
+gerçek zamanlı ürünler için EFFIS ve GWIS’i gösteriyor. MARS
+yedek arşivi 30 günden eski ürünleri kapsıyor.
+
+Tarayıcıda dört örnek hücrenin NDMI değerleri kontrol edildi.
+Muğla’da 0,2187, Antalya’da 0,0448, İzmir’de 0,2365 ve Mersin’de
+0,0155 gösterildi. Mersin’de 14 Aralık’a geçilip rüzgâr karşılaştırması
+açıldı. Aynı yerel sayfada hava verisi görüntülenirken tehlike durumu
+griydi. Çevrimdışı sunumun örnek tarihleri üretim tarihine sabitlendi.
+Sunumda ikinci güne geçiş ve İzmir’in 1 Aralık referanslı bitki nemi
+kartı tarayıcıda kontrol edildi. 111 Python ve 12 JavaScript testi geçti.

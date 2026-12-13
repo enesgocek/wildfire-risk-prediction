@@ -14,6 +14,8 @@ açık kalır. İnternet kesintisi için tek HTML dosyası hazırlanabilir.
 yeterlidir. Aynı harita, yer araması ve gün seçimi dosyanın içinde
 çalışır. Renkli takvim ve hava karşılaştırması temsili senaryoya,
 dört alanın NDMI ve arazi bilgileri tarihli proje kayıtlarına dayanır.
+Örnek hafta, dosyanın Türkiye saatine göre hazırlandığı gün başlar.
+Tarihler dosya daha sonra açıldığında sabit kalır.
 
 Projenin kendi çalışma klasöründe `npm ci` ile ön yüz paketlerini kur.
 Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.

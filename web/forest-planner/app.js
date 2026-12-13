@@ -27,8 +27,10 @@ function calendarDays() {
     timeZone: 'Europe/Istanbul', year: 'numeric', month: '2-digit', day: '2-digit',
   });
   const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({type, value}) => [type, value]));
-  const today = Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
-  return Array.from({ length: daysCount }, (_, n) => new Date(today + n * 86400000).toISOString().slice(0, 10));
+  const start = presentation
+    ? Date.parse(presentation.snapshotDate + 'T00:00:00Z')
+    : Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+  return Array.from({ length: daysCount }, (_, n) => new Date(start + n * 86400000).toISOString().slice(0, 10));
 }
 
 let dates = calendarDays();
@@ -148,7 +150,8 @@ function showMonthly() {
 function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
   byId('date-label').textContent = dayFormat.format(stamp);
-  byId('selected-date').textContent = chosen === 0 ? `Bugün, ${shortDate.format(stamp)}` : shortDate.format(stamp);
+  byId('selected-date').textContent = chosen === 0 && !presentation
+    ? `Bugün, ${shortDate.format(stamp)}` : shortDate.format(stamp);
   renderDateOptions();
   byId('previous-day').disabled = chosen === 0;
   byId('next-day').disabled = chosen === dates.length - 1;
@@ -264,9 +267,11 @@ function render() {
     button.className = 'day-button';
     button.dataset.level = band ?? 'unknown';
     button.setAttribute('aria-label', `${mode === 'demo' ? 'Örnek, ' : ''}${dayFormat.format(stamp)}, ${status}`);
-    const dayName = n === 0 ? 'Bugün' : n === 1 ? 'Yarın' : weekday.format(stamp);
+    const dayName = weekday.format(stamp);
+    const relativeDayName = ['Bugün', 'Yarın'][n];
     for (const [tag, value, cls] of [
-      ['span', dayName, 'day-weekday'], ['strong', stamp.getUTCDate(), 'day-number'], ['span', status, 'day-status'],
+      ['span', presentation ? dayName : relativeDayName ?? dayName, 'day-weekday'],
+      ['strong', stamp.getUTCDate(), 'day-number'], ['span', status, 'day-status'],
     ]) {
       const element = document.createElement(tag);
       element.textContent = value;
@@ -770,7 +775,7 @@ function renderDateOptions() {
     button.setAttribute('aria-label', dayFormat.format(stamp));
     button.setAttribute('aria-pressed', String(chosen === index));
     button.tabIndex = chosen === index ? 0 : -1;
-    if (index === 0) button.setAttribute('aria-current', 'date');
+    if (index === 0 && !presentation) button.setAttribute('aria-current', 'date');
   });
 }
 
@@ -849,8 +854,10 @@ function refreshIfDue() {
   if (!document.hidden && (calendarDays()[0] !== dates[0] ||
       (mode === 'source' && Date.now() - lastRequestAt >= 15 * 60 * 1000))) refresh();
 }
-setInterval(refreshIfDue, 60000);
-document.addEventListener('visibilitychange', refreshIfDue);
+if (!presentation) {
+  setInterval(refreshIfDue, 60000);
+  document.addEventListener('visibilitychange', refreshIfDue);
+}
 for (const [id, direction] of [['previous-day', -1], ['next-day', 1]]) {
   byId(id).addEventListener('click', () => {
     selectDay(chosen + direction);
@@ -884,7 +891,8 @@ if (presentation) {
   document.querySelector('.mode').hidden = true;
   document.querySelector('.brand').href = '#planner';
   byId('demo-note').hidden = false;
-  byId('demo-note').textContent = 'Çevrimdışı sunum · Takvim ve hava değerleri temsilidir. Dört örnek alanında tarihli bitki nemi kayıtları gösterilir.';
+  const prepared = monthlyDate.format(new Date(presentation.snapshotDate + 'T00:00:00Z'));
+  byId('demo-note').textContent = `Çevrimdışı sunum · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Dört örnek alanda tarihli bitki nemi kayıtları gösterilir.`;
   byId('weather-title').textContent = 'Temsili hava koşulları';
   byId('weather-refresh').hidden = true;
   document.querySelector('#monthly-nav p').textContent =

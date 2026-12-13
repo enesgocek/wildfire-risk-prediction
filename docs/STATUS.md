@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas sunum sürümü hazır.** Canlı hava, konum ve gün
+seçimi, dört örnek alan ve çevrimdışı dosya tarayıcıda doğrulandı.
+Çevrimdışı örnek haftası 13 Aralık’a sabitlendi. EFFIS yeniden
+denetiminde 28 yanıt alındı ve zaman bilgisi doğrulanan sınıf
+sayısı sıfır kaldı. Güncel tehlike durumu gri gösteriliyor.
+Teslim sırası Atlas, Power BI ve bitirme raporu.
+[Son kontroller](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#sunum-sürümü-son-kontrolü).
+
 **13 Aralık, ayrıntılı Atlas haritası.** Yerel haritaya 2018 orman
 örtüsü, ana yollar ve ölçeğe göre değişen yer adları eklendi.
 Çevrimiçi sokak görünümü Dalaman'da, tek dosyalık sunum Muğla'da
