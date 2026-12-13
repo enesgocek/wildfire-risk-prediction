@@ -53,6 +53,14 @@ yerel kontrolde bulunmadı. Aşağıdaki sınırlar aynı altı değişken,
 | `Izmir_08.zip` | 38.2 | 37.9 | 27.2 | 27.4 | (38.0, 27.3), (38.1, 27.3) |
 | `Mugla_08.zip` | 37.2 | 37.0 | 28.2 | 28.4 | (37.1, 28.3) |
 
+İndirilen `Mugla_08.zip` gerekli pikselde altı değişken ve 336
+saati sağladı. `Izmir_08.zip` gereken iki pikseli içeriyor ancak
+`swvl1` (hacimsel toprak suyu) yerine `stl1` (toprak sıcaklığı)
+içerdiği için kabul edilmedi. İzmir isteğinde **Volumetric soil
+water level 1** seçilmeli. Sahnenin `MTL.txt` dosyası USGS’nin
+SHA-512 değeriyle eşleşti. Üç yansıma bandı ve iki kalite bandı
+yerel aramada bulunamadı.
+
 ### Önceki uydu ve hava kayıtları
 
 13 Aralık’ta dört ilin birer kontrol hücresi incelendi. Referans
