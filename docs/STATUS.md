@@ -7,10 +7,10 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 **1 Aralık referansı, üç il.** Antalya, İzmir ve Mersin’de birer
 kontrol hücresinin Landsat pencereleri %80 alan desteğini geçti.
-Mersin’in iki hava pikseli ve 28 girdisiyle kayıtlı model 2 Aralık–
-1 Ocak penceresi için `0,01244564` NDMI tahmini üretti. Antalya ve
-İzmir’in düzeltilmiş hava istekleri tamamlandı. İndirme için CDS
-oturumunun açılması bekleniyor.
+Kayıtlı model 2 Aralık–1 Ocak penceresi için Antalya’da
+`0,06104574`, İzmir’de `0,23654316`, Mersin’de `0,01244564`
+NDMI tahmini üretti. Araştırmacının tamamladığı Antalya ve İzmir
+çalıştırmasında girdi zamanları ve model kimliği ayrıca doğrulandı.
 [Üç il denetimi](FOREST_ATLAS_NDMI_DECEMBER_PROVINCES_2026-12-10.md).
 
 **En güncel hazır aylık referans.** Muğla C546/R883 için 1 Aralık

@@ -31,8 +31,8 @@ hesaplarına alınmadı. Her hücrede %80 alan desteği sınırı uygulandı.
 
 | İl ve hücre | 30 gün alan desteği | 60 gün alan desteği | Tahmin durumu |
 |---|---:|---:|---|
-| Antalya C594/R879 | %99,80 | %99,99 | Hava paketi indirme bekliyor |
-| İzmir C526/R902 | %100 | %100 | Hava paketi indirme bekliyor |
+| Antalya C594/R879 | %99,80 | %99,99 | **0,06104574 NDMI** |
+| İzmir C526/R902 | %100 | %100 | **0,23654316 NDMI** |
 | Mersin C652/R878 | %85,32 | %100 | **0,01244564 NDMI** |
 
 ## Mersin tahmininin tekrar üretimi
@@ -45,11 +45,23 @@ NDMI. 10 Aralık 13.57 Türkiye saatinde o anda hazır 28 girdiyle
 kimliğini doğruladı. Hedef dönemin gerçekleşen NDMI’si pencerenin
 tamamlanmasından sonra değerlendirilebilir.
 
+## Antalya ve İzmir tahminleri
+
+Araştırmacı, ilk denetimde bekleyen iki CDS paketini yerelde
+işletti. 10 Aralık 14.12 Türkiye saatinde kayıtlı model Antalya
+için 0,06104574, İzmir için 0,23654316 NDMI üretti. Antalya’nın
+bir, İzmir’in iki kaynak pikselinde altı değişkenin 336’şar saati
+geçerliydi. İki tahminde de hava ve uydu girdileri hesaplamadan
+önce doğrulanmıştı. Kayıtlı 28 girdiyle yapılan bağımsız tekrar
+hesabı iki değeri ve model dosyası kimliğini doğruladı.
+
 ## Denetim kayıtları
 
 - Uydu kanıtı `outputs/reports/dataset/atlas_ndmi_december_provinces_v1/20261210T104459Z_edb1f8e5/satellite.json`.
   SHA-256 `18ee57ec46833da2c7d0f2109776e418b3d14616582fbb4504fde3ecece16146`.
 - İlk tahmin kaydı `outputs/reports/dataset/atlas_ndmi_december_provinces_v1/20261210T105701Z_45fc88b6/readback.json`.
   SHA-256 `ea4f8023575539eb4ec89b3c7bbafe7da8dbb8d106749adb8fb0ddfbb58cbf27`.
+- Antalya ve İzmir tahmin kaydı `outputs/reports/dataset/atlas_ndmi_december_provinces_v1/20261210T111246Z_0875e354/readback.json`.
+  SHA-256 `178e87815315196d51ad6dfe36f730ee93b76b7fd077bee2586b54469be0be1d`.
 - [Denetim komutu](../scripts/quality/verify_atlas_ndmi_december_provinces.py) ile
   uydu ve hava kontrolleri yeniden üretilebilir. 64 ilgili test geçti.
