@@ -5,6 +5,10 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas’ın Türkçe yazı görünümü düzeltildi.**
+Manrope yazı tipinin Türkçe harf kapsamı yerel font dosyalarıyla eşitlendi.
+Masaüstü ve mobil görünüm kontrol edildi, çevrimdışı sunum yenilendi.
+
 **13 Aralık, Atlas’ın kullanıcı ekranı ve GitHub tanıtımı güncellendi.**
 Canlı takvim yedi günlük hava tahminini gösteriyor. EFFIS sınıfları,
 kaynak zaman bilgisi açıklığa kavuşana kadar canlı ekranda beklemede.

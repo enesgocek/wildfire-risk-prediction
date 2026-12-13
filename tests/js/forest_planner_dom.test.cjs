@@ -8,6 +8,22 @@ const read = name => readFileSync(join(__dirname, '../../web/forest-planner', na
 const html = read('index.html');
 const script = ['map.js', 'app.js'].map(read).join('\n');
 
+test('Atlas font subsets use the installed Manrope ranges, including the Turkish dotless i', () => {
+  const atlasCss = read('style.css');
+  const packageCss = readFileSync(require.resolve('@fontsource-variable/manrope/wght.css'), 'utf8');
+  const fontRange = (css, file) => {
+    const face = css.match(/@font-face\s*\{[^}]*\}/g).find(rule => rule.includes(file));
+    return face.match(/unicode-range:\s*([^;]+);/)[1].replace(/\s/g, '');
+  };
+  const subsets = [
+    ['manrope.woff2', 'manrope-latin-wght-normal.woff2'],
+    ['manrope-ext.woff2', 'manrope-latin-ext-wght-normal.woff2'],
+  ];
+  for (const [route, file] of subsets) {
+    assert.equal(fontRange(atlasCss, route), fontRange(packageCss, file), route);
+  }
+});
+
 function openAtlas(t, presentation, source = script) {
   const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
   t.after(() => window.close());
