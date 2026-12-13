@@ -69,26 +69,28 @@ function displayBand(day) {
 
 function showWeather() {
   const weather = plan?.weather;
-  const daily = weather?.days?.[dates[chosen]];
-  byId('weather').hidden = (mode === 'demo' && !presentation) || plan?.coverage === 'outside_supported_area';
-  byId('weather-refresh').disabled = Boolean(plan?.weatherLoading);
-  byId('weather-values').hidden = !daily;
-  byId('weather-source').hidden = !daily || Boolean(presentation);
+  const outside = plan?.coverage === 'outside_supported_area';
+  const daily = outside ? undefined : weather?.days?.[dates[chosen]];
+  const metadata = Boolean(daily && weather.run_utc && !presentation);
+  byId('weather').hidden = mode === 'demo' && !presentation;
+  byId('weather-refresh').disabled = outside || Boolean(plan?.weatherLoading);
+  byId('weather-source').hidden = !metadata;
+  byId('weather-run').hidden = !metadata;
+  byId('weather-run').textContent = metadata ? `Model başlangıcı ${localRun.format(new Date(weather.run_utc))}` : '';
   if (!daily) {
-    byId('weather-status').textContent = plan?.weatherLoading ? 'Hava tahmini alınıyor.' :
-      weather?.state === 'busy' ? 'Hava servisi meşgul. Biraz sonra yeniden deneyebilirsin.' :
-      weather?.state === 'available' ? 'Bu gün için saatlik veri yok. Takvimde değeri olan bir gün seçebilirsin.' :
-      'Hava tahmini alınamadı. Atlas’ı başlatan komut penceresi açıksa Yenile’yi kullan.';
+    for (const value of byId('weather-values').querySelectorAll('dd')) value.textContent = '—';
+    byId('weather-status').textContent = outside ? 'Çalışma alanı dışında' :
+      plan?.weatherLoading ? 'Hava tahmini alınıyor…' :
+      weather?.state === 'busy' ? 'Hava servisi meşgul' :
+      weather?.state === 'available' ? 'Bu gün için saatlik veri yok' : 'Hava tahmini alınamadı';
     return;
   }
   byId('weather-temp').textContent = `${metric.format(daily.temperature_min_c)} – ${metric.format(daily.temperature_max_c)} °C`;
   byId('weather-humidity').textContent = `%${metric.format(daily.humidity_min_pct)}`;
   byId('weather-wind').textContent = `${metric.format(daily.wind_max_kmh)} km/sa`;
-  byId('weather-precipitation').textContent = daily.precipitation_mm == null ?
-    '24 saatlik toplam yok' : formatMeasure('precipitation_mm', daily.precipitation_mm);
-  const hoursLabel = daily.hours === 24 ? '24 saat' : `${daily.first_hour}–${daily.last_hour} arası`;
-  byId('weather-status').textContent = presentation ? '24 saat · Temsili hava değerleri' :
-    `${hoursLabel} · Model başlangıcı ${localRun.format(new Date(weather.run_utc))}`;
+  byId('weather-precipitation').textContent = formatMeasure('precipitation_mm', daily.precipitation_mm);
+  byId('weather-status').textContent = presentation ? 'Temsili hava değerleri' :
+    daily.hours === 24 ? '24 saatlik tahmin' : `${daily.first_hour}–${daily.last_hour} · Kısmi gün`;
 }
 
 function showMonthlyPoints(example, entry) {
@@ -96,7 +98,6 @@ function showMonthlyPoints(example, entry) {
   const group = byId('monthly-points');
   nav.hidden = (mode !== 'source' && !presentation) || !monthlyPoints.length;
   byId('map-examples').hidden = nav.hidden;
-  byId('monthly-jump').hidden = !example;
   atlasMap?.showCell(example ? entry.geometry : undefined);
   if (nav.hidden) return;
   const buttons = monthlyPoints.map((point, i) => {
@@ -115,24 +116,28 @@ function showMonthlyPoints(example, entry) {
 
 function showMonthly() {
   const entry = plan?.monthly_context;
-  const example = (mode === 'source' || presentation) && entry?.state === 'single_cell_experimental_example';
+  const outside = plan?.coverage === 'outside_supported_area';
+  const example = !outside && (mode === 'source' || presentation) && entry?.state === 'single_cell_experimental_example';
   showMonthlyPoints(example, entry);
-  byId('vegetation').hidden = (mode === 'demo' && !presentation) || plan?.coverage === 'outside_supported_area';
-  byId('monthly-example').hidden = !example;
-  byId('vegetation-message').textContent = entry?.state === 'not_admitted' && monthlyPoints.length ?
-    'Bu noktada kayıtlı tahmin yok. Aşağıdaki örnek alanlardan birini seçebilirsin.' :
-    entry?.message ?? (plan?.contextLoading ? 'Uydu kaydı kontrol ediliyor.' : 'Bu konum için aylık tahmin gösterilemiyor.');
+  byId('vegetation').hidden = mode === 'demo' && !presentation;
+  byId('monthly-image').hidden = !example;
+  byId('monthly-generated').hidden = !example;
+  byId('vegetation-message').textContent = example ? 'Haritada işaretli 5 km’lik örnek alan' :
+    outside ? 'Çalışma alanı dışında' :
+    plan?.contextLoading ? 'Uydu kaydı kontrol ediliyor…' : 'Bu noktada aylık tahmin yok';
   if (!example) {
-    for (const id of ['monthly-observed', 'monthly-prediction', 'monthly-period', 'monthly-image']) byId(id).textContent = '';
+    for (const id of ['monthly-observed', 'monthly-prediction']) byId(id).textContent = '—';
+    for (const id of ['monthly-period', 'monthly-image', 'monthly-generated']) byId(id).textContent = '';
     return;
   }
   const stamp = (value) => monthlyDate.format(new Date(value));
   byId('monthly-observed').textContent = indexValue.format(entry.past_ndmi);
   byId('monthly-prediction').textContent = indexValue.format(entry.experimental_ndmi);
   const lastDay = Date.parse(entry.target_end_utc) - 1;
-  byId('monthly-period').textContent = `Tahmin dönemi ${stamp(entry.target_start_utc)} – ${stamp(lastDay)} (UTC). Hesaplama ${stamp(entry.generated_utc)}.`;
+  byId('monthly-period').textContent = `${stamp(entry.target_start_utc)} – ${stamp(lastDay)} (UTC)`;
   const age = presentation ? '' : ` (${entry.reference_age_days} gün önce)`;
   byId('monthly-image').textContent = `Referans ${stamp(entry.reference_utc)}${age} · Son görüntü ${stamp(entry.last_image_utc)}`;
+  byId('monthly-generated').textContent = `Hesaplama ${stamp(entry.generated_utc)}`;
 }
 
 function showDate() {
@@ -184,7 +189,7 @@ function selectDay(index, focus = false) {
   chosen = Math.max(0, Math.min(index, dates.length - 1));
   showDate();
   const current = byId('days').children[chosen];
-  if (focus) current?.focus();
+  if (focus) current?.focus({ preventScroll: true });
   if (current && byId('days').scrollWidth > byId('days').clientWidth) {
     const strip = byId('days');
     strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
@@ -193,25 +198,27 @@ function selectDay(index, focus = false) {
 
 function showLandscape() {
   const profile = plan?.landscape;
-  const available = profile?.state === 'mapped';
+  const outside = plan?.coverage === 'outside_supported_area';
+  const available = !outside && profile?.state === 'mapped';
   const atBoundary = profile?.state === 'multiple_support_cells';
-  byId('landscape').hidden = (mode !== 'source' && !presentation) || !(available || atBoundary);
-  byId('landscape-values').hidden = !available;
-  byId('landscape-source').hidden = !available;
+  byId('landscape').hidden = mode !== 'source' && !presentation;
   if (!available) {
-    byId('landscape-area').textContent = 'Nokta iki çalışma hücresinin sınırında. Arazi özeti için haritada yanındaki alanı seç.';
+    byId('landscape-area').textContent = outside ? 'Çalışma alanı dışında' :
+      atBoundary ? 'Hücre sınırı · Yakındaki bir noktayı seç' :
+      plan?.contextLoading ? 'Arazi kaydı kontrol ediliyor…' : 'Bu noktada arazi özeti yok';
+    for (const value of byId('landscape-values').querySelectorAll('dd')) value.textContent = '—';
     return;
   }
   const area = profile.mapped_area_km2 < 0.1 ? '<0,1' : metric.format(profile.mapped_area_km2);
-  byId('landscape-area').textContent = `5 km’lik hücrede haritalanan ${area} km² alan · Örtü yılı ${profile.landcover_year}`;
+  byId('landscape-area').textContent = `${area} km² haritalandı · Örtü ${profile.landcover_year}`;
   const { forest_pct, shrub_pct, agriculture_pct, urban_pct } = profile.landcover;
   byId('landscape-forest').textContent = `%${metric.format(forest_pct + shrub_pct)}`;
   byId('landscape-agriculture').textContent = `%${metric.format(agriculture_pct)}`;
   byId('landscape-urban').textContent = `%${metric.format(urban_pct)}`;
   byId('landscape-elevation').textContent = profile.terrain ?
-    `${metric.format(profile.terrain.elevation_m)} m` : 'Kapsam yetersiz';
+    `${metric.format(profile.terrain.elevation_m)} m` : '—';
   byId('landscape-slope').textContent = profile.terrain ?
-    `${metric.format(profile.terrain.slope_deg)}°` : 'Kapsam yetersiz';
+    `${metric.format(profile.terrain.slope_deg)}°` : '—';
 }
 
 function render() {
@@ -226,13 +233,14 @@ function render() {
   mapStatus.textContent = mode === 'source' && outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' :
     !atlasMap ? 'Harita yüklenemedi. Konum menüsünden il seçebilirsin.' : '';
   mapStatus.hidden = !mapStatus.textContent;
-  const weatherDays = Object.keys(plan?.weather?.days ?? {}).length;
-  byId('compare').hidden = (mode !== 'source' && !presentation) || !weatherDays;
+  const showComparison = mode === 'source' || Boolean(presentation);
+  const dailyWeather = outside ? {} : plan?.weather?.days ?? {};
+  const weatherDays = Object.keys(dailyWeather).length;
+  byId('compare').hidden = !showComparison;
   const [measure] = measures[field];
-  const partial = Object.values(plan?.weather?.days ?? {}).some(row => row.hours < 24);
-  byId('compare-caption').textContent = measure +
-    (partial && field !== 'precipitation_mm' ? ' · * Kısmi gün' : '') +
-    (dates.some(day => !Number.isFinite(plan?.weather?.days?.[day]?.[field])) ? ' · — Veri yok' : '');
+  const partial = Object.values(dailyWeather).some(row => row.hours < 24);
+  byId('compare-caption').textContent = partial && field !== 'precipitation_mm' ?
+    '* Kısmi gün · — Veri yok' : '— Veri yok';
   const records = plan?.days?.filter(row => row.state === 'freshness_unknown').length ?? 0;
   const forecastStatus = weatherDays ? `${weatherDays} gün için hava verisi var.` : '';
   byId('period-summary').textContent = mode === 'demo' ? 'Altı tehlike sınıfı ve bir boş gün örneği.' :
@@ -244,50 +252,48 @@ function render() {
     weatherDays && !plan?.period_summary?.verified_days ?
       `${forecastStatus} EFFIS tehlike sınıfı belirsiz.` :
       plan?.period_summary?.message ?? 'Günü seçerek veri durumunu gör.';
-  const buttons = dates.map((day, n) => {
+  const strip = byId('days');
+  dates.forEach((day, n) => {
     const stamp = new Date(day + 'T00:00:00Z');
     const entry = plan?.days?.find((row) => row.requested_day === day);
-    const weatherToday = plan?.weather?.days?.[day];
-    const band = displayBand(entry);
+    const weatherToday = dailyWeather[day];
+    const band = outside ? null : displayBand(entry);
     const status = band ? classes[band] :
       entry?.state === 'freshness_unknown' ? 'Belirsiz' : plan?.state === 'loading' ? 'Sorgu…' :
         mode === 'source' && plan?.days?.length ? 'Sınıf yok' : 'Veri yok';
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'day-button';
+    let button = strip.children[n];
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'day-button';
+      for (const [tag, className] of [
+        ['span', 'day-weekday'], ['strong', 'day-number'], ['span', 'day-status'], ['span', 'day-temp'],
+      ]) {
+        const part = document.createElement(tag);
+        part.className = className;
+        button.append(part);
+      }
+      button.lastElementChild.setAttribute('aria-hidden', 'true');
+      button.addEventListener('click', () => selectDay(n));
+      strip.append(button);
+    }
     button.dataset.level = band ?? 'unknown';
-    button.setAttribute('aria-label', `${mode === 'demo' ? 'Örnek, ' : ''}${dayFormat.format(stamp)}, ${status}`);
-    const dayName = weekday.format(stamp);
-    const relativeDayName = ['Bugün', 'Yarın'][n];
-    for (const [tag, value, cls] of [
-      ['span', presentation ? dayName : relativeDayName ?? dayName, 'day-weekday'],
-      ['strong', stamp.getUTCDate(), 'day-number'], ['span', status, 'day-status'],
-    ]) {
-      const element = document.createElement(tag);
-      element.textContent = value;
-      element.className = cls;
-      button.append(element);
-    }
-    if (weatherDays) {
-      const reading = document.createElement('span');
-      const value = weatherToday?.[field];
-      const valid = Number.isFinite(value);
-      const limited = valid && weatherToday.hours < 24 && field !== 'precipitation_mm';
-      const formatted = formatMeasure(field, value);
-      reading.className = 'day-temp';
-      reading.textContent = formatted + (limited ? '*' : '');
-      reading.setAttribute('aria-hidden', 'true');
-      const info = valid ? formatted + (limited ? ', kısmi gün' : '') : 'veri yok';
-      const prefix = presentation ? 'Temsili gün, ' : '';
-      button.setAttribute('aria-label', `${prefix}${dayFormat.format(stamp)}, tehlike sınıfı ${status}, ${measure} ${info}`);
-      button.append(reading);
-    }
-    button.addEventListener('click', () => selectDay(n));
-    return button;
+    const [dayName, dayNumber, dangerLabel, reading] = button.children;
+    const relative = presentation ? undefined : ['Bugün', 'Yarın'][n];
+    dayName.textContent = relative ?? weekday.format(stamp);
+    dayNumber.textContent = stamp.getUTCDate();
+    dangerLabel.textContent = status;
+    reading.hidden = !showComparison;
+    const value = weatherToday?.[field];
+    const valid = Number.isFinite(value);
+    const limited = valid && weatherToday.hours < 24 && field !== 'precipitation_mm';
+    const formatted = formatMeasure(field, value);
+    reading.textContent = formatted + (limited ? '*' : '');
+    const info = valid ? formatted + (limited ? ', kısmi gün' : '') : 'veri yok';
+    const prefix = mode === 'demo' ? 'Örnek, ' : '';
+    const weatherLabel = showComparison ? `, ${measure} ${info}` : '';
+    button.setAttribute('aria-label', `${prefix}${dayFormat.format(stamp)}, tehlike sınıfı ${status}${weatherLabel}`);
   });
-  const focusedIndex = [...byId('days').children].indexOf(document.activeElement);
-  byId('days').replaceChildren(...buttons);
-  if (focusedIndex >= 0) buttons[focusedIndex]?.focus({ preventScroll: true });
   showDate();
   showLandscape();
   showMonthly();
@@ -320,7 +326,6 @@ async function loadLayer(layer) {
   } catch {
     if (requests.get(layer) !== current) return;
     if (layer === 'fire-weather') plan.state = 'error';
-    if (layer === 'context') monthlyPoints = [];
   } finally {
     clearTimeout(timeout);
     if (requests.get(layer) === current) {
@@ -611,6 +616,46 @@ byId('days').addEventListener('keydown', (event) => {
   event.preventDefault();
   selectDay(requested, true);
 });
+
+let openInfo;
+let infoPinned = false;
+function setInfo(button, pinned = false) {
+  if (openInfo && openInfo !== button) {
+    openInfo.setAttribute('aria-expanded', 'false');
+    byId(openInfo.getAttribute('aria-controls')).hidden = true;
+  }
+  openInfo = button;
+  infoPinned = pinned;
+  if (button) {
+    button.setAttribute('aria-expanded', 'true');
+    byId(button.getAttribute('aria-controls')).hidden = false;
+  }
+}
+for (const button of document.querySelectorAll('.info-button')) {
+  const wrapper = button.closest('.info');
+  wrapper.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse' && !infoPinned) setInfo(button);
+  });
+  wrapper.addEventListener('pointerleave', () => {
+    if (openInfo === button && !infoPinned && !wrapper.contains(document.activeElement)) setInfo();
+  });
+  button.addEventListener('click', () => {
+    if (openInfo === button && infoPinned) setInfo();
+    else setInfo(button, true);
+  });
+}
+for (const type of ['pointerdown', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (openInfo && !openInfo.closest('.info').contains(event.target)) setInfo();
+  });
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && openInfo) {
+    const button = openInfo;
+    setInfo();
+    if (button.closest('.info').contains(document.activeElement)) button.focus({ preventScroll: true });
+  }
+});
 document.querySelector('.help-link').addEventListener('click', () => { byId('method').open = true; });
 for (const id of ['local-credit', 'map-examples']) {
   byId(id).addEventListener('click', () => {
@@ -621,6 +666,7 @@ for (const id of ['local-credit', 'map-examples']) {
 for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', 'demo']]) {
   byId(buttonId).addEventListener('click', () => {
     mode = chosenMode;
+    setInfo();
     byId('source-mode').setAttribute('aria-pressed', String(mode === 'source'));
     byId('demo-mode').setAttribute('aria-pressed', String(mode === 'demo'));
     byId('demo-note').hidden = mode !== 'demo';
@@ -645,7 +691,5 @@ if (presentation) {
   byId('demo-note').textContent = `Çevrimdışı sunum · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Dört örnek alanda tarihli bitki nemi kayıtları gösterilir.`;
   byId('weather-title').textContent = 'Temsili hava koşulları';
   byId('weather-refresh').hidden = true;
-  document.querySelector('#monthly-nav p').textContent =
-    'Her düğme haritayı 5 km’lik örnek alana götürür ve o alana ait tarihli bitki nemi kaydını açar.';
 }
 refresh();

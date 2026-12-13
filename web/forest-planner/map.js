@@ -7,10 +7,11 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
   const mapArea = [[34.3, 24.3], [41.4, 38.0]];
   const cityPins = new Map();
   let cellOutline;
+  let cellGeometry;
   let activePin;
 
   const map = L.map('map', {
-    zoomSnap: 0, zoomDelta: 1, maxZoom: presentation ? 10 : 17, scrollWheelZoom: false,
+    zoomSnap: 0, zoomDelta: 1, maxZoom: presentation ? 10 : 17, scrollWheelZoom: true,
     attributionControl: false, zoomControl: false, maxBounds: mapArea,
     zoomAnimation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     maxBoundsViscosity: 0.9,
@@ -213,8 +214,6 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
     for (const sibling of document.querySelectorAll('.topbar, #planner > :not(.workspace), #day-detail, .footer, .skip')) {
       sibling.inert = enabled;
     }
-    if (enabled) map.scrollWheelZoom.enable();
-    else map.scrollWheelZoom.disable();
     if (navigated) resizeMap();
     else fit();
   }
@@ -222,7 +221,7 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && document.body.classList.contains('map-expanded')) {
       expandMap(false);
-      expand.focus();
+      expand.focus({ preventScroll: true });
     }
   });
   map.on('zoomstart dragstart', () => { navigated = true; });
@@ -251,6 +250,8 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
       if (zoom !== undefined) map.setView(position, zoom, { animate: false });
     },
     showCell(geometry) {
+      if (geometry === cellGeometry) return;
+      cellGeometry = geometry;
       cellOutline?.remove();
       cellOutline = geometry ? L.geoJSON(geometry, {
         interactive: false, color: '#153f63', weight: 2, fillOpacity: 0.16,

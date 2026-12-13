@@ -5,6 +5,11 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas harita etkileşimi iyileştirildi.** Tekerlek
+yakınlaştırması ana haritada açıldı. Konum değişirken hava, takvim,
+aylık nem ve arazi alanlarının yerleri korundu. Ayrıntılar yuvarlak
+bilgi düğmelerinden açılıyor. [Tarayıcı kontrolü](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#harita-ve-kart-etkileşimi).
+
 **13 Aralık, Atlas veri görünümü yeniden kontrol edildi.** Antalya,
 İzmir, Mersin ve Muğla örnek alanlarında güncel hava ve tarihli
 aylık NDMI kartları tarayıcıda açıldı. Muğla’da yedi günlük

@@ -135,3 +135,16 @@ bulunmadığını belirtti.
 
 Harita betiği devre dışı bırakılarak veri isteklerinin çalıştığı
 ve alternatif konum menüsünün kullanılabildiği sınandı.
+
+## Harita ve kart etkileşimi
+
+928 piksel genişlikte ilk ölçümde il seçimi sırasında takvim günlerinin
+başlangıcı 1.251 pikselden 1.048 piksele kaydı. Hava alanı ve takvim
+kontrolleri, kaynak yanıtı beklenirken yerleşimden çıkıyordu. Bu alanlar
+sabit tutuldu ve eski ölçümler yerine geçici çizgi kullanıldı.
+
+1280 ve 390 piksel genişlikte İzmir seçilirken harita, günlük kart
+ve takvim günlerinin üst konumları aynı kaldı. Haritanın boş bir
+noktasından kapsam dışındaki bir alan seçilince de düzen korundu.
+Fare tekerleği iki yönde çalıştı. Bilgi paneli fare üstüne geldiğinde
+açıldı, Esc ile kapandı ve 390 pikselde ekrana sığdı.

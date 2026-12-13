@@ -154,15 +154,20 @@
           <div><h2 id="location-name">Muğla</h2><p id="date-label"></p></div>
         </div>
         <div class="danger">
-          <div class="condition" id="condition" data-level="unknown">
+          <div class="condition" id="condition" data-level="unknown" aria-live="polite">
             <div class="condition-symbol"><svg class="icon" aria-hidden="true"><use href="#i-fire"/></svg></div>
             <div><p id="condition-title">Hava kaynaklı yangın tehlikesi</p><h3 id="day-condition">Veri kontrol ediliyor</h3></div>
           </div>
-          <p id="day-message" aria-live="polite"></p>
-          <p id="effis-checked" hidden></p>
-          <div class="source-actions">
-            <button id="effis-refresh" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>EFFIS’i yenile</button>
-            <a id="effis-map" href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/" target="_blank" rel="noopener noreferrer" hidden>EFFIS haritası <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <div class="info">
+            <button class="info-button icon-button" type="button" aria-label="Yangın tehlikesi hakkında bilgi" aria-expanded="false" aria-controls="danger-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+            <div class="info-panel" id="danger-info" hidden>
+              <p id="day-message"></p>
+              <p id="effis-checked" hidden></p>
+              <div class="source-actions">
+                <button id="effis-refresh" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>EFFIS’i yenile</button>
+                <a id="effis-map" href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/" target="_blank" rel="noopener noreferrer" hidden>EFFIS haritası <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+              </div>
+            </div>
           </div>
         </div>
         <section id="example-guide" hidden aria-labelledby="scale-title">
@@ -171,16 +176,27 @@
           <p>Gri günlerde sınıf bilgisi eksiktir. Günler arasında geçiş yaparak örnekleri karşılaştırabilirsin.</p>
         </section>
         <section id="weather" aria-labelledby="weather-title">
-          <div class="card-heading"><h3 id="weather-title">Hava tahmini</h3><button id="weather-refresh" type="button"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>Yenile</button></div>
-          <dl id="weather-values" hidden>
+          <div class="card-heading">
+            <h3 id="weather-title">Hava tahmini</h3>
+            <div class="card-tools">
+              <button id="weather-refresh" class="icon-button" type="button" aria-label="Hava tahminini yenile" title="Hava tahminini yenile"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+              <div class="info">
+                <button class="info-button icon-button" type="button" aria-label="Hava tahmini hakkında bilgi" aria-expanded="false" aria-controls="weather-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+                <div class="info-panel" id="weather-info" hidden>
+                  <p>Saatler Türkiye saatidir. Yağış toplamı 24 saatlik veri gerektirir.</p>
+                  <p id="weather-run" hidden></p>
+                  <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <dl id="weather-values">
             <div><dt><svg class="icon" aria-hidden="true"><use href="#i-temp"/></svg>Sıcaklık</dt><dd id="weather-temp"></dd></div>
             <div><dt><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>En düşük nem</dt><dd id="weather-humidity"></dd></div>
             <div><dt><svg class="icon" aria-hidden="true"><use href="#i-wind"/></svg>En yüksek rüzgâr</dt><dd id="weather-wind"></dd></div>
             <div><dt><svg class="icon" aria-hidden="true"><use href="#i-rain"/></svg>Toplam yağış</dt><dd id="weather-precipitation"></dd></div>
           </dl>
-          <div class="weather-meta"><p id="weather-status" role="status"></p>
-            <a id="weather-source" href="https://open-meteo.com/en/docs/single-runs-api" hidden>ECMWF IFS · Open-Meteo</a>
-          </div>
+          <p id="weather-status" role="status"></p>
         </section>
       </section>
     </div>
@@ -209,30 +225,48 @@
         <section id="vegetation" class="vegetation" aria-labelledby="vegetation-title" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
           <div class="vegetation-content">
-            <h3 id="vegetation-title">Uydu bitki nemi endeksi</h3>
+            <div class="card-heading">
+              <h3 id="vegetation-title">Uydu bitki nemi · NDMI</h3>
+              <div class="info">
+                <button class="info-button icon-button" type="button" aria-label="Aylık bitki nemi tahmini hakkında bilgi" aria-expanded="false" aria-controls="monthly-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+                <div class="info-panel" id="monthly-info" hidden>
+                  <p>NDMI, bitki örtüsündeki su içeriğiyle ilişkili bir uydu indeksidir. Deneysel tahmin, haritadaki 5 km’lik örnek alana aittir. Uydu ve hava verilerinin işlenişi eğitimdekinden farklıdır. Günlük yangın tehlikesini belirlemez.</p>
+                  <p id="monthly-image" hidden></p>
+                  <p id="monthly-generated" hidden></p>
+                </div>
+              </div>
+            </div>
             <p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p>
-            <div id="monthly-example" hidden>
+            <div id="monthly-example">
               <dl class="monthly-values">
                 <div><dt>Referans öncesi 30 gün</dt><dd id="monthly-observed"></dd></div>
                 <div><dt>Deneysel aylık tahmin</dt><dd id="monthly-prediction"></dd></div>
               </dl>
               <p id="monthly-period"></p>
-              <p id="monthly-image"></p>
-              <p class="monthly-note">Yalnız bu alan için deneysel NDMI tahmini. Uydu ve hava verilerinin işlenişi eğitimdekinden farklı. Günlük yangın tehlikesini belirlemez.</p>
             </div>
           </div>
         </section>
         <section id="monthly-nav" class="monthly-nav" aria-labelledby="monthly-nav-title" tabindex="-1" hidden>
-          <h3 id="monthly-nav-title">Aylık bitki nemi · Örnek alanlar</h3>
-          <p>Bir alan seçtiğinde harita ve hava tahmini o noktaya geçer. Her örnek yalnızca 5 km genişliğinde bir hücreyi temsil eder.</p>
+          <h3 id="monthly-nav-title">Aylık tahmin için örnek alanlar</h3>
           <div id="monthly-points" role="group" aria-label="Aylık tahmin için konum seç"></div>
-          <a id="monthly-jump" href="#vegetation" hidden>Seçili alanın aylık tahminine git</a>
         </section>
       </div>
       <section id="landscape" class="landscape-card" aria-labelledby="landscape-title" hidden>
         <div class="card-heading">
-          <div><h2 id="landscape-title">Arazi ve bitki örtüsü</h2><p id="landscape-area"></p></div>
+          <h2 id="landscape-title">Arazi ve bitki örtüsü</h2>
+          <div class="info">
+            <button class="info-button icon-button" type="button" aria-label="Arazi ve bitki örtüsü kaynakları" aria-expanded="false" aria-controls="landscape-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+            <div class="info-panel" id="landscape-info" hidden>
+              <p>Örtü payları 2017 haritasına, yükselti ve eğim SRTM verisine dayanır.</p>
+              <p id="landscape-source">
+                <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_Landcover_100m_Proba-V-C3_Global">Copernicus örtü haritası</a>
+                <span aria-hidden="true"> · </span>
+                <a href="https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003">NASA/USGS SRTM</a>
+              </p>
+            </div>
+          </div>
         </div>
+        <p id="landscape-area" role="status"></p>
         <dl id="landscape-values" class="landscape-grid">
           <div><dt>Orman ve çalılık</dt><dd id="landscape-forest"></dd></div>
           <div><dt>Tarım alanı</dt><dd id="landscape-agriculture"></dd></div>
@@ -240,11 +274,6 @@
           <div><dt>Ortalama yükselti</dt><dd id="landscape-elevation"></dd></div>
           <div><dt>Ortalama eğim</dt><dd id="landscape-slope"></dd></div>
         </dl>
-        <p class="landscape-source" id="landscape-source">
-          <a href="https://developers.google.com/earth-engine/datasets/catalog/COPERNICUS_Landcover_100m_Proba-V-C3_Global">Copernicus 2017 örtü haritası</a>
-          <span aria-hidden="true"> · </span>
-          <a href="https://developers.google.com/earth-engine/datasets/catalog/USGS_SRTMGL1_003">NASA/USGS SRTM arazi verisi</a>
-        </p>
       </section>
     </div>
     <details id="method" class="method">

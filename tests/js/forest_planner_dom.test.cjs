@@ -85,7 +85,7 @@ test('late weather failure preserves the grey fire response with its source time
   await deliver(0, null);
   assert.equal(id('effis-checked').hidden, false);
   assert.equal(id('condition').dataset.level, 'unknown');
-  assert.equal(id('weather-values').hidden, true);
+  assert.equal(id('weather-temp').textContent, '—');
   assert.equal(id('weather-refresh').disabled, false);
   assert.match(id('day-message').textContent, /Gri/);
 });
@@ -100,9 +100,9 @@ test('a missing map script cannot block independent data requests', async t => {
   assert.equal(id('weather-values').hidden, false);
   assert.match(id('period-summary').textContent, /2 gün için hava verisi var/);
   assert.match(id('period-summary').textContent, /tehlike sınıfları henüz doğrulanmadı/);
-  assert.equal(id('weather-precipitation').textContent, '24 saatlik toplam yok');
+  assert.equal(id('weather-precipitation').textContent, '—');
   id('days').children[2].click();
-  assert.match(id('weather-status').textContent, /Takvimde değeri olan bir gün/);
+  assert.match(id('weather-status').textContent, /saatlik veri yok/);
   id('place').click();
   const izmir = [...id('province-list').querySelectorAll('button')].find(button => button.textContent.includes('İzmir'));
   izmir.click();
@@ -163,16 +163,47 @@ test('switching pickers and clicking outside dismiss the previous panel', t => {
   assert.equal(id('jump-to-day').getAttribute('aria-expanded'), 'false');
 });
 
+test('info panels open on mouse hover or button activation and close on Escape', t => {
+  const { window, id } = openAtlas(t);
+  const button = window.document.querySelector('[aria-controls="danger-info"]');
+  const wrapper = button.closest('.info');
+  const pointer = (type) => {
+    const event = new window.Event(type);
+    Object.defineProperty(event, 'pointerType', { value: 'mouse' });
+    wrapper.dispatchEvent(event);
+  };
+  pointer('pointerenter');
+  assert.equal(id('danger-info').hidden, false);
+  pointer('pointerleave');
+  assert.equal(id('danger-info').hidden, true);
+  button.focus();
+  button.click();
+  pointer('pointerleave');
+  assert.equal(button.getAttribute('aria-expanded'), 'true');
+  button.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  assert.equal(id('danger-info').hidden, true);
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
+  assert.equal(window.document.activeElement, button);
+});
+
 test('late responses for another province never replace the new selection', async t => {
   const { id, requests, deliver } = openAtlas(t);
+  await deliver(0, weather);
+  id('next-day').click();
+  const selectedDay = id('days').children[1];
   id('place').click();
   id('province-list').querySelector('[value="izmir"]').click();
-  assert.ok(requests.slice(0, 3).every(request => request.signal.aborted));
+  assert.ok(requests.slice(1, 3).every(request => request.signal.aborted));
+  assert.equal(id('weather').hidden, false);
+  assert.equal(id('weather-temp').textContent, '—');
+  assert.equal(id('compare').hidden, false);
+  assert.equal(id('landscape').hidden, false);
+  assert.equal(id('days').children[1], selectedDay);
+  assert.equal(selectedDay.getAttribute('aria-pressed'), 'true');
   await deliver(3, weather);
   await deliver(4, null);
   await deliver(2, { coverage: 'outside_supported_area' });
   await deliver(1, fire);
-  await deliver(0, null);
   assert.equal(id('location-name').textContent, 'İzmir');
   assert.equal(id('weather-values').hidden, false);
   assert.equal(id('effis-checked').hidden, true);
@@ -194,7 +225,9 @@ test('demo isolates all six illustrative classes from live requests', async t =>
   assert.ok([...id('days').children].every(b => b.dataset.level === 'unknown'));
   await deliver(3, { coverage: 'outside_supported_area' });
   await deliver(4, { coverage: 'outside_supported_area', days: [] });
-  assert.equal(id('weather').hidden, true);
+  assert.equal(id('weather').hidden, false);
+  assert.equal(id('weather-temp').textContent, '—');
+  assert.equal(id('weather-refresh').disabled, true);
   assert.equal(id('day-condition').textContent, 'Kapsam dışında');
   assert.equal(id('map-status').hidden, false);
   assert.match(id('map-status').textContent, /çalışma alanının dışında/);
@@ -214,7 +247,7 @@ test('monthly picks move every query to the support cell and clear stale numbers
   const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003, active: false };
   const outside = { monthly_points: [point], monthly_context: { state: 'not_admitted' } };
   await deliver(2, outside);
-  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('monthly-prediction').textContent, '—');
   assert.equal(id('map-examples').hidden, false);
   id('monthly-points').children[0].click();
   for (const req of requests.slice(3, 6)) {
@@ -241,12 +274,11 @@ test('monthly picks move every query to the support cell and clear stale numbers
   id('demo-mode').click();
   assert.equal(id('monthly-nav').hidden, true);
   assert.equal(id('map-examples').hidden, true);
-  assert.equal(id('monthly-prediction').textContent, '');
+  assert.equal(id('monthly-prediction').textContent, '—');
   id('source-mode').click();
   await deliver(8, outside);
   await deliver(7, fire);
-  assert.equal(id('monthly-example').hidden, true);
-  assert.equal(id('monthly-prediction').textContent, '');
+  assert.equal(id('monthly-prediction').textContent, '—');
 });
 
 test('retrying one source keeps the other source and local layers in view', async t => {
@@ -303,7 +335,7 @@ test('offline presentation offers sample weather, dated local records and local 
   assert.match(id('weather-title').textContent, /Temsili/);
   assert.equal(id('weather-values').hidden, false);
   assert.equal(id('weather-source').hidden, true);
-  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('monthly-prediction').textContent, '—');
   id('monthly-points').children[0].click();
   assert.equal(id('monthly-prediction').textContent, '0,2365');
   assert.match(id('monthly-image').textContent, /Referans 1 Ara 2026/);
@@ -316,6 +348,6 @@ test('offline presentation offers sample weather, dated local records and local 
   assert.equal(id('place-name').textContent, 'Çeşme');
   id('place').click();
   id('province-list').querySelector('[value="mugla"]').click();
-  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('monthly-prediction').textContent, '—');
   assert.equal(requests.length, 0);
 });

@@ -56,7 +56,7 @@ button:disabled { cursor: default; opacity: .42 }
 .wrap { width: min(1440px, 94%); margin-inline: auto }
 .topbar { background: white; border-bottom: 1px solid var(--line); position: relative; z-index: 10 }
 .topbar-inner, nav, .planning-controls, .card-heading, .panel-heading, .calendar-heading,
-.calendar-footer, .day-navigation, .source-actions, .footer, .weather-meta {
+.calendar-footer, .day-navigation, .source-actions, .footer, .card-tools {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .topbar-inner { min-height: 94px; gap: 24px }
@@ -113,12 +113,12 @@ button:disabled { cursor: default; opacity: .42 }
 #date-options [aria-pressed=true] { background: var(--green); color: white }
 #planner { display: grid; gap: var(--gap); padding-top: 24px }
 .demo-note { color: #6c470a; background: #fff3d3; border: 1px solid #f1dfa9; padding: 12px 20px; font-size: .9rem; font-weight: 700; border-radius: 16px }
-.workspace { display: grid; grid-template-columns: minmax(0,1fr) clamp(390px, 34%, 490px); gap: var(--gap) }
+.workspace { display: grid; grid-template-columns: minmax(0,1fr) clamp(390px, 34%, 490px); align-items: start; gap: var(--gap) }
 .workspace > *, .calendar-card, .satellite, .landscape-card, .method {
   min-width: 0; background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); box-shadow: var(--shadow);
 }
-.map-card { position: relative; isolation: isolate; overflow: hidden; min-height: 455px; border-color: #c5d9d1 }
+.map-card { position: relative; isolation: isolate; overflow: hidden; height: clamp(440px, 55vh, 560px); border-color: #c5d9d1 }
 #map { position: absolute; inset: 0; background: #afd3dd url('/atlas.webp') center/cover no-repeat; cursor: crosshair; font-family: inherit }
 #map.map-ready { background: #e1ebe7 }
 #map:focus-visible, .leaflet-control-zoom a:focus-visible { outline-offset: -4px }
@@ -163,33 +163,43 @@ button:disabled { cursor: default; opacity: .42 }
 .city-pin.selected span { background: var(--green); color: white }
 .city-pin:focus-visible { outline-offset: 1px; border-radius: 20px }
 .sea-label { color: #2e6275; font-weight: 750; font-size: .74rem; letter-spacing: .25em; pointer-events: none }
-.detail-card { overflow: hidden; display: flex; flex-direction: column }
-.detail-top { min-height: 130px; position: relative; isolation: isolate; background: linear-gradient(105deg,#e4f3ea,#f8f8df); padding: 24px var(--pad) 40px }
+.detail-card { display: flex; flex-direction: column }
+.detail-top { min-height: 130px; position: relative; isolation: isolate; overflow: hidden; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: linear-gradient(105deg,#e4f3ea,#f8f8df); padding: 24px var(--pad) 40px }
 .panorama { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2 }
 .detail-top::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#e5f4ed 0%, #e5f4ede0 31%, transparent 73%) }
 #location-name { font-size: clamp(1.65rem, 2.2vw, 2rem); letter-spacing: -.055em; max-width: 78%; overflow-wrap: anywhere; text-wrap: balance }
 #date-label { margin-top: 4px; color: #2b5549; font-weight: 650; font-size: .9rem }
-.danger { padding: 18px var(--pad) 0 }
+.danger { display: flex; justify-content: space-between; align-items: center; gap: 4px; min-block-size: 86px; padding: 12px var(--pad) }
 .condition { display: flex; gap: 13px; align-items: center }
 .condition-symbol { background: var(--tone); color: var(--accent); border-radius: 16px; width: 52px; height: 52px; flex: none; display: grid; place-items: center }
 .condition-symbol .icon { width: 28px; height: 28px }
 #condition-title { color: var(--muted); font-size: .82rem; font-weight: 650 }
 #day-condition { color: var(--accent); font-size: 1.27rem; letter-spacing: -.04em }
-#day-message { font-size: .875rem; line-height: 1.55; margin-top: 12px; color: #3f5450 }
-#effis-checked, .weather-meta, #calendar-range, #compare-caption, .calendar-footer, .landscape-source { color: var(--muted); font-size: .8rem }
-#effis-checked { margin-top: 6px }
-.source-actions { justify-content: flex-start; gap: 20px }
-.source-actions button, .source-actions a, #weather-refresh, .calendar-footer a { color: var(--green); font-size: .82rem; font-weight: 750 }
-.source-actions .icon, #weather-refresh .icon, .calendar-footer .icon { width: 16px; height: 16px }
+#weather-status, #calendar-range, #compare-caption, .calendar-footer { color: var(--muted); font-size: .8rem }
+.source-actions { justify-content: flex-start; flex-wrap: wrap; gap: 0 14px }
+.source-actions button, .source-actions a, .calendar-footer a { color: var(--green); font-size: .82rem; font-weight: 750 }
+.source-actions .icon, .calendar-footer .icon { width: 16px; height: 16px }
+.card-tools { gap: 0 }
+.info { position: relative; flex: none }
+.info-button, #weather-refresh { color: var(--muted); border: 0; background: transparent }
+.info-button .icon, #weather-refresh .icon { width: 18px; height: 18px }
+.info-button[aria-expanded=true] { color: var(--deep); background: var(--mint) }
+.info-panel {
+  position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 8;
+  width: min(306px, calc(100vw - 64px)); padding: 12px 14px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--float);
+  color: var(--muted); font-size: .82rem; line-height: 1.55;
+}
+.info-panel > * + * { margin-top: 8px }
 #weather { border-top: 1px solid var(--line); margin: 4px var(--pad) 0; padding: 4px 0 16px }
 #weather .card-heading { min-height: 44px }
 #weather-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px }
-#weather-values > div { border-radius: 14px; background: var(--wash); padding: 10px 13px }
+#weather-values > div { min-block-size: 74px; border-radius: 14px; background: var(--wash); padding: 10px 13px }
 dt { color: var(--muted); font-size: .8rem; font-weight: 650 }
 #weather dt { display: flex; gap: 6px; align-items: center }
 #weather dt .icon { width: 17px; height: 17px; color: var(--green) }
 dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
-.weather-meta { flex-wrap: wrap; gap: 2px 12px; margin-top: 10px; font-size: .76rem }
+#weather-status { min-block-size: 1.5em; margin-top: 8px }
 
 [data-level=unknown] { --tone: #edf0f3; --accent: #495961; --dot: #88979f }
 [data-level=low] { --tone: #dff5e6; --accent: #19633e; --dot: #259362 }
@@ -221,7 +231,7 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
   font-size: .8125rem; color: var(--accent); font-weight: 750;
 }
 .day-status::before, .legend span::before { content: ''; border-radius: 50%; background: var(--dot); width: 9px; height: 9px; flex-shrink: 0 }
-.day-status { grid-column: 1/-1; grid-row: 3 }
+.day-status { grid-column: 1/-1; grid-row: 3; min-block-size: 1.35em }
 .day-temp { grid-column: 1/-1; grid-row: 2; font-size: clamp(1.1rem,1.5vw,1.5rem); font-weight: 800; letter-spacing: -.05em; overflow-wrap: anywhere }
 .day-button[aria-pressed=true] { background: var(--deep); color: white; border-color: var(--deep); box-shadow: 0 5px 12px #16423218 }
 .day-button[aria-pressed=true] .day-weekday, .day-button[aria-pressed=true] .day-status { color: white }
@@ -230,23 +240,23 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 .calendar-footer a { flex: none }
 .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start }
 .satellite:not(:has(section:not([hidden]))), .context-grid:not(:has(section:not([hidden]))) { display: none }
-.satellite:only-child, .satellite:has(+ [hidden]), .satellite:not(:has(section:not([hidden]))) + .landscape-card { grid-column: 1/-1 }
 #vegetation { display: flex; align-items: flex-start; gap: 14px }
 #vegetation > .icon { width: 42px; height: 42px; color: var(--green); background: var(--mint); padding: 10px; border-radius: 14px }
 .vegetation-content { flex: 1; min-width: 0 }
 .context-grid h2, .context-grid h3 { font-size: 1.12rem; letter-spacing: -.035em }
 .context-grid p, .method p { color: var(--muted); font-size: .9rem; line-height: 1.6; margin-top: 8px }
+.context-grid .info-panel p { font-size: inherit; margin-top: 0 }
+.context-grid .info-panel p + p { margin-top: 8px }
 .monthly-values, .landscape-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin: 16px 0 }
 .landscape-grid { grid-template-columns: repeat(auto-fit,minmax(135px,1fr)) }
 .context-grid dl > div { border-radius: 14px; background: var(--wash); padding: 14px }
 .context-grid dd { font-size: 1.3rem }
 #monthly-prediction { color: var(--green) }
-#monthly-example p, #landscape-source { font-size: .8rem }
+#monthly-period { min-block-size: 1.6em; font-size: .8rem }
 .monthly-nav { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 20px }
 #monthly-points { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px }
 #monthly-points button { padding: 0 16px; background: var(--wash); font-size: .875rem; border-radius: 13px; color: var(--green) }
 #monthly-points [aria-pressed=true] { background: var(--green); color: white }
-#monthly-jump { display: inline-flex; align-items: center; min-height: 44px; font-size: .875rem }
 .method { padding: 8px var(--pad) }
 summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 16px; list-style: none }
 summary::-webkit-details-marker { display: none }
@@ -264,7 +274,7 @@ details[open] summary::after { content: '−' }
   #compare button[aria-pressed=false]:hover, #monthly-points button[aria-pressed=false]:hover { color: var(--deep); background: var(--mint) }
   .day-button[aria-pressed=false]:hover { background: var(--wash); border-color: #99b2aa }
   .city-pin:hover span { transform: translateY(-3px) }
-  .calendar-footer a:hover, .source-actions :is(button,a):hover, #weather-refresh:hover { text-decoration: underline }
+  .calendar-footer a:hover, .source-actions :is(button,a):hover { text-decoration: underline }
 }
 @media (max-width: 1140px) {
   :root { --gap: 16px; --pad: 18px }
@@ -290,9 +300,10 @@ details[open] summary::after { content: '−' }
   .detail-top { grid-column: 1/-1 }
   .panorama { width: min(100%,480px); left: auto; right: 0 }
   .detail-top::before { background: linear-gradient(90deg,#e5f4ed 0%, #e5f4ed 44%, transparent 76%) }
-  .danger { padding-block: 18px 8px }
+  .danger { padding-block: 12px }
   #example-guide { border-top: none; padding-top: 0 }
   #weather { border-top: 0; margin: 0; padding: 10px var(--pad) 16px; border-left: 1px solid var(--line) }
+  .danger .info-panel { inset-inline: 0 auto }
   .calendar-heading { flex-wrap: wrap; gap: 12px }
   #compare { order: 3; width: 100%; flex-direction: row; justify-content: space-between }
   #compare-caption { max-width: none }
@@ -344,7 +355,7 @@ details[open] summary::after { content: '−' }
   .detail-top { min-height: 116px; padding-top: 20px }
   .detail-top::before { background: linear-gradient(90deg,#e5f4ed 0%, #e5f4ede8 30%,transparent 79%) }
   #date-label { font-size: .82rem }
-  .danger { padding: 16px var(--pad) 4px }
+  .danger .info-panel { inset-inline: auto 0 }
   #example-guide { border-top: 1px solid var(--line); padding-top: 14px }
   #weather { border: 0; border-top: 1px solid var(--line); padding: 6px 0 14px; margin: 0 var(--pad) }
   #weather-values > div { padding: 10px }

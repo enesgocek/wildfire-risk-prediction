@@ -57,11 +57,11 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
 Haritadaki **Örnek alanlar** bağlantısı, takvimin altındaki
-**Aylık bitki nemi · Örnek alanlar** bölümünü açar. Burada
+**Aylık tahmin için örnek alanlar** bölümünü açar. Burada
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
-günlük hava konumunu da değiştirir. **Seçili alanın aylık tahminine git**
-bağlantısı model kartına götürür. Kart her hücrenin referansını,
-hesaplama tarihini ve hedef dönemini gösterir. Antalya, Muğla
+günlük hava konumunu da değiştirir ve aynı karttaki tahmini yeniler.
+Kart hedef dönemini gösterir. Referans ve hesaplama tarihleri,
+kartın bilgi düğmesiyle açılır. Antalya, Muğla
 ve Mersin’in referansı 8 Aralık, İzmir’in referansı 1 Aralık 2026.
 Hücre dışına çıkınca
 aylık değer kaldırılır. [Konum ve dönem kontrolleri](../../docs/FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
@@ -75,8 +75,14 @@ ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../..
 
 İl ve ilçe etiketleri konumu seçip yakınlaştırır. Seviye 9’dan başlayarak
 çevrimiçi görünüm sokaklara geçer. **Atlas** ile yerel örtüye dönülür.
-**Bölgeye dön** otomatik geçişi yeniden açar. Büyütülen haritada fare
-tekerleğiyle yakınlaştırma, Esc ile küçültme kullanılabilir.
+**Bölgeye dön** otomatik geçişi yeniden açar. İmleç harita üzerindeyken
+fare tekerleği yakınlaştırır veya uzaklaştırır. Artı ve eksi düğmeleri
+de kullanılabilir. Esc büyütülmüş görünümü kapatır.
+
+Konum değişirken takvim ve bilgi kartları yerlerini korur. Yeni
+değerler gelene kadar ilgili hücrede çizgi gösterilir. Yuvarlak bilgi
+düğmeleri kaynak ve kapsam açıklamalarını açar. Fareyle üzerine gel,
+klavyeyle Enter’a bas veya dokun. Esc açık bilgi kutusunu kapatır.
 
 ## Arayüz kodu
 
