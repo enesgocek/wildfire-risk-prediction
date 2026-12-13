@@ -9,6 +9,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 | Belge | Sorumluluk |
 |---|---|
 | [Orman Atlası canlı takvimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md) | Konum ve gün sorguları, doğrulanamayan zamanlar, Muğla örneği ve testler |
+| [Atlas için alternatif günlük FWI kaynakları](FOREST_ATLAS_ALTERNATIVE_FWI_2026-12-13.md) | NOAA zaman ve kapsama denetimi ile EUMETSAT ham ürün erişimi |
 | [Orman Atlası aylık hücreleri](FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md) | Dört il için kayıtlı NDMI sonuçlarının yeniden hesabı, konum ve dönem denetimi |
 | [Orman Atlası teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md) | Yeni yangın tahmini, günlük meteorolojik tehlike ve yürüyüş kullanımının sınırları |
 | [8 Aralık uydu ve hava durumu](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md) | Dört hücrenin alan desteği, sahne eksikleri ve iki hava isteği |

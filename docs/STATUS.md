@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, alternatif FWI denetimi.** NOAA/CPC GEFS’in tarihli
+dosyasında dört ilde 13–19 Aralık için 28/28 FWI değeri okundu.
+Tüm çalışma noktaları 64 bölgesel NOAA merkezine düştü. Kaynak
+bölgesel karşılaştırma için uygun. EUMETSAT’ın daha ince ham ürünü
+erişim doğrulaması istedi. [Kaynak denetimi](FOREST_ATLAS_ALTERNATIVE_FWI_2026-12-13.md).
+
 **13 Aralık, Atlas harita etkileşimi iyileştirildi.** Tekerlek
 yakınlaştırması ana haritada açıldı. Konum değişirken hava, takvim,
 aylık nem ve arazi alanlarının yerleri korundu. Ayrıntılar yuvarlak
