@@ -108,10 +108,45 @@ test('verified source bands use the correct labels in both views', async t => {
   assert.equal(id('day-condition').textContent, 'Çok yüksek');
 });
 
+test('pickers close on Escape, restore focus and link the date with the weekly strip', t => {
+  const { window, id, requests } = openAtlas(t);
+  const press = key => window.document.activeElement.dispatchEvent(
+    new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }),
+  );
+  id('place').click();
+  assert.equal(window.document.activeElement, id('place-query'));
+  press('ArrowDown');
+  assert.equal(window.document.activeElement, id('province-list').firstElementChild);
+  press('Escape');
+  assert.equal(id('place-panel').hidden, true);
+  assert.equal(window.document.activeElement, id('place'));
+  id('jump-to-day').click();
+  assert.equal(id('date-options').children.length, 7);
+  press('ArrowRight');
+  assert.equal(window.document.activeElement, id('date-options').children[1]);
+  window.document.activeElement.click();
+  assert.equal(id('date-panel').hidden, true);
+  assert.equal(window.document.activeElement, id('jump-to-day'));
+  assert.equal(id('days').children[1].getAttribute('aria-pressed'), 'true');
+  assert.match(id('date-label').textContent, /14 Aralık/);
+  assert.equal(requests.length, 3);
+});
+
+test('switching pickers and clicking outside dismiss the previous panel', t => {
+  const { window, id } = openAtlas(t);
+  id('place').click();
+  id('jump-to-day').click();
+  assert.equal(id('place').getAttribute('aria-expanded'), 'false');
+  assert.equal(id('date-panel').hidden, false);
+  id('map').dispatchEvent(new window.Event('pointerdown', { bubbles: true }));
+  assert.equal(id('date-panel').hidden, true);
+  assert.equal(id('jump-to-day').getAttribute('aria-expanded'), 'false');
+});
+
 test('late responses for another province never replace the new selection', async t => {
-  const { window, id, requests, deliver } = openAtlas(t);
-  id('place').value = 'izmir';
-  id('place').dispatchEvent(new window.Event('change'));
+  const { id, requests, deliver } = openAtlas(t);
+  id('place').click();
+  id('province-list').querySelector('[value="izmir"]').click();
   assert.ok(requests.slice(0, 3).every(request => request.signal.aborted));
   await deliver(3, weather);
   await deliver(4, null);
@@ -132,6 +167,8 @@ test('demo isolates all six illustrative classes from live requests', async t =>
   assert.equal(requests.length, 3);
   assert.equal(id('weather').hidden, true);
   assert.equal(id('effis-map').hidden, true);
+  assert.equal(id('example-guide').hidden, false);
+  assert.equal(id('example-scale').querySelector('[aria-current=true]').dataset.level, 'moderate');
   assert.equal(new Set([...id('days').children].map(b => b.dataset.level)).size, 7);
   id('source-mode').click();
   assert.ok([...id('days').children].every(b => b.dataset.level === 'unknown'));
@@ -243,12 +280,15 @@ test('offline presentation offers sample weather, dated local records and local 
   id('monthly-points').children[0].click();
   assert.equal(id('monthly-prediction').textContent, '0,2365');
   assert.match(id('monthly-image').textContent, /Referans 1 Ara 2026/);
+  id('place').click();
   id('place-query').value = 'Cesme';
   id('place-query').dispatchEvent(new window.Event('input'));
   await new Promise(resolve => setImmediate(resolve));
   assert.match(id('place-matches').textContent, /Çeşme/);
-  id('place').value = 'mugla';
-  id('place').dispatchEvent(new window.Event('change'));
+  id('place-matches').querySelector('button').click();
+  assert.equal(id('place-name').textContent, 'Çeşme');
+  id('place').click();
+  id('province-list').querySelector('[value="mugla"]').click();
   assert.equal(id('monthly-example').hidden, true);
   assert.equal(requests.length, 0);
 });

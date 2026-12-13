@@ -22,7 +22,13 @@ Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 .\.venv\Scripts\python.exe scripts/web/serve_forest_planner.py
 ```
 
-İlk açılış **Güncel görünüm** ekranıdır. Konum ve gün seçilince
+Üst çubuktaki **Konum** menüsünden dört ilden birini seçebilir
+veya en az iki harfle yer arayabilirsin. Haritadaki il adları da
+seçilebilir. **Tarih** menüsü bugünden başlayarak yedi günü gösterir.
+Günler arasında sağ ve sol ok tuşlarıyla dolaşabilir, Enter ile
+seçebilir, Esc ile menüyü kapatabilirsin.
+
+İlk açılış **Güncel** ekranıdır. Konum ve gün seçilince
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
@@ -44,7 +50,7 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
-Haritadaki **Örnek alanlar** bağlantısı, günlük ayrıntılardaki
+Haritadaki **Örnek alanlar** bağlantısı, takvimin altındaki
 **Aylık bitki nemi · Örnek alanlar** bölümünü açar. Burada
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
 günlük hava konumunu da değiştirir. **Seçili alanın aylık tahminine git**

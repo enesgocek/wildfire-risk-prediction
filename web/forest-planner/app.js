@@ -15,6 +15,7 @@ const daysCount = 7;
 const dayFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full', timeZone: 'UTC' });
 const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: 'UTC' });
 const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const pickerMonth = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const coordinate = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const metric = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
 const indexValue = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
@@ -105,7 +106,7 @@ function showMonthlyPoints(example, entry) {
       interactive: false, color: '#153f63', weight: 2, fillOpacity: 0.16,
     }).addTo(map).bringToBack();
   }
-  if (activePin) activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 5 : 10);
+  updatePinSize();
   if (nav.hidden) return;
   const buttons = monthlyPoints.map((point, i) => {
     const button = group.children[i] ?? document.createElement('button');
@@ -148,6 +149,7 @@ function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
   byId('date-label').textContent = dayFormat.format(stamp);
   byId('selected-date').textContent = chosen === 0 ? `Bugün, ${shortDate.format(stamp)}` : shortDate.format(stamp);
+  renderDateOptions();
   byId('previous-day').disabled = chosen === 0;
   byId('next-day').disabled = chosen === dates.length - 1;
   const day = plan?.days?.find((row) => row.requested_day === dates[chosen]);
@@ -166,7 +168,11 @@ function showDate() {
   };
   const band = displayBand(day);
   byId('condition').dataset.level = band ?? 'unknown';
-  byId('condition-title').textContent = mode === 'demo' ? 'Örnek senaryo · Temsili sınıf' : 'Hava kaynaklı yangın tehlikesi';
+  byId('example-guide').hidden = mode !== 'demo' || Boolean(presentation);
+  for (const item of byId('example-scale').children) {
+    item.setAttribute('aria-current', String(item.dataset.level === (band ?? 'unknown')));
+  }
+  byId('condition-title').textContent = mode === 'demo' ? 'Yangın tehlikesi · Temsili' : 'Hava kaynaklı yangın tehlikesi';
   byId('day-condition').textContent = band ? classes[band] : label[state] ?? label.unavailable;
   byId('day-message').textContent = lookupNotes[day?.source?.lookup] ?? note[state] ?? note.unavailable;
   byId('effis-refresh').hidden = mode !== 'source' || state === 'outside';
@@ -186,7 +192,12 @@ function showDate() {
 function selectDay(index, focus = false) {
   chosen = Math.max(0, Math.min(index, dates.length - 1));
   showDate();
-  if (focus) byId('days').children[chosen]?.focus();
+  const current = byId('days').children[chosen];
+  if (focus) current?.focus();
+  if (current && byId('days').scrollWidth > byId('days').clientWidth) {
+    const strip = byId('days');
+    strip.scrollLeft = current.offsetLeft - (strip.clientWidth - current.offsetWidth) / 2;
+  }
 }
 
 function showLandscape() {
@@ -213,10 +224,11 @@ function showLandscape() {
 }
 
 function render() {
-  byId('calendar-title').textContent = mode === 'demo' ? 'Örnek takvim · Temsili veriler' : '7 günlük yangın tehlikesi';
+  byId('calendar-title').textContent = mode === 'demo' ? '7 günlük örnek takvim' : '7 günlük yangın tehlikesi';
   const [first, last] = [dates[0], dates.at(-1)].map((day) => shortDate.format(new Date(day + 'T00:00:00Z')));
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
+  byId('place-name').textContent = place.name;
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
   const mapStatus = byId('map-status');
   const outside = plan?.coverage === 'outside_supported_area';
@@ -385,9 +397,14 @@ function refresh() {
 
 function pick(next, key, recenter) {
   place = next;
-  byId('place').querySelector('option[value="custom"]')?.remove();
-  if (key === 'custom') byId('place').add(new Option(next.name, 'custom'));
-  byId('place').value = key;
+  closePicker();
+  for (const button of byId('province-list').children) {
+    button.setAttribute('aria-pressed', String(button.value === key));
+  }
+  for (const [city, marker] of cityPins) {
+    marker.getElement()?.classList.toggle('selected', city === key);
+    marker.setZIndexOffset(city === key ? 200 : 0);
+  }
   if (activePin) {
     const latlng = [place.latitude, place.longitude];
     activePin.setLatLng(latlng);
@@ -407,6 +424,7 @@ let queryRevision = 0;
 function closePlaceSearch() {
   queryRevision++;
   searchPanel.hidden = true;
+  byId('province-list').hidden = false;
   matches.replaceChildren();
 }
 
@@ -418,6 +436,7 @@ async function findPlaces(focusResult = false) {
     return;
   }
   searchPanel.hidden = false;
+  byId('province-list').hidden = true;
   matches.replaceChildren();
   byId('place-status').textContent = 'Yerler aranıyor…';
   try {
@@ -442,8 +461,7 @@ async function findPlaces(focusResult = false) {
       button.textContent = `${point.name} · ${point.province}`;
       button.addEventListener('click', () => {
         search.value = '';
-        search.focus();
-        closePlaceSearch();
+        closePicker(true);
         pick(point, 'custom', true);
       });
       item.append(button);
@@ -455,41 +473,54 @@ async function findPlaces(focusResult = false) {
   }
 }
 
+const cityPins = new Map();
+
+function updatePinSize() {
+  if (activePin) activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 4 : 7);
+}
+
 function startMap() {
   const L = window.L;
   if (!L) { byId('reset-map').hidden = true; return; }
   map = L.map('map', {
-    zoomSnap: 0.25, zoomDelta: 0.75, maxZoom: 9, scrollWheelZoom: false,
+    zoomSnap: 0, zoomDelta: 0.75, maxZoom: 9, scrollWheelZoom: false,
     attributionControl: false, zoomControl: false, maxBounds: mapArea,
     zoomAnimation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     maxBoundsViscosity: 0.9,
   });
   let navigated = false;
-  const fit = () => {
+  const resizeMap = () => {
     map.invalidateSize({ pan: false, animate: false });
-    const bounds = window.matchMedia('(max-width: 700px)').matches ? [[35.8, 26.3], [39.2, 35.3]] : [[35.7, 25.7], [39.7, 36.0]];
-    map.fitBounds(bounds, { animate: false });
+    // Leaflet clamps getBoundsZoom to the previous minimum even after a resize.
+    map.setMinZoom(0);
+    map.setMinZoom(map.getBoundsZoom(L.latLngBounds(mapArea), true));
+  };
+  const fit = () => {
+    resizeMap();
+    map.fitBounds([[35.7, 25.7], [39.7, 36.0]], { animate: false });
     navigated = false;
   };
   L.imageOverlay(presentation?.mapImage ?? '/atlas.webp', mapArea, { alt: '' }).on('load', () => byId('map').classList.add('map-ready')).addTo(map);
   L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(map);
   for (const [key, point] of Object.entries(places)) {
-    const marker = L.circleMarker([point.latitude, point.longitude], {
-      radius: 6, weight: 2, color: '#fff', fillColor: '#346650', fillOpacity: 1,
+    const tag = document.createElement('span');
+    tag.textContent = point.name;
+    const marker = L.marker([point.latitude, point.longitude], {
+      icon: L.divIcon({
+        className: 'city-pin city-' + key + (place === point ? ' selected' : ''), html: tag,
+        iconSize: [88, 48], iconAnchor: [44, 48],
+      }),
+      title: point.name, alt: point.name, riseOnHover: true, bubblingMouseEvents: false,
     }).addTo(map);
-    const labelDirection = { mersin: 'left', antalya: 'top' }[key] ?? 'right';
-    const labelOffset = { left: [-9, 0], top: [0, -23], right: [9, 0] }[labelDirection];
-    marker.bindTooltip(point.name, {
-      permanent: true, direction: labelDirection, className: 'atlas-label', offset: labelOffset,
-    });
-    marker.on('click', (event) => { L.DomEvent.stopPropagation(event); pick(point, key, false); });
+    marker.on('click', () => pick(point, key, false));
+    cityPins.set(key, marker);
   }
   L.marker([36.06, 29.98], {
     interactive: false, keyboard: false,
     icon: L.divIcon({ className: 'atlas-label sea-label', html: 'AKDENİZ', iconSize: [90, 16], iconAnchor: [45, 8] }),
   }).addTo(map);
   activePin = L.circleMarker([place.latitude, place.longitude], {
-    radius: 10, color: '#ffffff', weight: 3, fillColor: '#214c3a', fillOpacity: 1, interactive: false,
+    radius: 7, color: '#ffffff', weight: 3, fillColor: '#03634e', fillOpacity: 1, interactive: false,
   }).addTo(map);
   map.on('click', ({ latlng }) => pick({
     name: 'Haritadaki nokta', latitude: Number(latlng.lat.toFixed(6)), longitude: Number(latlng.lng.toFixed(6)),
@@ -497,14 +528,14 @@ function startMap() {
   byId('reset-map').addEventListener('click', fit);
   fit();
   map.on('zoomstart dragstart', () => { navigated = true; });
-  map.on('zoomend', () => activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 5 : 10));
+  map.on('zoomend', updatePinSize);
   // Responsive panels can change size after Leaflet has made its first layout measurement.
   if ('ResizeObserver' in window) {
     let pendingFrame;
     const observer = new ResizeObserver(() => {
       cancelAnimationFrame(pendingFrame);
       pendingFrame = requestAnimationFrame(() => {
-        if (navigated) map.invalidateSize({ animate: false });
+        if (navigated) resizeMap();
         else fit();
       });
     });
@@ -512,26 +543,121 @@ function startMap() {
   }
 }
 
-byId('place').addEventListener('change', ({ target }) => {
-  if (places[target.value]) pick(places[target.value], target.value, true);
+let openTrigger = null;
+
+function closePicker(restoreFocus = false) {
+  if (!openTrigger) return;
+  const trigger = openTrigger;
+  openTrigger = null;
+  byId(trigger.getAttribute('aria-controls')).hidden = true;
+  trigger.setAttribute('aria-expanded', 'false');
+  if (trigger.id === 'place') {
+    search.value = '';
+    closePlaceSearch();
+  }
+  if (restoreFocus) trigger.focus({ preventScroll: true });
+}
+
+function showPicker(trigger) {
+  closePicker();
+  openTrigger = trigger;
+  const panel = byId(trigger.getAttribute('aria-controls'));
+  panel.hidden = false;
+  trigger.setAttribute('aria-expanded', 'true');
+  const target = trigger.id === 'place' ? search : byId('date-options').children[chosen];
+  target.focus({ preventScroll: true });
+}
+
+function renderDateOptions() {
+  const first = new Date(dates[0]);
+  const last = new Date(dates.at(-1));
+  const crossesMonth = first.getUTCMonth() !== last.getUTCMonth();
+  byId('picker-period').textContent = crossesMonth
+    ? monthlyDate.formatRange(first, last)
+    : pickerMonth.format(first);
+  const options = byId('date-options');
+  dates.forEach((day, index) => {
+    let button = options.children[index];
+    const stamp = new Date(day);
+    if (!button) {
+      button = document.createElement('button');
+      button.type = 'button';
+      button.append(document.createElement('span'), document.createElement('strong'));
+      button.addEventListener('click', () => {
+        selectDay(index);
+        closePicker(true);
+      });
+      options.append(button);
+    }
+    button.firstChild.textContent = weekday.format(stamp);
+    button.lastChild.textContent = stamp.getUTCDate();
+    button.title = dayFormat.format(stamp);
+    button.setAttribute('aria-label', dayFormat.format(stamp));
+    button.setAttribute('aria-pressed', String(chosen === index));
+    button.tabIndex = chosen === index ? 0 : -1;
+    if (index === 0) button.setAttribute('aria-current', 'date');
+  });
+}
+
+for (const item of document.querySelectorAll('#method .legend span')) {
+  byId('example-scale').append(item.cloneNode(true));
+}
+for (const [key, point] of Object.entries(places)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.value = key;
+  button.setAttribute('aria-pressed', String(place === point));
+  button.append(byId('place').querySelector('svg').cloneNode(true), point.name);
+  button.addEventListener('click', () => {
+    closePicker(true);
+    if (place !== point) pick(point, key, true);
+  });
+  byId('province-list').append(button);
+}
+
+for (const trigger of document.querySelectorAll('.picker-trigger')) {
+  trigger.addEventListener('click', () => {
+    if (openTrigger === trigger) closePicker(true);
+    else showPicker(trigger);
+  });
+  trigger.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    showPicker(trigger);
+  });
+}
+for (const button of document.querySelectorAll('.dismiss')) {
+  button.addEventListener('click', () => closePicker(true));
+}
+document.addEventListener('keydown', (event) => {
+  if (!openTrigger) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    closePicker(true);
+    return;
+  }
+  const isDate = openTrigger.id === 'jump-to-day';
+  const group = isDate ? byId('date-options') : searchPanel.hidden ? byId('province-list') : matches;
+  const options = Array.from(group.querySelectorAll('button'));
+  const current = options.indexOf(document.activeElement);
+  if (current < 0 && event.target !== search) return;
+  const next = isDate ? {
+    ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: options.length - 1,
+  }[event.key] : { ArrowUp: current - 1, ArrowDown: current + 1 }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  if (!isDate && next < 0) search.focus();
+  else options[Math.max(0, Math.min(options.length - 1, next))]?.focus();
 });
+for (const type of ['pointerdown', 'focusin']) {
+  document.addEventListener(type, (event) => {
+    if (openTrigger && !openTrigger.closest('.picker').contains(event.target)) closePicker();
+  });
+}
 search.addEventListener('input', () => findPlaces());
 byId('place-search').addEventListener('submit', (event) => {
   event.preventDefault();
   findPlaces(true);
-});
-byId('place-search').addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !searchPanel.hidden) {
-    event.preventDefault();
-    search.focus();
-    closePlaceSearch();
-  }
-});
-byId('place-search').addEventListener('focusout', (event) => {
-  if (event.relatedTarget && !byId('place-search').contains(event.relatedTarget)) closePlaceSearch();
-});
-document.addEventListener('pointerdown', (event) => {
-  if (!byId('place-search').contains(event.target)) closePlaceSearch();
 });
 byId('weather-refresh').addEventListener('click', () => retryLayer('weather'));
 byId('effis-refresh').addEventListener('click', () => retryLayer('fire-weather'));
@@ -549,7 +675,6 @@ function refreshIfDue() {
 }
 setInterval(refreshIfDue, 60000);
 document.addEventListener('visibilitychange', refreshIfDue);
-byId('jump-to-day').addEventListener('click', () => selectDay(chosen, true));
 for (const [id, direction] of [['previous-day', -1], ['next-day', 1]]) {
   byId(id).addEventListener('click', () => {
     selectDay(chosen + direction);

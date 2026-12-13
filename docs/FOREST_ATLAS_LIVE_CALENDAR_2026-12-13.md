@@ -86,3 +86,18 @@ npm run test:atlas
 Yeni bir canlı denetim gerektiğinde proje kökünden
 `.\.venv\Scripts\python.exe -m scripts.quality.check_atlas_live_calendar --run`
 çalıştırılır. Bu komut dış kaynaklara istek yapar ve yeni sonuç dizini açar.
+
+## Konum ve tarih seçimi
+
+13 Aralık akşamındaki arayüz kontrolünde üst çubuk, yer araması,
+il düğmeleri ve yedi günlük takvim birlikte denendi. Tarayıcıda
+1440, 320, 768, 1024 ve 375 piksel genişliklerine sırayla geçildi.
+Her geçişten sonra dört il etiketi bölge görünümünde kaldı.
+Sayfa genişliğinde yatay taşma görülmedi. Dar ekranda haftalık
+kartlar kendi alanında yatay kaydırılabiliyor.
+
+Çevrimdışı sunumda İzmir için 14 Aralık seçildiğinde gün kartı
+ve takvim aynı temsili rüzgârı gösterdi (18 km/sa). Aylık kartta
+1 Aralık referanslı 0,2365 NDMI okundu. Menülerin klavye ve odak
+davranışını da içeren 12 JavaScript testi geçti. Mobil kontroller
+tarayıcıda yapıldı. EFFIS kaydının zamanına ilişkin belirsizlik sürüyor.

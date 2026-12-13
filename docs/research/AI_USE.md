@@ -2476,3 +2476,8 @@ Araştırmacı ortak Landsat ürününü ve düzeltilmiş İzmir hava paketini
 indirdi. Asistan ürün kimliğini ve piksel kalitesini denetledi,
 Muğla tahminini yeniden hesaplayıp Atlas’a bağladı ve İzmir’deki
 yetersiz 30 günlük uydu kapsamını belgeledi.
+
+13 Aralık’ta asistan Orman Atlası’nın konum ve tarih menülerini,
+harita etiketlerini ve günlük bilgi kartlarını geliştirdi. Tarayıcı
+kontrollerini yürüttü, arayüz testlerini genişletti ve çevrimdışı
+sunumu yeniden üretti.

@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Orman Atlası seçim ekranı.** Konum araması ve yedi
+günlük tarih seçimi üst çubukta birleşti. Haritadaki il adları
+seçilebiliyor. Hava ve tehlike kartları seçilen günü izliyor.
+Çevrimdışı sunum yenilendi. 12 arayüz testi geçti.
+[Etkileşim ve ekran kontrolleri](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#konum-ve-tarih-seçimi).
+
 **13 Aralık, Atlas arayüz yenilemesi.** Harita öne alındı, takvim
 altına yerleşti. Seçili günün ayrıntıları geniş ekranda yanda,
 telefonda takvimin altında. Çevrimdışı sunum aynı düzenle yeniden
