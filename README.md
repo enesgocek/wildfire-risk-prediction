@@ -5,11 +5,11 @@ Orman Atlası, Antalya, Muğla, İzmir ve Mersin’de orman koşullarını harit
 konum, takvimden bir gün seçerek hava tahminini, bölgesel yangın hava
 endeksini ve çevredeki arazi örtüsünü görebilirsin.
 
-![Orman Atlası masaüstü görünümü, bölge haritası ve yedi günlük takvim](docs/assets/atlas/atlas-desktop.jpg)
+![Orman Atlası masaüstü görünümü, dört çalışma ilinin sınırları ve yedi günlük takvim](docs/assets/atlas/atlas-desktop.jpg)
 
 ## Atlas’ta neler var?
 
-- **Etkileşimli harita.** Dört ilde yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
+- **Etkileşimli harita.** Çalışma illerinin sınırları, yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
 - **Yedi günlük hava takvimi.** Sıcaklık, nem, rüzgâr ve yağışı günler arasında karşılaştırma.
 - **Bölgesel yangın hava endeksi (FWI).** NOAA/CPC göstergesi, geçerli gün ve kaynak tarihleriyle sunulur. Yaklaşık 44 × 56 km’lik bir bölgenin yangına elverişli hava koşullarını özetler.
 - **Uyduyla bitki nemi tahmini.** Dört örnek alanda, haritada işaretlenen alanın 30 günlük deneysel NDMI tahmini ve ait olduğu dönem görüntülenebilir.
@@ -21,7 +21,7 @@ Atlas yangın çıkma olasılığı hesaplamaz. Örnek senaryonun hava ve yangı
 <details>
   <summary>Mobil görünüm</summary>
   <br>
-  <img src="docs/assets/atlas/atlas-mobile.jpg" width="320" alt="Orman Atlası telefonda, konum ve tarih seçimi ile günlük hava ve FWI kartları">
+  <img src="docs/assets/atlas/atlas-mobile.jpg" width="320" alt="Orman Atlası telefonda, dört çalışma ilinin sınırları ve günlük hava kartı">
 </details>
 
 ## Atlas’ı aç

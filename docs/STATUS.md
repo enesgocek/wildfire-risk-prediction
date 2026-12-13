@@ -5,6 +5,11 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, dört çalışma ilinin sınırları Atlas’a eklendi.**
+Sınırlar Atlas, Sokak ve çevrimdışı sunum haritalarında görünüyor.
+Mobil yerleşim ve kapsam dışı nokta seçimi tarayıcıda kontrol edildi.
+[Harita denetimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#çalışma-ili-sınırları).
+
 **13 Aralık, Atlas’ın Türkçe yazı görünümü düzeltildi.**
 Manrope yazı tipinin Türkçe harf kapsamı yerel font dosyalarıyla eşitlendi.
 Masaüstü ve mobil görünüm kontrol edildi, çevrimdışı sunum yenilendi.

@@ -140,8 +140,12 @@ button:disabled { cursor: default; opacity: .42 }
 #map-switch [aria-pressed=true] { background: var(--green); color: white }
 #map-legend { bottom: 44px; right: 18px; display: flex; gap: 14px; font-size: .78rem; font-weight: 750; border-radius: 12px; background: #fffffff2; padding: 10px 12px; pointer-events: none }
 #map-legend span { display: flex; align-items: center; gap: 6px }
-#map-legend i { width: 13px; height: 13px; background: #75b789; border-radius: 4px; border: 1px solid #47855b }
-#map-legend span + span i { height: 5px; width: 16px; background: #ffce7d; border-color: #927952 }
+#map-legend i { width: 13px; height: 13px; border-radius: 4px }
+#province-key i { background: #e0efec; border: 2px solid #085858 }
+#forest-key i { background: #75b789; border: 1px solid #47855b }
+#road-key i { height: 5px; width: 16px; background: #ffce7d; border: 1px solid #927952 }
+#map-legend.street-legend .local-map-key,
+#map-legend.street-legend:has(#province-key[hidden]) { display: none }
 .district-pin { display: grid; place-items: center }
 .district-pin span { color: #223c36; font-weight: 800; font-size: .81rem; white-space: nowrap; text-shadow: 0 1px 2px white, 0 -1px 2px white, 1px 0 2px white, -1px 0 2px white, 0 0 5px white }
 .district-pin span { margin-bottom: 11px }
@@ -345,7 +349,8 @@ details[open] summary::after { content: '−' }
   #map { border-radius: inherit }
   #map-switch { left: 0; bottom: -54px; padding: 2px; border-radius: 14px }
   #map-switch button { padding-inline: 10px; font-size: .78rem }
-  #map-legend { right: 0; bottom: -53px; flex-direction: column; gap: 2px; background: none; padding: 5px }
+  #map-legend { right: 0; bottom: -52px; max-width: min(55%, 180px); flex-wrap: wrap; gap: 1px 9px; background: none; padding: 5px; font-size: .72rem }
+  #province-key { flex-basis: 100% }
   .map-expanded .map-card { margin-bottom: 0 }
   .map-expanded #map-switch { bottom: 38px; left: 10px }
   .map-expanded #map-legend { bottom: 38px; right: 10px; background: white }

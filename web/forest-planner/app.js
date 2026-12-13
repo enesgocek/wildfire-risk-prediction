@@ -229,7 +229,7 @@ function render() {
   byId('coordinate').textContent = `${coordinate.format(place.latitude)}° K · ${coordinate.format(place.longitude)}° D`;
   const mapStatus = byId('map-status');
   const outside = plan?.coverage === 'outside_supported_area';
-  mapStatus.textContent = mode === 'source' && outside ? 'Bu nokta çalışma alanının dışında. Başka bir nokta veya il seç.' :
+  mapStatus.textContent = mode === 'source' && outside ? 'Bu nokta çalışma alanının dışında. Dört çalışma ilinden birinde kara noktası seç.' :
     !atlasMap ? 'Harita yüklenemedi. Konum menüsünden il seçebilirsin.' : '';
   mapStatus.hidden = !mapStatus.textContent;
   const showComparison = mode === 'source' || Boolean(presentation);

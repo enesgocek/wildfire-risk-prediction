@@ -94,14 +94,16 @@
     <noscript><p class="demo-note">Harita ve gün seçimini kullanmak için tarayıcıda JavaScript’i etkinleştir.</p></noscript>
     <div class="workspace">
       <section id="map-section" class="map-card" aria-label="Bölge haritası" tabindex="-1">
-        <div id="map" aria-label="Ege ve Akdeniz bölge haritası"></div>
+        <div id="map" aria-label="Ege ve Akdeniz bölge haritası" aria-describedby="map-legend"></div>
         <a id="map-examples" href="#monthly-nav" hidden><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Örnek alanlar</a>
         <button id="reset-map" class="icon-button" type="button" title="Bölgeye dön" aria-label="Bölgeye dön"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></button>
         <button id="expand-map" class="icon-button" type="button" aria-label="Haritayı büyüt" title="Haritayı büyüt" aria-pressed="false">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg>
         </button>
         <div id="map-legend">
-          <span><i></i>Orman · 2018</span><span><i></i>Ana yol</span>
+          <span id="province-key" hidden><i aria-hidden="true"></i>Çalışma ili sınırı</span>
+          <span id="forest-key" class="local-map-key"><i aria-hidden="true"></i>Orman · 2018</span>
+          <span id="road-key" class="local-map-key"><i aria-hidden="true"></i>Ana yol</span>
         </div>
         <div class="map-footer">
           <span id="coordinate">37,100° K · 28,300° D</span>
@@ -288,6 +290,7 @@
       <summary>Veri kaynakları</summary>
       <p><strong>Hava ve yangın göstergesi.</strong> <a href="https://open-meteo.com/en/docs/single-runs-api">ECMWF IFS · Open-Meteo</a> ve <a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/">NOAA/CPC · GEFS</a>. Hava tahmini için seçilen konum Open-Meteo’ya iletilir.</p>
       <p id="map-sources"><strong>Atlas haritası.</strong> Koyu yeşil, Avrupa Birliği finansmanıyla hazırlanan ve Atlas için uyarlanan <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE 2018</a> orman alanlarını gösterir. Rölyef ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) kaynaklıdır.</p>
+      <p><strong>Çalışma illeri.</strong> Antalya, Muğla, İzmir ve Mersin’in il sınırları harita için sadeleştirilmiştir. Bu illerdeki desteklenen kara noktaları için veri gösterilir. Kaynak <a href="https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level1">FAO GAUL 2025</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <p id="street-help"><strong>Sokak haritası.</strong> Yakın planda <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> yolları, yerleşimleri ve parkları gösterir.</p>
     </details>
   </main>

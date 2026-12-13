@@ -36,6 +36,7 @@ ASSETS = {
     "/map.js": WEB / "map.js",
     "/atlas.webp": WEB / "atlas.webp",
     "/atlas-roads.json": WEB / "atlas-roads.json",
+    "/atlas-provinces.json": WEB / "atlas-provinces.json",
     "/places.json": WEB / "places.json",
     "/vendor/leaflet.js": MODULES / "leaflet/dist/leaflet.js",
     "/vendor/leaflet.css": MODULES / "leaflet/dist/leaflet.css",

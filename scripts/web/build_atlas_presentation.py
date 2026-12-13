@@ -48,6 +48,7 @@ def snapshot(now):
         "directory": load(WEB / "places.json")["places"],
         "mapImage": data_url(ASSETS["/atlas.webp"]),
         "roads": load(ASSETS["/atlas-roads.json"]),
+        "provinces": load(ASSETS["/atlas-provinces.json"]),
     }
 
 

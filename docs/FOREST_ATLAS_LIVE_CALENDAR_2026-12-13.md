@@ -186,3 +186,19 @@ NOAA değeri görüldü. Mobil genişlikte gün seçimi kart tarihini değiştir
 ve sayfa genişliğini aşan içerik oluşmadı. 13 JavaScript ve 92 Python
 testi geçti. Çevrimdışı HTML yeniden oluşturuldu ve README’nin masaüstü
 ile mobil görselleri güncellendi.
+
+## Çalışma ili sınırları
+
+Antalya, Muğla, İzmir ve Mersin sınırları, doğrulanmış yerel FAO GAUL
+2025 kaydından bir harita katmanı olarak hazırlandı. Ortak il sınırları
+birlikte sadeleştirildi. Kaynak geometrisi ve sunucunun kapsam hesabı
+korundu. Eşit alan projeksiyonunda, sadeleştirme öncesi dört ilin
+yaklaşık 60.727 km²’lik alanının 0,61 km²’si tutulan hücrelerin dışında
+kaldı. Haritadaki çizgiler, dolayısıyla il kapsamını görsel olarak anlatır.
+Nokta uygunluğunu sunucu belirler.
+
+Masaüstü ve mobil Atlas görünümünde dört il çizildi. Sokak görünümünde
+yakınlaştırılan Antalya sınırı ve çevrimdışı sunumda dört il görüntülendi.
+Denize tıklanınca kapsam dışı yönlendirme mesajı görüldü. Katman aynı
+girdiden aynı dosya özetiyle yeniden üretildi. 14 JavaScript ve 92 Python
+testi geçti. [Sınır veri kaynağı](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level1).

@@ -83,6 +83,15 @@ ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../..
 
 ## Harita
 
+Antalya, Muğla, İzmir ve Mersin’in il sınırları **Çalışma ili sınırı**
+işaretiyle Atlas, Sokak ve çevrimdışı sunum görünümlerinde çizilir.
+Nokta bazında veri kapsamı, sunucudaki çalışma hücreleriyle belirlenir.
+Sınır katmanı, **CC BY 4.0** lisanslı [FAO GAUL 2025](https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level1)
+verisinin harita için sadeleştirilmiş sürümüdür. Yerel doğrulanmış
+`provinces.geojson` ve yanındaki `readback.json` ile
+`python -m scripts.web.build_atlas_boundaries <provinces.geojson>`
+komutu katmanı yeniden oluşturur.
+
 İl ve ilçe etiketleri konumu seçip yakınlaştırır. Seviye 9’dan başlayarak
 çevrimiçi görünüm sokaklara geçer. **Atlas** ile yerel örtüye dönülür.
 **Bölgeye dön** otomatik geçişi yeniden açar. İmleç harita üzerindeyken

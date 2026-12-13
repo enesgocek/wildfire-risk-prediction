@@ -68,7 +68,7 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
     function switchLayer(detailed) {
       byId('local-credit').hidden = detailed;
       byId('street-credit').hidden = !detailed;
-      byId('map-legend').hidden = detailed;
+      byId('map-legend').classList.toggle('street-legend', detailed);
       byId('regional-map').setAttribute('aria-pressed', String(!detailed));
       byId('street-map').setAttribute('aria-pressed', String(detailed));
       if (detailed) {
@@ -146,7 +146,7 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
         roadLayers.push({ edge, line, weight });
       }
       update();
-    }).catch(() => { byId('map-legend').lastElementChild.hidden = true; });
+    }).catch(() => { byId('road-key').hidden = true; });
     placeDirectory().then(points => {
       directory = points ?? [];
       update();
@@ -161,6 +161,23 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
 
   map.createPane('roadLines').style.zIndex = 330;
   map.createPane('streetTiles').style.zIndex = 350;
+  map.createPane('provinceLines').style.zIndex = 375;
+  const provinces = presentation ? Promise.resolve(presentation.provinces) :
+    fetch('/atlas-provinces.json').then(response => {
+      if (!response.ok) throw new Error('province boundaries');
+      return response.json();
+    });
+  provinces.then(overlay => {
+    const style = { pane: 'provinceLines', interactive: false, smoothFactor: .6 };
+    L.geoJSON(overlay, {
+      ...style, color: '#fff', weight: 5, opacity: .94, fill: false, className: 'province-halo',
+    }).addTo(map);
+    L.geoJSON(overlay, {
+      ...style, color: '#085858', weight: 2.5, opacity: 1,
+      fillColor: '#085858', fillOpacity: .08, className: 'province-outline',
+    }).addTo(map);
+    byId('province-key').hidden = false;
+  }).catch(() => { byId('province-key').hidden = true; });
   let navigated = false;
   const resizeMap = () => {
     map.invalidateSize({ pan: false, animate: false });
