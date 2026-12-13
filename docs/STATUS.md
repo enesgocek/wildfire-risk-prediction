@@ -1,9 +1,16 @@
-# Proje durum raporu — 13 Aralık 2026
+# Proje durum raporu — 14 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**14 Aralık, aylık veri ve sonuçların tekrar sayımı.** Üç ana dosyada
+531.115 satır, 40 sütun, 2.389 farklı hücre ve 342 başlangıç tarihi
+bulundu. 2023’teki 86.498 satırın 57.664’ünde XGBoost, 28.834’ünde
+geçmiş NDMI’yi sabit tutan yöntem gözleme daha yakındı. Kayıtlı
+tahminlerden hesaplanan ortalama mutlak hata azalması %27,44.
+[Yıllık dağılım ve karşılaştırma](MONTHLY_NDMI_RECOUNT_2026-12-14.md).
 
 **13 Aralık, dört çalışma ilinin sınırları Atlas’a eklendi.**
 Sınırlar Atlas, Sokak ve çevrimdışı sunum haritalarında görünüyor.
