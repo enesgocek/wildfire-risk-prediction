@@ -28,8 +28,8 @@ Haritanın altındaki **Aylık bitki nemi · Örnek alanlar** bölümünde
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
 günlük hava konumunu da değiştirir. **Seçili alanın aylık tahminine git**
 bağlantısı model kartına götürür. Kart her hücrenin referansını,
-hesaplama tarihini ve hedef dönemini gösterir. Antalya ve Mersin’in
-referansı 8 Aralık, İzmir ve Muğla’nın referansı 1 Aralık 2026.
+hesaplama tarihini ve hedef dönemini gösterir. Antalya, Muğla
+ve Mersin’in referansı 8 Aralık, İzmir’in referansı 1 Aralık 2026.
 Hücre dışına çıkınca
 aylık değer kaldırılır. [Konum ve dönem kontrolleri](../../docs/FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
 

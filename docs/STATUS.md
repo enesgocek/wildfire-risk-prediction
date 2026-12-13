@@ -5,12 +5,19 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Muğla ve İzmir uydu kontrolü.** Ortak Landsat ürünü
+dosya kimlikleriyle doğrulandı. Muğla’da 30 günlük geçerli alan
+%84,97 ve 8 Aralık referanslı tahmin `0,21868541` NDMI.
+İzmir’in düzeltilen hava paketi geçti. Uydu penceresinde geçerli
+alan %80’in altında kaldığı için Atlas’ta 1 Aralık kaydı gösteriliyor.
+[Uydu ve tahmin denetimi](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
+
 **13 Aralık, 8 Aralık referanslı bitki nemi.** Antalya ve Mersin
 hava paketlerinde gerekli tüm piksellerde 336 saat doğrulandı.
 Kayıtlı XGBoost, 9 Aralık 2026–7 Ocak 2027 UTC dönemi için
 Antalya’da `0,04475666`, Mersin’de `0,01553391` NDMI üretti.
 Her iki sonuç yeniden üretildi ve Atlas’taki ilgili örnek
-hücrelere bağlandı. İzmir ve Muğla’nın 1 Aralık hesapları gösteriliyor.
+hücrelere bağlandı.
 [8 Aralık denetimi](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
 
 **13 Aralık, dört ilde aylık bitki nemi.** Yerel Orman Atlası’nda
@@ -38,12 +45,6 @@ ve aylık bitki nemi tahminini ayrı göstermek önerildi. Dört ilde
 24 saatlik yeni yangın olasılığını doğrulayacak olay kapsamı açık.
 Başlık veya ürün değişikliği yapılmadı.
 [Araştırma ve teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md).
-
-**8 Aralık uydu kapsamı.** İzmir ile Muğla’nın ortak bir Landsat
-sahnesi açık aynada eksik. USGS kaydı ve altı dosyanın kimliği
-bulundu. MTL dosyası doğrulandı, beş TIFF bekleniyor. Muğla hava
-paketi denetimi geçti. İzmir’de toprak suyu seçilerek hava isteği
-yenilenmeli. [İndirme bilgileri](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
 
 **1 Aralık referansı, üç il.** Antalya, İzmir ve Mersin’de birer
 kontrol hücresinin Landsat pencereleri %80 alan desteğini geçti.

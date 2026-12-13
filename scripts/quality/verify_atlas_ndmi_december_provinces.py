@@ -31,6 +31,7 @@ from scripts.quality.recheck_mugla_ndmi_available_inputs import (
 from scripts.quality.run_landsat_spatial_compatibility import safe_scenes, save
 from scripts.quality.verify_mugla_ndmi_december_reference import GEOMETRY_SHA, NEWER, REFERENCE
 from scripts.web.serve_forest_planner import ROOT, load
+from wildfire_risk_prediction.atlas_monthly_cells import official_scenes
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.era5_land_arco_point import (
     GROUPS,
@@ -321,9 +322,8 @@ def weather_cell(path, grid, reference=REFERENCE):
     }
 
 
-def replay_satellite(retained, record, reference, geo):
-    """Recompute both windows from the retained arrays and their dated catalogue."""
-    require(not record.get("missing_in_mirror"), "incomplete_mirror")
+def retained_satellite_arrays(retained, record, reference, geo):
+    """Read verified cutouts and their acquisition dates in a stable order."""
     times = record["selected_scene_timestamps"]
     require(
         times and all(datetime.fromisoformat(x) < reference for x in times.values()),
@@ -362,7 +362,30 @@ def replay_satellite(retained, record, reference, geo):
             pair = [cutout["ndvi"], cutout["ndmi"]]
         require(all(a.shape == weights.shape for a in pair), "satellite_cutout_size")
         dated.append((datetime.fromisoformat(row["datetime"]), pair))
+    official = official_scenes(record, load(retained / "usgs_catalog.json"), reference)
+    for key, item in official.items():
+        with np.load(retained / f"{key}.npz", allow_pickle=False) as cutout:
+            pair = [cutout["ndvi"], cutout["ndmi"]]
+        require(all(a.shape == weights.shape for a in pair), "satellite_cutout_size")
+        dated.append((datetime.fromisoformat(item["properties"]["datetime"]), pair))
     require(len(dated) == len(times), "satellite_scene_count")
+    return dated, weights
+
+
+def replay_satellite(retained, record, reference, geo):
+    """Recompute both windows from the retained arrays and their dated catalogues."""
+    dated, weights = retained_satellite_arrays(retained, record, reference, geo)
+    if record.get("official_supplement"):
+        fractions = record["scene_valid_area_fraction"]
+        require(
+            fractions.keys() == record["selected_scene_timestamps"].keys(), "scene_coverage_keys"
+        )
+        for key, fraction in fractions.items():
+            with np.load(retained / f"{key}.npz", allow_pickle=False) as arrays:
+                valid = np.isfinite(arrays["ndvi"]) & np.isfinite(arrays["ndmi"])
+            require(
+                float(weights[valid].sum() / weights.sum()) == fraction, "scene_coverage_mismatch"
+            )
     windows, values = summarize(dated, weights, pd.Series(dtype=float), reference=reference)
     require(
         values is not None and min(x["support"] for x in windows.values()) >= MIN_SUPPORT,

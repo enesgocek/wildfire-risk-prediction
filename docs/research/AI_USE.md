@@ -2471,3 +2471,8 @@ EFFIS için taslak dışında asistan tarafından iletişim kurulmadı.
 Araştırmacı 8 Aralık referansı için Antalya ve Mersin hava paketlerini
 indirdi. Asistan paketleri denetledi, kayıtlı modelin tahminlerini
 yeniden üretti ve iki örnek hücreyi Atlas’ta güncelledi.
+
+Araştırmacı ortak Landsat ürününü ve düzeltilmiş İzmir hava paketini
+indirdi. Asistan ürün kimliğini ve piksel kalitesini denetledi,
+Muğla tahminini yeniden hesaplayıp Atlas’a bağladı ve İzmir’deki
+yetersiz 30 günlük uydu kapsamını belgeledi.

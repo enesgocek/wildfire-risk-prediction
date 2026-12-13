@@ -10,8 +10,10 @@ from shapely.geometry import box, mapping
 from scripts.quality import check_atlas_monthly_cells as replay
 from wildfire_risk_prediction.atlas_monthly import utc
 from wildfire_risk_prediction.atlas_monthly_cells import (
+    USGS_CHECKSUM_ASSETS,
     load_monthly_cells,
     monthly_view,
+    official_scenes,
     province_example,
     series_for,
 )
@@ -188,3 +190,34 @@ def test_duplicate_scene_cannot_replace_missing_acquisition(source):
     catalogue["features"].append(catalogue["features"][-1])
     with pytest.raises(ValueError, match="duplicate acquisition"):
         province_example("Izmir", *source)
+
+
+def test_official_supplement_requires_catalogue_identity_before_reference():
+    checksums = {key: "1340" + "a" * 128 for key in USGS_CHECKSUM_ASSETS}
+    item = {
+        "id": "official",
+        "properties": {
+            "datetime": "2026-11-23T08:00:00Z",
+            "created": "2026-11-29T00:00:00Z",
+            "updated": "2026-11-30T00:00:00Z",
+        },
+        "assets": {key: {"file:checksum": checksum} for key, checksum in checksums.items()},
+    }
+    record = {
+        "missing_in_mirror": ["official"],
+        "official_supplement": {"official": checksums},
+        "selected_scene_timestamps": {"official": "2026-11-30T00:00:00Z"},
+    }
+    catalogue = {"features": [item]}
+    assert official_scenes(record, catalogue, utc(REF)) == {"official": item}
+    item["assets"]["red"]["file:checksum"] = "1340" + "b" * 128
+    with pytest.raises(ValueError, match="invalid USGS"):
+        official_scenes(record, catalogue, utc(REF))
+    item["assets"]["red"]["file:checksum"] = checksums["red"]
+    item["properties"]["updated"] = REF
+    record["selected_scene_timestamps"]["official"] = REF
+    with pytest.raises(ValueError, match="invalid USGS"):
+        official_scenes(record, catalogue, utc(REF))
+    record.pop("official_supplement")
+    with pytest.raises(ValueError, match="unresolved"):
+        official_scenes(record, catalogue, utc(REF))

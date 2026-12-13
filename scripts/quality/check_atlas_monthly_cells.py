@@ -157,7 +157,9 @@ def main():
         grid = spec["grid_id"]
         original, inputs = read_cell(ROOT, config, key)
         geometry = index.geometries[index.ids.index(grid)]
-        values = replay_mugla() if key == "Mugla" else replay_province(config, key, geometry)
+        values = (
+            replay_mugla() if spec["run"] == "original" else replay_province(config, key, geometry)
+        )
         values.update(read_landscape(grid))
         reference = utc(original["reference_utc"])
         values["known_endpoint_lead_days"] = (scheduled_endpoint(reference) - reference).days

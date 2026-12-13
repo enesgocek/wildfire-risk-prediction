@@ -9,8 +9,43 @@ from shapely.geometry import mapping
 
 from wildfire_risk_prediction.atlas_monthly import CELL, dated_example, read_artifact, utc
 
+USGS_CHECKSUM_ASSETS = {"red", "nir08", "swir16", "qa_pixel", "qa_radsat", "MTL.txt"}
 
-def province_example(key, config, report, satellite, inputs, catalogue):
+
+def official_scenes(record, catalogue, reference):
+    """Match local files to the fingerprints in the dated USGS catalogue."""
+    supplement = record.get("official_supplement", {})
+    if set(record.get("missing_in_mirror", [])) != set(supplement):
+        raise ValueError("unresolved Landsat scenes")
+    matched = {}
+    for item in catalogue["features"]:
+        scene_id = item["id"]
+        if scene_id not in supplement:
+            continue
+        properties = item["properties"]
+        acquired = utc(properties["datetime"])
+        created, updated = (utc(properties[key]) for key in ("created", "updated"))
+        checksums = supplement[scene_id]
+        if (
+            scene_id in matched
+            or not reference - timedelta(days=60) <= acquired <= created <= updated < reference
+            or utc(record["selected_scene_timestamps"][scene_id]) != updated
+            or set(checksums) != USGS_CHECKSUM_ASSETS
+            or any(
+                len(value) != 132
+                or not value.startswith("1340")
+                or item["assets"][key]["file:checksum"] != value
+                for key, value in checksums.items()
+            )
+        ):
+            raise ValueError("invalid USGS scene identity or timing")
+        matched[scene_id] = item
+    if matched.keys() != supplement.keys():
+        raise ValueError("missing official catalogue scene")
+    return matched
+
+
+def province_example(key, config, report, satellite, inputs, catalogue, official=None):
     cell = config["cells"][key]
     row = report["results"][key]
     scenes = satellite["results"][key]
@@ -24,7 +59,6 @@ def province_example(key, config, report, satellite, inputs, catalogue):
         row["grid_id"] == scenes["grid_id"] == cell["grid_id"]
         and row["status"] == "scored"
         and scenes["status"] == "ready"
-        and not scenes.get("missing_in_mirror")
         and not satellite.get("coverage_only")
         and report["target_observation_used"] is False
         and report["production_admission"] is False
@@ -50,8 +84,9 @@ def province_example(key, config, report, satellite, inputs, catalogue):
         raise ValueError("NDMI input, identity or timing mismatch")
     # Only acquisitions behind the two summaries count, not later catalogue additions.
     selected = scenes["selected_scene_timestamps"]
+    official_rows = official_scenes(scenes, official or {"features": []}, reference)
     acquisitions = {}
-    for scene in catalogue["features"]:
+    for scene in [*catalogue["features"], *official_rows.values()]:
         if scene["id"] in selected:
             acquired = utc(scene["properties"]["datetime"])
             if (
@@ -70,13 +105,23 @@ def province_example(key, config, report, satellite, inputs, catalogue):
         n = sum(t >= reference - timedelta(days=days) for t in acquisitions.values())
         if n == 0 or n != windows[str(days)]["scenes"]:
             raise ValueError("inconsistent satellite windows")
+    contributing = acquisitions
+    if official_rows:
+        fractions = scenes["scene_valid_area_fraction"]
+        if fractions.keys() != acquisitions.keys() or any(
+            not 0 <= value <= 1 for value in fractions.values()
+        ):
+            raise ValueError("inconsistent satellite coverage")
+        contributing = {key: value for key, value in acquisitions.items() if fractions[key] > 0}
+        if not contributing:
+            raise ValueError("no contributing image")
     return {
         "state": "single_cell_experimental_example",
         "reference_utc": reference.isoformat(),
         "target_start_utc": start.isoformat(),
         "target_end_utc": end.isoformat(),
         "generated_utc": issued.isoformat(),
-        "last_image_utc": max(acquisitions.values()).isoformat(),
+        "last_image_utc": max(contributing.values()).isoformat(),
         "past_ndmi": past,
         "experimental_ndmi": predicted,
     }
@@ -123,7 +168,14 @@ def read_cell(root, config, key):
             "sha256": satellite["results"][key]["mirror_catalogue"]["sha256"],
         },
     )
-    return province_example(key, config, report, satellite, inputs, catalogue), inputs
+    row = satellite["results"][key]
+    official = None
+    if row.get("official_supplement"):
+        official = read_artifact(
+            root / Path(config["satellite"]["path"]).parent / key,
+            {"path": "usgs_catalog.json", "sha256": row["official_catalogue"]["sha256"]},
+        )
+    return province_example(key, config, report, satellite, inputs, catalogue, official), inputs
 
 
 def load_monthly_cells(root, locations, *, config=None):

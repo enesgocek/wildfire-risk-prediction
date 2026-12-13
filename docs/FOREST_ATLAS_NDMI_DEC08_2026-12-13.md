@@ -1,5 +1,44 @@
 # 8 Aralık 2026 referansı için aylık bitki nemi incelemesi
 
+## Muğla tahmini ve İzmir uydu denetimi
+
+23 Kasım Landsat 8 sahnesinin beş TIFF’i ve MTL dosyası USGS
+kataloğundaki SHA-512 değerleriyle eşleşti. Dosya kimliği ve zaman
+kontrolünde 2 Aralık tarihli resmî katalog kaydı kullanıldı.
+Bantların indirildiği saat ayrı tutuldu. Beş bant, mevcut kalite
+maskesi ve alan hesabı kullanılarak her iki hücreye işlendi.
+
+| Hücre | 30 günlük geçerli alan | 60 günlük geçerli alan | 8 Aralık sonucu |
+|---|---:|---:|---|
+| Muğla C546/R883 | %84,97 | %100 | **0,21868541 NDMI** |
+| İzmir C526/R902 | %0 | %100 | Uydu kapsamı yetersiz |
+
+23 Kasım sahnesi iki hücrede de geçerli piksel sağlamadı. Muğla’nın
+30 günlük penceresine 16 Kasım görüntüsü katkı verdi. Önceki 30
+gün özeti 0,22476241 NDMI. 28 girdi ve 0,21868541 tahmini ayrı
+çalıştırmada birebir tekrar üretildi. Hesaplama 13 Aralık 15.47
+Türkiye saatinde yapıldı. Hedef 9 Aralık 2026–7 Ocak 2027 UTC.
+1 Aralık kaydından 8 Aralık kaydına geçiş yalnız bu örnek hücrede yapıldı.
+
+Düzeltilmiş `Izmir_08.zip` iki gerekli pikselde altı değişken ve
+336 saati sağladı. 14 Kasım’a ait iki açık ayna sahnesi de ayrı
+denetlendi. İkisinin birleşik geçerli alanı %78,64 ile %80 eşiğinin
+altında. Ayna kayıtları referans sonrasına ait olduğundan yalnız
+kalite incelemesinde kullanıldı. Atlas, İzmir’in 1 Aralık tahminini
+ve o hesabın tarihlerini gösterir.
+
+| Yerel kayıt | SHA-256 |
+|---|---|
+| `outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124707Z_7fb12b6b/satellite.json` | `037165463cf13ce3e8f82786978e1e9bec180adf0ed3d76da310130905708405` |
+| `outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124718Z_0249e279/readback.json` | `ae1981aaea80a811853fb086d1b55ea53b833562add483c0e6f1c2304d6b9f29` |
+| `outputs/reports/dataset/atlas_monthly_cells_v1/20261213T124823Z_661614ab/replay.json` | `6fbe2b044a2a3f9868c7db81c29c1808896bd34dc0e62698e89f5bc49a809562` |
+
+14 Kasım kalite kaydı
+`outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124844Z_37d8baa9/izmir_late_mirror_quality.json`.
+SHA-256 `f76556eebd95f0abcc7e29e1c30817469866ae2fe45c648aa3c70c47ed68a6d9`.
+Aktarım 1.899.646 bayt ve 51 istekle tamamlandı.
+[Landsat hazırlama komutu](../scripts/quality/prepare_atlas_dec08_usgs.py).
+
 ## Antalya ve Mersin sonuçları
 
 Araştırmacının indirdiği NetCDF paketleri 13 Aralık’ta denetlendi.

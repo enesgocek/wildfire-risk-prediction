@@ -22,13 +22,22 @@
         "path": "outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T095654Z_c8e58179/satellite.json",
         "sha256": "79f0679b4aa2861b81157d5f8ecaee82550055c60711f9b153c185bb69a5365b"
       }
+    },
+    "dec08_mugla": {
+      "reference_utc": "2026-12-08T00:00:00+00:00",
+      "path": "outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124718Z_0249e279/readback.json",
+      "sha256": "ae1981aaea80a811853fb086d1b55ea53b833562add483c0e6f1c2304d6b9f29",
+      "satellite": {
+        "path": "outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124707Z_7fb12b6b/satellite.json",
+        "sha256": "037165463cf13ce3e8f82786978e1e9bec180adf0ed3d76da310130905708405"
+      }
     }
   },
   "cells": {
     "Mugla": {
       "name": "Muğla",
       "grid_id": "E6933_5K_V1_C546_R883",
-      "run": "original"
+      "run": "dec08_mugla"
     },
     "Antalya": {
       "name": "Antalya",
