@@ -40,7 +40,9 @@ Başlık veya ürün değişikliği yapılmadı.
 [Araştırma ve teslim önerisi](FOREST_ATLAS_PRODUCT_REVIEW_2026-12-13.md).
 
 **8 Aralık uydu kapsamı.** İzmir ile Muğla’nın ortak bir Landsat
-sahnesi açık aynada eksik. Bu iki hücrenin 8 Aralık hesabı bekliyor.
+sahnesi açık aynada eksik. USGS kaydı ve altı dosyanın kimliği
+bulundu. İndirme EROS oturumu istiyor. Bu iki hücre için 336 saatlik
+hava paketleri de bekleniyor. [İndirme bilgileri](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
 
 **1 Aralık referansı, üç il.** Antalya, İzmir ve Mersin’de birer
 kontrol hücresinin Landsat pencereleri %80 alan desteğini geçti.

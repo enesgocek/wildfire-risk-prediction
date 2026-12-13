@@ -25,6 +25,36 @@ kartlar il başına birer 5 km genişliğinde örnek hücreye aittir.
 
 ## İlk inceleme ve girdi hazırlığı
 
+### İzmir ve Muğla için yeniden erişim kontrolü
+
+USGS’nin iki yerel katalog kaydında
+`LC08_L2SP_180034_20261123_20261202_02_T1_SR` her iki çalışma
+hücresini bütünüyle kapsıyor. Katalogda oluşturma ve güncelleme
+zamanı 2 Aralık 15.40 UTC. İki kayıttaki altı dosya için
+SHA-512 sağlama değerleri aynı. Tarih ve dosya kimliği bu bilgilerle
+denetlenecek. İndirilen bantların içeriği henüz doğrulanmadı.
+Planetary Computer ürün sorgusu HTTP 404, çevre araması boş sonuç
+verdi. USGS dosya isteği EROS oturumuna yönlendirildi. Anonim AWS
+isteği HTTP 403 döndürdü.
+
+[EarthExplorer](https://earthexplorer.usgs.gov/) içinde
+**Landsat 8-9 OLI/TIRS C2 L2** veri setindeki **Landsat Product
+Identifier L2** alanına `LC08_L2SP_180034_20261123_20261202_02_T1`
+girilir. İki hücre için ortak altı dosya yeterlidir.
+`SR_B4.TIF`, `SR_B5.TIF`, `SR_B6.TIF`, `QA_PIXEL.TIF`,
+`QA_RADSAT.TIF` ve `MTL.txt` dosyaları özgün adlarıyla alınır.
+
+İki hücre için 24 Kasım–7 Aralık dönemini kapsayan hava paketi
+yerel kontrolde bulunmadı. Aşağıdaki sınırlar aynı altı değişken,
+**Area selection** ve **NetCDF** ile ayrı ayrı kullanılır.
+
+| ZIP | North | South | West | East | Gerekli pikseller (K, D) |
+|---|---:|---:|---:|---:|---|
+| `Izmir_08.zip` | 38.2 | 37.9 | 27.2 | 27.4 | (38.0, 27.3), (38.1, 27.3) |
+| `Mugla_08.zip` | 37.2 | 37.0 | 28.2 | 28.4 | (37.1, 28.3) |
+
+### Önceki uydu ve hava kayıtları
+
 13 Aralık’ta dört ilin birer kontrol hücresi incelendi. Referans
 8 Aralık 00.00 UTC, modelin hedef dönemi 9 Aralık 2026 00.00 UTC
 ile 8 Ocak 2027 00.00 UTC arasıdır. Bitiş hariçtir. Tahmin üretilirse
