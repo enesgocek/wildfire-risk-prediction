@@ -148,3 +148,27 @@ ve takvim günlerinin üst konumları aynı kaldı. Haritanın boş bir
 noktasından kapsam dışındaki bir alan seçilince de düzen korundu.
 Fare tekerleği iki yönde çalıştı. Bilgi paneli fare üstüne geldiğinde
 açıldı, Esc ile kapandı ve 390 pikselde ekrana sığdı.
+
+## NOAA bölgesel FWI kartı
+
+Canlı görünümde hava panelinin altında NOAA/CPC GEFS günlük
+FWI değeri bulunur. Seçili Türkiye günü, model başlangıcı ve
+NetCDF üretim saati ayrı gösterilir. Kullanıcı noktası en yakın
+0,5° NOAA merkezine bağlanır. Deniz ve çalışma alanı dışında
+kart boş kalır. Sayısal gösterge, EFFIS sınıflarından ayrı tutulur.
+
+12 Aralık 00.00 UTC koşusu için Atlas API’sinin 13–19 Aralık
+tarihindeki dört ildeki 28 değeri [kaynak denetimiyle](FOREST_ATLAS_ALTERNATIVE_FWI_2026-12-13.md)
+aynı bulundu. Dosyanın üretimi 13 Aralık 04.30 UTC.
+Tarayıcıda 19 Aralık seçildiğinde Antalya 0,29, İzmir 0,51,
+Mersin 0,05 ve Muğla 0,38 FWI gösterdi. Dört seçimde de
+takvimin üst konumu sabit kaldı. EFFIS gri kalırken NOAA
+kartı okunabildi. NOAA bölümü çevrimdışı sunumda gizli.
+
+Yerel Atlas NOAA kataloğunu arka planda en çok altı saatte bir
+kontrol eder. Yeni NetCDF ancak zaman ekseni ve ızgara
+doğrulandıktan sonra tek güncel dosya olarak yerleştirilir.
+72 saatlik koşu yaşı, bu ayrı deneysel kart için seçilen
+gösterim sınırıdır. Sağlayıcının yayın taahhüdü ve yaz sezonu
+başarımı [ayrı değerlendirmede](FOREST_ATLAS_NOAA_SUMMER_CHECK_2026-12-13.md)
+açık kalıyor.

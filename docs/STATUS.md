@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, NOAA bölgesel FWI kartı canlı Atlas’a eklendi.**
+Antalya, İzmir, Mersin ve Muğla’da yedi günün 28 değeri API
+üzerinden doğrulandı. Tarayıcıda gün ve il seçimi kontrol edildi.
+Kart NOAA kaynağını, geçerli günü, model başlangıcını ve üretim
+saatini gösteriyor. [Tarayıcı ve veri denetimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#noaa-bölgesel-fwi-kartı).
+
 **13 Aralık, NOAA yaz arşivi kontrolü.** Açık katalog 8 Ekim’de
 başlıyor. Haziran–Ağustos için erişilebilir CPC FWI tahmini bulunamadı.
 Ekimde dört örnek noktada 28/28 değer var. Ekim dosyasının üretimi

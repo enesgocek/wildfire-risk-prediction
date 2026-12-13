@@ -2,60 +2,23 @@
 
 import argparse
 import json
-import re
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
-import h5py
 import numpy as np
 
 from scripts.quality.audit_atlas_nasa_fwi import SAMPLES
 from scripts.web.serve_forest_planner import ROOT, build_planner
+from wildfire_risk_prediction.atlas_noaa_fwi import (
+    CACHE_PATH,
+    CATALOG_URL,
+    ZONE,
+    cycle_start,
+    read_cycle,
+)
 from wildfire_risk_prediction.core_transfer import digest
 
-CATALOG_URL = "https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/"
-CACHE = ROOT / "outputs/cache/atlas_noaa_fwi"
-ZONE = ZoneInfo("Europe/Istanbul")
-
-
-def attribute(dataset, key):
-    value = dataset.attrs[key]
-    return value.decode("utf-8") if isinstance(value, bytes) else str(value)
-
-
-def read_cycle(path, run):
-    with h5py.File(path, "r") as file:
-        time = file["time"]
-        fwi = file["fwi"]
-        creation = datetime.fromisoformat(attribute(file, "creation_date"))
-        expected_origin = (run + timedelta(days=1)).strftime("days since %Y-%m-%d %H:%M:%S")
-        if (
-            attribute(file, "cycle_date") != run.date().isoformat()
-            or attribute(file, "cycle_hour") != "00Z"
-            or attribute(file, "model") != "GEFS Ensemble Mean"
-            or attribute(time, "units") != expected_origin
-            or attribute(time, "calendar") != "proleptic_gregorian"
-            or creation.utcoffset() != timedelta(0)
-            or creation < run
-            or not np.array_equal(time[:], np.arange(16))
-            or not np.array_equal(file["lead_day"][:], np.arange(1, 17))
-        ):
-            raise ValueError("NOAA forecast time metadata does not match the catalog cycle")
-        latitude = file["latitude"][:]
-        longitude = file["longitude"][:]
-        if (
-            not np.array_equal(latitude, np.arange(90, -90.5, -0.5))
-            or not np.array_equal(longitude, np.arange(0, 360, 0.5))
-            or fwi.shape != (16, len(latitude), len(longitude))
-            or [list(dimension.keys()) for dimension in fwi.dims]
-            != [["time"], ["latitude"], ["longitude"]]
-            or attribute(fwi, "standard_name") != "fire_weather_index"
-            or attribute(fwi, "units") != "1"
-            or not np.isnan(fwi.attrs["_FillValue"]).all()
-        ):
-            raise ValueError("unexpected NOAA FWI axes, variable or missing data convention")
-        return creation, latitude, longitude, fwi[:7]
+CACHE = ROOT / CACHE_PATH
 
 
 def sample_points(points, latitude, longitude, values):
@@ -83,14 +46,11 @@ def main():
         parser.error("The requested model cycle must be listed in the catalog.")
     forecast = catalog["datasets"][selected_day]["netcdf"]
     filename = forecast["path"]
-    match = re.fullmatch(r"gefs_fwi_(\d{8})_00z_ensmean\.nc", filename)
-    if not match or forecast["cycle"] != "00Z":
-        raise ValueError("unexpected forecast file in NOAA catalog")
-    run = datetime.strptime(match[1], "%Y%m%d").replace(tzinfo=UTC)
-    if run.date().isoformat() != selected_day:
+    run = cycle_start(filename)
+    if run.date().isoformat() != selected_day or forecast["cycle"] != "00Z":
         raise ValueError("catalog date does not match the selected file name")
     path = CACHE / filename
-    creation, latitude, longitude, values = read_cycle(path, run)
+    _, creation, latitude, longitude, values = read_cycle(path, run)
     dates = [
         (run + timedelta(days=lead)).astimezone(ZONE).date().isoformat() for lead in range(1, 8)
     ]

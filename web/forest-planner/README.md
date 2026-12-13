@@ -48,6 +48,19 @@ seçildiğinde yedi günün değerleri aynı birimde gösterilir. Yıldız kısm
 günü, çizgi veri eksikliğini belirtir. Sunucu seçili nokta ve günler için
 EFFIS/GWIS kayıtlarını ayrıca sorgular. Kullanılabilir bir sınıf
 bulunmadığında veya güncellik doğrulanamadığında kart gri görünür.
+
+**Bölgesel FWI** kartı, hava tahmininin altında seçili gün için
+NOAA/CPC GEFS değerini, kaynağı ve Türkiye saatiyle koşu ile
+üretim saatlerini gösterir. FWI sayısı en yakın 0,5° ızgara
+merkezine aittir. NOAA’nın küresel dosyası yerelde saklanır
+ve konum eşleştirmesi cihazda yapılır. Güncel sayfa açıksa
+sunucu en çok altı saatte bir NOAA kataloğuna bakar ve
+yeni bir 00 UTC koşusu varsa tek dosya indirir. Koşu 72 saatlik
+yaşa ulaştığında veya seçili gün için değer bulunmadığında kısa
+bir durum mesajı görünür. NOAA kartı için `uv sync --locked --extra current-inputs`
+ile NetCDF okuyucusu kurulabilir.
+[Bölgesel NOAA denetimi](../../docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#noaa-bölgesel-fwi-kartı).
+
 **Örnek senaryo** düğmesi, altı sınıfın görünüşünü göstermek için sabit
 temsili günler yükler. Harita, il listesi ve yer adı araması aynı konum
 denetimini kullanır. Yer dizini tarayıcıda aranır ve 117 il/ilçe/yerleşim

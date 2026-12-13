@@ -57,6 +57,33 @@ const fire = {
   }],
 };
 
+test('NOAA regional dates and values follow the day and leave EFFIS grey', async t => {
+  const { id, deliver, requests } = openAtlas(t);
+  await deliver(1, fire);
+  await deliver(2, { regional_fwi: {
+    state: 'available', run_utc: '2026-12-12T00:00:00Z', created_utc: '2026-12-13T04:30:00Z',
+    days: { [today]: 0.0003, [tomorrow]: 4.25 },
+  } });
+  assert.equal(id('regional-fwi').hidden, false);
+  assert.equal(id('regional-fwi-value').textContent, '<0,01');
+  assert.equal(id('regional-fwi-date').dateTime, today);
+  assert.match(id('regional-fwi-run').textContent, /12 Ara 2026 03:00/);
+  assert.match(id('regional-fwi-created').textContent, /13 Ara 2026 07:30/);
+  assert.equal(id('condition').dataset.level, 'unknown');
+  id('next-day').click();
+  assert.equal(id('regional-fwi-value').textContent, '4,25');
+  assert.equal(id('regional-fwi-date').dateTime, tomorrow);
+  assert.equal(requests.length, 3);
+  id('next-day').click();
+  assert.equal(id('regional-fwi-value').textContent, '—');
+  id('place').click();
+  id('province-list').querySelector('[value="izmir"]').click();
+  assert.equal(id('regional-fwi-run').textContent, '');
+  assert.equal(id('regional-fwi-value').textContent, '—');
+  id('demo-mode').click();
+  assert.equal(id('regional-fwi').hidden, true);
+});
+
 test('weather first, switching measures keeps the day and never makes a new request', async t => {
   const { id, deliver, requests } = openAtlas(t);
   assert.match(requests[0].url, /^\/api\/weather\?/);

@@ -18,6 +18,7 @@ const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'sho
 const pickerMonth = new Intl.DateTimeFormat('tr-TR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const coordinate = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 const metric = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 });
+const fwiValue = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 2 });
 const indexValue = new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
 const monthlyDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeZone: 'UTC' });
 const localRun = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Istanbul' });
@@ -42,6 +43,7 @@ const requests = new Map();
 let atlasMap;
 let monthlyPoints = [];
 let lastRequestAt = 0;
+let regionalRefresh;
 let field = 'temperature_max_c';
 const measures = {
   temperature_max_c: ['En yüksek sıcaklık', '°C'],
@@ -91,6 +93,30 @@ function showWeather() {
   byId('weather-precipitation').textContent = formatMeasure('precipitation_mm', daily.precipitation_mm);
   byId('weather-status').textContent = presentation ? 'Temsili hava değerleri' :
     daily.hours === 24 ? '24 saatlik tahmin' : `${daily.first_hour}–${daily.last_hour} · Kısmi gün`;
+}
+
+function showRegionalFwi() {
+  const section = byId('regional-fwi');
+  section.hidden = mode !== 'source';
+  if (section.hidden) return;
+  const day = dates[chosen];
+  const regional = plan?.regionalFwi;
+  const outside = plan?.coverage === 'outside_supported_area' || regional?.state === 'outside';
+  const available = !outside && regional?.state === 'available';
+  const value = available ? regional.days?.[day] : undefined;
+  const visible = Number.isFinite(value) && value >= 0;
+  const date = byId('regional-fwi-date');
+  date.dateTime = day;
+  date.textContent = monthlyDate.format(new Date(day + 'T00:00:00Z'));
+  byId('regional-fwi-run').textContent = available ?
+    'Koşu ' + localRun.format(new Date(regional.run_utc)) : '';
+  byId('regional-fwi-created').textContent = available ?
+    'Üretim ' + localRun.format(new Date(regional.created_utc)) : '';
+  byId('regional-fwi-value').textContent = visible ? (value > 0 && value < .01 ? '<0,01' : fwiValue.format(value)) : '—';
+  byId('regional-fwi-status').textContent = visible ? 'Bölgesel endeks · 0,5°' :
+    outside ? 'Çalışma alanı dışında' :
+    plan?.contextLoading || regional?.state === 'updating' ? 'NOAA verisi hazırlanıyor…' :
+    available ? 'Bu gün için NOAA değeri yok' : 'Tarihi uygun NOAA kaydı yok';
 }
 
 function showMonthlyPoints(example, entry) {
@@ -178,6 +204,7 @@ function showDate() {
   byId('effis-checked').hidden = mode !== 'source' || !received || state !== 'freshness_unknown';
   if (received) byId('effis-checked').textContent = `EFFIS kaydına erişim ${localRun.format(new Date(received))}`;
   showWeather();
+  showRegionalFwi();
   byId('days').querySelectorAll('button').forEach((button, n) => {
     const selected = n === chosen;
     button.setAttribute('aria-pressed', String(selected));
@@ -321,6 +348,7 @@ async function loadLayer(layer) {
     } else {
       plan.landscape = result.landscape;
       plan.monthly_context = result.monthly_context;
+      plan.regionalFwi = result.regional_fwi;
       monthlyPoints = result.monthly_points ?? [];
     }
   } catch {
@@ -330,7 +358,14 @@ async function loadLayer(layer) {
     clearTimeout(timeout);
     if (requests.get(layer) === current) {
       requests.delete(layer);
-      if (layer === 'context') plan.contextLoading = false;
+      if (layer === 'context') {
+        plan.contextLoading = false;
+        if (plan.regionalFwi?.state === 'updating') {
+          regionalRefresh = setTimeout(() => {
+            if (!document.hidden) loadLayer('context');
+          }, 15000);
+        }
+      }
       if (layer === 'weather') plan.weatherLoading = false;
       render();
     }
@@ -380,6 +415,7 @@ function refresh() {
   chosen = Math.max(0, dates.indexOf(previousDate));
   for (const request of requests.values()) request.abort();
   requests.clear();
+  clearTimeout(regionalRefresh);
   if (mode === 'demo') {
     plan = { days: dates.map((day, index) => ({
       requested_day: day, danger_class: sample[index],

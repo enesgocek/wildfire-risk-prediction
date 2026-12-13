@@ -5,7 +5,7 @@ import json
 import mimetypes
 import webbrowser
 from contextlib import closing
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -20,6 +20,7 @@ from wildfire_risk_prediction.atlas_landscape import (
     landscape_profiles,
 )
 from wildfire_risk_prediction.atlas_monthly_cells import load_monthly_cells, monthly_view
+from wildfire_risk_prediction.atlas_noaa_fwi import CACHE_PATH, AtlasNoaaFwi
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.fire_weather_service import parse_indices
@@ -135,7 +136,7 @@ def build_planner(*, recorded_evidence=True):
     return ForestPlanner(location_index, evidence), profiles
 
 
-def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
+def handler_for(planner, weather, profiles, monthly_cells, fire_weather, noaa_fwi=None):
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, payload, content_type):
             self.send_response(status)
@@ -198,6 +199,11 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
                         data["monthly_points"], monthly = monthly_view(location, monthly_cells, now)
                         if monthly:
                             data["monthly_context"] = monthly
+                        if noaa_fwi:
+                            days = [
+                                date.fromisoformat(row["requested_day"]) for row in data["days"]
+                            ]
+                            data["regional_fwi"] = noaa_fwi.for_days(longitude, latitude, days, now)
                 code = HTTPStatus.OK
             except (ValueError, OverflowError):
                 data = {"message": "Geçerli bir konum, tarih ve gün sayısı belirt."}
@@ -229,7 +235,14 @@ def main():
         closing(AtlasFireWeather()) as fire_weather,
         ThreadingHTTPServer(
             ("127.0.0.1", args.port),
-            handler_for(planner, AtlasWeather(), profiles, monthly_cells, fire_weather),
+            handler_for(
+                planner,
+                AtlasWeather(),
+                profiles,
+                monthly_cells,
+                fire_weather,
+                AtlasNoaaFwi(ROOT / CACHE_PATH, datetime.now(UTC)),
+            ),
         ) as server,
     ):
         address = f"http://127.0.0.1:{server.server_port}/"

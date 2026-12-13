@@ -200,6 +200,12 @@ dt { color: var(--muted); font-size: .8rem; font-weight: 650 }
 #weather dt .icon { width: 17px; height: 17px; color: var(--green) }
 dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-numeric: tabular-nums }
 #weather-status { min-block-size: 1.5em; margin-top: 8px }
+#regional-fwi { margin: 0 var(--pad); padding: 4px 0 14px; border-top: 1px solid var(--line) }
+.regional-reading { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.regional-reading p:not(.regional-value), .regional-status { color: var(--muted); font-size: .8rem; min-block-size: 1.5em }
+.regional-source a { color: var(--green) }
+.regional-value { flex: none; font-size: clamp(1.3rem, 3vw, 1.65rem); font-weight: 800; letter-spacing: -.05em; font-variant-numeric: tabular-nums }
+.regional-status { margin-top: 4px }
 
 [data-level=unknown] { --tone: #edf0f3; --accent: #495961; --dot: #88979f }
 [data-level=low] { --tone: #dff5e6; --accent: #19633e; --dot: #259362 }
@@ -298,6 +304,7 @@ details[open] summary::after { content: '−' }
   .map-card { min-height: 0; height: clamp(280px,54vw,470px) }
   .detail-card { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr }
   .detail-top { grid-column: 1/-1 }
+  #regional-fwi { grid-column: 1/-1 }
   .panorama { width: min(100%,480px); left: auto; right: 0 }
   .detail-top::before { background: linear-gradient(90deg,#e5f4ed 0%, #e5f4ed 44%, transparent 76%) }
   .danger { padding-block: 12px }

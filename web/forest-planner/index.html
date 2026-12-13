@@ -198,6 +198,27 @@
           </dl>
           <p id="weather-status" role="status"></p>
         </section>
+        <section id="regional-fwi" aria-labelledby="regional-fwi-title" hidden>
+          <div class="card-heading">
+            <h3 id="regional-fwi-title">Bölgesel FWI</h3>
+            <div class="info">
+              <button class="info-button icon-button" type="button" aria-label="NOAA bölgesel FWI hakkında bilgi" aria-expanded="false" aria-controls="regional-fwi-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
+              <div class="info-panel" id="regional-fwi-info" hidden>
+                <p>NOAA/CPC, yangına elverişli hava koşullarını yaklaşık 44 × 56 km’lik bölgeler için hesaplar. Kart, seçilen konuma en yakın bölgesel değeri gösterir.</p>
+                <p>Deneysel gösterge. Değer bir endeks puanıdır. Koşu yaşı 72 saate ulaştığında değer gizlenir.</p>
+              </div>
+            </div>
+          </div>
+          <div class="regional-reading">
+            <div>
+              <p class="regional-source"><a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/" target="_blank" rel="noopener noreferrer">NOAA/CPC · GEFS</a><span aria-hidden="true"> · </span><time id="regional-fwi-date"></time></p>
+              <p id="regional-fwi-run"></p>
+              <p id="regional-fwi-created"></p>
+            </div>
+            <p id="regional-fwi-value" class="regional-value">—</p>
+          </div>
+          <p id="regional-fwi-status" class="regional-status" role="status"></p>
+        </section>
       </section>
     </div>
     <section class="calendar-card" aria-labelledby="calendar-title">
