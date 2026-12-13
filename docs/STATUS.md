@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, Atlas’ın kullanıcı ekranı ve GitHub tanıtımı güncellendi.**
+Canlı takvim yedi günlük hava tahminini gösteriyor. EFFIS sınıfları,
+kaynak zaman bilgisi açıklığa kavuşana kadar canlı ekranda beklemede.
+NOAA’nın tarihli bölgesel FWI göstergesi ayrı kartta yer alıyor.
+Dört ilde hava ve FWI kartları ile mobil gün seçimi tarayıcıda
+kontrol edildi. [Ekran denetimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#kullanıcı-ekranı-ve-tanıtım).
+
 **13 Aralık, NOAA bölgesel FWI kartı canlı Atlas’a eklendi.**
 Antalya, İzmir, Mersin ve Muğla’da yedi günün 28 değeri API
 üzerinden doğrulandı. Tarayıcıda gün ve il seçimi kontrol edildi.

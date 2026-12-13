@@ -1,98 +1,56 @@
-# Orman Atlası · Orman yangınları üzerine bitirme projesi
+# Orman Atlası
 
-Orman Atlası, Antalya, Muğla, İzmir ve Mersin için konum ve gün seçerek
-önümüzdeki yedi günün hava koşullarını incelemeye yarayan yerel bir web
-uygulamasıdır. Harita orman alanlarını, yolları ve yerleşimleri gösterir.
-Dört örnek alanda XGBoost ile hesaplanmış 30 günlük deneysel bitki nemi
-tahmini de görülebilir.
+Orman Atlası, Antalya, Muğla, İzmir ve Mersin’de orman koşullarını harita
+üzerinde incelemek için geliştirilen bir bitirme projesidir. Haritadan bir
+konum, takvimden bir gün seçerek hava tahminini, bölgesel yangın hava
+endeksini ve çevredeki arazi örtüsünü görebilirsin.
 
-## Atlas ekranları
+![Orman Atlası masaüstü görünümü, bölge haritası ve yedi günlük takvim](docs/assets/atlas/atlas-desktop.jpg)
 
-![Orman Atlası masaüstünde bölge haritası, günlük hava ve yedi günlük örnek takvim](docs/assets/atlas/atlas-desktop.jpg)
+## Atlas’ta neler var?
 
-Çevrimdışı sunumun örnek takviminde hava ve tehlike sınıfları temsili,
-uydu kartları ise tarihli proje sonuçlarına dayalıdır.
+- **Etkileşimli harita.** Dört ilde yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
+- **Yedi günlük hava takvimi.** Sıcaklık, nem, rüzgâr ve yağışı günler arasında karşılaştırma.
+- **Bölgesel yangın hava endeksi (FWI).** NOAA/CPC göstergesi, geçerli gün ve kaynak tarihleriyle sunulur. Yaklaşık 44 × 56 km’lik bir bölgenin yangına elverişli hava koşullarını özetler.
+- **Uyduyla bitki nemi tahmini.** Dört örnek alanda, haritada işaretlenen alanın 30 günlük deneysel NDMI tahmini ve ait olduğu dönem görüntülenebilir.
 
-![Mobil Orman Atlası ekranında konum, tarih ve gün ayrıntıları](docs/assets/atlas/atlas-mobile.jpg)
+Günlük hava tahmini, bölgesel FWI ve aylık bitki nemi ayrı göstergelerdir.
+Atlas yangın çıkma olasılığı hesaplamaz. Örnek senaryonun hava ve yangın tehlikesi değerleri temsilidir.
+[Harita ve veri kaynakları](web/forest-planner/README.md#harita).
 
-Mobil güncel görünüm, zaman bilgisi doğrulanamayan EFFIS kaydını gri gösterir.
-Harita rölyefi ve ana yollar Natural Earth, yer adları GeoNames kaynaklıdır.
-Orman alanları Avrupa Birliği finansmanıyla üretilen CORINE 2018 verisinden
-Atlas için yeniden örneklendi ve renklendirildi.
-[Harita ve kaynaklar](web/forest-planner/README.md#harita).
+<details>
+  <summary>Mobil görünüm</summary>
+  <br>
+  <img src="docs/assets/atlas/atlas-mobile.jpg" width="320" alt="Orman Atlası telefonda, konum ve tarih seçimi ile günlük hava ve FWI kartları">
+</details>
 
-## Yerel kullanım
+## Atlas’ı aç
 
-Proje verileri ve bağımlılıklar hazırsa Windows’ta
-[start_forest_planner.cmd](scripts/web/start_forest_planner.cmd) ile Atlas’ı
-aç. Aynı rehberde komut satırı başlangıcı, yerel veri gereksinimleri,
-ayrıntılı harita ve tek HTML dosyasından çalışan çevrimdışı sunum anlatılır.
-[Atlas kullanım rehberi](web/forest-planner/README.md).
-
-Güncel görünümde sıcaklık, nem, rüzgâr ve yağış tahminleri gösterilir.
-EFFIS verisinde üretim zamanı ve geçerli gün doğrulanamadığında tehlike
-kartı gri kalır. Çevrimdışı ve örnek görünümlerde tehlike sınıfları
-senaryoyu göstermek için etiketlenir.
-[Kaynak ve canlı önizleme denetimi](docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
-
-## Araştırma sonuçları
-
-| Aylık bitki nemi deneyi | Sonuç |
-|---|---|
-| Veri | 28 girdi ve 1 hedef. 2018–2021 eğitiminde 357.962, 2022 model seçiminde 86.655, 2023 değerlendirmesinde 86.498 kayıt. |
-| Model | 1.200 ağaçlı XGBoost, gelecekteki 30 günlük NDMI değerini tahmin etmek için geçmiş nem göstergesindeki değişimi öğrenir. |
-| 2023 değerlendirmesi | Ortalama mutlak hata 0,01978 NDMI. Geçmiş NDMI’yi sabit alan referansa göre %27,44 daha düşük hata. |
-
-İlk araştırma sorusu olan 24 saat içinde yeni yangın başlangıcı için
-dört ildeki olay kayıtlarının zaman, konum ve gözlem kapsamı ayrıca
-doğrulama gerektiriyor. Atlas’ın günlük hava verisi ile deneysel aylık
-bitki nemi tahmini iki ayrı bilgi katmanıdır.
-[Model karşılaştırması](docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) ·
-[Güncel durum](docs/STATUS.md).
-
-## Belgeler
-
-- [Belge dizini ve mimari](docs/README.md)
-- [Güncel durum](docs/STATUS.md) · [Aşamalı yol haritası](docs/ROADMAP.md)
-- [Araştırma planı](docs/research/RESEARCH_PLAN.md) · [Kanıt dizini](docs/research/EVIDENCE_REGISTER.md)
-- [Geçmiş 2209-A hazırlığı — etkin plan değil](docs/research/2209A_PREPARATION.md)
-- [Araştırma günlüğü](Diary/README.md) · [Araç kullanım kaydı](docs/research/AI_USE.md)
-- [Betikler ve komutlar](scripts/README.md)
-
-## Kurulum
-
-Python 3.12 ve uv ile kurulum ve test.
+Python 3.12, [uv](https://docs.astral.sh/uv/) ve Node.js ile proje
+kökünde bağımlılıkları kur.
 
 ```bash
-uv sync --locked
-uv run --locked pytest
+uv sync --locked --extra current-inputs
+npm ci
 ```
 
-Windows kurulum betiği `scripts/setup.ps1`. Atlas arayüzü için proje
-kökünde `npm ci` çalıştırılabilir. Arayüz test komutu `npm run test:atlas`.
-Veri arşivleri ve deney çıktıları yerelde tutulur. Yerel Atlas için
-gerekli girdiler web rehberinde açıklanır.
+Windows’ta [Atlas başlatıcısını](scripts/web/start_forest_planner.cmd) aç.
+Diğer başlatma seçenekleri, yerel veri gereksinimleri ve tek HTML dosyasıyla
+çalışan çevrimdışı sunum [Atlas kullanım rehberinde](web/forest-planner/README.md) yer alır.
 
-## Klasör düzeni
+## Bitirme araştırması
 
-| Konum | Sorumluluk |
-|---|---|
-| `src/` | Ortak Python kütüphanesi |
-| `scripts/` | Görev bazlı hazırlama, yürütme ve doğrulama komutları |
-| `configs/` | Gizli bilgi içermeyen proje ve işlem yapılandırmaları |
-| `tests/` | Davranış, veri sözleşmesi ve hata senaryosu kontrolleri |
-| `web/forest-planner/` | Atlas arayüzü, konum ve takvim akışı ile Leaflet harita katmanı |
-| `data/` | Kaynak, ara ve modelleme verileri |
-| `outputs/` | Üretilmiş raporlar, deneyler, görseller, paketler ve doğrulama çıktıları |
-| `docs/` | Yöntem, uygulama, sonuç ve tarihsel araştırma belgeleri |
-| `Diary/` | Tarihli araştırma kayıtları |
+XGBoost modeli, geçmiş uydu gözlemleri, meteoroloji, arazi ve örtü
+bilgileriyle sonraki 30 günlük bitki nemi indeksini (NDMI) tahmin eder.
 
-Yeni katkılarda [çalışma kuralları](AGENTS.md) uygulanır. Paket kimlikleri ve
-checkpoint yolları, belge düzenlemesi gerekçesiyle değiştirilmez.
+| Aylık NDMI deneyi | Sonuç |
+| --- | --- |
+| Eğitim · 2018–2021 | 357.962 kayıt, 28 girdi |
+| Model seçimi · 2022 | 86.655 kayıt |
+| Ayrı değerlendirme · 2023 | 86.498 kayıt |
+| Seçilen model | 1.200 ağaçlı XGBoost |
+| 2023 ortalama mutlak hata | 0,01978 NDMI · Önceki 30 günün NDMI değerini sabit alan referansa göre %27,44 daha düşük |
 
-Önemli güncellemeler, gerekli kontrollerden sonra commit edilip GitHub'a
-gönderilir. Her gönderimden önce dosya listesi/diff incelemesi ve
-`python scripts/quality/check_git_privacy.py --scope staged` kontrolü uygulanır.
-Kontrol bulguları gizli değeri yazdırmaz. Ham veri, özel bağlantılar ve sonuç
-arşivleri gönderilmez; otomatik tarama tek başına bütün gizlilik risklerinin
-bulunmadığını kanıtlamaz.
+[Model karşılaştırması](docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) ·
+[Araştırma planı](docs/research/RESEARCH_PLAN.md) ·
+[Proje belgeleri ve kod yapısı](docs/README.md)

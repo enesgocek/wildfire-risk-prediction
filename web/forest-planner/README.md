@@ -40,17 +40,15 @@ sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangı
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
 Takvim haritanın altındadır. Seçili günün ayrıntısı geniş ekranda
 haritanın yanında, telefonda takvimin altında açılır.
-Hava tahmini, yangın tehlikesi ve yerel arazi/NDMI bilgileri bağımsız
-yüklenir. Hava panelindeki **Yenile** ile **EFFIS’i yenile** yalnız
-ilgili kaynağı sorgular. Kapsam dışındaki seçim haritanın altında
-belirtilir. Takvimde bir hava değişkeni
-seçildiğinde yedi günün değerleri aynı birimde gösterilir. Yıldız kısmi
-günü, çizgi veri eksikliğini belirtir. Sunucu seçili nokta ve günler için
-EFFIS/GWIS kayıtlarını ayrıca sorgular. Kullanılabilir bir sınıf
-bulunmadığında veya güncellik doğrulanamadığında kart gri görünür.
+Hava tahmini ve yerel arazi, NDMI ve bölgesel FWI bilgileri bağımsız
+yüklenir. Hava panelindeki **Yenile** düğmesi hava tahminini günceller.
+Kapsam dışındaki seçim haritanın altında belirtilir. Takvimde
+bir hava değişkeni seçildiğinde yedi günün değerleri aynı birimde
+gösterilir. Yıldız kısmi günü, çizgi veri eksikliğini belirtir.
+Renkli yangın tehlikesi sınıfları **Örnek senaryo** görünümünde yer alır.
 
 **Bölgesel FWI** kartı, hava tahmininin altında seçili gün için
-NOAA/CPC GEFS değerini, kaynağı ve Türkiye saatiyle koşu ile
+NOAA/CPC GEFS değerini, kaynağı ve Türkiye saatiyle model başlangıcı ile
 üretim saatlerini gösterir. FWI sayısı en yakın 0,5° ızgara
 merkezine aittir. NOAA’nın küresel dosyası yerelde saklanır
 ve konum eşleştirmesi cihazda yapılır. Güncel sayfa açıksa
@@ -80,8 +78,7 @@ Hücre dışına çıkınca
 aylık değer kaldırılır. [Konum ve dönem kontrolleri](../../docs/FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
 
 Sunucu yalnız `127.0.0.1` üzerinde dinler. Desteklenen koordinat ve
-tarihler için dış kaynaklara istek yapılır. Önceki EFFIS arşivleri
-canlı veri yerine kullanılmaz. Arayüz testleri `npm run test:atlas`
+tarihler için canlı hava tahmini alınır. Arayüz testleri `npm run test:atlas`
 ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../../docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
 
 ## Harita

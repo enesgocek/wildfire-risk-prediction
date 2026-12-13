@@ -13,10 +13,10 @@ MAX_BYTES = 2 * 1024 * 1024
 # Only the reviewed browser captures may pass the binary check at these paths.
 REVIEWED_SCREENSHOTS = {
     "docs/assets/atlas/atlas-desktop.jpg": (
-        "6343dc4d7bf7e448e947fcd9b0bad909b7613fddb7cd47fd4c554a1de388ebb4"
+        "74f657a95253a4b756e0800228a2eb7a9cc4d8f9f755171578e35eef5022229d"
     ),
     "docs/assets/atlas/atlas-mobile.jpg": (
-        "5279479758d8ab3b965ccca3e8f3c1f72835af257974371a64e1861ae0e19a65"
+        "5013486c1c9bf5964d2d59231a8f42408d5b6c5a48f39f64923902c9c9a6924b"
     ),
 }
 RULES = {

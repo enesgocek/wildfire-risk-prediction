@@ -84,7 +84,7 @@
           <button id="source-mode" type="button" aria-pressed="true">Güncel</button>
           <button id="demo-mode" type="button" aria-label="Örnek senaryo" aria-pressed="false">Örnek<span> senaryo</span></button>
         </div>
-        <a class="help-link icon-button" href="#method" aria-label="Gösterge rehberi" title="Gösterge rehberi"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></a>
+        <a class="help-link icon-button" href="#method" aria-label="Veri kaynakları" title="Veri kaynakları"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></a>
       </nav>
     </div>
   </header>
@@ -153,27 +153,15 @@
           </svg>
           <div><h2 id="location-name">Muğla</h2><p id="date-label"></p></div>
         </div>
-        <div class="danger">
+        <div class="danger" id="example-danger" hidden>
           <div class="condition" id="condition" data-level="unknown" aria-live="polite">
             <div class="condition-symbol"><svg class="icon" aria-hidden="true"><use href="#i-fire"/></svg></div>
-            <div><p id="condition-title">Hava kaynaklı yangın tehlikesi</p><h3 id="day-condition">Veri kontrol ediliyor</h3></div>
-          </div>
-          <div class="info">
-            <button class="info-button icon-button" type="button" aria-label="Yangın tehlikesi hakkında bilgi" aria-expanded="false" aria-controls="danger-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
-            <div class="info-panel" id="danger-info" hidden>
-              <p id="day-message"></p>
-              <p id="effis-checked" hidden></p>
-              <div class="source-actions">
-                <button id="effis-refresh" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>EFFIS’i yenile</button>
-                <a id="effis-map" href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/" target="_blank" rel="noopener noreferrer" hidden>EFFIS haritası <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
-              </div>
-            </div>
+            <div><p id="condition-title">Temsili yangın tehlikesi</p><h3 id="day-condition"></h3></div>
           </div>
         </div>
         <section id="example-guide" hidden aria-labelledby="scale-title">
           <h3 id="scale-title">Tehlike sınıfları</h3>
           <div id="example-scale" class="legend"></div>
-          <p>Gri günlerde sınıf bilgisi eksiktir. Günler arasında geçiş yaparak örnekleri karşılaştırabilirsin.</p>
         </section>
         <section id="weather" aria-labelledby="weather-title">
           <div class="card-heading">
@@ -204,8 +192,7 @@
             <div class="info">
               <button class="info-button icon-button" type="button" aria-label="NOAA bölgesel FWI hakkında bilgi" aria-expanded="false" aria-controls="regional-fwi-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
               <div class="info-panel" id="regional-fwi-info" hidden>
-                <p>NOAA/CPC, yangına elverişli hava koşullarını yaklaşık 44 × 56 km’lik bölgeler için hesaplar. Kart, seçilen konuma en yakın bölgesel değeri gösterir.</p>
-                <p>Deneysel gösterge. Değer bir endeks puanıdır. Koşu yaşı 72 saate ulaştığında değer gizlenir.</p>
+                <p>Yangın Hava Endeksi (FWI), yangına elverişli hava koşullarını özetler. Değer, seçilen konuma en yakın yaklaşık 44 × 56 km’lik bölgeyi temsil eder.</p>
               </div>
             </div>
           </div>
@@ -223,7 +210,7 @@
     </div>
     <section class="calendar-card" aria-labelledby="calendar-title">
       <div class="calendar-heading">
-        <div><h2 id="calendar-title">7 günlük koşul takvimi</h2><p id="calendar-range"></p></div>
+        <div><h2 id="calendar-title">7 günlük hava takvimi</h2><p id="calendar-range"></p></div>
         <div id="compare" hidden>
           <div role="group" aria-label="Takvimde karşılaştırılacak hava bilgisi">
             <button type="button" data-field="temperature_max_c" aria-pressed="true">Sıcaklık</button>
@@ -239,7 +226,7 @@
         </div>
       </div>
       <div id="days" role="group" aria-label="Gün seçimi"></div>
-      <div class="calendar-footer"><p id="period-summary" role="status">Takvim burada açılmazsa Atlas’ı start_forest_planner.cmd ile başlat.</p><a href="#day-detail">Gün ayrıntısı <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+      <div class="calendar-footer"><p id="period-summary" role="status"></p><a href="#day-detail">Gün ayrıntısı <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
     </section>
     <div class="context-grid">
       <div class="satellite">
@@ -251,13 +238,13 @@
               <div class="info">
                 <button class="info-button icon-button" type="button" aria-label="Aylık bitki nemi tahmini hakkında bilgi" aria-expanded="false" aria-controls="monthly-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
                 <div class="info-panel" id="monthly-info" hidden>
-                  <p>NDMI, bitki örtüsündeki su içeriğiyle ilişkili bir uydu indeksidir. Deneysel tahmin, haritadaki 5 km’lik örnek alana aittir. Uydu ve hava verilerinin işlenişi eğitimdekinden farklıdır. Günlük yangın tehlikesini belirlemez.</p>
+                  <p>NDMI, bitki örtüsünün nemini uydu görüntülerinden izlemeye yarar. Deneysel tahmin, haritadaki örnek alan ve kartta belirtilen dönem için geçerlidir.</p>
                   <p id="monthly-image" hidden></p>
                   <p id="monthly-generated" hidden></p>
                 </div>
               </div>
             </div>
-            <p id="vegetation-message">Aylık bitki örtüsü değerlendirmesi bu görünümde hazır değil.</p>
+            <p id="vegetation-message" role="status"></p>
             <div id="monthly-example">
               <dl class="monthly-values">
                 <div><dt>Referans öncesi 30 gün</dt><dd id="monthly-observed"></dd></div>
@@ -298,15 +285,10 @@
       </section>
     </div>
     <details id="method" class="method">
-      <summary>Yangın tehlikesi nasıl okunur?</summary>
-      <p id="map-sources">Atlas görünümünde koyu yeşil alanlar 2018’deki orman sınıflarını gösterir. Açık yeşil alanlar çalılık, otlak ve geçiş örtüsünü de içerir. Avrupa Birliği finansmanıyla üretilen <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">Copernicus Land Monitoring Service CORINE 2018</a> verisi bu harita için yeniden örneklendi ve renklendirildi. Arazi ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları GeoNames kaynaklıdır. Çizgiler bölgesel ölçekte sadeleştirilmiştir. İl etiketleri örnek konumları seçer.</p>
-      <p id="street-help">Yakın planda <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> üzerinden o bölgenin haritası yüklenir. Sokak görünümünde yeşil renk parkları ve farklı bitki örtülerini de gösterebilir. Yakınlaştırma, günlük tehlike verisinin ölçüm alanını değiştirmez.</p>
-      <p>EFFIS, hava kaynaklı yangın tehlikesini yaklaşık 8 km ölçeğinde değerlendirir. Gri günlerde sınıf doğrulanamamıştır. Düşük sınıf da yangın çıkmayacağını garanti etmez. Erişim saati kaydın alındığı zamanı gösterir.</p>
-      <p>Hava karşılaştırması ayrı bir tahmine dayanır. Saatler Türkiye saatidir. Kısmi günlerde sıcaklık, nem ve rüzgâr yalnız görülen saatleri kapsar. Yağış toplamı için 24 saat gerekir. Çizgi eksik değeri gösterir.</p>
-      <p>Arazi ve bitki örtüsü kartı harita kaynaklarından gelen alan özetlerini gösterir. Örtü oranları 2017’ye aittir. Seçtiğin günün bitki nemi, arazi kartından ayrı değerlendirilir.</p>
-      <p>NDMI, uydu yansımalarından hesaplanan ve bitki örtüsünün su içeriğiyle ilişkili bir indekstir. İlk sayı geçmiş uydu özetini, ikincisi belirtilen dönem için model çıktısını gösterir. Aylık değer gün seçimiyle değişmez. Hesaplama tarihinde hedef dönemin bir bölümü geçmiş olabilir.</p>
-      <p>Güncel görünümde seçtiğin konum Open-Meteo’ya ve EFFIS/GWIS’e iletilir. Yer araması cihazında çalışır. <a href="https://www.geonames.org/">Yer adları · GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
-      <div class="legend"><span data-level="low">Düşük</span><span data-level="moderate">Orta</span><span data-level="high">Yüksek</span><span data-level="very_high">Çok yüksek</span><span data-level="extreme">Aşırı</span><span data-level="very_extreme">Çok aşırı</span><span data-level="unknown">Belirsiz / veri yok</span></div>
+      <summary>Veri kaynakları</summary>
+      <p><strong>Hava ve yangın göstergesi.</strong> <a href="https://open-meteo.com/en/docs/single-runs-api">ECMWF IFS · Open-Meteo</a> ve <a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/">NOAA/CPC · GEFS</a>. Hava tahmini için seçilen konum Open-Meteo’ya iletilir.</p>
+      <p id="map-sources"><strong>Atlas haritası.</strong> Koyu yeşil, Avrupa Birliği finansmanıyla hazırlanan ve Atlas için uyarlanan <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE 2018</a> orman alanlarını gösterir. Rölyef ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) kaynaklıdır.</p>
+      <p id="street-help"><strong>Sokak haritası.</strong> Yakın planda <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> yolları, yerleşimleri ve parkları gösterir.</p>
     </details>
   </main>
   <footer class="wrap footer"><span>Orman Atlası · Bitirme projesi</span><a href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/">Resmî EFFIS haritası</a></footer>

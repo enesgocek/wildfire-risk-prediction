@@ -172,3 +172,17 @@ doğrulandıktan sonra tek güncel dosya olarak yerleştirilir.
 gösterim sınırıdır. Sağlayıcının yayın taahhüdü ve yaz sezonu
 başarımı [ayrı değerlendirmede](FOREST_ATLAS_NOAA_SUMMER_CHECK_2026-12-13.md)
 açık kalıyor.
+
+## Kullanıcı ekranı ve tanıtım
+
+EFFIS’in üretim zamanı ve geçerli gün bilgisi açıklığa kavuşana kadar
+canlı arayüzden EFFIS sorgusu ve tehlike sınıfı görünümü kaldırıldı.
+Sunucunun kaynak denetimleri korunuyor. Canlı takvim hava değerlerini,
+NOAA kartı seçili günün bölgesel FWI değerini gösteriyor. Renkli
+sınıflar yalnız temsili senaryoda yer alıyor.
+
+13 Aralık tarayıcı kontrolünde dört il için 14 Aralık hava tahmini ve
+NOAA değeri görüldü. Mobil genişlikte gün seçimi kart tarihini değiştirdi
+ve sayfa genişliğini aşan içerik oluşmadı. 13 JavaScript ve 92 Python
+testi geçti. Çevrimdışı HTML yeniden oluşturuldu ve README’nin masaüstü
+ile mobil görselleri güncellendi.
