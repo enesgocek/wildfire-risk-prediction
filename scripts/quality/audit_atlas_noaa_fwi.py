@@ -73,17 +73,22 @@ def sample_points(points, latitude, longitude, values):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalog", type=Path)
+    parser.add_argument(
+        "--cycle", help="Select a listed 00Z cycle (YYYY-MM-DD). Defaults to latest."
+    )
     args = parser.parse_args()
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
-    latest_day = catalog["dates"][0]
-    forecast = catalog["datasets"][latest_day]["netcdf"]
+    selected_day = args.cycle or catalog["dates"][0]
+    if selected_day not in catalog["dates"]:
+        parser.error("The requested model cycle must be listed in the catalog.")
+    forecast = catalog["datasets"][selected_day]["netcdf"]
     filename = forecast["path"]
     match = re.fullmatch(r"gefs_fwi_(\d{8})_00z_ensmean\.nc", filename)
     if not match or forecast["cycle"] != "00Z":
-        raise ValueError("unexpected latest file in NOAA catalog")
+        raise ValueError("unexpected forecast file in NOAA catalog")
     run = datetime.strptime(match[1], "%Y%m%d").replace(tzinfo=UTC)
-    if run.date().isoformat() != latest_day:
-        raise ValueError("catalog date does not match the latest file name")
+    if run.date().isoformat() != selected_day:
+        raise ValueError("catalog date does not match the selected file name")
     path = CACHE / filename
     creation, latitude, longitude, values = read_cycle(path, run)
     dates = [

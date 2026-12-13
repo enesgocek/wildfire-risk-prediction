@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, NOAA yaz arşivi kontrolü.** Açık katalog 8 Ekim’de
+başlıyor. Haziran–Ağustos için erişilebilir CPC FWI tahmini bulunamadı.
+Ekimde dört örnek noktada 28/28 değer var. Ekim dosyasının üretimi
+ilk geçerli günden sonra gerçekleşmiş. Haziran CEMS referansında
+0,5° ızgara etkisi ayrı ölçüldü. NOAA, bölgesel sayısal
+karşılaştırma adayı olarak duruyor.
+[Yaz arşivi ve çözünürlük kontrolü](FOREST_ATLAS_NOAA_SUMMER_CHECK_2026-12-13.md).
+
 **13 Aralık, alternatif FWI denetimi.** NOAA/CPC GEFS’in tarihli
 dosyasında dört ilde 13–19 Aralık için 28/28 FWI değeri okundu.
 Tüm çalışma noktaları 64 bölgesel NOAA merkezine düştü. Kaynak
