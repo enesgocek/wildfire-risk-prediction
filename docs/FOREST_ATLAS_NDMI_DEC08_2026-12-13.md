@@ -1,0 +1,80 @@
+# 8 Aralık 2026 referansı için aylık bitki nemi incelemesi
+
+13 Aralık’ta dört ilin birer kontrol hücresi incelendi. Referans
+8 Aralık 00.00 UTC, modelin hedef dönemi 9 Aralık 2026 00.00 UTC
+ile 8 Ocak 2027 00.00 UTC arasıdır. Bitiş hariçtir. Tahmin üretilirse
+gerçek hesaplama zamanı ayrıca kaydedilecek. Hedef dönemi başlamış
+olduğundan sonuç, hesaplama gününden sonraki 30 günü temsil etmez.
+
+## Uydu girdileri
+
+| Hücre | 30 gün alan desteği | 60 gün alan desteği | Sonuç |
+|---|---:|---:|---|
+| Antalya C594/R879 | %99,80 | %99,96 | Hava verisi bekleniyor |
+| Mersin C652/R878 | %85,32 | %100 | Hava verisi bekleniyor |
+| İzmir C526/R902 | Uygun sahne kalmadı | Hesaplanmadı | Eksik katalog eşleşmesi |
+| Muğla C546/R883 | %84,97 | %100 | Eksik katalog eşleşmesi, yalnız alan incelemesi |
+
+[USGS](https://landsatlook.usgs.gov/) kaydındaki
+`LC08_L2SP_180034_20261123_20261202_02_T1` ürünü İzmir ve Muğla
+hücreleriyle kesişiyor. 2 Aralık’ta işlenen bu ürünün karşılığı
+[Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2)
+aramalarında görünmedi. Tekil katalog sorgusu da HTTP 404 döndürdü.
+USGS bant isteği oturum açma yönlendirmesi döndürdü. Katalog zamanı
+tek başına beş dosyanın istenen sürümüne erişim kanıtı sayılmadı.
+
+İki hücrede de eksik sahne olmadan kalan alan ayrıca hesaplandı.
+İzmir’deki 14 Kasım çekimleri aynanın kataloğuna 11 Aralık’ta
+eklendi. 7 Kasım çekimi 30 günlük pencerenin dışında kaldı.
+Muğla’daki tek uygun yakın tarihli görüntü %80 eşiğini geçse de
+eksik ürünün etkisi bilinmiyor. Ayrı inceleme kaydı tahmin
+komutunda reddedilir. Her iki hücrede 1 Aralık kaydı korunur.
+
+## Antalya ve Mersin için istekler
+
+[CDS ERA5-Land saatlik seri](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=download)
+formu ve [değişken kısıtları](https://object-store.os-api.cci2.ecmwf.int:443/cci2-prod-catalogue/resources/reanalysis-era5-land-timeseries/constraints_98837f14590d954e31dc248def1de7c76a7e2ffb80773e16e690c07dfd14b805.json)
+13 Aralık’ta altı değişken için 7 Aralık’ı son gün olarak gösterdi.
+Dosya içeriği henüz doğrulanmadı. Her iki istekte de **Area selection**,
+**NetCDF** ve **2026-11-24 – 2026-12-07** seçilir. Altı değişken
+2m temperature, 2m dewpoint temperature, 10m u component of wind,
+10m v component of wind, volumetric soil water level 1 ve total precipitation.
+
+| ZIP | North | West | South | East | Kullanılacak pikseller (K, D) |
+|---|---:|---:|---:|---:|---|
+| Antalya_08.zip | 37.0 | 30.7 | 36.8 | 30.9 | (36.9, 30.8) |
+| Mersin_08.zip | 37.0 | 33.7 | 36.7 | 33.9 | (36.8, 33.8), (36.9, 33.8) |
+
+Her piksel ve değişkende son saat 7 Aralık 23.00 UTC olmak üzere
+336 saat aranır. Sadece eğitimdeki alanla kesişen pikseller
+kullanılır. 1 Aralık’a ait Antalya, Mersin ve İzmir paketleriyle
+eski tahminler aynen üretildi. Üç paket de 8 Aralık kontrolünde
+eksik saat nedeniyle reddedildi.
+
+## Tekrar üretim
+
+[Denetim betiği](../scripts/quality/verify_atlas_ndmi_december_provinces.py)
+varsayılan olarak 1 Aralık’ı korur. `--day 8 --satellite` dört
+hücreyi inceler. `--day 8 --coverage-only` yalnız İzmir ve Muğla’da
+eksik sahne olmadan kalan desteği ölçer. İlk denetimde 5.988.022,
+ek incelemede 4.296.454 bayt raster verisi okundu.
+
+Yerel kayıtlar `outputs/reports/dataset/atlas_ndmi_dec08_v1/` altında tutulur.
+
+| Kayıt | SHA-256 |
+|---|---|
+| `20261213T095654Z_c8e58179/satellite.json` | `79f0679b4aa2861b81157d5f8ecaee82550055c60711f9b153c185bb69a5365b` |
+| `20261213T095842Z_5c4dfb81/coverage.json` | `5d2a8567a1df32d02efe0308562f971b90741d7873b807b5cb26092883062a4c` |
+
+İki ZIP geldikten sonra depodaki PowerShell komutu aşağıdadır.
+
+```powershell
+& '.\.venv\Scripts\python.exe' -m scripts.quality.verify_atlas_ndmi_december_provinces --day 8 --satellite-receipt 'outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T095654Z_c8e58179/satellite.json' --weather-antalya "$HOME/Downloads/Antalya_08.zip" --weather-mersin "$HOME/Downloads/Mersin_08.zip"
+```
+
+Model öncesinde yerel kesitlerden iki pencere yeniden hesaplanır.
+1 ve 8 Aralık’taki beş hazır hücre–tarih kaydında sonuçlar korundu.
+Özet değeri bellekte değiştirilen beş kopya reddedildi. İlgili
+143 test ve Ruff denetimi geçti. Bu işlemler tahmin hatasını ölçmez.
+Gerçekleşen bitki nemi karşılaştırması için hedef pencerenin kapanması
+ve yeterli uydu gözleminin erişilebilir olması gerekir.

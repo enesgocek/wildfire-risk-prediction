@@ -1,4 +1,4 @@
-"""Audit the 1 December NDMI inputs for three fixed non-Muğla cells."""
+"""Audit the 1 or 8 December NDMI inputs at fixed control cells."""
 
 import argparse
 from datetime import UTC, datetime, timedelta
@@ -15,13 +15,13 @@ from rasterio.errors import RasterioIOError
 from shapely.geometry import shape
 from xgboost import XGBRegressor
 
-from scripts.quality.audit_atlas_autumn_ndmi import CELLS, local_arrays
+from scripts.quality.audit_atlas_autumn_ndmi import CELLS, MIN_SUPPORT, local_arrays
 from scripts.quality.audit_atlas_ndmi_availability import (
     conservative_timestamp,
     request_asset_receipts,
 )
 from scripts.quality.audit_atlas_ndmi_panel import PRODUCT_ID, catalogue
-from scripts.quality.audit_izmir_usgs_landsat import summarize
+from scripts.quality.audit_izmir_usgs_landsat import grid_for, summarize
 from scripts.quality.recheck_mugla_ndmi_available_inputs import (
     PLAN,
     read_landscape,
@@ -29,7 +29,7 @@ from scripts.quality.recheck_mugla_ndmi_available_inputs import (
     verify_files,
 )
 from scripts.quality.run_landsat_spatial_compatibility import safe_scenes, save
-from scripts.quality.verify_mugla_ndmi_december_reference import GEOMETRY_SHA, REFERENCE
+from scripts.quality.verify_mugla_ndmi_december_reference import GEOMETRY_SHA, NEWER, REFERENCE
 from scripts.web.serve_forest_planner import ROOT, load
 from wildfire_risk_prediction.core_transfer import digest
 from wildfire_risk_prediction.era5_land_arco_point import (
@@ -48,22 +48,40 @@ SCOPE = {key: CELLS[key] for key in ("Antalya", "Izmir", "Mersin")}
 BASE = ROOT / "outputs/reports/dataset/atlas_ndmi_december_provinces_v1"
 
 
-def satellite_cell(out, geo, province, http):
-    retained = ROOT / "outputs/cache/atlas_dec1_three_provinces_v1" / province
-    dates = (REFERENCE, REFERENCE)
-    official, official_log = catalogue("usgs", geo, dates, out, [retained], local_only=False)
-    mirror, mirror_log = catalogue("mirror", geo, dates, out, [retained], local_only=False)
+def scope_for(reference):
+    if reference == REFERENCE:
+        return SCOPE
+    require(reference == NEWER, "unsupported_reference")
+    return SCOPE | {"Mugla": load(PLAN)["only_grid_id"]}
+
+
+def output_base(reference):
+    if reference == REFERENCE:
+        return BASE
+    return BASE.with_name("atlas_ndmi_dec08_v1")
+
+
+def satellite_cell(out, geo, province, http, reference, *, coverage_only=False):
+    retained = []
+    if reference == REFERENCE:
+        retained.append(ROOT / "outputs/cache/atlas_dec1_three_provinces_v1" / province)
+    dates = (reference, reference)
+    official, official_log = catalogue("usgs", geo, dates, out, retained, local_only=False)
+    mirror, mirror_log = catalogue("mirror", geo, dates, out, retained, local_only=False)
     eligible, late = set(), []
     for key, row in official.items():
         processed = datetime.strptime(row["id"].split("_")[4], "%Y%m%d").date()
-        if processed < REFERENCE.date():
+        if processed < reference.date():
             eligible.add(key)
         else:
             late.append(row["id"])
-    require(eligible and eligible <= mirror.keys(), "pre_reference_USGS_scene_missing_in_mirror")
+    missing = sorted(official[key]["id"] for key in eligible - mirror.keys())
+    require(coverage_only or not missing, "pre_reference_USGS_scene_missing_in_mirror")
+    eligible.intersection_update(mirror)
+    require(eligible, "no_shared_scenes")
     scenes = [
         row
-        for row in safe_scenes(load(out / "mirror_catalog.json"), geo, REFERENCE)
+        for row in safe_scenes(load(out / "mirror_catalog.json"), geo, reference)
         if PRODUCT_ID.fullmatch(row["id"])[1] in eligible
     ]
     require(len(scenes) == len(eligible), "source_scene_set_changed")
@@ -77,12 +95,13 @@ def satellite_cell(out, geo, province, http):
             "catalog_updated": scene["processing_metadata"]["updated"],
         }
         stamp = conservative_timestamp(dated, heads)
-        if stamp is None or stamp >= REFERENCE:
+        if stamp is None or stamp >= reference:
             excluded.append(scene["id"])
         else:
             selected.append(scene)
             times[scene["id"]] = stamp.isoformat()
     proof = {
+        "missing_in_mirror": missing,
         "official_catalogue": official_log,
         "mirror_catalogue": mirror_log,
         "late_processed_official_scenes": sorted(late),
@@ -91,7 +110,7 @@ def satellite_cell(out, geo, province, http):
         "asset_heads_sha256": digest(out / "asset_heads.json"),
     }
     # Check both window memberships before opening any raster data.
-    recent = REFERENCE - timedelta(days=30)
+    recent = reference - timedelta(days=30)
     if not any(datetime.fromisoformat(row["datetime"]) >= recent for row in selected):
         return proof | {"status": "empty_pre_reference_30d_window"}
     arrays, weights, _ = local_arrays(geo, selected, http, out)
@@ -102,7 +121,7 @@ def satellite_cell(out, geo, province, http):
         ],
         weights,
         pd.Series(dtype=float),
-        reference=REFERENCE,
+        reference=reference,
     )
     return proof | {
         "windows": windows,
@@ -113,9 +132,13 @@ def satellite_cell(out, geo, province, http):
     }
 
 
-def satellite():
+def satellite(reference=REFERENCE, *, coverage_only=False):
+    scope = scope_for(reference)
+    if coverage_only:
+        require(reference == NEWER, "coverage_diagnostic_dec08_only")
+        scope = {key: scope[key] for key in ("Izmir", "Mugla")}
     stamp = datetime.now(UTC)
-    out = BASE / (stamp.strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:8])
+    out = output_base(reference) / (stamp.strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:8])
     out.mkdir(parents=True)
     print(out.relative_to(ROOT), flush=True)
     geometry = ROOT / "data/interim/grid_aoi_parts.geojson"
@@ -136,11 +159,15 @@ def satellite():
         out,
     )
     results = {}
-    for province, grid in SCOPE.items():
+    for province, grid in scope.items():
         path = out / province
         path.mkdir()
         try:
-            result = satellite_cell(path, cells[grid], province, http)
+            result = satellite_cell(
+                path, cells[grid], province, http, reference, coverage_only=coverage_only
+            )
+            if coverage_only and result["status"] == "ready":
+                result["status"] = "coverage_only"
         except (PilotStop, RasterioIOError, ValueError) as exc:
             result = {
                 "status": "blocked",
@@ -151,9 +178,10 @@ def satellite():
         results[province] = {"grid_id": grid, **result}
         print(province, result["status"], result.get("reason"), flush=True)
     save(
-        out / "satellite.json",
+        out / ("coverage.json" if coverage_only else "satellite.json"),
         {
-            "reference_utc": REFERENCE.isoformat(),
+            "reference_utc": reference.isoformat(),
+            "coverage_only": coverage_only,
             "results": results,
             "raster_body_bytes": http.bytes,
             "raster_requests": http.requests,
@@ -189,11 +217,11 @@ def native_weights(grid):
     return result
 
 
-def read_area_zip(path, points):
+def read_area_zip(path, points, reference=REFERENCE):
     """Read all six variables at every required source pixel without a spatial substitution."""
     cap = 10 * 1024**2
     require(0 < path.stat().st_size <= cap, "CDS_archive_byte_limit")
-    timeline = expected_times(REFERENCE)
+    timeline = expected_times(reference)
     ticks = np.array([stamp.timestamp() / 3600 for stamp in timeline])
     groups, values = set(), {point: {} for point in points}
     with ZipFile(path) as archive:
@@ -256,11 +284,11 @@ def read_area_zip(path, points):
     return {point: pd.DataFrame(fields, index=timeline) for point, fields in values.items()}
 
 
-def weather_cell(path, grid):
+def weather_cell(path, grid, reference=REFERENCE):
     weights = native_weights(grid)
-    inputs = read_area_zip(path, weights)
+    inputs = read_area_zip(path, weights, reference)
     per_pixel = {
-        point: summarize_point(hourly, cutoff=REFERENCE) for point, hourly in inputs.items()
+        point: summarize_point(hourly, cutoff=reference) for point, hourly in inputs.items()
     }
     lead = sum(weights.values())
     fields = {}
@@ -283,7 +311,7 @@ def weather_cell(path, grid):
     return fields, {
         "observed_by_utc": datetime.now(UTC).isoformat(),
         "zip_sha256": digest(path),
-        "last_sample_utc": (REFERENCE - timedelta(hours=1)).isoformat(),
+        "last_sample_utc": (reference - timedelta(hours=1)).isoformat(),
         "complete_hours_per_variable_per_pixel": 336,
         "area_support": lead,
         "pixels": [
@@ -293,29 +321,91 @@ def weather_cell(path, grid):
     }
 
 
-def score(satellite_path, weather_paths):
-    source = load(satellite_path)
-    require(source["reference_utc"] == REFERENCE.isoformat(), "satellite_reference_mismatch")
+def replay_satellite(retained, record, reference, geo):
+    """Recompute both windows from the retained arrays and their dated catalogue."""
+    require(not record.get("missing_in_mirror"), "incomplete_mirror")
+    times = record["selected_scene_timestamps"]
     require(
-        {key: row["grid_id"] for key, row in source["results"].items()} == SCOPE,
+        times and all(datetime.fromisoformat(x) < reference for x in times.values()),
+        "late_satellite_scene",
+    )
+    require(
+        {f"{scene}.npz" for scene in times} == set(record["raster_cutout_sha256"]),
+        "satellite_scene_files",
+    )
+    verify_files(
+        retained,
+        record["raster_cutout_sha256"]
+        | {
+            "asset_heads.json": record["asset_heads_sha256"],
+            "mirror_catalog.json": record["mirror_catalogue"]["sha256"],
+            "usgs_catalog.json": record["official_catalogue"]["sha256"],
+        },
+    )
+    _, weights = grid_for(geo)
+    heads = load(retained / "asset_heads.json")
+    dated = []
+    for row in safe_scenes(load(retained / "mirror_catalog.json"), geo, reference):
+        key = row["id"]
+        if key not in times:
+            continue
+        stamp = conservative_timestamp(
+            row
+            | {
+                "catalog_created": row["processing_metadata"]["created"],
+                "catalog_updated": row["processing_metadata"]["updated"],
+            },
+            heads,
+        )
+        require(stamp == datetime.fromisoformat(times[key]), "satellite_timestamp_changed")
+        with np.load(retained / f"{key}.npz", allow_pickle=False) as cutout:
+            pair = [cutout["ndvi"], cutout["ndmi"]]
+        require(all(a.shape == weights.shape for a in pair), "satellite_cutout_size")
+        dated.append((datetime.fromisoformat(row["datetime"]), pair))
+    require(len(dated) == len(times), "satellite_scene_count")
+    windows, values = summarize(dated, weights, pd.Series(dtype=float), reference=reference)
+    require(
+        values is not None and min(x["support"] for x in windows.values()) >= MIN_SUPPORT,
+        "satellite_support",
+    )
+    require(
+        windows == record["windows"] and values.to_dict() == record["values"],
+        "satellite_summary_mismatch",
+    )
+    return values.to_dict()
+
+
+def score(satellite_path, weather_paths, reference=REFERENCE):
+    scope = scope_for(reference)
+    source = load(satellite_path)
+    require(not source.get("coverage_only"), "coverage_only_receipt")
+    require(source["reference_utc"] == reference.isoformat(), "satellite_reference_mismatch")
+    require(
+        {key: row["grid_id"] for key, row in source["results"].items()} == scope,
         "satellite_cell_scope",
     )
     plan = load(PLAN)
     verify_files(ROOT, plan["input_hashes"])
+    geometry = load(ROOT / "data/interim/grid_aoi_parts.geojson", GEOMETRY_SHA)
+    cells = {
+        f["properties"]["grid_id"]: shape(f["geometry"])
+        for f in geometry["features"]
+        if f["properties"]["grid_id"] in scope.values()
+    }
     selection = load(ROOT / plan["model_selection"])
     model_path = ROOT / selection["model"]
     require(selection["features"] == FEATURES, "previous_model_schema_changed")
     model = XGBRegressor(n_jobs=4)
     model.load_model(model_path)
     predictor = DecodedPredictor(model, selection["output_mode"])
-    endpoint = scheduled_endpoint(REFERENCE)
+    endpoint = scheduled_endpoint(reference)
     start = endpoint - timedelta(days=30)
     now = datetime.now(UTC)
-    out = BASE / (now.strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:8])
+    out = output_base(reference) / (now.strftime("%Y%m%dT%H%M%SZ_") + uuid4().hex[:8])
     out.mkdir(parents=True)
     print(out.relative_to(ROOT), flush=True)
     results = {}
-    for province, grid in SCOPE.items():
+    for province, grid in scope.items():
         record = source["results"][province]
         results[province] = {"grid_id": grid, "status": record["status"]}
         if record["status"] != "ready":
@@ -324,32 +414,23 @@ def score(satellite_path, weather_paths):
         if package is None:
             results[province]["status"] = "missing_CDS_package"
             continue
-        retained = satellite_path.parent / province
-        verify_files(
-            retained,
-            record["raster_cutout_sha256"] | {"asset_heads.json": record["asset_heads_sha256"]},
-        )
-        require(
-            all(
-                datetime.fromisoformat(x) < REFERENCE
-                for x in record["selected_scene_timestamps"].values()
-            ),
-            "late_satellite_scene",
+        vegetation = replay_satellite(
+            satellite_path.parent / province, record, reference, cells[grid]
         )
         path = out / f"{province}_cds.zip"
         require(0 < package.stat().st_size <= 10 * 1024**2, "CDS_archive_byte_limit")
         copyfile(package, path)
         try:
-            weather, weather_proof = weather_cell(path, grid)
+            weather, weather_proof = weather_cell(path, grid, reference)
         except ValueError as exc:
             results[province] = {"grid_id": grid, "status": "blocked_weather", "reason": str(exc)}
             print(province, "blocked_weather", str(exc), flush=True)
             continue
         values = (
             weather
-            | record["values"]
+            | vegetation
             | read_landscape(grid)
-            | {"known_endpoint_lead_days": (endpoint - REFERENCE).days}
+            | {"known_endpoint_lead_days": (endpoint - reference).days}
         )
         require(
             set(values) == set(FEATURES) and np.isfinite(list(values.values())).all(),
@@ -357,7 +438,10 @@ def score(satellite_path, weather_paths):
         )
         issue = datetime.now(UTC)
         require(
-            max(datetime.fromisoformat(item["observed_by_utc"]) for item in (record, weather_proof))
+            reference <= now
+            and max(
+                datetime.fromisoformat(item["observed_by_utc"]) for item in (record, weather_proof)
+            )
             < issue
             < endpoint,
             "issue_time_or_target_closed",
@@ -382,7 +466,7 @@ def score(satellite_path, weather_paths):
     save(
         out / "readback.json",
         {
-            "reference_utc": REFERENCE.isoformat(),
+            "reference_utc": reference.isoformat(),
             "target_start_utc": start.isoformat(),
             "target_end_utc": endpoint.isoformat(),
             "satellite_sha256": digest(satellite_path),
@@ -398,19 +482,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--satellite", action="store_true")
+    modes.add_argument("--coverage-only", action="store_true")
     modes.add_argument("--satellite-receipt", type=Path)
-    for province in SCOPE:
+    parser.add_argument("--day", type=int, choices=(1, 8), default=1)
+    for province in scope_for(NEWER):
         parser.add_argument(f"--weather-{province.lower()}", type=Path)
     args = parser.parse_args()
-    if args.satellite:
-        satellite()
+    reference = NEWER if args.day == 8 else REFERENCE
+    if args.satellite or args.coverage_only:
+        satellite(reference, coverage_only=args.coverage_only)
     else:
         weather_paths = {
-            province: getattr(args, f"weather_{province.lower()}") for province in SCOPE
+            province: getattr(args, f"weather_{province.lower()}")
+            for province in scope_for(reference)
         }
         if not any(weather_paths.values()):
             parser.error("scoring requires at least one CDS package")
-        score(args.satellite_receipt, weather_paths)
+        score(args.satellite_receipt, weather_paths, reference)
 
 
 if __name__ == "__main__":

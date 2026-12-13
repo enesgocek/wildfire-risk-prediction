@@ -1,6 +1,6 @@
 # Belge dizini ve proje mimarisi
 
-Güncelleme: 10 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
+Güncelleme: 13 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
 tarihsel kayıtların görevleri aşağıda ayrılmıştır. 4 Kasım kararıyla TÜBİTAK
 başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korunur.
 
@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [8 Aralık uydu ve hava durumu](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md) | Dört hücrenin alan desteği, sahne eksikleri ve iki hava isteği |
 | [Antalya, İzmir ve Mersin 1 Aralık denetimi](FOREST_ATLAS_NDMI_DECEMBER_PROVINCES_2026-12-10.md) | Üç kontrol hücresinin uydu zamanı, alan ağırlıklı hava ve sabit model doğrulaması |
 | [Muğla 1 Aralık aylık tahmini](FOREST_ATLAS_NDMI_DECEMBER_REFERENCE_2026-12-10.md) | En güncel hazır referans, 28 girdinin denetimi ve sabit modelin yeni tahmini |
 | [Genişletilmiş GFS aylık NDMI sınaması](FOREST_ATLAS_GFS_NDMI_EXPANDED_2026-12-10.md) | 22 yeni kesim, 2.186 hücre, tahmin saati kanıtı ve toprak neminin tarih ve il bazında katkısı |

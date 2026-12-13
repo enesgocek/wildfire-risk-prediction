@@ -1,9 +1,17 @@
-# Proje durum raporu — 10 Aralık 2026
+# Proje durum raporu — 13 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**8 Aralık aylık uydu kontrolü.** Dört sabit hücreden Antalya ve
+Mersin’in uydu girdileri hazır. CDS formu gereken 7 Aralık gününü
+açtı. İki hava paketinde 24 Kasım–7 Aralık döneminin 336 saati
+kontrol edilecek. İzmir ile Muğla’nın ortak bir sahnesi açık aynada
+eksik. Bu iki hücrede 1 Aralık referansı korunuyor. 8 Aralık
+için henüz model tahmini üretilmedi.
+[Hücre sonuçları ve indirme bilgileri](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md).
 
 **1 Aralık referansı, üç il.** Antalya, İzmir ve Mersin’de birer
 kontrol hücresinin Landsat pencereleri %80 alan desteğini geçti.
@@ -13,7 +21,7 @@ NDMI tahmini üretti. Araştırmacının tamamladığı Antalya ve İzmir
 çalıştırmasında girdi zamanları ve model kimliği ayrıca doğrulandı.
 [Üç il denetimi](FOREST_ATLAS_NDMI_DECEMBER_PROVINCES_2026-12-10.md).
 
-**En güncel hazır aylık referans.** Muğla C546/R883 için 1 Aralık
+**10 Aralık’ta hazır olan aylık referans.** Muğla C546/R883 için 1 Aralık
 referansının ERA5-Land ve Landsat girdileri doğrulandı. Kayıtlı
 model 10 Aralık 13.38 Türkiye saatinde 2 Aralık–1 Ocak penceresi
 için `0,25497501` NDMI tahmini üretti. CDS formunun gösterdiği hava
