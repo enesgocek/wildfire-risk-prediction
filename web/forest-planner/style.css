@@ -122,19 +122,38 @@ button:disabled { cursor: default; opacity: .42 }
 #map { position: absolute; inset: 0; background: #afd3dd url('/atlas.webp') center/cover no-repeat; cursor: crosshair; font-family: inherit }
 #map.map-ready { background: #e1ebe7 }
 #map:focus-visible, .leaflet-control-zoom a:focus-visible { outline-offset: -4px }
-#map-examples, #reset-map, .leaflet-container .leaflet-control-zoom {
+#map-examples, #reset-map, #expand-map, #map-switch, .leaflet-container .leaflet-control-zoom {
   border: 1px solid #153e3010; box-shadow: 0 3px 12px #0f322524; background: #fffffffa; border-radius: 15px;
 }
-#reset-map, #map-examples, .map-footer, #map-status { position: absolute; z-index: 500 }
+#reset-map, #map-examples, #expand-map, #map-switch, #map-legend, .map-footer, #map-status, #layer-status { position: absolute; z-index: 650 }
 #map-examples { left: 18px; top: 18px; padding: 0 15px; color: var(--ink); font-size: .85rem }
 #map-examples .icon { color: var(--green) }
 #reset-map { top: 120px; right: 18px; width: 46px; min-height: 46px }
+#expand-map { right: 18px; top: 176px; width: 46px; min-height: 46px }
+#map-switch { display: flex; left: 18px; bottom: 40px; padding: 3px; gap: 2px }
+#map-switch button { color: var(--muted); font-size: .85rem; padding-inline: 16px; border-radius: 12px }
+#map-switch [aria-pressed=true] { background: var(--green); color: white }
+#map-legend { bottom: 44px; right: 18px; display: flex; gap: 14px; font-size: .78rem; font-weight: 750; border-radius: 12px; background: #fffffff2; padding: 10px 12px; pointer-events: none }
+#map-legend span { display: flex; align-items: center; gap: 6px }
+#map-legend i { width: 13px; height: 13px; background: #75b789; border-radius: 4px; border: 1px solid #47855b }
+#map-legend span + span i { height: 5px; width: 16px; background: #ffce7d; border-color: #927952 }
+.district-pin { display: grid; place-items: center }
+.district-pin span { color: #223c36; font-weight: 800; font-size: .81rem; white-space: nowrap; text-shadow: 0 1px 2px white, 0 -1px 2px white, 1px 0 2px white, -1px 0 2px white, 0 0 5px white }
+.district-pin span { margin-bottom: 11px }
+.district-pin::after { content: ''; position: absolute; top: 26px; left: calc(50% - 2px); width: 5px; height: 5px; background: #345c4c; border-radius: 50%; box-shadow: 0 0 0 1px white }
+.district-pin:is(:hover,:focus-visible) span { border-radius: 8px; background: white; padding: 3px 6px }
+.context-pin span { color: #475955; font-size: .78rem; letter-spacing: .05em; font-weight: 700 }
+.map-expanded { overflow: hidden }
+.map-expanded .map-card { position: fixed; inset: 0; height: 100dvh; min-height: 0; z-index: 1100; border: 0; border-radius: 0 }
+#expand-map[aria-pressed=true] { background: var(--green); color: white }
+#expand-map[aria-pressed=true] path { d: path("M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5") }
 .leaflet-container .leaflet-control-zoom { margin: 18px; overflow: hidden }
 .leaflet-container .leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; border-color: var(--line); font-family: inherit; color: var(--ink); font-size: 1.45rem }
 #map .leaflet-disabled { color: #80928e }
-.map-footer { inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; pointer-events: none; color: #274d54; font-size: .765rem; font-weight: 750; text-shadow: 0 1px 2px white }
-.map-footer a { display: inline-flex; align-items: center; min-height: 44px; pointer-events: auto; color: inherit }
-#map-status { bottom: 44px; left: 14px; right: 14px; padding: 12px; background: white; border-radius: 14px; font-size: .875rem; box-shadow: var(--shadow) }
+.map-footer { inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; padding: 0 16px; background: #ffffffeb; pointer-events: none; color: #274d54; font-size: .75rem; font-weight: 750 }
+.map-footer a { display: inline-flex; align-items: center; min-height: 28px; pointer-events: auto; color: inherit; margin-left: auto }
+#map-status, #layer-status { bottom: 102px; left: 14px; right: 14px; padding: 10px 14px; background: white; border-radius: 14px; font-size: .82rem; box-shadow: var(--shadow) }
+.map-card:has(#map-status:not([hidden])) #layer-status { display: none }
 .city-pin { display: flex; align-items: flex-start; justify-content: center; font-size: .89rem; font-weight: 800; letter-spacing: -.02em }
 .city-pin span {
   position: relative; border-radius: 18px; padding: 7px 15px; color: var(--ink); background: white;
@@ -299,15 +318,27 @@ details[open] summary::after { content: '−' }
   #date-options { gap: 3px }
   #date-options button { border-radius: 12px; font-size: .75rem }
   #planner { padding-top: 14px }
-  .map-card { height: min(76vw,350px) }
+  .map-card { height: min(76vw,350px); overflow: visible; margin-bottom: 52px }
+  #map { border-radius: inherit }
+  #map-switch { left: 0; bottom: -54px; padding: 2px; border-radius: 14px }
+  #map-switch button { padding-inline: 10px; font-size: .78rem }
+  #map-legend { right: 0; bottom: -53px; flex-direction: column; gap: 2px; background: none; padding: 5px }
+  .map-expanded .map-card { margin-bottom: 0 }
+  .map-expanded #map-switch { bottom: 38px; left: 10px }
+  .map-expanded #map-legend { bottom: 38px; right: 10px; background: white }
+  #map-status, #layer-status { bottom: 32px; font-size: .75rem }
   #map-examples { top: 10px; left: 10px; font-size: .78rem; padding-inline: 12px }
   #reset-map { right: 110px; top: 10px }
+  #expand-map { right: 164px; top: 10px }
+  #map-examples { font-size: 0; width: 44px; padding: 0; gap: 0 }
   .leaflet-container .leaflet-control-zoom { display: flex; margin: 10px }
   .leaflet-container .leaflet-control-zoom a { border: 0; border-radius: 0 }
   .leaflet-container .leaflet-control-zoom a + a { border-left: 1px solid var(--line) }
   .city-pin { font-size: .77rem }
   .city-pin span { padding: 6px 10px; margin-top: 6px }
-  .map-footer { padding-inline: 10px; font-size: .75rem }
+  .map-footer { padding-inline: 8px; border-radius: 0 0 18px 18px }
+  #coordinate { display: none }
+  .map-footer a { margin-inline: auto }
   .sea-label { display: none }
   .detail-card { display: block }
   .detail-top { min-height: 116px; padding-top: 20px }
@@ -363,8 +394,6 @@ details[open] summary::after { content: '−' }
   .city-pin span { padding: 6px 7px }
   .picker-trigger .icon:first-child { display: none }
   .mode button { padding-inline: 5px }
-  #map-examples { padding-inline: 9px; gap: 4px; font-size: .75rem }
-  #map-examples .icon { display: none }
   .source-actions { flex-wrap: wrap; gap: 0 14px }
 }
 @media (prefers-reduced-motion: reduce) {

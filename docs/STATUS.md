@@ -5,6 +5,11 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**13 Aralık, ayrıntılı Atlas haritası.** Yerel haritaya 2018 orman
+örtüsü, ana yollar ve ölçeğe göre değişen yer adları eklendi.
+Çevrimiçi sokak görünümü Dalaman'da, tek dosyalık sunum Muğla'da
+kontrol edildi. [Harita kaynakları ve kullanım](../web/forest-planner/README.md#harita).
+
 **13 Aralık, Orman Atlası seçim ekranı.** Konum araması ve yedi
 günlük tarih seçimi üst çubukta birleşti. Haritadaki il adları
 seçilebiliyor. Hava ve tehlike kartları seçilen günü izliyor.

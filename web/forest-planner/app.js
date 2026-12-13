@@ -116,7 +116,7 @@ function showMonthlyPoints(example, entry) {
     button.setAttribute('aria-pressed', String(example && point.active));
     button.onclick = () => {
       pick({ ...point, name: point.name + ' · Örnek alan' }, 'custom', false);
-      map?.setView([point.latitude, point.longitude], 9, { animate: false });
+      map?.setView([point.latitude, point.longitude], 10, { animate: false });
     };
     return button;
   });
@@ -408,7 +408,7 @@ function pick(next, key, recenter) {
   if (activePin) {
     const latlng = [place.latitude, place.longitude];
     activePin.setLatLng(latlng);
-    if (recenter) map.panInside(latlng, { padding: [65, 65], animate: false });
+    if (recenter) map.setView(latlng, key === 'custom' ? 12 : 10, { animate: false });
   }
   refresh();
 }
@@ -428,6 +428,16 @@ function closePlaceSearch() {
   matches.replaceChildren();
 }
 
+function placeDirectory() {
+  placeList ??= (presentation ? Promise.resolve(presentation.directory) : fetch('/places.json').then(async (response) => {
+    if (!response.ok) throw new Error('places');
+    return (await response.json()).places;
+  })).then(rows => rows.map((point) => ({
+    ...point, normalized: normalizePlace(point.name), ascii: normalizePlace(point.ascii_name),
+  }))).catch(() => { placeList = undefined; return null; });
+  return placeList;
+}
+
 async function findPlaces(focusResult = false) {
   const revision = ++queryRevision;
   const query = normalizePlace(search.value);
@@ -440,13 +450,7 @@ async function findPlaces(focusResult = false) {
   matches.replaceChildren();
   byId('place-status').textContent = 'Yerler aranıyor…';
   try {
-    placeList ??= (presentation ? Promise.resolve(presentation.directory) : fetch('/places.json').then(async (response) => {
-      if (!response.ok) throw new Error('places');
-      return (await response.json()).places;
-    })).then(rows => rows.map((point) => ({
-      ...point, normalized: normalizePlace(point.name), ascii: normalizePlace(point.ascii_name),
-    }))).catch(() => { placeList = undefined; return null; });
-    const list = await placeList;
+    const list = await placeDirectory();
     if (revision !== queryRevision) return;
     if (!list) throw new Error('places');
     const score = (point) => Math.min(...[point.normalized, point.ascii].map((name) =>
@@ -475,19 +479,164 @@ async function findPlaces(focusResult = false) {
 
 const cityPins = new Map();
 
+function districtLabels(L, group, directory) {
+  group.clearLayers();
+  const zoom = map.getZoom();
+  const size = map.getSize();
+  const occupied = [];
+  for (const marker of cityPins.values()) {
+    const { x, y } = map.latLngToContainerPoint(marker.getLatLng());
+    occupied.push(L.bounds([x - 48, y - 52], [x + 48, y + 10]));
+  }
+  const gap = zoom < 6.5 ? 17 : zoom < 7.5 ? 8 : 3;
+  for (const point of directory) {
+    const context = point.kind === 'context';
+    if (point.kind === 'PPLA' || (zoom < 7.5 && point.priority > 1)) continue;
+    const position = [point.latitude, point.longitude];
+    const { x, y } = map.latLngToContainerPoint(position);
+    const width = Math.max(48, point.name.length * 8 + 8);
+    const half = width / 2;
+    if (x < half || x > size.x - half || y < 86 || y > size.y - 72) continue;
+    if (size.x > 622 && x > size.x - 70 - half && y < 255) continue;
+    const bounds = L.bounds([x - half - gap, y - 30 - gap], [x + half + gap, y + 4 + gap]);
+    if (occupied.some(box => box.intersects(bounds))) continue;
+    occupied.push(bounds);
+    const name = document.createElement('span');
+    name.textContent = point.name;
+    const marker = L.marker(position, {
+      icon: L.divIcon({
+        className: context ? 'district-pin context-pin' : 'district-pin',
+        html: name, iconSize: [width, 36], iconAnchor: [half, 28],
+      }),
+      title: context ? point.name : point.name + ' · ' + point.province,
+      interactive: !context, keyboard: !context, bubblingMouseEvents: false,
+    }).addTo(group);
+    if (!context) marker.on('click', () => pick(point, 'custom', true));
+  }
+}
+
+function addMapDetail(L, sea) {
+  const local = L.layerGroup([sea, ...cityPins.values()]).addTo(map);
+  const labels = L.layerGroup().addTo(local);
+  let directory = [];
+  let neighbors = [];
+  let streets;
+  let automatic = true;
+  const status = byId('layer-status');
+  const roadLayers = [];
+  const streetZoom = 9;
+  const localLimit = 10;
+
+  function switchLayer(detailed) {
+    byId('local-credit').hidden = detailed;
+    byId('street-credit').hidden = !detailed;
+    byId('map-legend').hidden = detailed;
+    byId('regional-map').setAttribute('aria-pressed', String(!detailed));
+    byId('street-map').setAttribute('aria-pressed', String(detailed));
+    if (detailed) {
+      local.remove();
+      streets.addTo(map);
+    } else {
+      streets?.remove();
+      local.addTo(map);
+    }
+  }
+
+  function update() {
+    const zoom = map.getZoom();
+    if (streets && automatic) switchLayer(zoom >= streetZoom);
+    if (!map.hasLayer(local)) return;
+    for (const { edge, line, weight } of roadLayers) {
+      const width = weight * Math.max(.65, Math.min(2, 2 ** ((zoom - 7) / 3)));
+      edge.setStyle({ weight: width + 1.3 });
+      line.setStyle({ weight: width });
+    }
+    districtLabels(L, labels, [...directory, ...neighbors]);
+  }
+
+  if (!presentation) {
+    streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      pane: 'streetTiles', bounds: mapArea, noWrap: true, updateWhenIdle: true,
+      maxZoom: 17, keepBuffer: 1,
+    });
+    byId('map-switch').hidden = false;
+    streets.on('tileerror', () => {
+      if (!map.hasLayer(streets)) return;
+      automatic = false;
+      switchLayer(false);
+      map.setMaxZoom(localLimit);
+      status.hidden = false;
+      status.textContent = 'Sokak haritası yüklenemedi. Atlas açık. Sokak düğmesiyle yeniden deneyebilirsin.';
+      update();
+    });
+    byId('regional-map').addEventListener('click', () => {
+      automatic = false;
+      status.hidden = true;
+      switchLayer(false);
+      map.setMaxZoom(localLimit);
+      update();
+    });
+    byId('street-map').addEventListener('click', () => {
+      automatic = true;
+      status.hidden = true;
+      map.setMaxZoom(17);
+      if (map.getZoom() < streetZoom) map.setView(activePin.getLatLng(), 10, { animate: false });
+      update();
+    });
+    byId('reset-map').addEventListener('click', () => {
+      automatic = true;
+      map.setMaxZoom(17);
+      status.hidden = true;
+      update();
+    });
+  } else {
+    byId('street-help').hidden = true;
+  }
+  const roads = presentation ? Promise.resolve(presentation.roads) : fetch('/atlas-roads.json').then(response => {
+    if (!response.ok) throw new Error('roads');
+    return response.json();
+  });
+  roads.then(groups => {
+    neighbors = groups.cities ?? [];
+    for (const [type, weight, color] of [
+      ['Road', .85, '#fffdf1'], ['Secondary Highway', 1.25, '#fff9da'], ['Major Highway', 1.9, '#ffce7d'],
+    ]) {
+      const paths = groups[type];
+      const style = { interactive: false, opacity: .92, pane: 'roadLines' };
+      const edge = L.polyline(paths, { ...style, color: '#927952', opacity: .52 }).addTo(local);
+      const line = L.polyline(paths, { ...style, color }).addTo(local);
+      roadLayers.push({ edge, line, weight });
+    }
+    update();
+  }).catch(() => { byId('map-legend').lastElementChild.hidden = true; });
+  placeDirectory().then(points => {
+    directory = points ?? [];
+    update();
+  });
+  map.on('moveend', update);
+  update();
+}
+
 function updatePinSize() {
   if (activePin) activePin.setRadius(cellOutline && map.getZoom() >= 8.75 ? 4 : 7);
 }
 
 function startMap() {
   const L = window.L;
-  if (!L) { byId('reset-map').hidden = true; return; }
+  if (!L) {
+    byId('reset-map').hidden = true;
+    byId('expand-map').hidden = true;
+    byId('map-legend').hidden = true;
+    return;
+  }
   map = L.map('map', {
-    zoomSnap: 0, zoomDelta: 0.75, maxZoom: 9, scrollWheelZoom: false,
+    zoomSnap: 0, zoomDelta: 1, maxZoom: presentation ? 10 : 17, scrollWheelZoom: false,
     attributionControl: false, zoomControl: false, maxBounds: mapArea,
     zoomAnimation: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     maxBoundsViscosity: 0.9,
   });
+  map.createPane('roadLines').style.zIndex = 330;
+  map.createPane('streetTiles').style.zIndex = 350;
   let navigated = false;
   const resizeMap = () => {
     map.invalidateSize({ pan: false, animate: false });
@@ -497,10 +646,14 @@ function startMap() {
   };
   const fit = () => {
     resizeMap();
-    map.fitBounds([[35.7, 25.7], [39.7, 36.0]], { animate: false });
+    if (map.getSize().y > map.getSize().x) {
+      map.setView(activePin.getLatLng(), map.getMinZoom(), { animate: false });
+    } else {
+      map.fitBounds([[35.7, 25.7], [39.7, 36.0]], { animate: false });
+    }
     navigated = false;
   };
-  L.imageOverlay(presentation?.mapImage ?? '/atlas.webp', mapArea, { alt: '' }).on('load', () => byId('map').classList.add('map-ready')).addTo(map);
+  L.imageOverlay(presentation?.mapImage ?? '/atlas.webp', mapArea, { alt: '', pane: 'tilePane' }).on('load', () => byId('map').classList.add('map-ready')).addTo(map);
   L.control.zoom({ position: 'topright', zoomInTitle: 'Yakınlaştır', zoomOutTitle: 'Uzaklaştır' }).addTo(map);
   for (const [key, point] of Object.entries(places)) {
     const tag = document.createElement('span');
@@ -512,13 +665,13 @@ function startMap() {
       }),
       title: point.name, alt: point.name, riseOnHover: true, bubblingMouseEvents: false,
     }).addTo(map);
-    marker.on('click', () => pick(point, key, false));
+    marker.on('click', () => pick(point, key, true));
     cityPins.set(key, marker);
   }
-  L.marker([36.06, 29.98], {
+  const sea = L.marker([35.7, 30.5], {
     interactive: false, keyboard: false,
     icon: L.divIcon({ className: 'atlas-label sea-label', html: 'AKDENİZ', iconSize: [90, 16], iconAnchor: [45, 8] }),
-  }).addTo(map);
+  });
   activePin = L.circleMarker([place.latitude, place.longitude], {
     radius: 7, color: '#ffffff', weight: 3, fillColor: '#03634e', fillOpacity: 1, interactive: false,
   }).addTo(map);
@@ -527,6 +680,28 @@ function startMap() {
   }, 'custom', false));
   byId('reset-map').addEventListener('click', fit);
   fit();
+  addMapDetail(L, sea);
+  const expand = byId('expand-map');
+  function expandMap(enabled) {
+    document.body.classList.toggle('map-expanded', enabled);
+    expand.setAttribute('aria-pressed', String(enabled));
+    expand.title = enabled ? 'Haritayı küçült' : 'Haritayı büyüt';
+    expand.setAttribute('aria-label', expand.title);
+    for (const sibling of document.querySelectorAll('.topbar, #planner > :not(.workspace), #day-detail, .footer, .skip')) {
+      sibling.inert = enabled;
+    }
+    if (enabled) map.scrollWheelZoom.enable();
+    else map.scrollWheelZoom.disable();
+    if (navigated) resizeMap();
+    else fit();
+  }
+  expand.addEventListener('click', () => expandMap(!document.body.classList.contains('map-expanded')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.body.classList.contains('map-expanded')) {
+      expandMap(false);
+      expand.focus();
+    }
+  });
   map.on('zoomstart dragstart', () => { navigated = true; });
   map.on('zoomend', updatePinSize);
   // Responsive panels can change size after Leaflet has made its first layout measurement.
@@ -611,6 +786,7 @@ for (const [key, point] of Object.entries(places)) {
   button.addEventListener('click', () => {
     closePicker(true);
     if (place !== point) pick(point, key, true);
+    else map?.setView([point.latitude, point.longitude], 10, { animate: false });
   });
   byId('province-list').append(button);
 }
@@ -688,6 +864,12 @@ byId('days').addEventListener('keydown', (event) => {
   selectDay(requested, true);
 });
 document.querySelector('.help-link').addEventListener('click', () => { byId('method').open = true; });
+for (const id of ['local-credit', 'map-examples']) {
+  byId(id).addEventListener('click', () => {
+    if (document.body.classList.contains('map-expanded')) byId('expand-map').click();
+    if (id === 'local-credit') byId('method').open = true;
+  });
+}
 for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', 'demo']]) {
   byId(buttonId).addEventListener('click', () => {
     mode = chosenMode;

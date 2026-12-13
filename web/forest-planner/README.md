@@ -65,16 +65,30 @@ tarihler için dış kaynaklara istek yapılır. Önceki EFFIS arşivleri
 canlı veri yerine kullanılmaz. Arayüz testleri `npm run test:atlas`
 ile ağ bağlantısı olmadan çalışır. [Kaynak denetimi ve sınırlar](../../docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md).
 
-Arazi görseli Natural Earth 1:50m Gray Earth rölyefi ve kıyı geometrisinden
-üretildi. EPSG:3857'ye dönüştürülmüş 24,3–38° D ve 34,3–41,4° K bölgesini
+## Harita
+
+İl ve ilçe etiketleri konumu seçip yakınlaştırır. Seviye 9’dan başlayarak
+çevrimiçi görünüm sokaklara geçer. **Atlas** ile yerel örtüye dönülür.
+**Bölgeye dön** otomatik geçişi yeniden açar. Büyütülen haritada fare
+tekerleğiyle yakınlaştırma, Esc ile küçültme kullanılabilir.
+
+Sokak görünümü görünen bölgeyi OpenStreetMap’ten ister. Çevrimdışı
+dosyaya yalnız yerel bölge haritası, ana yollar ve yer adları eklenir.
+[OpenStreetMap kullanım kuralları](https://operations.osmfoundation.org/policies/tiles/).
+
+Orman rengi CORINE 2018 sınıfları 311, 312 ve 313’e dayanır.
+Arazi kartının 2017 örtü ölçüsü ve deneysel NDMI tahmini kendi
+kaynaklarını kullanır. Harita 24,3–38° D ve 34,3–41,4° K bölgesini
 kapsar. Görsel harita, konum denetiminin kullandığı çalışma alanı sınırıyla
 aynı şey değildir. Kullanıcı noktası yerel sunucuda denetlenir. Kaynak
-arşivleri `outputs/cache/atlas_sources/` içinde varsa
-`scripts/web/build_atlas_map.py` ile görsel yeniden üretilebilir.
-Arşivler [Natural Earth rölyef indirmesi](https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR.zip)
+arşivleri `outputs/cache/atlas_sources/` içinde, doğrulanmış CORINE
+rasteri ve GeoNames TR.zip proje dizinlerinde hazırken
+`.\.venv\Scripts\python.exe -m scripts.web.build_atlas_map` ile
+`atlas.webp` ve `atlas-roads.json` yeniden üretilebilir.
+Arşivler [Natural Earth yolları](https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip),
+[rölyef](https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR.zip)
 ve [Natural Earth kıyı indirmesi](https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_land.zip)
-adreslerinde bulunur. Üretici iki dosyanın kimliğini doğrular. Harita görseli
-ve kaynak arşivleri yerelde üretilen dosyalardır. Sunucunun konum ve kaynak
+adreslerinde bulunur. Üretici kaynak kimliklerini doğrular. Sunucunun konum ve kaynak
 kontrolü için mevcut proje veri ve denetim çıktıları gerekir.
 
 Çalışma için [tasarım kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md)

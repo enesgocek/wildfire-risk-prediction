@@ -33,6 +33,7 @@ ASSETS = {
     "/style.css": WEB / "style.css",
     "/app.js": WEB / "app.js",
     "/atlas.webp": WEB / "atlas.webp",
+    "/atlas-roads.json": WEB / "atlas-roads.json",
     "/places.json": WEB / "places.json",
     "/vendor/leaflet.js": MODULES / "leaflet/dist/leaflet.js",
     "/vendor/leaflet.css": MODULES / "leaflet/dist/leaflet.css",
@@ -144,7 +145,8 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather):
             self.send_header(
                 "Content-Security-Policy",
                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
-                "img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+                "img-src 'self' data: https://tile.openstreetmap.org; "
+                "object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
             )
             self.end_headers()
             try:

@@ -25,6 +25,7 @@ models/**
 *.joblib
 node_modules/
 web/forest-planner/atlas.webp
+web/forest-planner/atlas-roads.json
 .DS_Store
 Thumbs.db
 

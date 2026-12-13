@@ -2481,3 +2481,7 @@ yetersiz 30 günlük uydu kapsamını belgeledi.
 harita etiketlerini ve günlük bilgi kartlarını geliştirdi. Tarayıcı
 kontrollerini yürüttü, arayüz testlerini genişletti ve çevrimdışı
 sunumu yeniden üretti.
+
+Atlas haritasında asistan CORINE 2018, Natural Earth ve GeoNames
+verilerinin görselleştirilmesini, sokak görünümünü ve yakınlaştırma
+kontrollerini geliştirdi. Çevrimiçi ve çevrimdışı sürümleri sınadı.

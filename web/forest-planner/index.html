@@ -96,10 +96,22 @@
         <div id="map" aria-label="Ege ve Akdeniz bölge haritası"></div>
         <a id="map-examples" href="#monthly-nav" hidden><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Örnek alanlar</a>
         <button id="reset-map" class="icon-button" type="button" title="Bölgeye dön" aria-label="Bölgeye dön"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></button>
+        <button id="expand-map" class="icon-button" type="button" aria-label="Haritayı büyüt" title="Haritayı büyüt" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg>
+        </button>
+        <div id="map-legend">
+          <span><i></i>Orman · 2018</span><span><i></i>Ana yol</span>
+        </div>
         <div class="map-footer">
           <span id="coordinate">37,100° K · 28,300° D</span>
-          <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>
+          <a id="local-credit" href="#map-sources">Natural Earth · Copernicus · GeoNames</a>
+          <a id="street-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" hidden>© OpenStreetMap contributors</a>
         </div>
+        <div id="map-switch" role="group" aria-label="Harita görünümü" hidden>
+          <button id="regional-map" type="button" aria-pressed="true">Atlas</button>
+          <button id="street-map" type="button" aria-pressed="false">Sokak</button>
+        </div>
+        <p id="layer-status" role="status" hidden></p>
         <p id="map-status" role="status" hidden></p>
       </section>
       <section id="day-detail" class="detail-card" aria-labelledby="location-name" tabindex="-1">
@@ -236,6 +248,8 @@
     </div>
     <details id="method" class="method">
       <summary>Yangın tehlikesi nasıl okunur?</summary>
+      <p id="map-sources">Atlas görünümünde koyu yeşil alanlar 2018’deki orman sınıflarını gösterir. Açık yeşil alanlar çalılık, otlak ve geçiş örtüsünü de içerir. Avrupa Birliği finansmanıyla üretilen <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">Copernicus Land Monitoring Service CORINE 2018</a> verisi bu harita için yeniden örneklendi ve renklendirildi. Arazi ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları GeoNames kaynaklıdır. Çizgiler bölgesel ölçekte sadeleştirilmiştir. İl etiketleri örnek konumları seçer.</p>
+      <p id="street-help">Yakın planda <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> üzerinden o bölgenin haritası yüklenir. Sokak görünümünde yeşil renk parkları ve farklı bitki örtülerini de gösterebilir. Yakınlaştırma, günlük tehlike verisinin ölçüm alanını değiştirmez.</p>
       <p>EFFIS, hava kaynaklı yangın tehlikesini yaklaşık 8 km ölçeğinde değerlendirir. Gri günlerde sınıf doğrulanamamıştır. Düşük sınıf da yangın çıkmayacağını garanti etmez. Erişim saati kaydın alındığı zamanı gösterir.</p>
       <p>Hava karşılaştırması ayrı bir tahmine dayanır. Saatler Türkiye saatidir. Kısmi günlerde sıcaklık, nem ve rüzgâr yalnız görülen saatleri kapsar. Yağış toplamı için 24 saat gerekir. Çizgi eksik değeri gösterir.</p>
       <p>Arazi ve bitki örtüsü kartı harita kaynaklarından gelen alan özetlerini gösterir. Örtü oranları 2017’ye aittir. Seçtiğin günün bitki nemi, arazi kartından ayrı değerlendirilir.</p>
