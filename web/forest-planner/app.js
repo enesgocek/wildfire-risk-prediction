@@ -12,6 +12,7 @@ const classes = {
 };
 const sample = ['moderate', 'high', 'very_high', 'extreme', 'very_extreme', 'low', null];
 const daysCount = 7;
+const refreshMs = 15 * 60 * 1000;
 const dayFormat = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'full', timeZone: 'UTC' });
 const weekday = new Intl.DateTimeFormat('tr-TR', { weekday: 'short', timeZone: 'UTC' });
 const shortDate = new Intl.DateTimeFormat('tr-TR', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -50,9 +51,11 @@ const measures = {
   humidity_min_pct: ['En düşük bağıl nem', '%'],
   wind_max_kmh: ['En yüksek saatlik rüzgâr', 'km/sa'],
   precipitation_mm: ['Toplam yağış', 'mm'],
+  effis: ['EFFIS Yangın Hava Endeksi', ''],
 };
 function formatMeasure(key, value) {
   if (!Number.isFinite(value)) return '—';
+  if (key === 'effis') return value > 0 && value < .01 ? '<0,01' : fwiValue.format(value);
   const number = key === 'precipitation_mm' && value > 0 && value < 0.1 ? '<0,1' : metric.format(value);
   return key === 'humidity_min_pct' ? '%' + number : number + ' ' + measures[key][1];
 }
@@ -154,6 +157,24 @@ function showMonthly() {
   byId('monthly-generated').textContent = `Hesaplama ${stamp(entry.generated_utc)}`;
 }
 
+function datedEffis(result) {
+  const readings = {};
+  if (result.location?.latitude !== place.latitude || result.location?.longitude !== place.longitude ||
+      !Array.isArray(result.days) || result.coverage === 'outside_supported_area') return readings;
+  for (const day of dates) {
+    const rows = result.days.filter(row => row?.requested_day === day);
+    if (rows.length !== 1) continue;
+    const source = rows[0].source;
+    if (source?.provider !== 'EFFIS/GWIS ECMWF' || source.provider_day !== day ||
+        source.time_basis !== 'UTC' || source.lookup !== 'time_unverified' ||
+        !Number.isFinite(source.dated_fwi) || source.dated_fwi < 0) continue;
+    const accessed = Date.parse(source.retrieved_at_utc);
+    if (!Number.isFinite(accessed) || accessed > Date.now() || Date.now() - accessed >= refreshMs) continue;
+    readings[day] = { value: source.dated_fwi, accessed };
+  }
+  return readings;
+}
+
 function showDate() {
   const stamp = new Date(dates[chosen] + 'T00:00:00Z');
   byId('date-label').textContent = dayFormat.format(stamp);
@@ -163,6 +184,12 @@ function showDate() {
   byId('previous-day').disabled = chosen === 0;
   byId('next-day').disabled = chosen === dates.length - 1;
   const isDemo = mode === 'demo';
+  if (!isDemo && field === 'effis' && plan.coverage !== 'outside_supported_area') {
+    const entry = plan.effis?.[dates[chosen]];
+    const detail = entry ? `Erişim ${localRun.format(new Date(entry.accessed))} TSİ` :
+      plan.effisLoading ? 'EFFIS verileri alınıyor…' : 'Bu gün için EFFIS verisi yok';
+    byId('period-summary').textContent = `${monthlyDate.format(stamp)} (UTC) · ${detail}`;
+  }
   byId('day-detail').dataset.view = mode;
   byId('example-danger').hidden = !isDemo;
   byId('example-guide').hidden = !isDemo || Boolean(presentation);
@@ -221,7 +248,15 @@ function showLandscape() {
 
 function render() {
   const isDemo = mode === 'demo';
-  byId('calendar-title').textContent = isDemo ? '7 günlük örnek takvim' : '7 günlük hava takvimi';
+  const effis = !isDemo && field === 'effis';
+  byId('effis-toggle').hidden = isDemo;
+  byId('effis-method').hidden = Boolean(presentation);
+  byId('effis-source').hidden = !effis;
+  byId('effis-help').hidden = !effis;
+  byId('detail-link').hidden = effis;
+  byId('days').classList.toggle('effis-days', effis);
+  byId('calendar-title').textContent = isDemo ? '7 günlük örnek takvim' :
+    effis ? 'Yangın Hava Endeksi' : '7 günlük hava takvimi';
   const [first, last] = [dates[0], dates.at(-1)].map((day) => shortDate.format(new Date(day + 'T00:00:00Z')));
   byId('calendar-range').textContent = `${first} – ${last}`;
   byId('location-name').textContent = place.name;
@@ -238,8 +273,12 @@ function render() {
   byId('compare').hidden = !showComparison;
   const [measure] = measures[field];
   const partial = Object.values(dailyWeather).some(row => row.hours < 24);
-  byId('compare-caption').textContent = partial && field !== 'precipitation_mm' ?
-    '* Kısmi gün · — Veri yok' : '— Veri yok';
+  const missing = dates.some(day => !Number.isFinite(
+    effis ? plan.effis?.[day]?.value : dailyWeather[day]?.[field]));
+  const notes = [];
+  if (!effis && partial && field !== 'precipitation_mm') notes.push('* Kısmi gün');
+  if (missing && !(effis ? plan.effisLoading : plan.weatherLoading)) notes.push('— Veri yok');
+  byId('compare-caption').textContent = notes.join(' · ');
   byId('period-summary').textContent = isDemo ? 'Örnek senaryo' :
     outside ? 'Çalışma alanı dışında' :
     plan?.weatherLoading ? 'Hava tahmini alınıyor…' :
@@ -275,9 +314,9 @@ function render() {
     dangerLabel.hidden = !isDemo;
     dangerLabel.textContent = isDemo ? status : '';
     reading.hidden = !showComparison;
-    const value = weatherToday?.[field];
+    const value = effis ? (outside ? undefined : plan.effis?.[day]?.value) : weatherToday?.[field];
     const valid = Number.isFinite(value);
-    const limited = valid && weatherToday.hours < 24 && field !== 'precipitation_mm';
+    const limited = !effis && valid && weatherToday.hours < 24 && field !== 'precipitation_mm';
     const formatted = formatMeasure(field, value);
     reading.textContent = formatted + (limited ? '*' : '');
     const info = valid ? formatted + (limited ? ', kısmi gün' : '') : 'veri yok';
@@ -303,6 +342,10 @@ async function loadLayer(layer) {
     if (!response.ok) throw new Error('calendar');
     const result = await response.json();
     if (requests.get(layer) !== current) return;
+    if (layer === 'fire-weather') {
+      plan.effis = datedEffis(result);
+      return;
+    }
     if (result.coverage) plan.coverage = result.coverage;
     if (layer === 'weather') {
       plan.weather = result.weather;
@@ -329,6 +372,7 @@ async function loadLayer(layer) {
         }
       }
       if (layer === 'weather') plan.weatherLoading = false;
+      if (layer === 'fire-weather') plan.effisLoading = false;
       render();
     }
   }
@@ -379,9 +423,10 @@ function refresh() {
     return;
   }
   lastRequestAt = Date.now();
-  plan = { weatherLoading: true, contextLoading: true };
+  plan = { weatherLoading: true, contextLoading: true, effisLoading: field === 'effis' };
   render();
   for (const layer of ['weather', 'context']) loadLayer(layer);
+  if (plan.effisLoading) loadLayer('fire-weather');
 }
 
 function pick(next, key, zoom) {
@@ -579,17 +624,36 @@ byId('place-search').addEventListener('submit', (event) => {
   findPlaces(true);
 });
 byId('weather-refresh').addEventListener('click', retryWeather);
+function chooseMeasure(key) {
+  field = key;
+  byId('compare').querySelectorAll('button').forEach(button =>
+    button.setAttribute('aria-pressed', String(button.dataset.field === key)));
+}
+function requestEffis() {
+  if (!plan.effisLoading && plan.coverage !== 'outside_supported_area') {
+    plan.effisLoading = true;
+    plan.effis = undefined;
+    loadLayer('fire-weather');
+  }
+}
 byId('compare').addEventListener('click', (event) => {
   const next = event.target.closest('button[data-field]');
-  if (!next) return;
-  field = next.dataset.field;
-  byId('compare').querySelectorAll('button').forEach(button =>
-    button.setAttribute('aria-pressed', String(button === next)));
+  if (!next || next.hidden) return;
+  chooseMeasure(next.dataset.field);
+  if (calendarDays()[0] !== dates[0]) return refresh();
+  if (field === 'effis') requestEffis();
   render();
 });
 function refreshIfDue() {
-  if (!document.hidden && (calendarDays()[0] !== dates[0] ||
-      (mode === 'source' && Date.now() - lastRequestAt >= 15 * 60 * 1000))) refresh();
+  if (document.hidden) return;
+  if (calendarDays()[0] !== dates[0] ||
+      (mode === 'source' && Date.now() - lastRequestAt >= refreshMs)) return refresh();
+  if (field === 'effis' && Object.values(plan.effis ?? {}).some(
+    item => Date.now() - item.accessed >= refreshMs || item.accessed > Date.now()
+  )) {
+    requestEffis();
+    render();
+  }
 }
 if (!presentation) {
   setInterval(refreshIfDue, 60000);
@@ -648,6 +712,7 @@ document.addEventListener('keydown', event => {
   }
 });
 document.querySelector('.help-link').addEventListener('click', () => { byId('method').open = true; });
+byId('effis-help').addEventListener('click', () => { byId('method').open = true; });
 for (const id of ['local-credit', 'map-examples']) {
   byId(id).addEventListener('click', () => {
     if (document.body.classList.contains('map-expanded')) byId('expand-map').click();
@@ -657,6 +722,7 @@ for (const id of ['local-credit', 'map-examples']) {
 for (const [buttonId, chosenMode] of [['source-mode', 'source'], ['demo-mode', 'demo']]) {
   byId(buttonId).addEventListener('click', () => {
     mode = chosenMode;
+    if (mode === 'demo' && field === 'effis') chooseMeasure('temperature_max_c');
     setInfo();
     byId('source-mode').setAttribute('aria-pressed', String(mode === 'source'));
     byId('demo-mode').setAttribute('aria-pressed', String(mode === 'demo'));

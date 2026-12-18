@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**18 Aralık, EFFIS yanıtı ve tarihli endeks.** Canlı takvime isteğe
+bağlı EFFIS FWI seçeneği eklendi. Dört örnek noktada 18–24 Aralık
+için 28 nokta değeri aynı servisin harita değerleriyle eşleşti.
+Kaynak gününü UTC, erişim saatini Türkiye saatiyle gösteriyoruz.
+Kesin yayın saati ve son çalıştırma doğrulanamadığından sınıf
+verilmiyor. NOAA ayrı kalıyor. [Kapsam ve kanıt](ATLAS_EFFIS_2026-12-18.md).
+
 **18 Aralık, Orman Atlası teslim provası.** Web uygulaması artık Git
 kopyasındaki harita, hücre ve tarihli örneklerle kurulabiliyor. Yerel
 araştırma arşivleri yalnızca ilgili deneyler ve kapsamlı testler için

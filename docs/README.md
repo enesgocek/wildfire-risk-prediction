@@ -1,6 +1,6 @@
 # Belge dizini ve proje mimarisi
 
-Güncelleme: 13 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
+Güncelleme: 18 Aralık 2026. Güncel ilerleme, bilimsel yöntem, işlem rehberi ve
 tarihsel kayıtların görevleri aşağıda ayrılmıştır. 4 Kasım kararıyla TÜBİTAK
 başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korunur.
 
@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Atlas EFFIS takvim kontrolü](ATLAS_EFFIS_2026-12-18.md) | UTC günü, erişim saati ve dört ilde nokta–harita karşılaştırması |
 | [Orman Atlası canlı takvimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md) | Konum ve gün sorguları, doğrulanamayan zamanlar, Muğla örneği ve testler |
 | [Atlas için alternatif günlük FWI kaynakları](FOREST_ATLAS_ALTERNATIVE_FWI_2026-12-13.md) | NOAA zaman ve kapsama denetimi ile EUMETSAT ham ürün erişimi |
 | [Atlas NOAA yaz arşivi kontrolü](FOREST_ATLAS_NOAA_SUMMER_CHECK_2026-12-13.md) | Açık yaz arşivi, Ekim koşusu ve Haziran referansında ızgara etkisi |

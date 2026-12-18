@@ -219,6 +219,7 @@
             <button type="button" data-field="humidity_min_pct" aria-pressed="false">Nem</button>
             <button type="button" data-field="wind_max_kmh" aria-pressed="false">Rüzgâr</button>
             <button type="button" data-field="precipitation_mm" aria-pressed="false">Yağış</button>
+            <button type="button" id="effis-toggle" data-field="effis" aria-pressed="false" aria-describedby="effis-source" hidden>EFFIS FWI</button>
           </div>
           <span id="compare-caption" role="status"></span>
         </div>
@@ -228,7 +229,12 @@
         </div>
       </div>
       <div id="days" role="group" aria-label="Gün seçimi"></div>
-      <div class="calendar-footer"><p id="period-summary" role="status"></p><a href="#day-detail">Gün ayrıntısı <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a></div>
+      <div class="calendar-footer">
+        <p id="period-summary" role="status"></p>
+        <a id="detail-link" href="#day-detail">Gün ayrıntısı <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+        <a id="effis-help" href="#method" hidden>Endeks hakkında <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+      <p id="effis-source" hidden><a href="https://forest-fire.emergency.copernicus.eu/applications/data-and-services" target="_blank" rel="noopener noreferrer">AB · Copernicus EFFIS / ECMWF</a> · Yaklaşık 8 km · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Nokta değerleri yuvarlanmıştır. Endeks yükseldikçe hava yangına daha elverişlidir. Yayın saati bilinmiyor.</p>
     </section>
     <div class="context-grid">
       <div class="satellite">
@@ -288,6 +294,7 @@
     </div>
     <details id="method" class="method">
       <summary>Veri kaynakları</summary>
+      <p id="effis-method"><strong>EFFIS FWI.</strong> Bu seçeneği açtığında seçili konum ve takvim günleri EFFIS’e iletilir. <a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">Yangın Hava Endeksi</a> yerel öğle koşullarını ve günlük yağışı kullanır. Tarih UTC günüdür. Erişim saati, Atlas’ın veriyi aldığı Türkiye saatidir. Kaynağın son güncellemesi doğrulanamadığı için renkli sınıf gösterilmez. NOAA’nın bölgesel endeksi ayrı bir modelden gelir.</p>
       <p><strong>Hava ve yangın göstergesi.</strong> <a href="https://open-meteo.com/en/docs/single-runs-api">ECMWF IFS · Open-Meteo</a> ve <a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/">NOAA/CPC · GEFS</a>. Hava tahmini için seçilen konum Open-Meteo’ya iletilir.</p>
       <p id="map-sources"><strong>Atlas haritası.</strong> Koyu yeşil, Avrupa Birliği finansmanıyla hazırlanan ve Atlas için uyarlanan <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE 2018</a> orman alanlarını gösterir. Rölyef ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) kaynaklıdır.</p>
       <p><strong>Çalışma illeri.</strong> Antalya, Muğla, İzmir ve Mersin’in il sınırları harita için sadeleştirilmiştir. Bu illerdeki desteklenen kara noktaları için veri gösterilir. Kaynak <a href="https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_2025_level1">FAO GAUL 2025</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>

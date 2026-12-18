@@ -132,7 +132,7 @@ test('a missing map script cannot block independent data requests', async t => {
   assert.match(requests[2].url, /latitude=38.35/);
 });
 
-test('live calendar never requests or displays a danger class during the EFFIS pause', async t => {
+test('live calendar never requests EFFIS until selected or takes classes from context', async t => {
   const { id, deliver, requests } = openAtlas(t);
   await deliver(1, { days: [{ requested_day: today, state: 'source_verified', danger_class: 'low' }] });
   await deliver(0, null);
@@ -143,6 +143,78 @@ test('live calendar never requests or displays a danger class during the EFFIS p
   assert.equal(id('weather-status').textContent, 'Hava tahmini şu anda kullanılamıyor');
   assert.equal(id('weather-temp').textContent, '—');
   assert.equal(id('weather-refresh').disabled, false);
+});
+
+const pointRow = (day, value, time = '2026-12-13T20:58:00Z') => ({
+  requested_day: day, source: { provider: 'EFFIS/GWIS ECMWF', provider_day: day,
+    time_basis: 'UTC', lookup: 'time_unverified', dated_fwi: value, retrieved_at_utc: time },
+});
+const effis = { location: { longitude: 28.3, latitude: 37.1 },
+  days: [pointRow(today, 0), pointRow(tomorrow, 0.002, '2026-12-13T20:57:00Z')] };
+
+test('opt-in EFFIS values follow UTC dates with local access times, no classes or NOAA fallback', async t => {
+  const { id, requests, deliver } = openAtlas(t);
+  await deliver(0, weather);
+  id('effis-toggle').click();
+  assert.match(requests[2].url, /^\/api\/fire-weather\?/);
+  await deliver(2, effis);
+  const reading = i => id('days').children[i].querySelector('.day-temp').textContent;
+  assert.equal(reading(0), '0');
+  assert.equal(reading(1), '<0,01');
+  assert.match(id('period-summary').textContent, /13 Ara 2026 \(UTC\).*23:58 TSİ/);
+  assert.equal(id('effis-source').hidden, false);
+  assert.ok([...id('days').children].every(day => !day.dataset.level));
+  id('next-day').click();
+  assert.match(id('period-summary').textContent, /14 Ara 2026 \(UTC\).*23:57 TSİ/);
+  id('next-day').click();
+  assert.equal(reading(2), '—');
+  assert.match(id('period-summary').textContent, /verisi yok/);
+  assert.equal(requests.length, 3);
+  id('compare').querySelector('[data-field="temperature_max_c"]').click();
+  assert.equal(reading(0), '12 °C*');
+  assert.equal(id('effis-source').hidden, true);
+});
+
+test('EFFIS rejects stale, conflicting and wrong-date observations', async t => {
+  const { id, deliver } = openAtlas(t);
+  id('effis-toggle').click();
+  await deliver(2, { ...effis, days: [pointRow(today, 8), pointRow(today, 9),
+    pointRow(tomorrow, 1, '2026-12-13T20:44:00Z'),
+    { ...pointRow(today, 10), requested_day: '2026-12-15' },
+    pointRow('2026-12-16', -1), pointRow('2026-12-17', 0, '2026-12-13T21:05:00Z')] });
+  assert.ok([...id('days').children].every(day => day.lastElementChild.textContent === '—'));
+  assert.match(id('compare-caption').textContent, /Veri yok/);
+});
+
+test('complete EFFIS week has no missing-data warning and rotates at Istanbul midnight', async t => {
+  const { id, requests, deliver, midnight } = openAtlas(t);
+  id('effis-toggle').click();
+  const days = Array.from({ length: 7 }, (_, index) => pointRow('2026-12-' + (13 + index), 8));
+  await deliver(2, { ...effis, days });
+  assert.equal(id('compare-caption').textContent, '');
+  assert.equal(id('detail-link').hidden, true);
+  id('effis-help').click();
+  assert.ok(id('method').open);
+  midnight();
+  assert.match(requests[5].url, /fire-weather.*start=2026-12-14/);
+  assert.equal(id('days').children[0].lastElementChild.textContent, '—');
+});
+
+test('a late province response or a demo change cannot leak EFFIS values', async t => {
+  const { id, requests, deliver } = openAtlas(t);
+  id('effis-toggle').click();
+  id('place').click();
+  id('province-list').querySelector('[value="izmir"]').click();
+  assert.equal(requests[2].signal.aborted, true);
+  await deliver(2, effis);
+  await deliver(5, effis);
+  assert.equal(id('days').children[0].lastElementChild.textContent, '—');
+  id('demo-mode').click();
+  assert.equal(id('effis-toggle').hidden, true);
+  assert.equal(id('effis-source').hidden, true);
+  id('source-mode').click();
+  assert.equal(id('effis-toggle').getAttribute('aria-pressed'), 'false');
+  assert.equal(requests.filter(r => r.url.startsWith('/api/fire-weather')).length, 2);
 });
 
 test('pickers close on Escape, restore focus and link the date with the weekly strip', t => {

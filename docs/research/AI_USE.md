@@ -6,6 +6,12 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+18 Aralık'ta asistan, EFFIS'in tarih açıklamasını ve hizmetin kamuya
+açık belgelerini inceledi. Nokta ve harita okumalarını karşılaştıran kodu,
+takvimin sayısal görünümünü ve testleri hazırladı. Araştırmacı erişim
+saatinin belirtilmesini, tehlike rengi verilmemesini ve NOAA'nın ayrı
+tutulmasını seçti.
+
 14–18 Aralık tarihleri arasında asistan, teslim öncesi kod ve gizlilik
 denetimlerini yürüttü. Gösterim paketini, eğitim adımlarının yeniden
 çalıştırılmasını ve otomatik testleri hazırladı. 14 Aralık'ta yerel

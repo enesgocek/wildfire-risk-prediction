@@ -8,9 +8,13 @@ from http.server import ThreadingHTTPServer
 from threading import Thread
 from urllib.parse import parse_qs, urlsplit
 
+import numpy as np
 import pytest
+from rasterio.io import MemoryFile
+from rasterio.transform import from_bounds
 from shapely.geometry import box, mapping
 
+from scripts.quality.audit_effis_dated_fwi import centre, compare, map_url
 from scripts.web.serve_forest_planner import handler_for
 from wildfire_risk_prediction.atlas_fire_weather import (
     CATALOG,
@@ -44,7 +48,7 @@ def locations():
     )
 
 
-def test_live_values_require_time_proof_and_never_leak_raw_indices(locations):
+def test_dated_point_can_show_zero_without_certifying_a_run_or_class(locations):
     calls = []
 
     def read(url, allowed, cap):
@@ -64,12 +68,60 @@ def test_live_values_require_time_proof_and_never_leak_raw_indices(locations):
             "source_unavailable",
             "not_listed",
         ]
-        assert result["days"][0]["source"]["retrieved_at_utc"] == NOW.isoformat()
+        source = result["days"][0]["source"]
+        assert source["retrieved_at_utc"] == NOW.isoformat()
+        assert source["dated_fwi"] == 0 and source["time_basis"] == "UTC"
+        assert source["provider_day"] == DAY
+        assert source["publication_utc"] is source["run_initialization_utc"] is None
+        assert not source["provider_day_matches_requested_local_day_verified"]
+        assert all("dated_fwi" not in d["source"] for d in result["days"][1:])
         assert all(d["danger_class"] is None for d in result["days"])
         assert result["period_summary"]["peak_class"] is None
         assert "source_fwi" not in json.dumps(result)
         assert svc.plan(locations, 28.3, 37.1, DAY, 3) == result
         assert len(calls) == 3
+
+
+def test_utc_horizon_does_not_advance_at_istanbul_midnight(locations):
+    now = NOW.replace(hour=22)
+    catalog = XML.replace(b"2026-12-13", b"2026-12-21").replace(b"2026-12-14", b"2026-12-22")
+    with closing(
+        AtlasFireWeather(lambda url, *_: catalog if url == CATALOG else BODY, lambda: now)
+    ) as svc:
+        first, second = svc.plan(locations, 28.3, 37.1, "2026-12-21", 2)["days"]
+        assert first["source"]["dated_fwi"] == 0
+        assert second["source"]["lookup"] == "not_listed"
+        assert "dated_fwi" not in second["source"]
+
+
+def test_cross_check_never_fills_an_empty_point_from_a_zero_raster():
+    lon, lat = 28.3, 37.1
+    query = parse_qs(urlsplit(map_url(lon, lat, DAY)).query)
+    assert query["LAYERS"] == ["ecmwf.fwi"] and query["TIME"] == [DAY]
+    with MemoryFile() as mem:
+        with mem.open(
+            driver="GTiff",
+            height=5,
+            width=5,
+            count=1,
+            dtype="float32",
+            crs="EPSG:4326",
+            transform=from_bounds(28.2, 37, 28.4, 37.2, 5, 5),
+        ) as img:
+            img.write(np.zeros((5, 5), dtype="float32"), 1)
+        raw = mem.read()
+    with pytest.raises(ValueError, match="misaligned"):
+        centre(raw, lon + 0.01, lat)
+    for point, expected in [
+        (b"", "incomplete"),
+        (BODY, "match"),
+        (BODY.replace(b"<td>0", b"<td>1"), "different"),
+    ]:
+        responses = iter([point, raw])
+        row = compare(lon, lat, DAY, lambda *_, replies=responses: next(replies))
+        assert row["map"] == 0 and row["status"] == expected
+        if not point:
+            assert "point" not in row
 
 
 def test_expired_cache_failure_does_not_reuse_success_or_neighbour(locations):

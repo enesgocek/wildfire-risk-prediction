@@ -1,4 +1,4 @@
-"""Live EFFIS availability for the local atlas. No forecast time is inferred."""
+"""Dated EFFIS point readings. No run, publication time or class is inferred."""
 
 import hashlib
 from collections import OrderedDict, deque
@@ -18,6 +18,7 @@ HOST = "https://maps.effis.emergency.copernicus.eu"
 CATALOG = HOST + "/effist/wmts/1.0.0/WMTSCapabilities.xml"
 WMS = HOST + "/gwis/wms"
 SOURCE_ERRORS = (HTTPException, OSError, ValueError, ET.ParseError)
+POINT_TTL = timedelta(minutes=15)
 
 
 def read_response(url, allowed, cap):
@@ -95,7 +96,7 @@ class AtlasFireWeather:
         finally:
             with self.lock:
                 self.pending.remove(key)
-                expiry = self.clock() + timedelta(minutes=15 if result[1] else 1)
+                expiry = self.clock() + (POINT_TTL if result[1] else timedelta(minutes=1))
                 self.cache[key] = (expiry, result)
                 self.cache.move_to_end(key)
                 if len(self.cache) > 512:
@@ -126,8 +127,8 @@ class AtlasFireWeather:
         initial = empty.plan(longitude, latitude, start, count, now_utc=now.isoformat())
         if not initial["days"]:
             return initial
-        today = now.astimezone(ZONE).date()
-        last = today + timedelta(days=8)
+        # The WMS TIME axis is UTC. In Türkiye midnight precedes the UTC rollover.
+        last = now.astimezone(UTC).date() + timedelta(days=8)
         dates = self._dates(now) if date.fromisoformat(start) <= last else set()
         jobs = {}
         for row in initial["days"]:
@@ -144,9 +145,26 @@ class AtlasFireWeather:
         evidence = [row for _, row in results.values() if row is not None]
         # A complete point reply only proves access. Forecast run, publication and day
         # mapping must still pass the original DayEvidence checks independently.
+        finished = self.clock()
+        if finished.astimezone(ZONE).date() != now.astimezone(ZONE).date():
+            raise ValueError("calendar_changed_during_request")
         plan = ForestPlanner(locations, evidence).plan(
-            longitude, latitude, start, count, now_utc=self.clock().isoformat()
+            longitude, latitude, start, count, now_utc=finished.isoformat()
         )
         for row in plan["days"]:
-            row["source"]["lookup"] = results[row["requested_day"]][0]
+            lookup, record = results[row["requested_day"]]
+            source = row["source"]
+            source["lookup"] = lookup
+            # The optional numeric view is separate from source_verified. The
+            # published schedule cannot identify a specific response's run.
+            if (
+                lookup == "time_unverified"
+                and record is not None
+                and source["provider_day"] == row["requested_day"]
+                and timedelta(0)
+                <= finished - datetime.fromisoformat(record.retrieved_at_utc)
+                < POINT_TTL
+            ):
+                source["time_basis"] = "UTC"
+                source["dated_fwi"] = record.fwi
         return plan

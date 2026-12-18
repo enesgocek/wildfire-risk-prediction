@@ -230,6 +230,9 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 .day-navigation { gap: 6px }
 #compare { margin-left: auto; display: flex; align-items: center; flex-direction: row-reverse; gap: 16px }
 #compare-caption { text-align: right; max-width: 190px }
+#compare-caption:empty { display: none }
+#effis-source { font-size: .8rem; color: var(--muted); line-height: 1.6; margin-top: 6px }
+#effis-source a { color: var(--green); text-decoration: underline; text-underline-offset: 3px }
 #days { position: relative; display: grid; gap: 10px; grid-template-columns: repeat(7,minmax(0,1fr)) }
 #example-guide { margin: 16px var(--pad); border-top: 1px solid var(--line); padding-top: 18px }
 #example-scale [aria-current=true] { outline: 2px solid currentColor; outline-offset: 2px }
@@ -248,6 +251,7 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 .day-status { grid-column: 1/-1; grid-row: 3; min-block-size: 1.35em }
 .day-temp { grid-column: 1/-1; grid-row: 2; font-size: clamp(1.1rem,1.5vw,1.5rem); font-weight: 800; letter-spacing: -.05em; overflow-wrap: anywhere }
 .day-button[aria-pressed=true] { background: var(--deep); color: white; border-color: var(--deep); box-shadow: 0 5px 12px #16423218 }
+.effis-days .day-button[aria-pressed=true] { background: #394751; border-color: #394751; box-shadow: none }
 .day-button[aria-pressed=true] .day-weekday, .day-button[aria-pressed=true] .day-status { color: white }
 .day-button[aria-pressed=true] .day-status::before { box-shadow: 0 0 0 1px #ffffff6b }
 .calendar-footer { margin-top: 8px }
@@ -382,7 +386,7 @@ details[open] summary::after { content: '−' }
   .calendar-heading > div:first-child { flex: 1 }
   h2 { font-size: 1.12rem }
   #compare { flex-wrap: wrap }
-  #compare [role=group] { width: 100%; padding: 3px }
+  #compare [role=group] { width: 100%; padding: 3px; flex-wrap: wrap }
   #compare button { flex: 1; font-size: .79rem; padding: 0 4px }
   #compare-caption { text-align: left }
   .calendar-footer { align-items: flex-start; flex-direction: column; gap: 0; margin-top: 14px }

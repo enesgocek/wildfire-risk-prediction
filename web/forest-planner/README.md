@@ -53,6 +53,19 @@ bir hava değişkeni seçildiğinde yedi günün değerleri aynı birimde
 gösterilir. Yıldız kısmi günü, çizgi veri eksikliğini belirtir.
 Renkli yangın tehlikesi sınıfları **Örnek senaryo** görünümünde yer alır.
 
+**EFFIS FWI** seçilince Atlas, seçilen konum ve yedi günlük takvim için
+[AB · Copernicus EFFIS](https://forest-fire.emergency.copernicus.eu/applications/data-and-services)
+servisine sorgu gönderir. Yaklaşık 8 km çözünürlüklü ECMWF endeksini
+günler arasında karşılaştırabilirsin. Günün altındaki saat Atlas’ın veriyi
+aldığı Türkiye saatidir. Kaynağın gün etiketi UTC’dir. Son model çalıştırması
+ve kesin yayın saati her değer için doğrulanamıyor. Eksik gün çizgiyle,
+0 ile 0,01 arasındaki pozitif değerler “<0,01” olarak gösterilir.
+Gösterim için nokta seçimi ve yuvarlama uygulanır
+([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+Takvimde konum değişirse yalnız bu seçenek açıkken yeni EFFIS isteği
+gönderilir. Aynı konum ve gün için başarılı okuma 15 dakika saklanır.
+[Dört ilde kaynak kontrolü](../../docs/ATLAS_EFFIS_2026-12-18.md).
+
 **Bölgesel FWI** kartı, hava tahmininin altında seçili gün için
 NOAA/CPC GEFS değerini, kaynağı ve Türkiye saatiyle model başlangıcı ile
 üretim saatlerini gösterir. FWI sayısı en yakın 0,5° ızgara
