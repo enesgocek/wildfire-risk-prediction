@@ -374,6 +374,10 @@ def retained_satellite_arrays(retained, record, reference, geo):
 
 def replay_satellite(retained, record, reference, geo):
     """Recompute both windows from the retained arrays and their dated catalogues."""
+    require(
+        set(record.get("missing_in_mirror", [])) == set(record.get("official_supplement", {})),
+        "incomplete_mirror",
+    )
     dated, weights = retained_satellite_arrays(retained, record, reference, geo)
     if record.get("official_supplement"):
         fractions = record["scene_valid_area_fraction"]

@@ -35,7 +35,7 @@ function calendarDays() {
 }
 
 let dates = calendarDays();
-let place = places.mugla;
+let place = places.mugla ?? Object.values(places)[0];
 let chosen = 0;
 let mode = presentation ? 'demo' : 'source';
 let plan;
@@ -136,7 +136,7 @@ function showMonthly() {
   byId('vegetation').hidden = mode === 'demo' && !presentation;
   byId('monthly-image').hidden = !example;
   byId('monthly-generated').hidden = !example;
-  byId('vegetation-message').textContent = example ? 'Haritada işaretli 5 km’lik örnek alan' :
+  byId('vegetation-message').textContent = example ? (entry.archived ? 'Arşiv örneği · 5 km’lik alan' : 'Haritada işaretli 5 km’lik örnek alan') :
     outside ? 'Çalışma alanı dışında' :
     plan?.contextLoading ? 'Bitki nemi yükleniyor…' : 'Bu konumda aylık tahmin yok';
   if (!example) {
@@ -320,10 +320,12 @@ async function loadLayer(layer) {
       requests.delete(layer);
       if (layer === 'context') {
         plan.contextLoading = false;
-        if (plan.regionalFwi?.state === 'updating') {
+        const regionalState = plan.regionalFwi?.state;
+        if (regionalState === 'updating' || regionalState === 'unavailable') {
+          clearTimeout(regionalRefresh);
           regionalRefresh = setTimeout(() => {
-            if (!document.hidden) loadLayer('context');
-          }, 15000);
+            if (!document.hidden && mode === 'source') loadLayer('context');
+          }, regionalState === 'updating' ? 15000 : 5 * 60000);
         }
       }
       if (layer === 'weather') plan.weatherLoading = false;
@@ -677,7 +679,7 @@ if (presentation) {
   document.querySelector('.brand').href = '#planner';
   byId('demo-note').hidden = false;
   const prepared = monthlyDate.format(new Date(presentation.snapshotDate + 'T00:00:00Z'));
-  byId('demo-note').textContent = `Çevrimdışı sunum · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Dört örnek alanda tarihli bitki nemi kayıtları gösterilir.`;
+  byId('demo-note').textContent = `Çevrimdışı sunum · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Bitki nemi kayıtları gösterilen tarih aralığına aittir.`;
   byId('weather-title').textContent = 'Temsili hava koşulları';
 }
 refresh();

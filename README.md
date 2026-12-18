@@ -26,17 +26,33 @@ Atlas yangın çıkma olasılığı hesaplamaz. Örnek senaryonun hava ve yangı
 
 ## Atlas’ı aç
 
-Python 3.12, [uv](https://docs.astral.sh/uv/) ve Node.js ile proje
-kökünde bağımlılıkları kur.
+Python 3.12, [uv](https://docs.astral.sh/uv/) ve Node.js 26 veya üstünü kur.
+Aşağıdaki komutları proje kökünde çalıştır. Windows’ta ilk iki komuttan
+sonra [Atlas başlatıcısına](scripts/web/start_forest_planner.cmd) çift
+tıklayarak da uygulamayı açabilirsin.
 
 ```bash
 uv sync --locked --extra current-inputs
 npm ci
+uv run --no-sync python -m scripts.web.serve_forest_planner --port 0 --open-browser
 ```
 
-Windows’ta [Atlas başlatıcısını](scripts/web/start_forest_planner.cmd) aç.
-Diğer başlatma seçenekleri, yerel veri gereksinimleri ve tek HTML dosyasıyla
-çalışan çevrimdışı sunum [Atlas kullanım rehberinde](web/forest-planner/README.md) yer alır.
+Uygulama yalnızca bu bilgisayarda açılır. Durdurmak için terminalde
+**Ctrl+C** kullan. Harita, 2.889 çalışma hücresi ve dört tarihli nem
+örneği depoda bulunur. Atlas için kişisel anahtar, `.env` veya araştırma
+arşivi gerekmez. Güncel hava, NOAA ve çevrimiçi sokak haritası internet
+bağlantısı ister. NOAA’nın ilk indirmesi sırasında diğer kartlar kullanılabilir.
+
+### Çevrimdışı sunum
+
+```bash
+uv run --no-sync python -m scripts.web.build_atlas_presentation
+```
+
+Oluşan `outputs/presentation/Orman-Atlasi-Sunum.html` dosyası tek başına
+açılır. Hava ve tehlike değerleri temsili, aylık nem değerleri tarihli
+araştırma çıktılarıdır. Canlı ekran, dönemi bitmiş nem kayıtlarını gizler.
+[Harita, veri kaynakları ve kullanım](web/forest-planner/README.md)
 
 ## Bitirme araştırması
 
@@ -54,3 +70,39 @@ bilgileriyle sonraki 30 günlük bitki nemi indeksini (NDMI) tahmin eder.
 [Model karşılaştırması](docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) ·
 [Araştırma planı](docs/research/RESEARCH_PLAN.md) ·
 [Proje belgeleri ve kod yapısı](docs/README.md)
+
+### Deneyi yeniden çalıştırma
+
+Aylık veri setinde toplam **531.115 satır ve 40 sütun** var. Model 28
+sütunu girdi olarak kullanır. Kalan sütunlar hedef, kimlik, dönem ve izleme
+bilgilerini taşır. Eğitim verileri ve model ağırlıkları depoda bulunmaz.
+
+[Onaylı veri paketine](docs/MONTHLY_NDMI_DATASET_DELIVERY_2026-12-09.md)
+sahipsen ZIP dosyasının yolunu belirt. Araştırma klasöründe onaylı
+dosyalar zaten varsa `--archive` seçeneğini ve yolunu kaldır.
+
+```bash
+uv run --no-sync python -m scripts.training.replay_monthly --execute --archive "aylik_bitki_ortusu_egitim_verisi_v1.zip"
+```
+
+Yedi adım her çalıştırmada yeni bir `outputs/replays/<kimlik>/` dizini
+kullanır. Veri kimliği, 2022 seçimi veya kayıtlı modelin dosya özeti
+eşleşmezse işlem durur. Başarılı çalışmanın ölçümleri `receipt.json`
+içindedir. 2023 daha önce değerlendirmede kullanılmıştır. Bu komut
+2025 final verisini açmaz.
+
+## Kalite kontrolleri
+
+```bash
+uv run --no-sync python -m pytest -q -rs
+npm test
+uv run --no-sync ruff check .
+uv run --no-sync ruff format --check .
+uv run --no-sync python scripts/quality/check_git_privacy.py --scope tracked
+uv build
+```
+
+Git kopyasında çalıştırılan kontroller, yerel araştırma arşivlerine
+ihtiyaç duyan testleri gerekçeleriyle atlar. Arşivler mevcutsa bu testler
+de çalışır. `npm run test:atlas` yalnızca Atlas arayüzünü sınar.
+[Otomatik denetim iş akışı](.github/workflows/release-checks.yml)

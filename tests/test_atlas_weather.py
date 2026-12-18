@@ -1,4 +1,5 @@
 from datetime import UTC, datetime, timedelta
+from http.client import IncompleteRead
 
 import pytest
 
@@ -58,6 +59,8 @@ def test_midnight_precipitation_ends_the_previous_day_and_missing_is_not_zero():
     "field,value",
     [
         ("utc_offset_seconds", 10800),
+        ("hourly_units", None),
+        ("hourly", None),
         ("longitude", 26.0),
         ("hourly_units", {"temperature_2m": "°F"}),
     ],
@@ -116,3 +119,39 @@ def test_weather_limits_new_location_requests():
     for i in range(20):
         assert service.for_days(28.3 + i * 0.001, 37.1, [DAY], NOW)["state"] == "available"
     assert service.for_days(28.4, 37.1, [DAY], NOW) == {"state": "busy"}
+
+
+def test_incomplete_response_releases_slot_and_allows_retry():
+    attempts = iter([False, True])
+
+    def fetch(*_):
+        if not next(attempts):
+            raise IncompleteRead(b"")
+        return {DAY: {}}
+
+    service = AtlasWeather(fetch)
+    assert service.for_days(*POINT, [DAY], NOW) == {"state": "unavailable"}
+    assert service.for_days(*POINT, [DAY], NOW + timedelta(minutes=2))["state"] == "available"
+
+
+@pytest.mark.parametrize("full", [True, False])
+def test_short_cycle_uses_only_a_complete_prior_cycle(full):
+    now = NOW + timedelta(hours=6)
+    latest = run_for(now)
+    assert latest.hour == 18
+    days = ["2026-12-10", "2026-12-11"]
+    calls = []
+
+    def fetch(lon, lat, run):
+        calls.append(run)
+        if run == latest:
+            return {days[0]: {"hours": 23}}
+        return {day: {"hours": 24} for day in (days if full else days[1:])}
+
+    service = AtlasWeather(fetch)
+    result = service.for_days(*POINT, days, now)
+    assert result["run_utc"] == (RUN if full else latest).isoformat()
+    assert result["days"][days[0]]["hours"] == (24 if full else 23)
+    assert (days[1] in result["days"]) == full
+    assert service.for_days(*POINT, days, now) == result
+    assert calls == [latest, RUN]

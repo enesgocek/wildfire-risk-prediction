@@ -43,10 +43,11 @@ def main():
         raise ValueError("Province boundaries must form a valid coverage")
     simplified = coverage_simplify(original, TOLERANCE_M)
     display = [
-        orient_polygons(set_precision(transform(to_degrees, part), 0.00001))
-        for part in simplified
+        orient_polygons(set_precision(transform(to_degrees, part), 0.00001)) for part in simplified
     ]
-    if any(part.is_empty or not part.is_valid for part in display) or not coverage_is_valid(display):
+    if any(part.is_empty or not part.is_valid for part in display) or not coverage_is_valid(
+        display
+    ):
         raise ValueError("Invalid simplified province boundaries")
     overlay = {
         "type": "FeatureCollection",

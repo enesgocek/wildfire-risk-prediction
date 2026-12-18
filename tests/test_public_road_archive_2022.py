@@ -35,6 +35,8 @@ def test_previous_costs_and_maximum_new_reservations_fit_768_mib():
         "road_tiled_download_v1/20261208T223007Z_e3b10662",
         "public_road_archive_download_v1/20261208T224515Z_81bfe1d7",
     ]
+    if not (ROOT / "outputs/reports/dataset" / names[0] / "state.json").is_file():
+        pytest.skip("Local road transfer receipts required")
     states = [
         json.loads(
             (ROOT / "outputs/reports/dataset" / name / "state.json").read_text(encoding="utf-8")

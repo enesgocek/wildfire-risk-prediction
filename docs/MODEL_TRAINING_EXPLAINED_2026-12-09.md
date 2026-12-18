@@ -57,8 +57,7 @@ X_train = learning[features]
 y_train = learning_target(learning, target, mode)
 y_tune = learning_target(tuning, target, mode)
 
-model.fit(X_train, y_train,
-          eval_set=[(tuning[features], y_tune)])
+model.fit(X_train, y_train, eval_set=[(tuning[features], y_tune)])
 raw = model.predict(tuning[features])
 predicted_ndmi = restore_ndmi(raw, tuning, mode)
 metrics = regression_errors(tuning[target], predicted_ndmi)

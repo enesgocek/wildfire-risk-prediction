@@ -24,8 +24,16 @@ models/**
 *.pkl
 *.joblib
 node_modules/
-web/forest-planner/atlas.webp
-web/forest-planner/atlas-roads.json
+.agents/
+.ruff_cache/
+*.ubj
+*.onnx
+*.parquet
+*.npy
+*.npz
+*.xgb
+*.safetensors
+*.ckpt
 .DS_Store
 Thumbs.db
 

@@ -1,9 +1,16 @@
-# Proje durum raporu — 14 Aralık 2026
+# Proje durum raporu — 18 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**18 Aralık, Orman Atlası teslim provası.** Web uygulaması artık Git
+kopyasındaki harita, hücre ve tarihli örneklerle kurulabiliyor. Yerel
+araştırma arşivleri yalnızca ilgili deneyler ve kapsamlı testler için
+gerekli. Canlı takvim, bölgesel NOAA endeksi ve aylık NDMI ayrı gösteriliyor.
+Çevrimdışı sunumdaki hava koşulları temsili. [Kurulum, sınamalar ve
+teslim kapsamı](ATLAS_RELEASE_2026-12-18.md).
 
 **14 Aralık, aylık veri ve sonuçların tekrar sayımı.** Üç ana dosyada
 531.115 satır, 40 sütun, 2.389 farklı hücre ve 342 başlangıç tarihi

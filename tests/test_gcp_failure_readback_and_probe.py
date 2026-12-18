@@ -18,6 +18,8 @@ SOURCE = ROOT / "outputs/gcp_acceleration/received/gcp_acceleration_failure_2026
 
 
 def test_actual_evidence_integrity_and_resource_readback():
+    if not SOURCE.is_file():
+        pytest.skip("Local research archive required: gcp_failure_readback_and_probe")
     report, data = reader.archive_contents(SOURCE)
     assert hashlib.sha256(SOURCE.read_bytes()).hexdigest() == (
         "f157cf60b334d4e815948721670f959ad49f2a350b3b7ff4c090eed07c39db27"

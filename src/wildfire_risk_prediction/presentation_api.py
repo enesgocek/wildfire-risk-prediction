@@ -73,26 +73,26 @@ class PresentationStore:
 
     def rows(self, query):
         if set(query) - {"cohort", "scenario", "province", "date", "grid", "offset", "limit"}:
-            raise QueryError("GeÃ§ersiz filtre.")
+            raise QueryError("Geçersiz filtre.")
         cohort, scenario = query.get("cohort"), query.get("scenario")
         if cohort not in self.cohorts or scenario not in self.scenarios:
-            raise QueryError("KayÄ±t grubu ve inceleme ayarÄ± seÃ§ilmelidir.")
+            raise QueryError("Kayıt grubu ve inceleme ayarı seçilmelidir.")
         province = query.get("province", "")
         if province and province not in self.provinces:
-            raise QueryError("GeÃ§ersiz il.")
+            raise QueryError("Geçersiz il.")
         stamp = query.get("date", "")
         if stamp:
             try:
                 if date.fromisoformat(stamp).isoformat() != stamp:
                     raise ValueError
             except ValueError as exc:
-                raise QueryError("Tarih YYYY-AA-GG biÃ§iminde olmalÄ±dÄ±r.") from exc
+                raise QueryError("Tarih YYYY-AA-GG biçiminde olmalıdır.") from exc
         try:
             offset, limit = int(query.get("offset", "0")), int(query.get("limit", "50"))
         except ValueError as exc:
-            raise QueryError("Sayfa bilgisi geÃ§ersiz.") from exc
+            raise QueryError("Sayfa bilgisi geçersiz.") from exc
         if not (0 <= offset <= 1000000 and 1 <= limit <= 200):
-            raise QueryError("Sayfa bÃ¼yÃ¼klÃ¼ÄŸÃ¼ 1â€“200 arasÄ±nda olmalÄ±dÄ±r.")
+            raise QueryError("Sayfa büyüklüğü 1–200 arasında olmalıdır.")
         rows = [
             r
             for r in self.partitions[cohort, scenario]
@@ -173,7 +173,7 @@ def make_handler(store, static=None):
             try:
                 raw = parse_qs(parsed.query, keep_blank_values=True)
                 if any(len(v) != 1 for v in raw.values()):
-                    raise QueryError("AynÄ± filtre birden fazla verilemez.")
+                    raise QueryError("Aynı filtre birden fazla verilemez.")
                 query = {k: v[0] for k, v in raw.items()}
                 if parsed.path in static and not query:
                     file, mime = static[parsed.path]
@@ -185,13 +185,13 @@ def make_handler(store, static=None):
                 elif parsed.path == "/api/cell-day" and set(query) == {"key"}:
                     self.reply(200, store.detail(query["key"]))
                 else:
-                    self.reply(404, {"error": "Sayfa bulunamadÄ±."})
+                    self.reply(404, {"error": "Sayfa bulunamadı."})
             except QueryError as exc:
                 self.reply(400, {"error": str(exc)})
             except KeyError:
-                self.reply(404, {"error": "KayÄ±t bulunamadÄ±."})
+                self.reply(404, {"error": "Kayıt bulunamadı."})
             except Exception:
-                self.reply(500, {"error": "Veri okunamadÄ±."})
+                self.reply(500, {"error": "Veri okunamadı."})
 
     return Handler
 

@@ -5,8 +5,13 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
-assert(process.env.RESEARCH_PROTOTYPE_DIR, 'Select the actual generated v3 prototype');
-const directory = path.resolve(process.env.RESEARCH_PROTOTYPE_DIR);
+const selected = process.env.RESEARCH_PROTOTYPE_V3_DIR || process.env.RESEARCH_PROTOTYPE_DIR;
+const directory = path.resolve(selected ||
+  'outputs/reports/dataset/historical_research_prototype_v3/20261124T173653Z_3a064f3e');
+if (!selected && !fs.existsSync(directory)) {
+  test('historical v3 interface', {skip: 'Local archive required'}, () => {});
+  return;
+}
 const html = fs.readFileSync(path.join(directory, 'inceleme.html'), 'utf8');
 const raw = fs.readFileSync(path.join(directory, 'review_data.js'), 'utf8').trimEnd();
 assert(raw.startsWith('globalThis.RESEARCH_DATA=') && raw.endsWith(';'));

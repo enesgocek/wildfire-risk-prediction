@@ -8,9 +8,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from scripts.web.serve_forest_planner import ASSETS, ROOT, WEB, build_planner, load
+from scripts.web.atlas_bundle import load_bundle
+from scripts.web.serve_forest_planner import ASSETS, ROOT, WEB, load
 from wildfire_risk_prediction.atlas_landscape import landscape_for_point
-from wildfire_risk_prediction.atlas_monthly_cells import load_monthly_cells, monthly_view
+from wildfire_risk_prediction.atlas_monthly import utc
 
 PLACE_KEYS = {"Muğla": "mugla", "İzmir": "izmir", "Antalya": "antalya", "Mersin": "mersin"}
 
@@ -21,16 +22,16 @@ def data_url(path):
 
 
 def snapshot(now):
-    planner, profiles = build_planner(recorded_evidence=False)
-    cells = load_monthly_cells(ROOT, planner.locations)
+    planner, profiles, cells = load_bundle()
     saved = []
     places = {}
     for cell in cells.values():
         point = cell["point"]
         location = planner.locations.resolve(point["longitude"], point["latitude"])
-        _, monthly = monthly_view(location, cells, now)
-        if monthly is None:
-            raise ValueError(f"No valid snapshot at build time for {point['name']}")
+        example = cell["example"]
+        if utc(example["generated_utc"]) > now:
+            continue
+        monthly = {**example, "geometry": cell["geometry"], "archived": True}
         places[PLACE_KEYS[point["name"]]] = point
         saved.append(
             {
@@ -39,8 +40,8 @@ def snapshot(now):
                 "monthly": monthly,
             }
         )
-    if set(places) != set(PLACE_KEYS.values()):
-        raise ValueError("The presentation requires the four validated sample areas")
+    if not saved:
+        raise ValueError("No dated examples available for the selected presentation date")
     return {
         "snapshotDate": now.astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat(),
         "places": places,

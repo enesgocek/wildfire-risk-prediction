@@ -13,13 +13,19 @@ from urllib.parse import parse_qs, urlsplit
 
 import pyarrow.parquet as pq
 
+if __package__ in (None, ""):
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.web.atlas_bundle import load_bundle
 from wildfire_risk_prediction.atlas_fire_weather import AtlasFireWeather
 from wildfire_risk_prediction.atlas_landscape import (
     PROFILE_COLUMNS,
     landscape_for_point,
     landscape_profiles,
 )
-from wildfire_risk_prediction.atlas_monthly_cells import load_monthly_cells, monthly_view
+from wildfire_risk_prediction.atlas_monthly_cells import monthly_view
 from wildfire_risk_prediction.atlas_noaa_fwi import CACHE_PATH, AtlasNoaaFwi
 from wildfire_risk_prediction.atlas_weather import AtlasWeather
 from wildfire_risk_prediction.core_transfer import digest
@@ -224,14 +230,10 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--open-browser", action="store_true", help="Open the preview when started")
     args = parser.parse_args()
-    if any(not asset.is_file() for asset in ASSETS.values()):
-        parser.error("Preview assets missing. Run npm ci (and see web/forest-planner/README.md).")
-    planner, profiles = build_planner(recorded_evidence=False)
-    try:
-        monthly_cells = load_monthly_cells(ROOT, planner.locations)
-    except (OSError, ValueError, TypeError, KeyError):
-        monthly_cells = {}
-        print("Monthly examples could not be verified.", flush=True)
+    missing = [name for name, asset in ASSETS.items() if not asset.is_file()]
+    if missing:
+        parser.error(f"Eksik dosyalar: {missing}. Kurulum için web/forest-planner/README.md")
+    planner, profiles, monthly_cells = load_bundle()
     with (
         closing(AtlasFireWeather()) as fire_weather,
         ThreadingHTTPServer(

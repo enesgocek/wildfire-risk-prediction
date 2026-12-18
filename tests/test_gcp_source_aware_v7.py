@@ -94,6 +94,8 @@ def test_registry_cannot_add_arbitrary_exclusion_even_with_supplied_hash(tmp_pat
 
 
 def test_three_phases_partition_original_catalogue_without_changing_source_objects():
+    if not (ROOT / "outputs/gcp_production/package/production_manifest.json").is_file():
+        pytest.skip("Local research archive required: gcp_source_aware_v7")
     spec = json.loads(
         (ROOT / "outputs/gcp_production/package/production_manifest.json").read_bytes()
     )

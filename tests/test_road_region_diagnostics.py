@@ -131,6 +131,8 @@ def test_worker_is_importable_by_spawn_without_private_command_arguments():
 
 
 def test_previous_spent_bytes_are_carried_without_editing_failed_run():
+    if not (ROOT / driver.FAILED).is_file():
+        pytest.skip("Local research archive required: road_region_diagnostics")
     before = digest(ROOT / driver.FAILED)
     contract, runtime, sha = driver.prepare_contract()
     assert digest(ROOT / driver.FAILED) == before == driver.FAILED_SHA

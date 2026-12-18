@@ -40,7 +40,9 @@ def neighboring_cities():
                 continue
             lat, lon = map(float, row[4:6])
             if SOUTH < lat < NORTH and WEST < lon < EAST:
-                cities.append({"name": row[1], "latitude": lat, "longitude": lon, "kind": "context"})
+                cities.append(
+                    {"name": row[1], "latitude": lat, "longitude": lon, "kind": "context"}
+                )
     return cities
 
 
@@ -53,7 +55,8 @@ def regional_roads(archive):
         lines = segments.explode(index_parts=False).simplify(0.002)
         groups[kind] = [
             [[round(lat, 4), round(lon, 4)] for lon, lat in line.coords]
-            for line in lines if not line.is_empty and line.geom_type == "LineString"
+            for line in lines
+            if not line.is_empty and line.geom_type == "LineString"
         ]
         if not groups[kind]:
             raise ValueError(f"Missing road class: {kind}")
@@ -93,8 +96,11 @@ def main():
     cover = np.zeros_like(relief)
     with rasterio.open(CLC) as source:
         reproject(
-            rasterio.band(source, 1), cover, dst_crs="EPSG:3857",
-            dst_transform=transform, resampling=Resampling.nearest,
+            rasterio.band(source, 1),
+            cover,
+            dst_crs="EPSG:3857",
+            dst_transform=transform,
+            resampling=Resampling.nearest,
         )
     # Raster values 23–25 correspond to CLC 311, 312, 313. Keep shrubs separate.
     water = (cover >= 40) & (cover <= 44)
@@ -110,7 +116,9 @@ def main():
     roads["cities"] = neighboring_cities()
     output = WEB / "atlas.webp"
     Image.fromarray(image).save(output, quality=85, method=5)
-    (WEB / "atlas-roads.json").write_text(json.dumps(roads, separators=(",", ":")), encoding="utf-8")
+    (WEB / "atlas-roads.json").write_text(
+        json.dumps(roads, separators=(",", ":")), encoding="utf-8"
+    )
     print({kind: len(lines) for kind, lines in roads.items()})
     print(f"{output.name}: {WIDTH}×{height}, {output.stat().st_size:,} bytes")
 

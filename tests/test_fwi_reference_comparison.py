@@ -56,13 +56,19 @@ def test_credit_accounts_for_ties_without_negative_labels():
     assert pair_credit([], [], [])["auxiliary_pair_AUC"] is None
 
 
-def test_execution_scope_cannot_authorize_fit_final_merge_or_new_years():
+def test_execution_scope_cannot_authorize_fit_final_merge_or_new_years(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[1]
     path = root / "scripts/quality/run_fwi_reference_comparison.py"
     spec = importlib.util.spec_from_file_location("fwi_comparison_scope", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     config = json.loads((root / "configs/fwi_reference_comparison_execution_v1.json").read_bytes())
+    if not module.PLAN.is_file():
+        # Exercise scope restrictions even without the original receipt.
+        plan = tmp_path / "plan.json"
+        plan.write_bytes(b"{}")
+        monkeypatch.setattr(module, "PLAN", plan)
+        config["proposal_sha256"] = module.digest(plan)
     module.validate(config)
     for name in (
         "new_model_fitting_authorized",

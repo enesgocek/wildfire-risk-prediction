@@ -33,8 +33,13 @@ PERIODS = [
     },
 ]
 LEGACY = {
-    "outputs/reports/dataset/research_assembly_review_v1/20261207T171802Z_ddc70e99/research_review.parquet": "b8f389c97f8cd3c7bbd7d90cd33d08e12d989ea29916f8316277909ec99db694",
-    "configs/forest_conditions_product_direction_v1.json": "2db29b7bb3a46c8d160889596d1f687dcacddef991f630cb4d1bdf29026a1f90",
+    (
+        "outputs/reports/dataset/research_assembly_review_v1/"
+        "20261207T171802Z_ddc70e99/research_review.parquet"
+    ): "b8f389c97f8cd3c7bbd7d90cd33d08e12d989ea29916f8316277909ec99db694",
+    "configs/forest_conditions_product_direction_v1.json": (
+        "2db29b7bb3a46c8d160889596d1f687dcacddef991f630cb4d1bdf29026a1f90"
+    ),
 }
 
 

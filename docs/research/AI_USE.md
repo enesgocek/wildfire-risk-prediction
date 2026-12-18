@@ -6,6 +6,12 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+14–18 Aralık tarihleri arasında asistan, teslim öncesi kod ve gizlilik
+denetimlerini yürüttü. Gösterim paketini, eğitim adımlarının yeniden
+çalıştırılmasını ve otomatik testleri hazırladı. 14 Aralık'ta yerel
+deneyler mevcut seçim kurallarıyla tekrarlandı. Önceden incelenmiş 2023
+sonuçlarının yeniden üretimi bağımsız bir bilimsel doğrulama sağlamaz.
+
 13 Aralık’ta asistan günlük yangın tehlikesi ve yeni yangın tahmini
 üzerine kaynakları yerel deneylerle karşılaştırıp ürün kapsamı için
 öneri hazırladı. Bu incelemede yeni model eğitilmedi.

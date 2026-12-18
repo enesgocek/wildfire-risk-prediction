@@ -5,6 +5,7 @@ import math
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from http.client import HTTPException
 from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -26,9 +27,19 @@ CYCLE_NAME = re.compile(r"gefs_fwi_(\d{8})_00z_ensmean\.nc")
 MAX_BYTES = 96 * 1024**2
 MAX_RUN_AGE = timedelta(hours=72)
 CHECK_INTERVAL = timedelta(hours=6)
+RETRY_INTERVAL = timedelta(minutes=5)
 # Native centers from 42°N to 34°N and 24°E to 38°E.
 REGION = (slice(None), slice(96, 113), slice(48, 77))
-SOURCE_ERRORS = (OSError, URLError, ValueError, TypeError, KeyError, ImportError, OverflowError)
+SOURCE_ERRORS = (
+    HTTPException,
+    OSError,
+    URLError,
+    ValueError,
+    TypeError,
+    KeyError,
+    ImportError,
+    OverflowError,
+)
 
 
 def cycle_start(filename):
@@ -116,6 +127,8 @@ class RegionalForecast:
             value = float(self.values[offset, row, column])
             if math.isfinite(value) and value >= 0:
                 values[day.isoformat()] = value
+        if not values:
+            return {"state": "unavailable"}
         return {
             "state": "available",
             "provider": "NOAA/CPC · GEFS",
@@ -132,6 +145,8 @@ def latest_filename(opener):
     if len(body) > 2 * 1024**2:
         raise ValueError("NOAA catalog exceeds size limit")
     catalog = json.loads(body)
+    if not isinstance(catalog["dates"], list) or not catalog["dates"]:
+        raise ValueError("empty NOAA catalog")
     day = catalog["dates"][0]
     entry = catalog["datasets"][day]["netcdf"]
     filename = entry["path"]
@@ -182,6 +197,7 @@ class AtlasNoaaFwi:
         return None
 
     def _refresh(self, now):
+        delay = RETRY_INTERVAL
         try:
             opener = build_opener(FixedEndpoint())
             filename = latest_filename(opener)
@@ -190,6 +206,7 @@ class AtlasNoaaFwi:
                 return
             with self.lock:
                 if self.forecast and self.forecast.run >= run:
+                    delay = CHECK_INTERVAL
                     return
             self.cache.mkdir(parents=True, exist_ok=True)
             with TemporaryDirectory(dir=self.cache) as folder:
@@ -201,10 +218,12 @@ class AtlasNoaaFwi:
                 partial.replace(self.cache / ROLLING_FILE)
             with self.lock:
                 self.forecast = forecast
+                delay = CHECK_INTERVAL
         except SOURCE_ERRORS:
             pass
         finally:
             with self.lock:
+                self.check_again = now + delay
                 self.refreshing = False
 
     def for_days(self, longitude, latitude, days, now):
@@ -214,7 +233,6 @@ class AtlasNoaaFwi:
             return {"state": "unavailable"}
         with self.lock:
             if not self.refreshing and now >= self.check_again:
-                self.check_again = now + CHECK_INTERVAL
                 self.refreshing = True
                 Thread(target=self._refresh, args=(now,), daemon=True).start()
             forecast = self.forecast

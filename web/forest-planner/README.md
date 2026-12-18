@@ -17,11 +17,13 @@ sunucusu başlatılamaz.
 `outputs/presentation/Orman-Atlasi-Sunum.html` dosyasını çift tıklamak
 yeterlidir. Aynı harita, yer araması ve gün seçimi dosyanın içinde
 çalışır. Renkli takvim ve hava karşılaştırması temsili senaryoya,
-dört alanın NDMI ve arazi bilgileri tarihli proje kayıtlarına dayanır.
+NDMI ve arazi kartları tarihli proje kayıtlarına dayanır.
+Süresi geçen NDMI arşivde kendi tarihleriyle gösterilir.
 Örnek hafta, dosyanın Türkiye saatine göre hazırlandığı gün başlar.
 Tarihler dosya daha sonra açıldığında sabit kalır.
 
-Projenin kendi çalışma klasöründe `npm ci` ile ön yüz paketlerini kur.
+Proje kökünde Python 3.12 ile `uv sync --locked --extra current-inputs`
+ve Node.js 26 veya üstüyle `npm ci` çalıştır.
 Ardından PowerShell'de şu komutu çalıştır ve çıkan yerel adresi aç.
 
 ```powershell
@@ -38,6 +40,10 @@ seçebilir, Esc ile menüyü kapatabilirsin.
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
+06 veya 18 UTC hava tahmini takvimin sonuna kadar uzanmıyorsa, altı saat
+önceki tahminin istenen bütün günleri kapsayıp kapsamadığı kontrol edilir.
+Tam kapsam varsa tek bir önceki çalıştırma kullanılır. Kartta o çalıştırmanın
+başlangıcı görünür. Farklı çalıştırmalardan saatler birleştirilmez.
 Takvim haritanın altındadır. Seçili günün ayrıntısı geniş ekranda
 haritanın yanında, telefonda takvimin altında açılır.
 Hava tahmini ve yerel arazi, NDMI ve bölgesel FWI bilgileri bağımsız
@@ -52,7 +58,8 @@ NOAA/CPC GEFS değerini, kaynağı ve Türkiye saatiyle model başlangıcı ile
 üretim saatlerini gösterir. FWI sayısı en yakın 0,5° ızgara
 merkezine aittir. NOAA’nın küresel dosyası yerelde saklanır
 ve konum eşleştirmesi cihazda yapılır. Güncel sayfa açıksa
-sunucu en çok altı saatte bir NOAA kataloğuna bakar ve
+sunucu başarılı bir kontrolden altı saat, başarısız bir denemeden
+beş dakika sonra yeni talep geldiğinde NOAA kataloğuna bakar ve
 yeni bir 00 UTC koşusu varsa tek dosya indirir. Koşu 72 saatlik
 yaşa ulaştığında veya seçili gün için değer bulunmadığında kısa
 bir durum mesajı görünür. NOAA kartı için `uv sync --locked --extra current-inputs`
@@ -133,8 +140,23 @@ rasteri ve GeoNames TR.zip proje dizinlerinde hazırken
 Arşivler [Natural Earth yolları](https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_roads.zip),
 [rölyef](https://naturalearth.s3.amazonaws.com/50m_raster/GRAY_50M_SR.zip)
 ve [Natural Earth kıyı indirmesi](https://naturalearth.s3.amazonaws.com/50m_physical/ne_50m_land.zip)
-adreslerinde bulunur. Üretici kaynak kimliklerini doğrular. Sunucunun konum ve kaynak
-kontrolü için mevcut proje veri ve denetim çıktıları gerekir.
+adreslerinde bulunur. Üretici kaynak kimliklerini doğrular. Günlük kullanımda bu arşivler
+gerekmez. Sunucu `web/forest-planner/data/manifest.json` ile birlikte
+gelen harita ve hücre dosyalarını SHA-256 üzerinden doğrular.
+
+### Gösterim paketini yeniden üretme
+
+2.889 hücrenin sınırları FAO GAUL 2025 çalışma alanına göre kırpılmıştır.
+Arazi kartı Copernicus CGLS-LC100 Collection 3 (2017) ve çalışmanın
+arazi özetlerini, aylık kart Landsat ve meteoroloji verilerinden üretilen
+dört tarihli örneği kullanır. [Veri kaynakları](../../docs/PROJECT.md)
+
+Araştırma klasöründeki doğrulanmış kaynaklardan yeni bir aday üretmek için
+`python -m scripts.web.atlas_bundle --export outputs/atlas-aday` çalıştırılır.
+Hedef dizin yeni olmalıdır. Bu komut dağıtılan paketin üzerine yazmaz.
+Harita görseli, yol ve yer dosyalarının kimlikleri de pakete bağlıdır.
+İçerik değiştiğinde kaynağı, sayımları ve dosya kimliklerini tekrar
+kontrol et. Haritayı yeniden üretme adımları yalnızca geliştirme içindir.
 
 Çalışma için [tasarım kaydı](../../docs/FOREST_ATLAS_WEB_2026-12-09.md)
 ve [günlük ve aylık kaynak doğrulaması](../../docs/FOREST_ATLAS_SOURCE_VERIFICATION_2026-12-10.md).

@@ -88,17 +88,6 @@ def monthly_example(estimate, satellite):
     }
 
 
-def load_monthly_example(root):
-    receipt = json.loads(
-        (root / "configs/monthly_ndmi_current_source_receipt_v1.json").read_bytes()
-    )
-    artifacts = receipt["artifacts"]
-    return monthly_example(
-        read_artifact(root, artifacts["diagnostic_report"]),
-        read_artifact(root, artifacts["satellite_report"]),
-    )
-
-
 def dated_example(record, receipt):
     """Validate a saved diagnostic. The reference is not the release time."""
     cutoff = utc(record["reference_cutoff_utc"])
@@ -164,11 +153,6 @@ def dated_example(record, receipt):
         "past_ndmi": past,
         "experimental_ndmi": prediction,
     }
-
-
-def load_dated_example(root):
-    receipt = json.loads((root / "configs/atlas_monthly_example_v2.json").read_bytes())
-    return dated_example(read_artifact(root, receipt), receipt)
 
 
 def monthly_for_point(location, example, now):

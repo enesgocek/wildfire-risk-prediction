@@ -4,6 +4,7 @@ import json
 import math
 from collections import OrderedDict, deque
 from datetime import UTC, timedelta
+from http.client import HTTPException
 from threading import Lock
 from urllib.error import URLError
 from urllib.parse import urlencode
@@ -56,6 +57,10 @@ def precipitation_by_day(data, run, length):
 
 
 def read_daily_weather(data, run, longitude, latitude):
+    if not isinstance(data, dict) or any(
+        not isinstance(data.get(field), dict) for field in ("hourly_units", "hourly")
+    ):
+        raise ValueError("invalid weather payload")
     if data["utc_offset_seconds"] != 0 or any(
         data["hourly_units"].get(key) != unit for key, unit in UNITS.items()
     ):
@@ -66,6 +71,8 @@ def read_daily_weather(data, run, longitude, latitude):
     ):
         raise ValueError("forecast grid is too far from requested point")
     hourly = data["hourly"]
+    if not all(isinstance(hourly.get(field), list) for field in ("time", *UNITS)):
+        raise ValueError("invalid forecast series")
     times = hourly["time"]
     if not 1 <= len(times) <= MAX_HOURS or any(len(hourly[key]) != len(times) for key in UNITS):
         raise ValueError("unexpected forecast length")
@@ -142,6 +149,24 @@ class AtlasWeather:
         last_day = (run + (MAX_HOURS - 1) * HOUR).astimezone(ZONE).date().isoformat()
         if min(requested_days) > last_day:
             return {"state": "unavailable"}
+        latest = self._for_run(point, run, requested_days, now)
+        # Some intermediate runs stop before the end of a seven-day calendar.
+        # Keep a single issued forecast. Never fill gaps by mixing hours or cycles.
+        if (
+            run.hour in (6, 18)
+            and latest["state"] == "available"
+            and max(latest["days"], default="") < max(requested_days)
+        ):
+            previous = self._for_run(point, run - timedelta(hours=6), requested_days, now)
+            if (
+                previous["state"] == "available"
+                and set(previous["days"]) == set(requested_days)
+                and len(previous["days"]) > len(latest["days"])
+            ):
+                return previous
+        return latest
+
+    def _for_run(self, point, run, requested_days, now):
         key = (*point, run)
         with self.lock:
             cached = self.cache.get(key)
@@ -163,7 +188,7 @@ class AtlasWeather:
         try:
             data = self.fetch(*point, run)
             result = {"state": "available", "run_utc": run.isoformat(), "days": data}
-        except (URLError, OSError, ValueError, TypeError, KeyError):
+        except (HTTPException, URLError, OSError, ValueError, TypeError, KeyError, OverflowError):
             pass
         finally:
             with self.lock:

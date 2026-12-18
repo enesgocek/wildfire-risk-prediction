@@ -128,6 +128,10 @@ def test_local_rehearsal_keeps_original_sources_intact(tmp_path):
         ]
     }
     target = tmp_path / "job/native/raw"
+    try:
+        (tmp_path / "hardlink-probe").hardlink_to(source)
+    except PermissionError:
+        pytest.skip("Filesystem does not permit creation of hard links")
     runner.link_local_sources(manifest, original, target)
     assert (target / source.name).samefile(source)
     assert source.read_bytes() == b"fixed source"

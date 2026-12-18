@@ -33,9 +33,11 @@ test('quality explains partial coverage without inventing cloud cause', () => {
   const a=row('2022-01-01','four_province','a',false);a.quality=[0.03,true,false];
   assert.equal(core.qualityReasons(a).length,2);assert(!core.qualityReasons(a).join(' ').includes('bulut'));
 });
-if(process.env.RESEARCH_PAYLOAD_PATH) {
+const archived = 'outputs/reports/dataset/historical_research_prototype_v1/20261123T144811Z_555ee371/review_data.js';
+const payloadPath = process.env.RESEARCH_PAYLOAD_PATH || archived;
+if(process.env.RESEARCH_PAYLOAD_PATH || require('node:fs').existsSync(archived)) {
   test('actual frozen payload has exact filter counts and unchanged 2022-only scope', () => {
-    const raw=fs.readFileSync(process.env.RESEARCH_PAYLOAD_PATH,'utf8').trimEnd();
+    const raw=fs.readFileSync(payloadPath,'utf8').trimEnd();
     assert(raw.startsWith('globalThis.RESEARCH_DATA=')&&raw.endsWith(';'));
     const data=JSON.parse(raw.slice('globalThis.RESEARCH_DATA='.length,-1));
     assert.equal(data.records.length,8956);

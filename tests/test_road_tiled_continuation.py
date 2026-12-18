@@ -25,6 +25,8 @@ def test_exact_box_union_without_area_overlap(bounds):
 
 
 def test_reuses_successful_antalyan_source_and_only_partitions_the_remaining_seven():
+    if not (ROOT / driver.SOURCE_RUN / "state.json").is_file():
+        pytest.skip("Local research archive required: road_tiled_continuation")
     contract, runtime, _ = driver.prepare_contract()
     assert len(runtime["queries"]) == 28
     assert len(contract["partition_proof"]) == 7
@@ -39,6 +41,8 @@ def test_reuses_successful_antalyan_source_and_only_partitions_the_remaining_sev
 
 
 def test_all_previous_consumption_included_in_hard_budget():
+    if not (ROOT / driver.SOURCE_RUN / "state.json").is_file():
+        pytest.skip("Local research archive required: road_tiled_continuation")
     contract, runtime, sha = driver.prepare_contract()
     assert contract["previous_consumed_bytes"] == 36_826_766
     assert runtime["body_budget_bytes"] + contract["previous_consumed_bytes"] == 512 * 1024**2

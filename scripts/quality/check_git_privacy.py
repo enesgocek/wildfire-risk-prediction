@@ -10,8 +10,11 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[2]
 MAX_BYTES = 2 * 1024 * 1024
-# Only the reviewed browser captures may pass the binary check at these paths.
-REVIEWED_SCREENSHOTS = {
+# Exact path and reviewed bytes only. A regenerated image requires a new review.
+REVIEWED_ASSETS = {
+    "web/forest-planner/atlas.webp": (
+        "0478e8e43cc713656427e2174be9f56ce5293214a592d7d2355a85e5854e7cbc"
+    ),
     "docs/assets/atlas/atlas-desktop.jpg": (
         "1e2516910890cf99ae02da1507488ef106f00e1c61ce3df75206ce5ffdf76a56"
     ),
@@ -50,7 +53,9 @@ def findings(name, content):
     result = []
     if (
         lower.startswith(("outputs/", "data/raw/", "data/interim/", "data/processed/", "models/"))
-        or any(p.lower() in {".aws", ".codex", ".venv", "node_modules"} for p in path.parts)
+        or any(
+            p.lower() in {".agents", ".aws", ".codex", ".venv", "node_modules"} for p in path.parts
+        )
         or (basename.startswith(".env") and basename != ".env.example")
         or basename in {"drive_connection.json", "credentials.json", "token.json", ".netrc"}
         or (basename.startswith("client_secret") and path.suffix.lower() == ".json")
@@ -71,14 +76,29 @@ def findings(name, content):
             ".parquet",
             ".pkl",
             ".joblib",
+            ".ubj",
+            ".onnx",
+            ".npy",
+            ".npz",
+            ".xgb",
+            ".safetensors",
+            ".ckpt",
+            ".pt",
+            ".pth",
             ".sqlite",
             ".db",
         }
     ):
         result.append({"path": name, "rule": "private_or_bulk_path"})
-    if len(content) > MAX_BYTES:
+    # The public FAO GAUL study boundary predates the size cap. No other bytes qualify.
+    reviewed_boundary = (
+        name == "data/aoi/aoi.geojson"
+        and hashlib.sha256(content).hexdigest()
+        == "d727a6c1e320650a47fd18c7077af847a82d4c99cdc87e49a3c32cb144ea7c22"
+    )
+    if len(content) > MAX_BYTES and not reviewed_boundary:
         result.append({"path": name, "rule": "oversized_blob"})
-    if b"\0" in content and hashlib.sha256(content).hexdigest() != REVIEWED_SCREENSHOTS.get(name):
+    if b"\0" in content and hashlib.sha256(content).hexdigest() != REVIEWED_ASSETS.get(name):
         result.append({"path": name, "rule": "binary_blob_requires_review"})
     for rule, pattern in RULES.items():
         for match in pattern.finditer(content):
@@ -89,7 +109,10 @@ def findings(name, content):
 
 
 def scan(scope):
-    if scope == "staged":
+    if scope == "tracked":
+        names = paths(git("ls-files", "-z"))
+        blobs = [(name, (ROOT / name).read_bytes()) for name in names]
+    elif scope == "staged":
         names = paths(git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"))
         blobs = [(name, git("show", f":{name}")) for name in names]
     else:
@@ -117,7 +140,7 @@ def scan(scope):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--scope", choices=["working", "staged"], default="staged")
+    parser.add_argument("--scope", choices=["working", "staged", "tracked"], default="staged")
     args = parser.parse_args()
     report = scan(args.scope)
     print(json.dumps(report, indent=2))

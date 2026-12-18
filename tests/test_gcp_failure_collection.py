@@ -21,6 +21,8 @@ CONTROLLER = ROOT / "outputs/gcp_acceleration/package"
 
 @pytest.fixture
 def capture(tmp_path):
+    if not (CONTROLLER / "month_manifest.zip").is_file():
+        pytest.skip("Local research archive required: gcp_failure_collection")
     work = tmp_path / "wildfire-gcp-production-v1"
     meta = work / "months/2023-10/metadata"
     meta.mkdir(parents=True)

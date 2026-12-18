@@ -311,7 +311,11 @@ def run(plan_path, prompt):
             "cloud_jobs_started": 0,
         },
     )
-    print("Sonuc klasoru:", out.relative_to(ROOT).as_posix(), flush=True)
+    print(
+        "Sonuc klasoru:",
+        (out.relative_to(ROOT) if out.is_relative_to(ROOT) else out).as_posix(),
+        flush=True,
+    )
     if state != "child_completed":
         code = "unclassified"
         failure_path = out / "failure.json"

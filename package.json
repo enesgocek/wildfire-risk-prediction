@@ -3,6 +3,7 @@
   "private": true,
   "description": "Offline DOM and interaction tests for the local research prototype",
   "scripts": {
+    "test": "node --test tests/js/*.test.cjs",
     "test:atlas": "node --test tests/js/forest_planner_dom.test.cjs",
     "test:prototype-core": "node --test tests/js/research_prototype.test.cjs",
     "test:prototype-dom": "node --test tests/js/research_prototype_dom.test.cjs"

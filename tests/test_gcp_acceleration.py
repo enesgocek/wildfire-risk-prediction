@@ -638,6 +638,8 @@ def test_real_acceleration_archive_readback_and_gate(tmp_path, acceleration_read
 
 
 def test_manual_guide_installer_and_overwrite_rejection(tmp_path, monkeypatch):
+    if not (ROOT / "outputs/gcp_acceleration/wildfire_gcp_acceleration.zip").is_file():
+        pytest.skip("Local research archive required: gcp_acceleration")
     package = ROOT / "outputs/gcp_acceleration/wildfire_gcp_acceleration.zip"
     guide = (ROOT / "docs/GCP_ACCELERATION_2026-10-08.md").read_text(encoding="utf-8")
     program = re.search(r"(?s)```bash\n.*?<<'PY'\n(.*?)\nPY\n```", guide)[1]
@@ -653,6 +655,8 @@ def test_manual_guide_installer_and_overwrite_rejection(tmp_path, monkeypatch):
 
 
 def test_pinned_controller_rejects_changed_member_before_import(tmp_path, monkeypatch):
+    if not (ROOT / "outputs/gcp_acceleration/wildfire_gcp_acceleration.zip").is_file():
+        pytest.skip("Local research archive required: gcp_acceleration")
     with zipfile.ZipFile(
         ROOT / "outputs/gcp_acceleration/wildfire_gcp_acceleration.zip"
     ) as archive:

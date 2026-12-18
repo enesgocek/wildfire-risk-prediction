@@ -1,0 +1,40 @@
+name: Atlas release checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    # Use standard hosted runners only on the public project.
+    if: github.event.repository.private == false
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: python scripts/quality/check_git_privacy.py --scope tracked
+      - run: python -m pip install uv==0.12.21
+      - run: uv sync --locked --extra current-inputs
+      - run: npm ci --ignore-scripts
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync python -m pytest -q -rs --tb=short
+      - run: npm test
+      - run: uv run --no-sync python -m scripts.web.build_atlas_presentation
+      - run: uv build

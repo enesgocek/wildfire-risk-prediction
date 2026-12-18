@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "wildfire-risk-prediction"
 version = "0.1.0"
-description = "Antalya, Mugla, Izmir ve Mersin icin 24 saatlik yangin riski arastirma projesi"
+description = "Orman Atlası — bölgesel yangın hava endeksi ve aylık bitki nemi araştırması"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
@@ -50,3 +50,7 @@ cache-dir = "outputs/cache/ruff"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.format]
+# Exact bytes pinned in configs/monthly_ndmi_current_diagnostic_v1.json. Lint still runs.
+exclude = ["scripts/quality/run_current_monthly_diagnostic.py"]

@@ -77,6 +77,8 @@ def test_wrapper_keeps_original_failure_and_hides_ids_urls(capsys):
 
 
 def test_original_package_is_verified_before_import_or_connection():
+    if not (ROOT / "outputs/gcp_production/package/production_manifest.json").is_file():
+        pytest.skip("Local research archive required: gcp_production_manifest_diagnosis")
     actual = ROOT / "outputs/gcp_production/package"
     assert doctor.verify_package(actual)["months"][0] == "2023-08"
 

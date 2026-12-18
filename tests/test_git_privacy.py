@@ -13,7 +13,17 @@ SPEC.loader.exec_module(privacy)
 
 @pytest.mark.parametrize(
     "name",
-    [".env", "outputs/report.json", "data/raw/source.csv", "credentials.json", "private.docx"],
+    [
+        ".env",
+        ".agents/a",
+        "model.ubj",
+        "backup.onnx",
+        "table.npz",
+        "outputs/report.json",
+        "data/raw/source.csv",
+        "credentials.json",
+        "private.docx",
+    ],
 )
 def test_private_paths_are_blocked_even_if_git_tracks_them(name):
     assert privacy.findings(name, b"harmless")[0]["rule"] == "private_or_bulk_path"
@@ -39,6 +49,14 @@ def test_reviewed_screenshot_requires_the_exact_path_and_bytes():
         assert {"path": candidate, "rule": "binary_blob_requires_review"} in privacy.findings(
             candidate, blob
         )
+
+
+def test_only_reviewed_boundary_and_map_are_accepted():
+    for name in ("data/aoi/aoi.geojson", "web/forest-planner/atlas.webp"):
+        blob = (PATH.parents[2] / name).read_bytes()
+        assert not privacy.findings(name, blob)
+        assert privacy.findings(name, blob + b"changed")
+        assert privacy.findings("other/" + name, blob)
 
 
 def test_staged_scan_reads_exact_index_blob(monkeypatch):

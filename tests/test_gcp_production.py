@@ -22,6 +22,8 @@ drive = importlib.import_module("production_drive_store")
 
 @pytest.fixture(scope="module")
 def legacy():
+    if not (ROOT / "outputs/cloud_summer/l2_summer_B_bundle.zip").is_file():
+        pytest.skip("Local research archive required: gcp_production")
     path = ROOT / "outputs/cloud_summer/l2_summer_B_bundle.zip"
     with zipfile.ZipFile(path) as archive:
         manifest = json.loads(archive.read("summer/manifest.json"))
