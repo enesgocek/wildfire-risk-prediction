@@ -6,6 +6,12 @@ sürer; bu kayıt imzalanmış beyan veya danışman onayı değildir.
 
 ## Kullanım kapsamı
 
+18 Aralık'ta asistan sabit ayarlarla il dışlama deneyini, ardışık
+tarihlerle yeniden örneklemeyi ve uydu tespitlerinin betimsel
+karşılaştırmasını kodlayıp çalıştırdı. USGS dosyalarının doğrulanması
+ve aylık adayların yeniden hesaplanması için araçları genişletti,
+çevrimdışı sunumu tarayıcıda sınadı. Kayıtlı model korundu.
+
 18 Aralık'ta asistan, EFFIS'in tarih açıklamasını ve hizmetin kamuya
 açık belgelerini inceledi. Nokta ve harita okumalarını karşılaştıran kodu,
 takvimin sayısal görünümünü ve testleri hazırladı. Araştırmacı erişim

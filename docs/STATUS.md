@@ -5,6 +5,14 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**18 Aralık, bölge sınaması ve sunum.** 2023'te 86.498 kayıtta
+önceki ayın nem indeksini sabit alan yönteme göre hata azalması
+asıl modelde %27,44, sırayla bir ili eğitimden çıkarınca %14,32.
+FIRMS eşleşmeleri betimsel tutuldu. Dört aylık örnek tekrar üretildi
+ve Ocak sunumu çevrimdışı sınandı. 15 Aralık güncellemesi için üç
+Landsat ürünü ve 14 Aralık sonuna kadar saatlik hava verisi bekleniyor.
+[Yöntem ve bulgular](ATLAS_VALIDATION_2026-12-18.md).
+
 **18 Aralık, EFFIS yanıtı ve tarihli endeks.** Canlı takvime isteğe
 bağlı EFFIS FWI seçeneği eklendi. Dört örnek noktada 18–24 Aralık
 için 28 nokta değeri aynı servisin harita değerleriyle eşleşti.

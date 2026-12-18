@@ -68,8 +68,13 @@ bilgileriyle sonraki 30 günlük bitki nemi indeksini (NDMI) tahmin eder.
 | Ayrı değerlendirme · 2023 | 86.498 kayıt |
 | Seçilen model | 1.200 ağaçlı XGBoost |
 | 2023 ortalama mutlak hata | 0,01978 NDMI · Önceki 30 günün NDMI değerini sabit alan referansa göre %27,44 daha düşük |
+| Sırayla bir il eğitim dışında bırakıldığında | 0,02336 NDMI · Aynı referansa göre %14,32 daha düşük |
+
+Her iki karşılaştırma da daha önce incelenen 2023 kayıtlarına dayanıyor.
+Yüzdeler bitki nemi tahminindeki hata azalmasını ölçüyor.
 
 [Model karşılaştırması](docs/MONTHLY_NDMI_OPTIMIZATION_2026-12-09.md) ·
+[İl sınaması ve uydu tespitleri](docs/ATLAS_VALIDATION_2026-12-18.md) ·
 [Araştırma planı](docs/research/RESEARCH_PLAN.md) ·
 [Proje belgeleri ve kod yapısı](docs/README.md)
 

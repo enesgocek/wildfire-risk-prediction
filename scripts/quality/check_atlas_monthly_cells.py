@@ -21,7 +21,9 @@ from scripts.quality.run_landsat_spatial_compatibility import save
 from scripts.quality.verify_atlas_ndmi_december_provinces import (
     NEWER,
     REFERENCE,
+    output_base,
     replay_satellite,
+    scope_for,
     weather_cell,
 )
 from scripts.web.serve_forest_planner import ROOT, build_planner, load
@@ -112,8 +114,64 @@ def prepare_candidate(config, path):
         config["cells"][key]["run"] = "dec08"
 
 
+def stage_refresh(config, report_path, satellite_path):
+    """Prepare a local candidate. Never advance an unscored cell or publish automatically."""
+    path, satellite_path = report_path.resolve(), satellite_path.resolve()
+    require(
+        path.name == "readback.json"
+        and satellite_path.name == "satellite.json"
+        and path.parent.parent == satellite_path.parent.parent
+        and path.parent.parent
+        in {output_base(NEWER.replace(day=d)).resolve() for d in (15, 22, 29)},
+        "candidate_path",
+    )
+    report = load(path)
+    reference = utc(report["reference_utc"])
+    require(output_base(reference).resolve() == path.parent.parent, "wrong_reference_folder")
+    proof = load(satellite_path, report["satellite_sha256"])
+    scope = scope_for(reference)
+    require(
+        proof["coverage_only"] is False
+        and utc(proof["reference_utc"]) == reference
+        and report["model_sha256"] == config["model_sha256"]
+        and report["target_observation_used"] is False
+        and report["production_admission"] is False
+        and utc(report["target_end_utc"]) == scheduled_endpoint(reference)
+        and all(
+            {k: row["grid_id"] for k, row in table.items()} == scope
+            for table in (config["cells"], proof["results"], report["results"])
+        ),
+        "refresh_identity",
+    )
+    scored = [k for k, row in report["results"].items() if row["status"] == "scored"]
+    require(
+        scored
+        and all(
+            proof["results"][k]["status"] == "ready"
+            and utc(series_for(config, k)["reference_utc"]) < reference
+            and utc(report["results"][k]["issue_utc"]) <= datetime.now(UTC)
+            for k in scored
+        ),
+        "no_valid_advance",
+    )
+    run = f"dec{reference.day}_{digest(path)[:12]}"
+    config["runs"][run] = {
+        "reference_utc": reference.isoformat(),
+        "path": path.relative_to(ROOT).as_posix(),
+        "sha256": digest(path),
+        "satellite": {
+            "path": satellite_path.relative_to(ROOT).as_posix(),
+            "sha256": report["satellite_sha256"],
+        },
+    }
+    for key in scored:
+        config["cells"][key]["run"] = run
+
+
 def check_scope(index, cells):
+    # A valid refresh can occur after another province's previous window closed.
     at = max(utc(c["example"]["generated_utc"]) for c in cells.values())
+    expected = {key for key, cell in cells.items() if at < utc(cell["example"]["target_end_utc"])}
     matched = set()
     for grid, geometry in zip(index.ids, index.geometries, strict=True):
         point = geometry.representative_point()
@@ -122,19 +180,23 @@ def check_scope(index, cells):
         _, view = monthly_view(location, cells, at)
         if view is not None:
             matched.add(grid)
-    require(matched == set(cells), "unexpected_monthly_coverage")
+    require(matched == expected, "unexpected_monthly_coverage")
     return {"sampled_cells": len(index.ids), "with_estimate": len(matched)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dec08-candidate", type=Path)
+    candidates = parser.add_mutually_exclusive_group()
+    candidates.add_argument("--dec08-candidate", type=Path)
+    candidates.add_argument("--refresh", type=Path, nargs=2, metavar=("READBACK", "SATELLITE"))
     args = parser.parse_args()
     config_path = ROOT / "configs/atlas_monthly_cells_v1.json"
     config = load(config_path)
     require(utc(config["reference_utc"]) == REFERENCE, "reference_changed")
     if args.dec08_candidate:
         prepare_candidate(config, args.dec08_candidate)
+    if args.refresh:
+        stage_refresh(config, *args.refresh)
     plan = load(PLAN)
     verify_files(ROOT, plan["input_hashes"])
     selection = load(ROOT / plan["model_selection"])
@@ -195,7 +257,7 @@ def main():
     )
     folder.mkdir(parents=True)
     report = folder / "replay.json"
-    if args.dec08_candidate:
+    if args.dec08_candidate or args.refresh:
         config_path = folder / "candidate.json"
         save(config_path, config)
     save(
@@ -203,7 +265,7 @@ def main():
         {
             "checked_utc": now.isoformat(),
             "coverage": coverage,
-            "candidate_only": bool(args.dec08_candidate),
+            "candidate_only": bool(args.dec08_candidate or args.refresh),
             "config_sha256": digest(config_path),
             "model_sha256": digest(model_path),
             "results": results,

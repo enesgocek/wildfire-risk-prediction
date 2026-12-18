@@ -8,6 +8,7 @@ başvurusu planlanmıyor; bu düzen araştırmanın izlenebilirliği için korun
 
 | Belge | Sorumluluk |
 |---|---|
+| [Bölge sınaması ve sunum kontrolü](ATLAS_VALIDATION_2026-12-18.md) | İl dışlama, zamana duyarlılık, NDMI ve FIRMS karşılaştırması, Aralık güncellemesi |
 | [Atlas EFFIS takvim kontrolü](ATLAS_EFFIS_2026-12-18.md) | UTC günü, erişim saati ve dört ilde nokta–harita karşılaştırması |
 | [Orman Atlası canlı takvimi](FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md) | Konum ve gün sorguları, doğrulanamayan zamanlar, Muğla örneği ve testler |
 | [Atlas için alternatif günlük FWI kaynakları](FOREST_ATLAS_ALTERNATIVE_FWI_2026-12-13.md) | NOAA zaman ve kapsama denetimi ile EUMETSAT ham ürün erişimi |

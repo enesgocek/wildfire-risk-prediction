@@ -1,7 +1,8 @@
-"""Audit the 1 or 8 December NDMI inputs at fixed control cells."""
+"""Audit December 2026 NDMI inputs at fixed control cells, with optional USGS files."""
 
 import argparse
 from datetime import UTC, datetime, timedelta
+from hashlib import file_digest
 from io import BytesIO
 from pathlib import Path
 from shutil import copyfile
@@ -21,14 +22,20 @@ from scripts.quality.audit_atlas_ndmi_availability import (
     request_asset_receipts,
 )
 from scripts.quality.audit_atlas_ndmi_panel import PRODUCT_ID, catalogue
-from scripts.quality.audit_izmir_usgs_landsat import grid_for, summarize
+from scripts.quality.audit_izmir_usgs_landsat import (
+    BANDS,
+    LocalRasters,
+    grid_for,
+    summarize,
+    validate_local_product,
+)
 from scripts.quality.recheck_mugla_ndmi_available_inputs import (
     PLAN,
     read_landscape,
     require,
     verify_files,
 )
-from scripts.quality.run_landsat_spatial_compatibility import safe_scenes, save
+from scripts.quality.run_landsat_spatial_compatibility import read_scene, safe_scenes, save
 from scripts.quality.verify_mugla_ndmi_december_reference import GEOMETRY_SHA, NEWER, REFERENCE
 from scripts.web.serve_forest_planner import ROOT, load
 from wildfire_risk_prediction.atlas_monthly_cells import official_scenes
@@ -52,17 +59,73 @@ BASE = ROOT / "outputs/reports/dataset/atlas_ndmi_december_provinces_v1"
 def scope_for(reference):
     if reference == REFERENCE:
         return SCOPE
-    require(reference == NEWER, "unsupported_reference")
+    require(
+        reference in [NEWER.replace(day=day) for day in (8, 15, 22, 29)],
+        "unsupported_reference",
+    )
     return SCOPE | {"Mugla": load(PLAN)["only_grid_id"]}
 
 
 def output_base(reference):
     if reference == REFERENCE:
         return BASE
-    return BASE.with_name("atlas_ndmi_dec08_v1")
+    return BASE.with_name(f"atlas_ndmi_dec{reference.day:02}_v1")
 
 
-def satellite_cell(out, geo, province, http, reference, *, coverage_only=False):
+def local_usgs_files(item, folder):
+    """Only read named bands whose bytes match the official product."""
+    name = item["id"]
+    require(PRODUCT_ID.fullmatch(name) and name.endswith("_SR"), "invalid_USGS_id")
+    product = name.removesuffix("_SR")
+    layout = {key: value[0] for key, value in BANDS.items()} | {"MTL.txt": "MTL.txt"}
+    paths, checksums = {}, {}
+    retained = ROOT / "data/raw/external/landsat_dec08_2026" / product
+    for suffix in layout.values():
+        filename = f"{product}_{suffix}"
+        path = next(
+            (
+                base / filename
+                for base in (folder, folder / product, retained)
+                if (base / filename).is_file()
+            ),
+            None,
+        )
+        require(path is not None, f"missing_USGS_file:{filename}")
+        paths[suffix] = path
+    for key, suffix in layout.items():
+        with paths[suffix].open("rb") as stream:
+            checksums[key] = "1340" + file_digest(stream, "sha512").hexdigest()
+        require(
+            checksums[key] == item["assets"][key].get("file:checksum"),
+            f"USGS_checksum_mismatch:{product}_{suffix}",
+        )
+    return paths, checksums
+
+
+def supplement(out, geo, proof, reference, folder):
+    """Check all missing scenes and timestamps before using any local rasters."""
+    catalogue_data = load(out / "usgs_catalog.json", proof["official_catalogue"]["sha256"])
+    paths = {}
+    proof["official_supplement"] = {}
+    for item in catalogue_data["features"]:
+        key = item["id"]
+        if key in proof["missing_in_mirror"]:
+            files, checksums = local_usgs_files(item, folder)
+            paths[key] = files
+            proof["official_supplement"][key] = checksums
+            proof["selected_scene_timestamps"][key] = item["properties"]["updated"]
+    extra = official_scenes(proof, catalogue_data, reference)
+    affine, weights = grid_for(geo)
+    for key, item in extra.items():
+        scene = validate_local_product(
+            paths[key], item, key.removesuffix("_SR"), geo, require_full_footprint=False
+        )
+        scene["id"] = key
+        read_scene(scene, geo, affine, weights, LocalRasters(), out)
+    return [datetime.fromisoformat(item["properties"]["datetime"]) for item in extra.values()]
+
+
+def satellite_cell(out, geo, province, http, reference, *, coverage_only=False, landsat_dir=None):
     retained = []
     if reference == REFERENCE:
         retained.append(ROOT / "outputs/cache/atlas_dec1_three_provinces_v1" / province)
@@ -77,7 +140,12 @@ def satellite_cell(out, geo, province, http, reference, *, coverage_only=False):
         else:
             late.append(row["id"])
     missing = sorted(official[key]["id"] for key in eligible - mirror.keys())
-    require(coverage_only or not missing, "pre_reference_USGS_scene_missing_in_mirror")
+    if missing and not coverage_only and landsat_dir is None:
+        return {
+            "status": "blocked",
+            "reason": "pre_reference_USGS_scene_missing_in_mirror",
+            "missing_in_mirror": missing,
+        }
     eligible.intersection_update(mirror)
     require(eligible, "no_shared_scenes")
     scenes = [
@@ -110,31 +178,37 @@ def satellite_cell(out, geo, province, http, reference, *, coverage_only=False):
         "selected_scene_timestamps": times,
         "asset_heads_sha256": digest(out / "asset_heads.json"),
     }
-    # Check both window memberships before opening any raster data.
+    acquisitions = [datetime.fromisoformat(row["datetime"]) for row in selected]
+    if missing and not coverage_only:
+        acquisitions.extend(supplement(out, geo, proof, reference, landsat_dir))
     recent = reference - timedelta(days=30)
-    if not any(datetime.fromisoformat(row["datetime"]) >= recent for row in selected):
+    if not any(t >= recent for t in acquisitions):
         return proof | {"status": "empty_pre_reference_30d_window"}
-    arrays, weights, _ = local_arrays(geo, selected, http, out)
-    windows, values = summarize(
-        [
-            (datetime.fromisoformat(row["datetime"]), pair)
-            for row, pair in zip(selected, arrays, strict=True)
-        ],
-        weights,
-        pd.Series(dtype=float),
-        reference=reference,
-    )
+    if selected:
+        arrays, weights, _ = local_arrays(geo, selected, http, out)
+    proof["raster_cutout_sha256"] = {p.name: digest(p) for p in out.glob("*.npz")}
+    if proof.get("official_supplement"):
+        dated, weights = retained_satellite_arrays(out, proof, reference, geo)
+        fractions = {}
+        for key in times:
+            with np.load(out / f"{key}.npz", allow_pickle=False) as cutout:
+                valid = np.isfinite(cutout["ndvi"]) & np.isfinite(cutout["ndmi"])
+            fractions[key] = float(weights[valid].sum() / weights.sum())
+        proof["scene_valid_area_fraction"] = fractions
+    else:
+        dated = list(zip(acquisitions, arrays, strict=True))
+    windows, values = summarize(dated, weights, pd.Series(dtype=float), reference=reference)
     return proof | {
         "windows": windows,
         "values": None if values is None else values.to_dict(),
         "status": "ready" if values is not None else "satellite_support_below_0p8",
-        "raster_cutout_sha256": {p.name: digest(p) for p in out.glob("*.npz")},
         "observed_by_utc": datetime.now(UTC).isoformat(),
     }
 
 
-def satellite(reference=REFERENCE, *, coverage_only=False):
+def satellite(reference=REFERENCE, *, coverage_only=False, landsat_dir=None):
     scope = scope_for(reference)
+    require(reference <= datetime.now(UTC), "future_reference")
     if coverage_only:
         require(reference == NEWER, "coverage_diagnostic_dec08_only")
         scope = {key: scope[key] for key in ("Izmir", "Mugla")}
@@ -165,7 +239,13 @@ def satellite(reference=REFERENCE, *, coverage_only=False):
         path.mkdir()
         try:
             result = satellite_cell(
-                path, cells[grid], province, http, reference, coverage_only=coverage_only
+                path,
+                cells[grid],
+                province,
+                http,
+                reference,
+                coverage_only=coverage_only,
+                landsat_dir=landsat_dir,
             )
             if coverage_only and result["status"] == "ready":
                 result["status"] = "coverage_only"
@@ -511,13 +591,16 @@ def main():
     modes.add_argument("--satellite", action="store_true")
     modes.add_argument("--coverage-only", action="store_true")
     modes.add_argument("--satellite-receipt", type=Path)
-    parser.add_argument("--day", type=int, choices=(1, 8), default=1)
+    parser.add_argument("--day", type=int, choices=(1, 8, 15, 22, 29), default=1)
+    parser.add_argument("--landsat-dir", type=Path, help="Folder containing original USGS files")
     for province in scope_for(NEWER):
         parser.add_argument(f"--weather-{province.lower()}", type=Path)
     args = parser.parse_args()
-    reference = NEWER if args.day == 8 else REFERENCE
+    if args.landsat_dir and (not args.satellite or not args.landsat_dir.is_dir()):
+        parser.error("--landsat-dir requires --satellite and an existing directory")
+    reference = REFERENCE.replace(day=args.day)
     if args.satellite or args.coverage_only:
-        satellite(reference, coverage_only=args.coverage_only)
+        satellite(reference, coverage_only=args.coverage_only, landsat_dir=args.landsat_dir)
     else:
         weather_paths = {
             province: getattr(args, f"weather_{province.lower()}")
