@@ -123,10 +123,23 @@ tehlike takvimi temsilidir.
 
 ### 15 Aralık güncellemesi
 
-Antalya'nın 30 ve 60 günlük uydu desteği %99,73 ve %99,96. Diğer
-üç ilde eksik ürünlerin USGS dosyaları bekleniyor. Önceki 23 Kasım
-ürününde beş bant ve ürün bilgisinin SHA-512 değerleri doğrulandı.
-Yeni okuyucuyla Muğla kesitinin NDVI ve NDMI dizileri aynen üretildi.
+İlk denetimde Antalya hazırdı. İzmir ve Muğla'nın ortak Landsat
+ürünü ile Mersin'in iki ürünü, araştırmacının indirdiği dosyalarla
+tamamlandı. Üç ürüne ait 18 dosya USGS SHA-512 değerleriyle
+eşleşti ve `data/raw/external/landsat_dec15_2026/` altında saklandı.
+Dört örnek hücrenin kesitleri yeniden okunarak özetler doğrulandı.
+
+| Örnek hücre | 30 günlük geçerli alan | 60 günlük geçerli alan |
+|---|---:|---:|
+| Antalya C594/R879 | %99,73 | %99,96 |
+| İzmir C526/R902 | %99,81 | %100 |
+| Mersin C652/R878 | %99,80 | %100 |
+| Muğla C546/R883 | %84,97 | %100 |
+
+Mersin'in 60 günlük ham oranı %99,9964'tür. Dört hücre de her iki
+pencerede %80 kalite eşiğini geçti. Tablodaki oranlar uydu
+özetinin geçerli alanını ölçer. Tahmin için meteoroloji girdisi
+ayrıca tamamlanmalıdır.
 
 18 Aralık kontrolünde [Copernicus saatlik kataloğu](https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-land)
 12 Aralık 00.00 UTC'ye kadar uzanıyordu. 15 Aralık referansı için
@@ -181,5 +194,6 @@ Yerel kanıt klasörleri `outputs/reports/` altındadır.
 |---|---|
 | Bölge sınaması | `experiments/monthly_regions_v1/20261218T100100Z_ffbcec76` |
 | Uydu işaretleri | `experiments/ndmi_detection_context_v1/20261218T140134Z_3ae39e2f` |
-| 15 Aralık uydu kontrolü | `dataset/atlas_ndmi_dec15_v1/20261218T100142Z_c23a2cfa` |
+| 15 Aralık ilk uydu kontrolü | `dataset/atlas_ndmi_dec15_v1/20261218T100142Z_c23a2cfa` |
+| 15 Aralık dört il uydu kontrolü | `dataset/atlas_ndmi_dec15_v1/20261218T144022Z_dbae1dad` |
 | Atlas tekrar hesabı | `dataset/atlas_monthly_cells_v1/20261218T140345Z_d981f37d` |

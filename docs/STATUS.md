@@ -9,8 +9,9 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 önceki ayın nem indeksini sabit alan yönteme göre hata azalması
 asıl modelde %27,44, sırayla bir ili eğitimden çıkarınca %14,32.
 FIRMS eşleşmeleri betimsel tutuldu. Dört aylık örnek tekrar üretildi
-ve Ocak sunumu çevrimdışı sınandı. 15 Aralık güncellemesi için üç
-Landsat ürünü ve 14 Aralık sonuna kadar saatlik hava verisi bekleniyor.
+ve Ocak sunumu çevrimdışı sınandı. Üç Landsat ürünü doğrulandı
+ve dört örnek hücre 15 Aralık uydu desteği eşiğini geçti. Aylık
+güncelleme için 14 Aralık sonuna kadar saatlik hava verisi bekleniyor.
 [Yöntem ve bulgular](ATLAS_VALIDATION_2026-12-18.md).
 
 **18 Aralık, EFFIS yanıtı ve tarihli endeks.** Canlı takvime isteğe
