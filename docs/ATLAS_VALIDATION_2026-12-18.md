@@ -141,12 +141,27 @@ pencerede %80 kalite eşiğini geçti. Tablodaki oranlar uydu
 özetinin geçerli alanını ölçer. Tahmin için meteoroloji girdisi
 ayrıca tamamlanmalıdır.
 
-18 Aralık kontrolünde [Copernicus saatlik kataloğu](https://cds.climate.copernicus.eu/api/catalogue/v1/collections/reanalysis-era5-land)
-12 Aralık 00.00 UTC'ye kadar uzanıyordu. 15 Aralık referansı için
-1–14 Aralık 2026'nın 336 saati gerekir. [ERA5-Land indirme formunda](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land?tab=download)
-önceki [altı değişken ve alanlar](FOREST_ATLAS_NDMI_DEC08_2026-12-13.md)
-korunur. Yalnız destek kontrolü geçen hücrelere ait ZIP'ler kullanılır.
-Hedef 16 Aralık–14 Ocak dahil UTC. Hesap zamanı ayrıca kaydedilir.
+18 Aralık kontrolünde [ERA5-Land saatlik seri formu](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-land-timeseries?tab=download)
+için altı değişkenin son seçilebilir günü 12 Aralık'tı. 15 Aralık
+referansı için 1 Aralık 00.00–14 Aralık 23.00 UTC arasında 336 saat
+gerekir. Formda 1–14 Aralık tarih aralığı, **Area selection** ve
+**NetCDF** seçilir. Saatlik seri ürünü yağışı saatlik artış olarak
+sağlar. [ECMWF saatlik seri rehberi](https://confluence.ecmwf.int/pages/viewpage.action?pageId=576394633)
+
+Altı alan 2m temperature, 2m dewpoint temperature, 10m u component
+of wind, 10m v component of wind, Volumetric soil water level 1
+ve Total precipitation. Her kutu için ayrı istek gönderilir.
+
+| ZIP | North | South | West | East |
+|---|---:|---:|---:|---:|
+| `Antalya_15.zip` | 37.0 | 36.8 | 30.7 | 30.9 |
+| `Izmir_15.zip` | 38.2 | 37.9 | 27.2 | 27.4 |
+| `Mersin_15.zip` | 37.0 | 36.7 | 33.7 | 33.9 |
+| `Mugla_15.zip` | 37.2 | 37.0 | 28.2 | 28.4 |
+
+Hedef 16 Aralık–14 Ocak dahil UTC. Referans kesimi 15 Aralık
+00.00 UTC, hesap zamanı ise veri erişilebilir olduktan sonraki
+gerçek saattir.
 
 ### Yerel tekrar
 
