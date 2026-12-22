@@ -108,6 +108,9 @@ canlı hava girdisine geçiş için yeterli kanıt sağlamadı.
 [EFFIS](ATLAS_EFFIS_2026-12-18.md) tarihli sayı olarak, NOAA ayrı bir
 bölgesel gösterge olarak kalıyor.
 
+18 Aralık sürümündeki örnekler aşağıdadır. Güncel kayıtlar
+[22 Aralık hesaplarında](#22-aralık-hava-girdileri-ve-tahminler) yer alır.
+
 | Örnek hücre | Referans | Tahmin | Canlı gösterimin sonu (hariç) |
 |---|---|---:|---|
 | İzmir C526/R902 | 1 Aralık | 0,23654316 | 1 Ocak 2027 00.00 UTC |
@@ -163,6 +166,26 @@ Hedef 16 Aralık–14 Ocak dahil UTC. Referans kesimi 15 Aralık
 00.00 UTC, hesap zamanı ise veri erişilebilir olduktan sonraki
 gerçek saattir.
 
+### 22 Aralık hava girdileri ve tahminler
+
+Dört ZIP'in hangi ile ait olduğu içindeki koordinatlarla belirlendi.
+Altı kaynak pikselin her birinde, altı değişken için 1 Aralık
+00.00–14 Aralık 23.00 UTC arasında 336 saat doğrulandı. USGS
+kesitlerinden üretilen uydu özetleriyle birleştirilen girdiler,
+kayıtlı XGBoost modeliyle 22 Aralık 13.31 TSİ'de hesaplandı.
+
+| Örnek hücre | Son katkı veren Landsat görüntüsü | Tahmin (NDMI) |
+|---|---|---:|
+| Antalya C594/R879 | 25 Kasım 2026 | 0,08426 |
+| İzmir C526/R902 | 9 Aralık 2026 | 0,26328 |
+| Mersin C652/R878 | 27 Kasım 2026 | −0,04663 |
+| Muğla C546/R883 | 9 Aralık 2026 | 0,23126 |
+
+Dört hücrenin 28'er girdisi ve sonuçları birebir yeniden üretildi.
+Atlas kartlarında 15 Aralık referansı, 16 Aralık–14 Ocak hedefi
+ve 22 Aralık hesap tarihi yer alır. Canlı gösterim 15 Ocak 2027
+00.00 UTC'de sona erer. Aylık değerler deneysel NDMI tahminidir.
+
 ### Yerel tekrar
 
 Araştırma dosyaları ve doğrulanmış kaynaklar yerelde gereklidir.
@@ -211,4 +234,6 @@ Yerel kanıt klasörleri `outputs/reports/` altındadır.
 | Uydu işaretleri | `experiments/ndmi_detection_context_v1/20261218T140134Z_3ae39e2f` |
 | 15 Aralık ilk uydu kontrolü | `dataset/atlas_ndmi_dec15_v1/20261218T100142Z_c23a2cfa` |
 | 15 Aralık dört il uydu kontrolü | `dataset/atlas_ndmi_dec15_v1/20261218T144022Z_dbae1dad` |
+| 15 Aralık hava paketleri ve tahminler | `dataset/atlas_ndmi_dec15_v1/20261222T103136Z_22c44dec` |
+| Dört tahminin tekrar hesabı | `dataset/atlas_monthly_cells_v1/20261222T103156Z_78a351ac` |
 | Atlas tekrar hesabı | `dataset/atlas_monthly_cells_v1/20261218T140345Z_d981f37d` |

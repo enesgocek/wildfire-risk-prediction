@@ -1,9 +1,15 @@
-# Proje durum raporu — 18 Aralık 2026
+# Proje durum raporu — 22 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**22 Aralık, aylık bitki nemi tahmini.** Dört ERA5-Land paketi, 14
+Aralık 23.00 UTC'ye kadar altı değişkeni ve 336 saati içeriyor.
+Dört örnek hücrenin tahmini 15 Aralık referansıyla 22 Aralık'ta
+hesaplandı ve Atlas'a aktarıldı. 30 günlük hedef 16 Aralık–14 Ocak
+dahil UTC. [Hesaplar ve doğrulama](ATLAS_VALIDATION_2026-12-18.md#22-aralık-hava-girdileri-ve-tahminler).
 
 **18 Aralık, bölge sınaması ve sunum.** 2023'te 86.498 kayıtta
 önceki ayın nem indeksini sabit alan yönteme göre hata azalması

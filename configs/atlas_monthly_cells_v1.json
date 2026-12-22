@@ -31,28 +31,37 @@
         "path": "outputs/reports/dataset/atlas_ndmi_dec08_v1/20261213T124707Z_7fb12b6b/satellite.json",
         "sha256": "037165463cf13ce3e8f82786978e1e9bec180adf0ed3d76da310130905708405"
       }
+    },
+    "dec15_7d1df14e2233": {
+      "reference_utc": "2026-12-15T00:00:00+00:00",
+      "path": "outputs/reports/dataset/atlas_ndmi_dec15_v1/20261222T103136Z_22c44dec/readback.json",
+      "sha256": "7d1df14e2233ef15f5152171a4f5a241dcf4312eca36c059fb54ce9098518a2c",
+      "satellite": {
+        "path": "outputs/reports/dataset/atlas_ndmi_dec15_v1/20261218T144022Z_dbae1dad/satellite.json",
+        "sha256": "66062afc1ce66822be0ae4d5bd69b86e9ed8c9df78e2aa78e2ac2ba3a4fa3441"
+      }
     }
   },
   "cells": {
     "Mugla": {
       "name": "Muğla",
       "grid_id": "E6933_5K_V1_C546_R883",
-      "run": "dec08_mugla"
+      "run": "dec15_7d1df14e2233"
     },
     "Antalya": {
       "name": "Antalya",
       "grid_id": "E6933_5K_V1_C594_R879",
-      "run": "dec08"
+      "run": "dec15_7d1df14e2233"
     },
     "Izmir": {
       "name": "İzmir",
       "grid_id": "E6933_5K_V1_C526_R902",
-      "run": "pair"
+      "run": "dec15_7d1df14e2233"
     },
     "Mersin": {
       "name": "Mersin",
       "grid_id": "E6933_5K_V1_C652_R878",
-      "run": "dec08"
+      "run": "dec15_7d1df14e2233"
     }
   }
 }

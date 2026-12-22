@@ -92,10 +92,10 @@ Haritadaki **Örnek alanlar** bağlantısı, takvimin altındaki
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
 günlük hava konumunu da değiştirir ve aynı karttaki tahmini yeniler.
 Kart hedef dönemini gösterir. Referans ve hesaplama tarihleri,
-kartın bilgi düğmesiyle açılır. Antalya, Muğla
-ve Mersin’in referansı 8 Aralık, İzmir’in referansı 1 Aralık 2026.
-Hücre dışına çıkınca
-aylık değer kaldırılır. [Konum ve dönem kontrolleri](../../docs/FOREST_ATLAS_MONTHLY_CELLS_2026-12-13.md).
+kartın bilgi düğmesiyle açılır. Dört örneğin referansı 15 Aralık
+2026 ve hesap tarihi 22 Aralık 2026. Hedef dönem 16 Aralık–14 Ocak
+dahil UTC. Hücre dışına çıkınca aylık değer kaldırılır.
+[Konum ve dönem kontrolleri](../../docs/ATLAS_VALIDATION_2026-12-18.md#22-aralık-hava-girdileri-ve-tahminler).
 
 Sunucu yalnız `127.0.0.1` üzerinde dinler. Desteklenen koordinat ve
 tarihler için canlı hava tahmini alınır. Arayüz testleri `npm run test:atlas`
