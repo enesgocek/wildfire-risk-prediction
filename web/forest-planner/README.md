@@ -123,16 +123,53 @@ değerler gelene kadar ilgili hücrede çizgi gösterilir. Yuvarlak bilgi
 düğmeleri kaynak ve kapsam açıklamalarını açar. Fareyle üzerine gel,
 klavyeyle Enter’a bas veya dokun. Esc açık bilgi kutusunu kapatır.
 
+## Nem ve çevre
+
+Haritadaki ızgara düğmesi **Nem profili · 5 km** katmanını açar.
+Çizgiler araştırma hücrelerinin çalışma alanında kalan bölümünü gösterir.
+Seçilen noktanın yaz ve kış aralığı hem haritada hem arazi kartında görünür.
+2.889 çalışma hücresinin 2.389'u modelin geçmiş veri tablosunda yer alır.
+2.386 hücrede yaz, 2.192 hücrede kış gözlemi vardır. İki hücrede yalnızca
+diğer mevsimlerden kayıt vardır. Haritada çizilen alanların tümü için
+güncel aylık tahmin üretilmez.
+
+Dört aylık örnekte önceki 30 günün değeri, tahmin, geçmiş ayın ortancası
+ve ortadaki %50 gösterilir. Yeterli farklı kayıt yoksa cetvel yerine kayıt
+sayısı yer alır. SHAP çubuklarının yönü modelin tahmin ettiği NDMI
+değişimine katkıyı gösterir. Ayrıntılar için
+[24 Aralık yöntem ve kontrolleri](../../docs/ATLAS_INSIGHTS_2026-12-24.md).
+
+## Paylaşım
+
+Konum kartındaki paylaş düğmesi koordinat ve günü bağlantının `#` bölümüne
+yazar. Canlı sunucunun adresi yalnız aynı bilgisayarda ve aynı port açıkken
+çalışır. Yerel sunucu, paylaşım açıldığında yalnız yayın takviminin
+`atlas-v2.json` dosyasını denetler. Konum bu denetime gönderilmez.
+Seçilen gün yayımlanmış takvimdeyse QR sunum bağlantısını içerir.
+Aksi halde QR koordinat ve günü düz metin olarak taşır. Tek dosyalık
+çevrimdışı sunum ağ isteği yapmaz. Statik web sürümünde hem QR hem bağlantı
+sunum adresini kullanır. Takvimde olmayan bir tarih açılırsa ilk gün
+seçilir ve ekranda bilgi verilir.
+
+Statik vitrin gerçek aylık örnekleri ve temsili hava takvimini sunar.
+GitHub Pages kaynağı GitHub Actions olarak ayarlandıktan sonra
+[Atlas static presentation](../../.github/workflows/atlas-pages.yml)
+iş akışı `main` üzerinde elle başlatılır. Yalnız `index.html` ve
+`atlas-v2.json` yayımlanır. Yerelde aynı paketi hazırlamak için
+`python -m scripts.web.build_atlas_presentation --pages --output outputs/pages/index.html`
+çalıştırılır.
+
 ## Arayüz kodu
 
 | Dosya | Sorumluluk |
 |---|---|
 | `index.html` ve `style.css` | Ekranın yapısı ve masaüstü ile mobil yerleşimi |
 | `app.js` | Konum ve gün seçimi, veri istekleri ve bilgi kartları |
+| `insights.js` | Nem cetveli, SHAP, haftalık grafik, çevrimdışı konum sorgusu ve QR |
 | `map.js` | Leaflet haritası, yakınlaştırma, katmanlar ve seçilen hücrenin sınırı |
 
 Harita konum seçimini arayüze iletir. `app.js` seçimi uygular ve
-veri isteklerini yönetir. Canlı önizleme iki betiği ayrı sunar.
+veri isteklerini yönetir. Canlı önizleme betikleri ayrı sunar.
 Sunum üreticisi aynı betikleri tek HTML içine yerleştirir.
 
 ## Harita kaynakları

@@ -16,6 +16,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "5.3.2",
-    "leaflet": "1.9.4"
+    "leaflet": "1.9.4",
+    "qrcode-generator": "2.0.4"
   }
 }

@@ -53,12 +53,50 @@ def test_offline_archive_survives_expiry(release):
         assert all(row["monthly"]["archived"] for row in snapshot["cells"])
 
 
+def test_atlas_profile_coverage_and_additive_explanations(release):
+    _, profiles, cells = release
+    assert all(p["grid"] == key and min(p["roads"], p["edge"]) >= 0 for key, p in profiles.items())
+    records = [p["seasons"] for p in profiles.values() if p["seasons"]]
+    assert len(records) == 2389
+    assert sum(bool(row["summer"]) for row in records) == 2386
+    assert sum(bool(row["winter"]) for row in records) == 2192
+    for row in records:
+        for season in row.values():
+            if season:
+                assert -1 <= season["min"] <= season["max"] <= 1 and season["size"] > 0
+    for cell in cells.values():
+        example = cell["example"]
+        data = example["explanation"]
+        assert len(data["top"]) == len({key for key, _ in data["top"]}) == 4
+        assert data["range"] == sorted(data["range"])
+        assert set(data["years"]) <= set(range(2018, 2022))
+        values = [val for _, val in data["top"]]
+        assert values == sorted(values, key=abs, reverse=True)
+        result = example["past_ndmi"] + data["bias"] + data["rest"] + sum(values)
+        assert result == pytest.approx(example["experimental_ndmi"], abs=1e-6)
+
+
 def test_one_missing_example_does_not_block_other_provinces(release, monkeypatch):
     planner, profiles, cells = release
     subset = {key: c for key, c in cells.items() if c["point"]["name"] != "Muğla"}
     monkeypatch.setattr(presentation, "load_bundle", lambda: (planner, profiles, subset))
     at = max(utc(cell["example"]["target_end_utc"]) for cell in cells.values())
     assert len(presentation.snapshot(at)["cells"]) == 3
+
+
+def test_static_presentation_keeps_profiles_without_live_sources(release):
+    _, _, cells = release
+    latest = max(utc(cell["example"]["target_end_utc"]) for cell in cells.values())
+    data = presentation.snapshot(latest)
+    assert len(data["grid"]) == 2889
+    for row in data["cells"]:
+        grid = row["point"]["grid"]
+        assert row["landscape"] == data["grid"][grid][1]
+        assert row["monthly"]["explanation"] == cells[grid]["example"]["explanation"]
+    html = presentation.standalone_html(data)
+    assert "connect-src 'none'" in html
+    assert "<script src=" not in html
+    assert "window.atlasInsights" in html and "var qrcode" in html
 
 
 def test_http_assets_and_context_without_research_archive(release, monkeypatch):
@@ -76,6 +114,14 @@ def test_http_assets_and_context_without_research_archive(release, monkeypatch):
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
+            connection = HTTPConnection(*server.server_address, timeout=10)
+            try:
+                connection.request("GET", "/grid.json")
+                grid = json.loads(connection.getresponse().read())
+                assert set(grid) == {key for key, row in profiles.items() if row["seasons"]}
+                assert all(g["type"] in {"Polygon", "MultiPolygon"} for g in grid.values())
+            finally:
+                connection.close()
             for cell in cells.values():
                 point = cell["point"]
                 day = at.astimezone(presentation.ZoneInfo("Europe/Istanbul")).date()

@@ -1,9 +1,16 @@
-# Proje durum raporu — 22 Aralık 2026
+# Proje durum raporu — 24 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**24 Aralık, Atlas açıklamaları ve paylaşım.** Dört deneysel aylık
+tahminin SHAP katkıları doğrulandı. Üç hücrede geçmiş aralık cetveli
+gösteriliyor. Mersin'de iki özet aynı yıldan ve aynı değerde.
+2.389 araştırma hücresinin harita katmanı, tarihli yol ve yerleşim
+bilgileri, haftalık grafik, EFFIS referans eşikleri ve konum paylaşımı
+eklendi. [Yöntem, kapsam ve doğrulama](ATLAS_INSIGHTS_2026-12-24.md).
 
 **22 Aralık, aylık bitki nemi tahmini.** Dört ERA5-Land paketi, 14
 Aralık 23.00 UTC'ye kadar altı değişkeni ve 336 saati içeriyor.

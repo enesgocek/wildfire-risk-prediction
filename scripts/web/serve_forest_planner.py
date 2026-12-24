@@ -39,6 +39,8 @@ ASSETS = {
     "/": WEB / "index.html",
     "/style.css": WEB / "style.css",
     "/app.js": WEB / "app.js",
+    "/insights.js": WEB / "insights.js",
+    "/vendor/qrcode.js": MODULES / "qrcode-generator/dist/qrcode.js",
     "/map.js": WEB / "map.js",
     "/atlas.webp": WEB / "atlas.webp",
     "/atlas-roads.json": WEB / "atlas-roads.json",
@@ -155,6 +157,7 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather, noaa_fw
                 "Content-Security-Policy",
                 "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
                 "img-src 'self' data: https://tile.openstreetmap.org; "
+                "connect-src 'self' https://enesgocek.github.io/wildfire-risk-prediction/; "
                 "object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
             )
             self.end_headers()
@@ -166,6 +169,16 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather, noaa_fw
 
         def do_GET(self):
             url = urlsplit(self.path)
+            if url.path == "/grid.json":
+                grid = {
+                    key: geom.__geo_interface__
+                    for key, geom in zip(
+                        planner.locations.ids, planner.locations.geometries, strict=True
+                    )
+                    if profiles[key].get("seasons")
+                }
+                self.reply(HTTPStatus.OK, json.dumps(grid).encode(), "application/json")
+                return
             if url.path in ASSETS:
                 file = ASSETS[url.path]
                 mime = mimetypes.guess_type(file.name)[0] or "application/octet-stream"

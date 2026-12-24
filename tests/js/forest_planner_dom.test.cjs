@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 const read = name => readFileSync(join(__dirname, '../../web/forest-planner', name), 'utf8');
 const html = read('index.html');
-const script = ['map.js', 'app.js'].map(read).join('\n');
+const script = ['insights.js', 'map.js', 'app.js'].map(read).join('\n');
 
 test('Atlas font subsets use the installed Manrope ranges, including the Turkish dotless i', () => {
   const atlasCss = read('style.css');
@@ -24,8 +24,8 @@ test('Atlas font subsets use the installed Manrope ranges, including the Turkish
   }
 });
 
-function openAtlas(t, presentation, source = script) {
-  const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true });
+function openAtlas(t, presentation, source = script, url = 'http://localhost/') {
+  const { window } = new JSDOM(html, { runScripts: 'outside-only', pretendToBeVisual: true, url });
   t.after(() => window.close());
   const requests = [];
   let clock = Date.parse('2026-12-13T20:59:00Z');
@@ -163,6 +163,9 @@ test('opt-in EFFIS values follow UTC dates with local access times, no classes o
   assert.equal(reading(1), '<0,01');
   assert.match(id('period-summary').textContent, /13 Ara 2026 \(UTC\).*23:58 TSİ/);
   assert.equal(id('effis-source').hidden, false);
+  assert.equal(id('effis-ruler').hidden, false);
+  assert.equal(id('trend').querySelectorAll('line').length, 1);
+  assert.equal(id('trend').querySelectorAll('.trend-markers .no-value').length, 5);
   assert.ok([...id('days').children].every(day => !day.dataset.level));
   id('next-day').click();
   assert.match(id('period-summary').textContent, /14 Ara 2026 \(UTC\).*23:57 TSİ/);
@@ -433,4 +436,82 @@ test('offline presentation offers sample weather, dated local records and local 
   id('province-list').querySelector('[value="mugla"]').click();
   assert.equal(id('monthly-prediction').textContent, '—');
   assert.equal(requests.length, 0);
+});
+
+test('weekly series leaves gaps, switches units and marks the selected date', async t => {
+  const { id, deliver } = openAtlas(t);
+  const days = { [today]:row, '2026-12-15':row, '2026-12-16':row };
+  await deliver(0, {weather:{days}});
+  assert.equal(id('trend').querySelectorAll('line').length, 1);
+  assert.doesNotMatch(id('trend').innerHTML, /NaN/);
+  id('compare').querySelector('[data-field="wind_max_kmh"]').click();
+  id('days').children[2].click();
+  assert.match(id('trend').textContent, /km\/sa/);
+  assert.equal(id('trend').querySelector('.trend-axis .current').textContent, '15');
+  assert.equal(id('effis-ruler').hidden, true);
+});
+
+test('SHAP and monthly band use the issued cell only, including sparse history', t => {
+  const { id, window } = openAtlas(t);
+  const { explanations } = JSON.parse(read('data/insights.json'));
+  const cells = JSON.parse(read('data/monthly.json'));
+  for (const [key, explanation] of Object.entries(explanations)) {
+    const [point, data] = cells[key];
+    window.atlasInsights.explain({...data, explanation});
+    assert.equal(id('shap-bars').children.length, 4);
+    assert.doesNotMatch(id('shap-bars').innerHTML, /undefined|NaN/);
+    assert.equal(!!id('range-chart').querySelector('.median'), point.name !== 'Mersin');
+    if (point.name === 'Mersin') assert.match(id('range-summary').textContent, /yeterli/);
+  }
+  window.atlasInsights.explain(null);
+  assert.equal(id('explanation').hidden, true);
+});
+
+test('offline grid respects holes, islands and shared boundaries', t => {
+  const { window } = openAtlas(t);
+  const box = (x,y,w) => [[x,y],[x+w,y],[x+w,y+w],[x,y+w],[x,y]];
+  const grid = {
+    a:[{type:'Polygon',coordinates:[box(0,0,5),box(1,1,2)]},{grid:'a'}],
+    b:[{type:'MultiPolygon',coordinates:[[box(5,0,3)],[box(10,10,2)]]},{grid:'b'}],
+  };
+  const lookup = (x,y) => window.atlasInsights.lookup(grid,{longitude:x,latitude:y});
+  assert.equal(lookup(4,2).grid, 'a');
+  assert.equal(lookup(2,2).state, 'outside_supported_area');
+  assert.equal(lookup(5,2).state, 'multiple_support_cells');
+  assert.equal(lookup(11,11).grid, 'b');
+});
+
+test('share fragments restore day, generate SVG locally and ignore invalid coordinates', t => {
+  const base = 'https://example.org/atlas/';
+  const url = base + '#lat=38.047003&lon=27.283672&day=' + tomorrow;
+  const { window, id, requests } = openAtlas(t, null, script, url);
+  assert.equal(id('selected-date').textContent, '14 Ara');
+  assert.ok(requests.every(r => r.url.includes('latitude=38.047003')));
+  window.qrcode = require('qrcode-generator');
+  id('sharing').showModal = () => {};
+  id('share').click();
+  assert.equal(id('share-url').value, url);
+  assert.ok(id('qr').querySelector('svg path'));
+  assert.equal(requests.length, 2);
+  assert.equal(window.atlasInsights.parseLink('#lat=37&lat=38&lon=27&day=' + today, [today]), undefined);
+  assert.equal(window.atlasInsights.parseLink('#lat=NaN&lon=27&day=' + today, [today]), undefined);
+  assert.equal(window.atlasInsights.parseLink('#lat=37&lon=27&day=' + tomorrow, [today]).index, -1);
+});
+
+test('local QR checks only the public calendar and keeps a local fallback', async t => {
+  const { window, id, deliver, requests } = openAtlas(t);
+  window.qrcode = require('qrcode-generator');
+  Object.defineProperty(window, 'isSecureContext', { value:true });
+  id('sharing').showModal = () => { id('sharing').open = true; };
+  id('share').click();
+  const initial = id('qr').innerHTML;
+  assert.ok(initial.includes('<svg'));
+  assert.equal(requests[2].url, 'https://enesgocek.github.io/wildfire-risk-prediction/atlas-v2.json');
+  await deliver(2, {first:today, last:tomorrow});
+  assert.notEqual(id('qr').innerHTML, initial);
+  assert.match(id('share-info').textContent, /örnek takvimli/);
+  assert.match(id('share-url').value, /^http:\/\/localhost\/#lat=/);
+  id('share').click();
+  await deliver(3, null);
+  assert.equal(id('qr').innerHTML, initial);
 });

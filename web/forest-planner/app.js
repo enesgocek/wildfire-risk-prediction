@@ -1,5 +1,6 @@
 const byId = (id) => document.getElementById(id);
 const presentation = window.atlasPresentation;
+const insights = window.atlasInsights;
 const places = presentation?.places ?? {
   mugla: { name: 'Muğla', latitude: 37.1, longitude: 28.3 },
   izmir: { name: 'İzmir', latitude: 38.35, longitude: 27.1 },
@@ -136,6 +137,7 @@ function showMonthly() {
   const outside = plan?.coverage === 'outside_supported_area';
   const example = !outside && (mode === 'source' || presentation) && entry?.state === 'single_cell_experimental_example';
   showMonthlyPoints(example, entry);
+  insights?.explain(example ? entry : null);
   byId('vegetation').hidden = mode === 'demo' && !presentation;
   byId('monthly-image').hidden = !example;
   byId('monthly-generated').hidden = !example;
@@ -184,6 +186,11 @@ function showDate() {
   byId('previous-day').disabled = chosen === 0;
   byId('next-day').disabled = chosen === dates.length - 1;
   const isDemo = mode === 'demo';
+  const values = dates.map(day => {
+    if (plan.coverage === 'outside_supported_area' || (isDemo && !presentation)) return null;
+    return field === 'effis' ? plan.effis?.[day]?.value : plan.weather?.days?.[day]?.[field];
+  });
+  insights?.trend(values, chosen, measures[field][0], dates, value => formatMeasure(field, value), field === 'effis');
   if (!isDemo && field === 'effis' && plan.coverage !== 'outside_supported_area') {
     const entry = plan.effis?.[dates[chosen]];
     const detail = entry ? `Erişim ${localRun.format(new Date(entry.accessed))} TSİ` :
@@ -225,6 +232,8 @@ function showLandscape() {
   const profile = plan?.landscape;
   const outside = plan?.coverage === 'outside_supported_area';
   const available = !outside && profile?.state === 'mapped';
+  insights?.landscape(available ? profile : null);
+  atlasMap?.showProfile(available ? profile : null, plan?.contextLoading);
   const atBoundary = profile?.state === 'multiple_support_cells';
   byId('landscape').hidden = mode !== 'source' && !presentation;
   if (!available) {
@@ -249,6 +258,10 @@ function showLandscape() {
 function render() {
   const isDemo = mode === 'demo';
   const effis = !isDemo && field === 'effis';
+  const gridToggle = byId('grid-toggle');
+  gridToggle.hidden = !atlasMap || (isDemo && !presentation);
+  if (gridToggle.hidden && gridToggle.getAttribute('aria-pressed') === 'true') gridToggle.click();
+  byId('share').hidden = !insights || (isDemo && !presentation);
   byId('effis-toggle').hidden = isDemo;
   byId('effis-method').hidden = Boolean(presentation);
   byId('effis-source').hidden = !effis;
@@ -391,9 +404,12 @@ function retryWeather() {
 }
 
 function showPresentationContext() {
-  const matches = (point) => point.latitude === place.latitude && point.longitude === place.longitude;
+  const local = presentation.grid && insights?.lookup(presentation.grid, place);
+  const matches = (point) => local ? (local.grid && local.grid === point.grid) :
+    point.latitude === place.latitude && point.longitude === place.longitude;
   const record = presentation.cells.find(({ point }) => matches(point));
-  plan.landscape = record?.landscape;
+  plan.landscape = local ?? record?.landscape;
+  if (local) plan.coverage = local.state === 'mapped' ? 'supported' : local.state;
   plan.monthly_context = record?.monthly ?? { state: 'not_admitted' };
   monthlyPoints = presentation.cells.map(({ point }) => ({ ...point, active: matches(point) }));
   // Deliberately fixed values for demonstrating the comparison controls.
@@ -431,6 +447,7 @@ function refresh() {
 
 function pick(next, key, zoom) {
   place = next;
+  byId('link-note').hidden = true;
   closePicker();
   for (const button of byId('province-list').children) {
     button.setAttribute('aria-pressed', String(button.value === key));
@@ -740,12 +757,26 @@ try {
 if (!atlasMap) {
   for (const id of ['reset-map', 'expand-map', 'map-legend', 'map-switch']) byId(id).hidden = true;
 }
+function applyLink() {
+  const link = insights?.parseLink(location.hash, dates);
+  if (!link) return false;
+  chosen = Math.max(0, link.index);
+  const known = Object.entries(places).find(([, p]) => p.longitude === link.point.longitude &&
+    p.latitude === link.point.latitude);
+  pick(known?.[1] ?? link.point, known?.[0] ?? 'custom', 10);
+  selectDay(chosen);
+  byId('link-note').hidden = link.index >= 0;
+  return true;
+}
+insights?.sharing(() => ({ ...place, day: dates[chosen] }));
+window.addEventListener('hashchange', applyLink);
 if (presentation) {
   document.querySelector('.mode').hidden = true;
   document.querySelector('.brand').href = '#planner';
   byId('demo-note').hidden = false;
   const prepared = monthlyDate.format(new Date(presentation.snapshotDate + 'T00:00:00Z'));
-  byId('demo-note').textContent = `Çevrimdışı sunum · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Bitki nemi kayıtları gösterilen tarih aralığına aittir.`;
+  const title = location.protocol === 'https:' ? 'Atlas sunumu' : 'Çevrimdışı sunum';
+  byId('demo-note').textContent = `${title} · ${prepared} tarihli örnek takvim. Hava ve yangın tehlikesi değerleri temsilidir. Bitki nemi kayıtları gösterilen tarih aralığına aittir.`;
   byId('weather-title').textContent = 'Temsili hava koşulları';
 }
-refresh();
+if (!applyLink()) refresh();

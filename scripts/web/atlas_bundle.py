@@ -28,6 +28,7 @@ def asset_hash(path):
 
 
 def export(folder):
+    from scripts.web.atlas_insights import compile_insights
     from scripts.web.serve_forest_planner import ROOT, build_planner
 
     planner, profiles = build_planner(recorded_evidence=False)
@@ -54,7 +55,9 @@ def export(folder):
         block.extend(row)
     store(f"cells-{number}.jsonl", block)
     store("monthly.json", encode({g: [c["point"], c["example"]] for g, c in cells.items()}))
-    manifest = {"version": 1, "blocks": number + 1, "sha256": files}
+    insights = compile_insights(index.ids, cells, files["monthly.json"])
+    store("insights.json", encode(insights))
+    manifest = {"version": 2, "blocks": number + 1, "sha256": files}
     (folder / "manifest.json").write_bytes(encode(manifest))
     load_bundle(folder)
     print(f"{len(profiles)} cells, {len(cells)} dated examples")
@@ -62,7 +65,7 @@ def export(folder):
 
 def load_bundle(folder=PUBLIC):
     manifest = json.loads((folder / "manifest.json").read_bytes())
-    if manifest["version"] != 1 or not 1 <= manifest["blocks"] <= 12:
+    if manifest["version"] != 2 or not 1 <= manifest["blocks"] <= 12:
         raise ValueError("Unknown release format")
 
     def verified(name):
@@ -90,6 +93,17 @@ def load_bundle(folder=PUBLIC):
             raise ValueError("Monthly cell mismatch")
         geometry = locations.geometries[locations.ids.index(grid)]
         cells[grid] = {"point": point, "example": example, "geometry": mapping(geometry)}
+    insights = json.loads(verified("insights.json"))
+    if (
+        insights["monthly_sha256"] != manifest["sha256"]["monthly.json"]
+        or set(insights["explanations"]) != set(cells)
+        or set(insights["profiles"]) != set(profiles)
+    ):
+        raise ValueError("Atlas profile mismatch")
+    for grid, context in insights["profiles"].items():
+        profiles[grid].update(grid=grid, **context)
+    for grid, explanation in insights["explanations"].items():
+        cells[grid]["example"]["explanation"] = explanation
     return ForestPlanner(locations, []), profiles, cells
 
 

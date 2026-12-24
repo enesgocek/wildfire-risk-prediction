@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 from base64 import b64encode
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -35,7 +35,7 @@ def snapshot(now):
         places[PLACE_KEYS[point["name"]]] = point
         saved.append(
             {
-                "point": point,
+                "point": {**point, "grid": location["unique_monthly_cell"]},
                 "landscape": landscape_for_point(location, profiles),
                 "monthly": monthly,
             }
@@ -44,6 +44,10 @@ def snapshot(now):
         raise ValueError("No dated examples available for the selected presentation date")
     return {
         "snapshotDate": now.astimezone(ZoneInfo("Europe/Istanbul")).date().isoformat(),
+        "grid": {
+            key: [geom.__geo_interface__, profiles[key]]
+            for key, geom in zip(planner.locations.ids, planner.locations.geometries, strict=True)
+        },
         "places": places,
         "cells": saved,
         "directory": load(WEB / "places.json")["places"],
@@ -67,7 +71,8 @@ def standalone_html(presentation):
     leaflet = ASSETS["/vendor/leaflet.js"].read_text(encoding="utf-8")
     leaflet = leaflet.split("//# sourceMappingURL=", 1)[0]
     planner_js = "\n".join(
-        ASSETS[asset].read_text(encoding="utf-8") for asset in ("/map.js", "/app.js")
+        ASSETS[asset].read_text(encoding="utf-8")
+        for asset in ("/insights.js", "/map.js", "/app.js")
     )
     data = json.dumps(presentation, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     data = data.replace("<", "\\u003c")
@@ -76,6 +81,10 @@ def standalone_html(presentation):
         '<link rel="stylesheet" href="/vendor/leaflet.css">': f"<style>{leaflet_css}</style>",
         '<link rel="stylesheet" href="/style.css">': f"<style>{atlas_css}</style>",
         '<script src="/vendor/leaflet.js" defer></script>': f"<script>{leaflet}</script>",
+        '<script src="/vendor/qrcode.js" defer></script>': "<script>"
+        + ASSETS["/vendor/qrcode.js"].read_text(encoding="utf-8")
+        + "</script>",
+        '<script src="/insights.js" defer></script>': "",
         '<script src="/map.js" defer></script>': "",
         '<script src="/app.js" type="module"></script>': "",
     }
@@ -108,15 +117,25 @@ def standalone_html(presentation):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pages", action="store_true", help="Write static calendar metadata")
     parser.add_argument(
         "--output",
         type=Path,
         default=ROOT / "outputs/presentation/Orman-Atlasi-Sunum.html",
     )
     args = parser.parse_args()
-    html = standalone_html(snapshot(datetime.now(UTC)))
+    data = snapshot(datetime.now(UTC))
+    html = standalone_html(data)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(html, encoding="utf-8")
+    if args.pages:
+        first = date.fromisoformat(data["snapshotDate"])
+        args.output.with_name("atlas-v2.json").write_text(
+            json.dumps(
+                {"first": first.isoformat(), "last": (first + timedelta(days=6)).isoformat()}
+            ),
+            encoding="utf-8",
+        )
     print(args.output)
 
 

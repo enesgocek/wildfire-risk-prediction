@@ -10,10 +10,12 @@ endeksini ve çevredeki arazi örtüsünü görebilirsin.
 ## Atlas’ta neler var?
 
 - **Etkileşimli harita.** Çalışma illerinin sınırları, yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
-- **Yedi günlük hava takvimi.** Sıcaklık, nem, rüzgâr ve yağışı günler arasında karşılaştırma.
+- **Yedi günlük hava takvimi.** Sıcaklık, nem, rüzgâr, yağış ve EFFIS FWI için günlük değerler ve eğilim grafiği. Eksik günlerde çizgi kesilir.
 - **EFFIS FWI.** Takvimde bu seçeneği açınca seçilen konum için yaklaşık 8 km çözünürlüklü yangın hava endeksi görünür. Gün UTC, erişim saati Türkiye saatiyle gösterilir. Kesin yayın saati bilinmediğinden renkli sınıf verilmez.
 - **Bölgesel yangın hava endeksi (FWI).** NOAA/CPC göstergesi, geçerli gün ve kaynak tarihleriyle sunulur. Yaklaşık 44 × 56 km’lik bir bölgenin yangına elverişli hava koşullarını özetler.
-- **Uyduyla bitki nemi tahmini.** Dört örnek alanda, haritada işaretlenen alanın 30 günlük deneysel NDMI tahmini ve ait olduğu dönem görüntülenebilir.
+- **Açıklanabilir bitki nemi tahmini.** Dört örnek alanda 30 günlük deneysel NDMI tahmini, değişime en çok katkı yapan dört girdi ve yeterli kayıt bulunan hücrelerde aynı referans ayının geçmiş dağılımı.
+- **5 km nem profili.** 2.389 araştırma hücresinin sınırları ve gözlem bulunan mevsimlerde yaz ile kış aralıkları. Tarihli yol yoğunluğu ve yerleşimle ortak sınır arazi kartında yer alır.
+- **Konum paylaşımı.** Haritadaki seçim ve takvim günü bağlantı ile paylaşılabilir. [QR kodu ve statik sunum](web/forest-planner/README.md#paylaşım).
 
 Günlük hava tahmini, bölgesel FWI ve aylık bitki nemi ayrı göstergelerdir.
 Atlas yangın çıkma olasılığı hesaplamaz. Örnek senaryonun hava ve yangın tehlikesi değerleri temsilidir.

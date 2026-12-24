@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="/vendor/leaflet.css">
   <link rel="stylesheet" href="/style.css">
   <script src="/vendor/leaflet.js" defer></script>
+  <script src="/vendor/qrcode.js" defer></script>
+  <script src="/insights.js" defer></script>
   <script src="/map.js" defer></script>
   <script src="/app.js" type="module"></script>
 </head>
@@ -90,12 +92,19 @@
   </header>
   <main id="planner" class="wrap">
     <h1 class="sr-only">Yangına elverişlilik takvimi</h1>
+    <p id="link-note" class="demo-note" role="status" hidden>Paylaşılan gün bu takvimde yok. Konum için ilk gün gösteriliyor.</p>
     <div id="demo-note" class="demo-note" hidden>Örnek senaryo · Günlük yangın tehlikesi sınıfları temsilidir.</div>
     <noscript><p class="demo-note">Harita ve gün seçimini kullanmak için tarayıcıda JavaScript’i etkinleştir.</p></noscript>
     <div class="workspace">
       <section id="map-section" class="map-card" aria-label="Bölge haritası" tabindex="-1">
         <div id="map" aria-label="Ege ve Akdeniz bölge haritası" aria-describedby="map-legend"></div>
-        <a id="map-examples" href="#monthly-nav" hidden><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Örnek alanlar</a>
+        <div class="map-tools">
+          <a id="map-examples" href="#monthly-nav" aria-label="Aylık tahmin örnekleri" hidden><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Örnek alanlar</a>
+          <button id="grid-toggle" type="button" title="5 km hücre nem profili" aria-label="5 km hücre nem profili" aria-pressed="false" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3ZM3 9h18M3 15h18M9 3v18M15 3v18"/></svg><span>Nem profili · 5 km</span>
+          </button>
+        </div>
+        <div id="grid-preview" role="status" hidden></div>
         <button id="reset-map" class="icon-button" type="button" title="Bölgeye dön" aria-label="Bölgeye dön"><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></button>
         <button id="expand-map" class="icon-button" type="button" aria-label="Haritayı büyüt" title="Haritayı büyüt" aria-pressed="false">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5"/></svg>
@@ -154,6 +163,9 @@
             <path d="M308 26q5 0 7 4 2-5 7-5m5-9q4 0 5 3 1-4 5-4" stroke="#386457" stroke-width="1.5" fill="none" stroke-linecap="round"/>
           </svg>
           <div><h2 id="location-name">Muğla</h2><p id="date-label"></p></div>
+          <button class="icon-button" id="share" type="button" title="Konum ve günü paylaş" aria-label="Konum ve günü paylaş" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-4M9 14l6 4"/></svg>
+          </button>
         </div>
         <div class="danger" id="example-danger" hidden>
           <div class="condition" id="condition" data-level="unknown" aria-live="polite">
@@ -229,6 +241,12 @@
         </div>
       </div>
       <div id="days" role="group" aria-label="Gün seçimi"></div>
+      <div id="trend" hidden></div>
+      <div id="effis-ruler" hidden>
+        <strong>EFFIS eşikleri</strong>
+        <div class="ticks"><span>11,2</span><span>21,3</span><span>38</span><span>50</span><span>70</span></div>
+        <span>FWI · Referans değerleri</span>
+      </div>
       <div class="calendar-footer">
         <p id="period-summary" role="status"></p>
         <a id="detail-link" href="#day-detail">Gün ayrıntısı <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
@@ -259,6 +277,23 @@
                 <div><dt>Deneysel aylık tahmin</dt><dd id="monthly-prediction"></dd></div>
               </dl>
               <p id="monthly-period"></p>
+              <div id="explanation" hidden>
+                <section class="insight" aria-labelledby="range-title">
+                  <h4 id="range-title"></h4>
+                  <p id="range-summary"></p>
+                  <div id="range-chart"></div>
+                  <p class="fine" id="range-note"></p>
+                </section>
+                <section class="insight" aria-labelledby="shap-title">
+                  <h4 id="shap-title">Tahmini en çok neler etkiledi?</h4>
+                  <p id="change"></p>
+                  <div id="shap-bars"></div>
+                  <details class="fine"><summary>Katkılar nasıl okunur?</summary>
+                    <p id="shap-rest"></p>
+                    <p>SHAP çubukları modelin öngördüğü değişimi açıklar. Eksi değer tahmini aşağı, artı değer yukarı çeker. Bu ilişki neden sonuç göstermez.</p>
+                  </details>
+                </section>
+              </div>
             </div>
           </div>
         </section>
@@ -290,10 +325,27 @@
           <div><dt>Ortalama yükselti</dt><dd id="landscape-elevation"></dd></div>
           <div><dt>Ortalama eğim</dt><dd id="landscape-slope"></dd></div>
         </dl>
+        <section class="insight" id="human" hidden>
+          <h3>İnsan ve orman</h3>
+          <dl class="monthly-values">
+            <div><dt>Yol yoğunluğu · 2022</dt><dd id="roads"></dd></div>
+            <div><dt>Orman ve çalılığın yerleşimle ortak sınırı · 2017</dt><dd id="edge"></dd></div>
+          </dl>
+          <p class="fine">Yol çizgileri © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap katkıcıları</a>. Haritada sıfır görünen bir alanda kayda geçmemiş yollar olabilir.</p>
+        </section>
+        <section class="insight" id="history" hidden>
+          <h3>5 km hücre nem profili</h3>
+          <p id="history-summary"></p>
+          <div id="season-bars"></div>
+          <p class="fine">2018–2023 · Uydu gözlemlerinden 30 günlük NDMI özetleri. Yüksek değer daha nemli örtüye işaret edebilir.</p>
+        </section>
       </section>
     </div>
     <details id="method" class="method">
       <summary>Veri kaynakları</summary>
+      <p><strong>Geçmiş nem profili.</strong> Izgara, 2018–2023 araştırma tablosundaki 2.389 hücreyi çalışma sınırı içinde gösterir. Yaz (haziran–ağustos) ve kış (aralık–şubat) aralıkları, gözlem özetinin referans ayına göre hesaplanır. Hücreler tarım ve yerleşim de içerebilir.</p>
+      <p><strong>Model ve geçmiş aylar.</strong> XGBoost önceki 30 güne göre NDMI değişimini tahmin eder. Cetvel aynı hücrede 2018–2021 arasında aynı referans ayında bulunan özetleri kullanır. Dönemler örtüşebilir. Bu kısa seri iklim normali veya tahmin güven aralığı sağlamaz.</p>
+      <p><strong>İnsan ve orman.</strong> Yol yoğunluğu, <a href="https://download.geofabrik.de/europe/turkey.html">Geofabrik</a> üzerinden alınan 1 Ocak 2022 tarihli <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> yol çizgilerinin haritalanan alana oranıdır (ODbL). Ortak sınır, Copernicus 2017 örtü haritasındaki komşu piksellerden hesaplanır. İki ölçü de yalnız çevreyi tanımlar.</p>
       <p id="effis-method"><strong>EFFIS FWI.</strong> Bu seçeneği açtığında seçili konum ve takvim günleri EFFIS’e iletilir. <a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">Yangın Hava Endeksi</a> yerel öğle koşullarını ve günlük yağışı kullanır. Tarih UTC günüdür. Erişim saati, Atlas’ın veriyi aldığı Türkiye saatidir. Kaynağın son güncellemesi doğrulanamadığı için renkli sınıf gösterilmez. NOAA’nın bölgesel endeksi ayrı bir modelden gelir.</p>
       <p><strong>Hava ve yangın göstergesi.</strong> <a href="https://open-meteo.com/en/docs/single-runs-api">ECMWF IFS · Open-Meteo</a> ve <a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/">NOAA/CPC · GEFS</a>. Hava tahmini için seçilen konum Open-Meteo’ya iletilir.</p>
       <p id="map-sources"><strong>Atlas haritası.</strong> Koyu yeşil, Avrupa Birliği finansmanıyla hazırlanan ve Atlas için uyarlanan <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE 2018</a> orman alanlarını gösterir. Rölyef ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) kaynaklıdır.</p>
@@ -301,6 +353,15 @@
       <p id="street-help"><strong>Sokak haritası.</strong> Yakın planda <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> yolları, yerleşimleri ve parkları gösterir.</p>
     </details>
   </main>
+  <dialog id="sharing" aria-labelledby="share-title">
+    <div class="card-heading"><h2 id="share-title">Konumu paylaş</h2><form method="dialog"><button class="icon-button" aria-label="Kapat">×</button></form></div>
+    <p id="sharing-location"></p>
+    <div id="qr"></div>
+    <p id="share-info"></p>
+    <input id="share-url" readonly aria-label="Konum bağlantısı">
+    <button id="copy-url" type="button">Bağlantıyı kopyala</button>
+    <p id="copy-result" role="status"></p>
+  </dialog>
   <footer class="wrap footer"><span>Orman Atlası · Bitirme projesi</span><a href="https://forest-fire.emergency.copernicus.eu/apps/effis.csv/">Resmî EFFIS haritası</a></footer>
 </body>
 </html>

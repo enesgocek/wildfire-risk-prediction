@@ -161,6 +161,9 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
 
   map.createPane('roadLines').style.zIndex = 330;
   map.createPane('streetTiles').style.zIndex = 350;
+  const gridPane = map.createPane('historyGrid');
+  gridPane.style.zIndex = 365;
+  gridPane.style.pointerEvents = 'none';
   map.createPane('provinceLines').style.zIndex = 375;
   const provinces = presentation ? Promise.resolve(presentation.provinces) :
     fetch('/atlas-provinces.json').then(response => {
@@ -256,7 +259,84 @@ function createAtlasMap({ places, initialPlace, presentation, placeDirectory, on
     observer.observe(byId('map'));
   }
 
+  const toggle = byId('grid-toggle');
+  const preview = byId('grid-preview');
+  let gridLayer, shapes, profile, loading, highlight;
+  toggle.hidden = false;
+  function paintProfile() {
+    const enabled = toggle.getAttribute('aria-pressed') === 'true';
+    preview.hidden = !enabled;
+    highlight?.remove();
+    if (!enabled) return;
+    if (!shapes || loading) {
+      preview.textContent = 'Nem profili yükleniyor…';
+      return;
+    }
+    const shape = shapes[profile?.grid];
+    if (!shape) {
+      preview.textContent = '2.389 hücre · Çizgili alanda bir nokta seç';
+      return;
+    }
+    highlight = L.geoJSON(shape, {
+      interactive: false, color: '#135378', weight: 2.5, fillOpacity: .22,
+    }).addTo(map).bringToBack();
+    const text = value => value.toLocaleString('tr-TR', { maximumFractionDigits: 3 });
+    const range = data => data ? text(data.min) + ' – ' + text(data.max) : 'veri yok';
+    preview.replaceChildren();
+    for (const item of ['NDMI · 2018–23', 'Yaz ' + range(profile.seasons.summer),
+      'Kış ' + range(profile.seasons.winter)]) {
+      const label = document.createElement('span');
+      label.textContent = item;
+      preview.append(label);
+    }
+  }
+  toggle.addEventListener('click', async () => {
+    const enable = toggle.getAttribute('aria-pressed') !== 'true';
+    toggle.setAttribute('aria-pressed', String(enable));
+    if (!enable) {
+      gridLayer?.remove();
+      paintProfile();
+      return;
+    }
+    if (!gridLayer) {
+      toggle.disabled = true;
+      paintProfile();
+      try {
+        if (presentation) {
+          shapes = Object.fromEntries(Object.entries(presentation.grid)
+            .filter(([, [, row]]) => row.seasons).map(([key, [geometry]]) => [key, geometry]));
+        } else {
+          const response = await fetch('/grid.json');
+          if (!response.ok) throw new Error('grid');
+          shapes = await response.json();
+        }
+        const renderer = L.canvas({pane:'historyGrid'});
+        gridLayer = L.geoJSON(Object.values(shapes), {
+          renderer, pane:'historyGrid', interactive:false, color:'#27567d', weight:.9,
+          opacity:.62, fillColor:'#5997bd', fillOpacity:.13, smoothFactor:.3,
+        });
+      } catch {
+        toggle.setAttribute('aria-pressed', 'false');
+        preview.textContent = 'Nem profili yüklenemedi. Tekrar deneyebilirsin.';
+        return;
+      } finally {
+        toggle.disabled = false;
+      }
+    }
+    if (toggle.hidden) {
+      toggle.setAttribute('aria-pressed', 'false');
+      paintProfile();
+      return;
+    }
+    gridLayer.addTo(map);
+    paintProfile();
+  });
   return {
+    showProfile(next, pending) {
+      profile = next;
+      loading = pending;
+      paintProfile();
+    },
     select(point, province, zoom) {
       for (const [city, marker] of cityPins) {
         marker.getElement()?.classList.toggle('selected', city === province);
