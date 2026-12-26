@@ -5,6 +5,11 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**26 Aralık, Power BI hazırlığı.** 2023 NDMI karşılaştırması, veri
+kapsamı ve FIRMS işaretleri için üç içe aktarım dosyası hazırlandı
+ve kaynakla karşılaştırıldı. Power BI Desktop'ta sayfaları
+araştırmacı kuracak. [Kurulum ve kontrol değerleri](POWER_BI_RAPOR_KURULUMU_2026-12-26.md).
+
 **26 Aralık, Atlas web teslimi.** İlk ekranda yangın endeksi ve
 aylık tahmin öne alındı. Güncel EFFIS sorgusu ile tarihsel renkli
 takvime ayrı düğmeler var. Modelin hedef dönemi ve NDMI değişimi
