@@ -11,6 +11,7 @@ import sys
 import threading
 import time
 import zipfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -102,7 +103,7 @@ def test_nonzero_child_without_python_exception_records_exit_code(tmp_path, monk
         ("Known guard", "ValueError"),
     ],
 )
-def test_parent_diagnostic_is_safe_unique_and_reraises_upstream(
+def test_parent_diagnostics_are_sanitized_and_distinct_at_separate_instants(
     tmp_path, monkeypatch, capsys, text, expected
 ):
     original, controller, work = [tmp_path / name for name in ("original", "controller", "work")]
@@ -125,12 +126,20 @@ def test_parent_diagnostic_is_safe_unique_and_reraises_upstream(
         ORIGINAL=original, __file__=str(controller / "main.py"), atomic=atomic
     )
     monkeypatch.setattr(module, "diagnostic_helper", lambda: diagnostic)
+    # The archived v2 writer keys files solely by UTC timestamp. Exercise
+    # microsecond precision without depending on the host clock's tick rate.
+    instant = datetime(2022, 11, 1, tzinfo=UTC)
+    monkeypatch.setattr(module, "datetime", SimpleNamespace(now=lambda tz: instant.astimezone(tz)))
     error = ValueError(text) if expected == "ValueError" else RuntimeError(text)
     sampler = SimpleNamespace(arm="2022-11", phase="pair_publication")
     module.parent_failure(control, error, "remaining_months", sampler, work)
+    instant += timedelta(microseconds=1)
     module.parent_failure(control, error, "remaining_months", sampler, work)
     files = list((work / "diagnostics").glob("parent_failure_v2_*.json"))
-    assert len(files) == 2
+    assert {p.name for p in files} == {
+        "parent_failure_v2_20221101T000000000000Z.json",
+        "parent_failure_v2_20221101T000000000001Z.json",
+    }
     for path in files:
         value = json.loads(path.read_text())
         assert value["error"] == expected

@@ -1,9 +1,15 @@
-# Proje durum raporu — 24 Aralık 2026
+# Proje durum raporu — 26 Aralık 2026
 
 Bu rapor, en son paylaşılan çalışma çıktısını ve kayıtlı yerel denetimleri
 ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
+
+**26 Aralık, Atlas dağıtım kontrolü.** GitHub Windows çalıştırmasında
+iki eski bulut testi hata verdi. Geçici klasör ve saat koşulları
+düzenlendi. İlgili testler ile Atlas dağıtım kontrollerinin 39'u
+yerelde geçti. [Denetim kapsamı](../Diary/26-12-2026.md).
+GitHub Pages henüz etkinleştirilmedi.
 
 **24 Aralık, Atlas açıklamaları ve paylaşım.** Dört deneysel aylık
 tahminin SHAP katkıları doğrulandı. Üç hücrede geçmiş aralık cetveli

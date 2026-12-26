@@ -35,6 +35,10 @@ jobs:
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync ruff format --check .
       - id: pytest
+        # Avoid the Windows user profile's 8.3 alias in archive path checks.
+        env:
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
         run: uv run --no-sync python -m pytest -q -rs --tb=short --junitxml=outputs/cache/release-tests.xml
       - name: Identify failing Python tests
         if: failure() && steps.pytest.outcome == 'failure'
@@ -47,12 +51,17 @@ jobs:
           report = Path("outputs/cache/release-tests.xml")
           if report.is_file():
               for case in ET.parse(report).iter("testcase"):
-                  if case.find("failure") is None and case.find("error") is None:
+                  failure = case.find("failure")
+                  if failure is None:
+                      failure = case.find("error")
+                  if failure is None:
                       continue
-                  # Exclude parametrized values, tracebacks and captured output.
+                  # Report source line numbers only, never inputs, paths or traceback content.
                   name = case.get("name", "").split("[", 1)[0]
                   label = case.get("classname", "") + "." + name
-                  print("::error::" + re.sub(r"[^A-Za-z0-9_.]", "_", label)[:240])
+                  lines = re.findall(r"\.py:(\d{1,6}):", failure.text or "")
+                  print("::error::" + re.sub(r"[^A-Za-z0-9_.]", "_", label)[:240]
+                        + " lines " + ", ".join(lines[-5:]))
       - run: npm test
       - run: uv run --no-sync python -m scripts.web.build_atlas_presentation
       - run: uv build
