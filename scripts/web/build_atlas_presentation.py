@@ -4,7 +4,7 @@ import argparse
 import json
 import re
 from base64 import b64encode
-from datetime import UTC, date, datetime, timedelta
+from datetime import UTC, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -72,7 +72,7 @@ def standalone_html(presentation):
     leaflet = leaflet.split("//# sourceMappingURL=", 1)[0]
     planner_js = "\n".join(
         ASSETS[asset].read_text(encoding="utf-8")
-        for asset in ("/insights.js", "/map.js", "/app.js")
+        for asset in ("/summer-week.js", "/insights.js", "/map.js", "/app.js")
     )
     data = json.dumps(presentation, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     data = data.replace("<", "\\u003c")
@@ -85,6 +85,7 @@ def standalone_html(presentation):
         + ASSETS["/vendor/qrcode.js"].read_text(encoding="utf-8")
         + "</script>",
         '<script src="/insights.js" defer></script>': "",
+        '<script src="/summer-week.js" defer></script>': "",
         '<script src="/map.js" defer></script>': "",
         '<script src="/app.js" type="module"></script>': "",
     }
@@ -129,11 +130,10 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(html, encoding="utf-8")
     if args.pages:
-        first = date.fromisoformat(data["snapshotDate"])
+        week = ASSETS["/summer-week.js"].read_text(encoding="utf-8")
+        days = json.loads(week.split(" = ", 1)[1].removesuffix(";\n"))["days"]
         args.output.with_name("atlas-v2.json").write_text(
-            json.dumps(
-                {"first": first.isoformat(), "last": (first + timedelta(days=6)).isoformat()}
-            ),
+            json.dumps({"first": days[0], "last": days[-1]}),
             encoding="utf-8",
         )
     print(args.output)

@@ -223,7 +223,7 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 [data-level=unknown] { --tone: #edf0f3; --accent: #495961; --dot: #88979f }
 [data-level=low] { --tone: #dff5e6; --accent: #19633e; --dot: #259362 }
 [data-level=moderate] { --tone: #fff3cd; --accent: #765000; --dot: #e2ac16 }
-[data-level=high] { --tone: #ffead2; --accent: #8e450a; --dot: #eb872a }
+[data-level=high] { --tone: #ffebe7; --accent: #912f25; --dot: #c44839 }
 [data-level=very_high] { --tone: #ffe1d7; --accent: #9b3518; --dot: #e4552b }
 [data-level=extreme] { --tone: #ffdee2; --accent: #a11e35; --dot: #ce2d4c }
 [data-level=very_extreme] { --tone: #f4def1; --accent: #84286e; --dot: #98287e }
@@ -258,9 +258,30 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 .effis-days .day-button[aria-pressed=true] { background: #394751; border-color: #394751; box-shadow: none }
 .day-button[aria-pressed=true] .day-weekday, .day-button[aria-pressed=true] .day-status { color: white }
 .day-button[aria-pressed=true] .day-status::before { box-shadow: 0 0 0 1px #ffffff6b }
+.day-button[data-level] { background: var(--tone); border-color: transparent }
+.day-button[data-level][aria-pressed=true] { background: var(--tone); color: var(--ink); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent) }
+.day-button[data-level][aria-pressed=true] .day-weekday { color: var(--muted) }
+.day-button[data-level][aria-pressed=true] .day-status { color: var(--accent) }
 .calendar-footer { margin-top: 8px }
 .calendar-footer a { flex: none }
 .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start }
+.primary-cards { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) }
+.primary-cards > * { min-width: 0 }
+.primary-cards .calendar-heading { flex-wrap: wrap; gap: 10px }
+.primary-cards #compare { order: 3; flex-basis: 100%; margin: 0; justify-content: flex-end }
+.primary-cards .day-navigation { margin-left: auto }
+.primary-cards #days { gap: 6px }
+.primary-cards .day-button { padding: 7px; border-radius: 11px; gap: 4px 2px }
+.primary-cards .day-status { font-size: .74rem; line-height: 1.25; min-height: 2.4em }
+.primary-cards .day-temp { font-size: 1.025rem }
+.primary-cards .monthly-values dd { font-size: clamp(1.3rem, 2.4vw, 2rem) }
+.calendar-note, #summer-source { font-size: .82rem; line-height: 1.55; margin-top: 10px; color: var(--muted) }
+#summer-source a { color: var(--green) }
+#calendar-chart summary { color: var(--green); font-size: .82rem; padding-block: 8px; cursor: pointer }
+.secondary-cards { grid-template-columns: 1fr }
+@media (max-width: 940px) {
+  .primary-cards { grid-template-columns: minmax(0, 1fr) }
+}
 .satellite:not(:has(section:not([hidden]))), .context-grid:not(:has(section:not([hidden]))) { display: none }
 #vegetation { display: flex; align-items: flex-start; gap: 14px }
 #vegetation > .icon { width: 42px; height: 42px; color: var(--green); background: var(--mint); padding: 10px; border-radius: 14px }
@@ -499,6 +520,8 @@ details[open] summary::after { content: '−' }
   #effis-ruler .ticks { order:3; flex-basis:100% }
   .range-labels { font-size:.73rem }
   #share { right:10px; top:12px }
+  .primary-cards .day-button { flex-basis: 82px }
+  #summer-source { max-width: 32ch }
 }
 @media (max-width:365px) {
   .map-tools { top:62px }

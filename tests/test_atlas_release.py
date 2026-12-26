@@ -140,6 +140,19 @@ def test_http_assets_and_context_without_research_archive(release, monkeypatch):
                     monthly = data["monthly_context"]
                     assert monthly["reference_utc"] == cell["example"]["reference_utc"]
                     assert monthly["experimental_ndmi"] == cell["example"]["experimental_ndmi"]
+                    archive = url.replace("/api/context", "/api/archive-context").replace(
+                        str(day), "2022-06-09"
+                    )
+                    connection.request("GET", archive)
+                    archived = connection.getresponse()
+                    assert archived.status == 200
+                    payload = json.loads(archived.read())
+                    assert payload["monthly_context"]["archived"] is True
+                    assert (
+                        payload["monthly_context"]["experimental_ndmi"]
+                        == (monthly["experimental_ndmi"])
+                    )
+                    assert "days" not in payload and "regional_fwi" not in payload
                 finally:
                     connection.close()
         finally:

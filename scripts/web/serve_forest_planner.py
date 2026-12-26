@@ -46,6 +46,7 @@ ASSETS = {
     "/atlas-roads.json": WEB / "atlas-roads.json",
     "/atlas-provinces.json": WEB / "atlas-provinces.json",
     "/places.json": WEB / "places.json",
+    "/summer-week.js": WEB / "summer-week.js",
     "/vendor/leaflet.js": MODULES / "leaflet/dist/leaflet.js",
     "/vendor/leaflet.css": MODULES / "leaflet/dist/leaflet.css",
     "/vendor/manrope.woff2": MODULES
@@ -189,7 +190,13 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather, noaa_fw
                 }.get(file.suffix, mime)
                 self.reply(HTTPStatus.OK, file.read_bytes(), mime)
                 return
-            if url.path not in ("/api/plan", "/api/context", "/api/weather", "/api/fire-weather"):
+            if url.path not in (
+                "/api/plan",
+                "/api/context",
+                "/api/archive-context",
+                "/api/weather",
+                "/api/fire-weather",
+            ):
                 self.reply(HTTPStatus.NOT_FOUND, b"Not found", "text/plain; charset=utf-8")
                 return
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
@@ -207,6 +214,15 @@ def handler_for(planner, weather, profiles, monthly_cells, fire_weather, noaa_fw
                 now = datetime.now(UTC)
                 if url.path == "/api/fire-weather":
                     data = fire_weather.plan(planner.locations, longitude, latitude, start, count)
+                elif url.path == "/api/archive-context":
+                    location = planner.locations.resolve(longitude, latitude)
+                    points, monthly = monthly_view(location, monthly_cells, now, archived=True)
+                    data = {
+                        "coverage": location["state"],
+                        "landscape": landscape_for_point(location, profiles),
+                        "monthly_points": points,
+                        "monthly_context": monthly,
+                    }
                 else:
                     data = planner.plan(longitude, latitude, start, count, now_utc=now.isoformat())
                     if url.path in ("/api/weather", "/api/plan"):

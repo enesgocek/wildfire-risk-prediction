@@ -16,11 +16,9 @@ sunucusu başlatılamaz.
 
 `outputs/presentation/Orman-Atlasi-Sunum.html` dosyasını çift tıklamak
 yeterlidir. Aynı harita, yer araması ve gün seçimi dosyanın içinde
-çalışır. Renkli takvim ve hava karşılaştırması temsili senaryoya,
+çalışır. Takvim 9–15 Haziran 2022 tarihsel FWI haftasını gösterir.
 NDMI ve arazi kartları tarihli proje kayıtlarına dayanır.
-Süresi geçen NDMI arşivde kendi tarihleriyle gösterilir.
-Örnek hafta, dosyanın Türkiye saatine göre hazırlandığı gün başlar.
-Tarihler dosya daha sonra açıldığında sabit kalır.
+Arşivdeki NDMI tahminleri kendi hedef dönemleriyle gösterilir.
 
 Proje kökünde Python 3.12 ile `uv sync --locked --extra current-inputs`
 ve Node.js 26 veya üstüyle `npm ci` çalıştır.
@@ -44,14 +42,15 @@ saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa göster
 önceki tahminin istenen bütün günleri kapsayıp kapsamadığı kontrol edilir.
 Tam kapsam varsa tek bir önceki çalıştırma kullanılır. Kartta o çalıştırmanın
 başlangıcı görünür. Farklı çalıştırmalardan saatler birleştirilmez.
-Takvim haritanın altındadır. Seçili günün ayrıntısı geniş ekranda
-haritanın yanında, telefonda takvimin altında açılır.
+Yangın tehlikesi takvimi ve aylık model tahmini sayfanın üstündedir.
+Geniş ekranda yan yana, dar ekranda alt alta görünür. Harita ve günlük
+hava ayrıntıları bu iki kartın altında yer alır.
 Hava tahmini ve yerel arazi, NDMI ve bölgesel FWI bilgileri bağımsız
 yüklenir. Hava panelindeki **Yenile** düğmesi hava tahminini günceller.
 Kapsam dışındaki seçim haritanın altında belirtilir. Takvimde
 bir hava değişkeni seçildiğinde yedi günün değerleri aynı birimde
 gösterilir. Yıldız kısmi günü, çizgi veri eksikliğini belirtir.
-Renkli yangın tehlikesi sınıfları **Örnek senaryo** görünümünde yer alır.
+Canlı renkler yalnız kaynak zamanı, geçerli gün ve güncellik doğrulanınca görünür.
 
 **EFFIS FWI** seçilince Atlas, seçilen konum ve yedi günlük takvim için
 [AB · Copernicus EFFIS](https://forest-fire.emergency.copernicus.eu/applications/data-and-services)
@@ -62,7 +61,7 @@ ve kesin yayın saati her değer için doğrulanamıyor. Eksik gün çizgiyle,
 0 ile 0,01 arasındaki pozitif değerler “<0,01” olarak gösterilir.
 Gösterim için nokta seçimi ve yuvarlama uygulanır
 ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
-Takvimde konum değişirse yalnız bu seçenek açıkken yeni EFFIS isteği
+Konum değişirse bu oturumda EFFIS FWI seçildikten sonra yeni EFFIS isteği
 gönderilir. Aynı konum ve gün için başarılı okuma 15 dakika saklanır.
 [Dört ilde kaynak kontrolü](../../docs/ATLAS_EFFIS_2026-12-18.md).
 
@@ -79,8 +78,10 @@ bir durum mesajı görünür. NOAA kartı için `uv sync --locked --extra curren
 ile NetCDF okuyucusu kurulabilir.
 [Bölgesel NOAA denetimi](../../docs/FOREST_ATLAS_LIVE_CALENDAR_2026-12-13.md#noaa-bölgesel-fwi-kartı).
 
-**Örnek senaryo** düğmesi, altı sınıfın görünüşünü göstermek için sabit
-temsili günler yükler. Harita, il listesi ve yer adı araması aynı konum
+**Yaz haftası** düğmesi 9–15 Haziran 2022 için dört örnek alanın
+[Copernicus CEMS tarihsel indeksini](https://ewds.climate.copernicus.eu/datasets/cems-fire-historical-v1?tab=overview)
+gösterir. En yakın 0,25° ızgara merkezindeki FWI değerlerine [EFFIS eşikleri](https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast)
+uygulanır. Harita, il listesi ve yer adı araması aynı konum
 denetimini kullanır. Yer dizini tarayıcıda aranır ve 117 il/ilçe/yerleşim
 referansı içerir. GeoNames arşivinin kimliği `places.json` içinde
 kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
@@ -151,7 +152,7 @@ Aksi halde QR koordinat ve günü düz metin olarak taşır. Tek dosyalık
 sunum adresini kullanır. Takvimde olmayan bir tarih açılırsa ilk gün
 seçilir ve ekranda bilgi verilir.
 
-Statik vitrin gerçek aylık örnekleri ve temsili hava takvimini sunar.
+Statik vitrin tarihli aylık model örneklerini ve Haziran 2022 FWI haftasını sunar.
 GitHub Pages kaynağı GitHub Actions olarak ayarlandıktan sonra
 [Atlas static presentation](../../.github/workflows/atlas-pages.yml)
 iş akışı `main` üzerinde elle başlatılır. Yalnız `index.html` ve

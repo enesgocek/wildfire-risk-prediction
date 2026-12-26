@@ -5,20 +5,20 @@ Orman Atlası, Antalya, Muğla, İzmir ve Mersin’de orman koşullarını harit
 konum, takvimden bir gün seçerek hava tahminini, bölgesel yangın hava
 endeksini ve çevredeki arazi örtüsünü görebilirsin.
 
-![Orman Atlası masaüstü görünümü, dört çalışma ilinin sınırları ve yedi günlük takvim](docs/assets/atlas/atlas-desktop.jpg)
+![Orman Atlası haritası, dört çalışma ilinin sınırları ve yedi günlük takvim](docs/assets/atlas/atlas-desktop.jpg)
 
 ## Atlas’ta neler var?
 
 - **Etkileşimli harita.** Çalışma illerinin sınırları, yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
-- **Yedi günlük hava takvimi.** Sıcaklık, nem, rüzgâr, yağış ve EFFIS FWI için günlük değerler ve eğilim grafiği. Eksik günlerde çizgi kesilir.
-- **EFFIS FWI.** Takvimde bu seçeneği açınca seçilen konum için yaklaşık 8 km çözünürlüklü yangın hava endeksi görünür. Gün UTC, erişim saati Türkiye saatiyle gösterilir. Kesin yayın saati bilinmediğinden renkli sınıf verilmez.
+- **Yangın tehlikesi takvimi.** İlk ekranda aylık model tahmininin yanında yer alır. **Yaz haftası**, dört örnek alan için 9–15 Haziran 2022 Copernicus CEMS değerlerini ve EFFIS sınıflarını gösterir.
+- **EFFIS FWI.** Takvimde bu seçeneği açınca seçilen konum için yaklaşık 8 km çözünürlüklü yangın hava endeksi görünür. Gün UTC, erişim saati Türkiye saatiyle gösterilir. Canlı sınıf, model çalıştırması, yayın zamanı ve geçerli gün doğrulandığında renk alır.
 - **Bölgesel yangın hava endeksi (FWI).** NOAA/CPC göstergesi, geçerli gün ve kaynak tarihleriyle sunulur. Yaklaşık 44 × 56 km’lik bir bölgenin yangına elverişli hava koşullarını özetler.
 - **Açıklanabilir bitki nemi tahmini.** Dört örnek alanda 30 günlük deneysel NDMI tahmini, değişime en çok katkı yapan dört girdi ve yeterli kayıt bulunan hücrelerde aynı referans ayının geçmiş dağılımı.
 - **5 km nem profili.** 2.389 araştırma hücresinin sınırları ve gözlem bulunan mevsimlerde yaz ile kış aralıkları. Tarihli yol yoğunluğu ve yerleşimle ortak sınır arazi kartında yer alır.
 - **Konum paylaşımı.** Haritadaki seçim ve takvim günü bağlantı ile paylaşılabilir. [QR kodu ve statik sunum](web/forest-planner/README.md#paylaşım).
 
 Günlük hava tahmini, bölgesel FWI ve aylık bitki nemi ayrı göstergelerdir.
-Atlas yangın çıkma olasılığı hesaplamaz. Örnek senaryonun hava ve yangın tehlikesi değerleri temsilidir.
+Yaz haftası tarihsel yeniden analiz verisine dayanır. Aylık model kartı kendi başlangıç ve bitiş tarihini taşır.
 [Harita ve veri kaynakları](web/forest-planner/README.md#harita) ·
 [EFFIS zaman ve değer kontrolü](docs/ATLAS_EFFIS_2026-12-18.md).
 
@@ -54,8 +54,8 @@ uv run --no-sync python -m scripts.web.build_atlas_presentation
 ```
 
 Oluşan `outputs/presentation/Orman-Atlasi-Sunum.html` dosyası tek başına
-açılır. Hava ve tehlike değerleri temsili, aylık nem değerleri tarihli
-araştırma çıktılarıdır. Canlı ekran, dönemi bitmiş nem kayıtlarını gizler.
+açılır. 9–15 Haziran 2022 tarihsel FWI haftasını ve tarihli aylık model
+çıktılarını gösterir. Canlı ekran, dönemi bitmiş nem kayıtlarını gizler.
 [Harita, veri kaynakları ve kullanım](web/forest-planner/README.md)
 
 ## Bitirme araştırması

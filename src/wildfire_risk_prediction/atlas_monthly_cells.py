@@ -202,11 +202,13 @@ def load_monthly_cells(root, locations, *, config=None):
     return cells
 
 
-def monthly_view(location, cells, now):
+def monthly_view(location, cells, now, *, archived=False):
     points, context = [], None
     for grid, cell in cells.items():
         example = cell["example"]
-        if not utc(example["generated_utc"]) <= now < utc(example["target_end_utc"]):
+        if now < utc(example["generated_utc"]) or (
+            not archived and now >= utc(example["target_end_utc"])
+        ):
             continue
         active = location["unique_monthly_cell"] == grid
         points.append({**cell["point"], "active": active})
@@ -215,6 +217,7 @@ def monthly_view(location, cells, now):
                 **example,
                 "reference_age_days": (now - utc(example["reference_utc"])).days,
                 "geometry": cell["geometry"],
+                "archived": archived,
                 "message": f"{cell['point']['name']} · Haritada işaretli 5 km’lik örnek hücre",
             }
     return points, context

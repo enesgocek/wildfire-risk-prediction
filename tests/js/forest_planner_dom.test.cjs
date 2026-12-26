@@ -6,7 +6,7 @@ const { JSDOM } = require('jsdom');
 
 const read = name => readFileSync(join(__dirname, '../../web/forest-planner', name), 'utf8');
 const html = read('index.html');
-const script = ['insights.js', 'map.js', 'app.js'].map(read).join('\n');
+const script = ['summer-week.js', 'insights.js', 'map.js', 'app.js'].map(read).join('\n');
 
 test('Atlas font subsets use the installed Manrope ranges, including the Turkish dotless i', () => {
   const atlasCss = read('style.css');
@@ -114,7 +114,7 @@ test('weather first, switching measures keeps the day and never makes a new requ
 });
 
 test('a missing map script cannot block independent data requests', async t => {
-  const { id, deliver, requests } = openAtlas(t, undefined, read('app.js'));
+  const { id, deliver, requests } = openAtlas(t, undefined, read('summer-week.js') + '\n' + read('app.js'));
   assert.equal(requests.length, 2);
   assert.match(id('map-status').textContent, /Konum menüsünden/);
   assert.equal(id('expand-map').hidden, true);
@@ -129,7 +129,7 @@ test('a missing map script cannot block independent data requests', async t => {
   const izmir = [...id('province-list').querySelectorAll('button')].find(button => button.textContent.includes('İzmir'));
   izmir.click();
   assert.match(id('location-name').textContent, /İzmir/);
-  assert.match(requests[2].url, /latitude=38.35/);
+  assert.match(requests[2].url, /latitude=38\.047003/);
 });
 
 test('live calendar never requests EFFIS until selected or takes classes from context', async t => {
@@ -149,7 +149,7 @@ const pointRow = (day, value, time = '2026-12-13T20:58:00Z') => ({
   requested_day: day, source: { provider: 'EFFIS/GWIS ECMWF', provider_day: day,
     time_basis: 'UTC', lookup: 'time_unverified', dated_fwi: value, retrieved_at_utc: time },
 });
-const effis = { location: { longitude: 28.3, latitude: 37.1 },
+const effis = { location: { longitude: 28.320089, latitude: 37.112028 },
   days: [pointRow(today, 0), pointRow(tomorrow, 0.002, '2026-12-13T20:57:00Z')] };
 
 test('opt-in EFFIS values follow UTC dates with local access times, no classes or NOAA fallback', async t => {
@@ -301,29 +301,56 @@ test('late responses for another province never replace the new selection', asyn
   assert.equal(id('weather-precipitation').textContent, '<0,1 mm');
 });
 
-test('demo isolates all six illustrative classes from live requests', async t => {
+test('historical June calendar reads the fixed four-site archive and clears on return to live', async t => {
   const { id, requests, deliver } = openAtlas(t);
   id('demo-mode').click();
   await deliver(0, weather);
   await deliver(1, {});
-  assert.equal(requests.length, 2);
+  assert.equal(requests.length, 3);
+  assert.match(requests[2].url, /^\/api\/archive-context.*start=2022-06-09/);
   assert.equal(id('weather').hidden, true);
   assert.equal(id('example-danger').hidden, false);
-  assert.equal(id('example-guide').hidden, false);
-  assert.equal(id('example-scale').querySelector('[aria-current=true]').dataset.level, 'moderate');
-  assert.equal(new Set([...id('days').children].map(b => b.dataset.level)).size, 7);
+  assert.match(id('calendar-range').textContent, /2022/);
+  assert.equal(id('days').children[0].dataset.level, 'high');
+  assert.equal(id('days').children[0].lastElementChild.textContent, '34,18');
   id('days').children[2].click();
   assert.equal(id('day-condition').textContent, 'Çok yüksek');
+  id('days').children[3].click();
+  assert.equal(id('day-condition').textContent, 'Düşük');
+  id('days').children[4].click();
+  assert.equal(id('day-condition').textContent, 'Orta');
   id('source-mode').click();
   assert.ok([...id('days').children].every(b => b.dataset.level === undefined));
-  await deliver(2, { coverage: 'outside_supported_area' });
   await deliver(3, { coverage: 'outside_supported_area' });
+  await deliver(4, { coverage: 'outside_supported_area' });
   assert.equal(id('weather').hidden, false);
   assert.equal(id('weather-temp').textContent, '—');
   assert.equal(id('weather-refresh').disabled, true);
   assert.equal(id('weather-status').textContent, 'Çalışma alanı dışında');
-  assert.equal(id('map-status').hidden, false);
   assert.match(id('map-status').textContent, /çalışma alanının dışında/);
+});
+
+test('live colors require the verified EFFIS point and source time evidence', async t => {
+  const { id, deliver } = openAtlas(t);
+  const verified = (day, band) => ({
+    ...pointRow(day, 30), state: 'source_verified', danger_class: band, unavailable_reasons: [],
+    source: {
+      ...pointRow(day, 30).source,
+      provider_day_matches_requested_local_day_verified: true,
+      run_initialization_utc: '2026-12-13T00:00:00Z',
+      publication_utc: '2026-12-13T06:00:00Z',
+    },
+  });
+  const unverified = verified(tomorrow, 'low');
+  delete unverified.source.publication_utc;
+  assert.equal(id('example-danger').hidden, true);
+  id('effis-toggle').click();
+  await deliver(2, { ...effis, days: [verified(today, 'high'), unverified] });
+  assert.equal(id('days').children[0].dataset.level, 'high');
+  assert.equal(id('day-condition').textContent, 'Yüksek');
+  assert.equal(id('days').children[1].dataset.level, undefined);
+  id('next-day').click();
+  assert.equal(id('example-danger').hidden, true);
 });
 
 test('at Istanbul midnight the selected future day becomes today', async t => {
@@ -368,7 +395,7 @@ test('monthly picks move every query to the support cell and clear stale numbers
   assert.equal(id('map-examples').hidden, true);
   assert.equal(id('monthly-prediction').textContent, '—');
   id('source-mode').click();
-  await deliver(5, outside);
+  await deliver(6, outside);
   assert.equal(id('monthly-prediction').textContent, '—');
 });
 
@@ -393,7 +420,7 @@ test('retrying weather keeps the local layers in view', async t => {
   assert.equal(id('landscape-forest').textContent, '%70');
 });
 
-test('offline presentation offers sample weather, dated local records and local search', async t => {
+test('offline presentation offers the historical calendar, dated local records and local search', async t => {
   const point = { name: 'İzmir', longitude: 27.283672, latitude: 38.047003 };
   const mugla = { name: 'Muğla', longitude: 28.320089, latitude: 37.112028 };
   const { id, window, requests, midnight } = openAtlas(t, {
@@ -410,16 +437,16 @@ test('offline presentation offers sample weather, dated local records and local 
     }],
     directory: [{ ...point, name: 'Çeşme', ascii_name: 'Cesme', province: 'İzmir' }],
   });
-  assert.match(id('demo-note').textContent, /Çevrimdışı.*temsilidir/);
-  assert.match(id('demo-note').textContent, /13 Ara 2026/);
-  assert.equal(id('selected-date').textContent, '13 Ara');
+  assert.match(id('demo-note').textContent, /Çevrimdışı.*yaz haftası/);
+  assert.match(id('demo-note').textContent, /9–15 Haziran 2022/);
+  assert.equal(id('selected-date').textContent, '9 Haz');
   assert.equal(id('date-options').querySelector('[aria-current="date"]'), null);
   midnight();
-  assert.match(id('date-label').textContent, /13 Aralık/);
+  assert.match(id('date-label').textContent, /9 Haziran/);
   assert.doesNotMatch(id('days').textContent, /Bugün|Yarın/);
   assert.equal(id('map-examples').hidden, false);
-  assert.match(id('weather-title').textContent, /Temsili/);
-  assert.equal(id('weather-values').hidden, false);
+  assert.equal(id('weather').hidden, true);
+  assert.equal(id('days').children[0].dataset.level, 'high');
   assert.equal(id('weather-source').hidden, true);
   assert.equal(id('monthly-prediction').textContent, '—');
   id('monthly-points').children[0].click();

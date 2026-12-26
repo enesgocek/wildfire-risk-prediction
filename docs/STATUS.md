@@ -5,6 +5,13 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**26 Aralık, Atlas yaz haftası.** Yangın tehlikesi takvimi ile aylık
+NDMI tahmini ilk ekrana taşındı. Tarihsel Copernicus CEMS kaydından
+9–15 Haziran 2022 için dört örnek noktanın 28 FWI değeri alındı.
+Sınıflar EFFIS eşiklerinden hesaplandı. Canlı takvimde renk verilmesi
+doğrulanmış konum, geçerli gün ve kaynak zamanına bağlı.
+Çevrimdışı sunum aynı tarihsel hafta ile açılır.
+
 **26 Aralık, Atlas dağıtım kontrolü.** GitHub Windows çalıştırmasında
 iki eski bulut testi hata verdi. Geçici klasör ve saat koşulları
 düzenlendi. İlgili testler ile Atlas dağıtım kontrollerinin 39'u
