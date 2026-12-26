@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**26 Aralık, canlı EFFIS güncellik denetimi.** Dört örnek konumda
+26 Aralık–1 Ocak haftasının 28 FWI değeri okundu. WMS ve WMTS
+yanıtlarında değere bağlı çalıştırma ve yayın zamanı bulunmadı.
+Canlı takvim sayıları gösteriyor. Doğrulanmış renkli gün sayısı sıfır.
+[Kaynak ve ölçümler](ATLAS_EFFIS_2026-12-18.md#26-aralık-canlı-güncellik-denetimi).
+
 **26 Aralık, Atlas yaz haftası.** Yangın tehlikesi takvimi ile aylık
 NDMI tahmini ilk ekrana taşındı. Tarihsel Copernicus CEMS kaydından
 9–15 Haziran 2022 için dört örnek noktanın 28 FWI değeri alındı.
