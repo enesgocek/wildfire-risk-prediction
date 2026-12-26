@@ -92,10 +92,11 @@ test('NOAA regional dates and values follow the selected day', async t => {
   assert.equal(id('regional-fwi').hidden, true);
 });
 
-test('weather first, switching measures keeps the day and never makes a new request', async t => {
+test('switching weather measures keeps the day and never makes a new request', async t => {
   const { id, deliver, requests } = openAtlas(t);
   assert.match(requests[0].url, /^\/api\/weather\?/);
   assert.match(requests[1].url, /^\/api\/context\?/);
+  id('compare').querySelector('[data-field="temperature_max_c"]').click();
   await deliver(0, weather);
   assert.equal(id('days').children.length, 7);
   const reading = n => id('days').children[n].querySelector('.day-temp').textContent;
@@ -121,7 +122,7 @@ test('a missing map script cannot block independent data requests', async t => {
   await deliver(0, { weather: { state: 'available', ...weather.weather } });
   await deliver(1, {});
   assert.equal(id('weather-values').hidden, false);
-  assert.equal(id('period-summary').textContent, '2 gün için hava tahmini');
+  assert.equal(id('weather-temp').textContent, '3 – 12 °C');
   assert.equal(id('weather-precipitation').textContent, '—');
   id('days').children[2].click();
   assert.match(id('weather-status').textContent, /hava tahmini yok/);
@@ -137,6 +138,9 @@ test('live calendar never requests EFFIS until selected or takes classes from co
   await deliver(1, { days: [{ requested_day: today, state: 'source_verified', danger_class: 'low' }] });
   await deliver(0, null);
   assert.ok(requests.every(request => !request.url.includes('/fire-weather')));
+  assert.equal(id('effis-toggle').getAttribute('aria-pressed'), 'true');
+  assert.equal(id('load-fwi').disabled, false);
+  assert.match(id('live-danger-note').textContent, /yangın hava endeksi/);
   assert.equal(id('example-danger').hidden, true);
   assert.ok([...id('days').children].every(day => day.querySelector('.day-status').hidden));
   assert.doesNotMatch(id('days').children[0].getAttribute('aria-label'), /tehlike sınıfı/);
@@ -155,12 +159,13 @@ const effis = { location: { longitude: 28.320089, latitude: 37.112028 },
 test('opt-in EFFIS values follow UTC dates with local access times, no classes or NOAA fallback', async t => {
   const { id, requests, deliver } = openAtlas(t);
   await deliver(0, weather);
-  id('effis-toggle').click();
+  id('load-fwi').click();
   assert.match(requests[2].url, /^\/api\/fire-weather\?/);
   await deliver(2, effis);
   const reading = i => id('days').children[i].querySelector('.day-temp').textContent;
   assert.equal(reading(0), '0');
   assert.equal(reading(1), '<0,01');
+  assert.match(id('live-danger-note').textContent, /Yayın saati doğrulanamadığı/);
   assert.match(id('period-summary').textContent, /13 Ara 2026 \(UTC\).*23:58 TSİ/);
   assert.equal(id('effis-source').hidden, false);
   assert.equal(id('effis-ruler').hidden, false);
@@ -195,7 +200,7 @@ test('complete EFFIS week has no missing-data warning and rotates at Istanbul mi
   const days = Array.from({ length: 7 }, (_, index) => pointRow('2026-12-' + (13 + index), 8));
   await deliver(2, { ...effis, days });
   assert.equal(id('compare-caption').textContent, '');
-  assert.equal(id('detail-link').hidden, true);
+  assert.equal(id('detail-link').hidden, false);
   id('effis-help').click();
   assert.ok(id('method').open);
   midnight();
@@ -216,7 +221,7 @@ test('a late province response or a demo change cannot leak EFFIS values', async
   assert.equal(id('effis-toggle').hidden, true);
   assert.equal(id('effis-source').hidden, true);
   id('source-mode').click();
-  assert.equal(id('effis-toggle').getAttribute('aria-pressed'), 'false');
+  assert.equal(id('effis-toggle').getAttribute('aria-pressed'), 'true');
   assert.equal(requests.filter(r => r.url.startsWith('/api/fire-weather')).length, 2);
 });
 
@@ -303,7 +308,7 @@ test('late responses for another province never replace the new selection', asyn
 
 test('historical June calendar reads the fixed four-site archive and clears on return to live', async t => {
   const { id, requests, deliver } = openAtlas(t);
-  id('demo-mode').click();
+  id('show-summer').click();
   await deliver(0, weather);
   await deliver(1, {});
   assert.equal(requests.length, 3);
@@ -328,6 +333,17 @@ test('historical June calendar reads the fixed four-site archive and clears on r
   assert.equal(id('weather-refresh').disabled, true);
   assert.equal(id('weather-status').textContent, 'Çalışma alanı dışında');
   assert.match(id('map-status').textContent, /çalışma alanının dışında/);
+});
+
+test('empty live model card opens archived examples without requesting an external forecast', async t => {
+  const { id, requests, deliver } = openAtlas(t);
+  await deliver(1, { monthly_points: [] });
+  assert.equal(id('monthly-example').hidden, true);
+  assert.equal(id('model-archive').hidden, false);
+  id('model-archive').click();
+  assert.match(requests[2].url, /^\/api\/archive-context\?/);
+  assert.equal(id('model-archive').hidden, true);
+  assert.equal(id('days').children[0].dataset.level, 'high');
 });
 
 test('live colors require the verified EFFIS point and source time evidence', async t => {
@@ -467,6 +483,7 @@ test('offline presentation offers the historical calendar, dated local records a
 
 test('weekly series leaves gaps, switches units and marks the selected date', async t => {
   const { id, deliver } = openAtlas(t);
+  id('compare').querySelector('[data-field="temperature_max_c"]').click();
   const days = { [today]:row, '2026-12-15':row, '2026-12-16':row };
   await deliver(0, {weather:{days}});
   assert.equal(id('trend').querySelectorAll('line').length, 1);

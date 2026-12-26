@@ -10,7 +10,7 @@ endeksini ve çevredeki arazi örtüsünü görebilirsin.
 ## Atlas’ta neler var?
 
 - **Etkileşimli harita.** Çalışma illerinin sınırları, yer adıyla arama, orman örtüsü ve yakın planda yol ve yerleşim ayrıntıları.
-- **Yangın tehlikesi takvimi.** İlk ekranda aylık model tahmininin yanında yer alır. **Yaz haftası**, dört örnek alan için 9–15 Haziran 2022 Copernicus CEMS değerlerini ve EFFIS sınıflarını gösterir.
+- **Yangın tehlikesi takvimi.** İlk ekranda aylık model tahmininin yanında yer alır. **EFFIS verisini al**, güncel noktayı sorgular. **Yaz haftasını aç**, dört örnek alan için 9–15 Haziran 2022 Copernicus CEMS değerlerini ve EFFIS sınıflarını gösterir.
 - **EFFIS FWI.** Takvimde bu seçeneği açınca seçilen konum için yaklaşık 8 km çözünürlüklü yangın hava endeksi görünür. Gün UTC, erişim saati Türkiye saatiyle gösterilir. Canlı sınıf, model çalıştırması, yayın zamanı ve geçerli gün doğrulandığında renk alır.
 - **Bölgesel yangın hava endeksi (FWI).** NOAA/CPC göstergesi, geçerli gün ve kaynak tarihleriyle sunulur. Yaklaşık 44 × 56 km’lik bir bölgenin yangına elverişli hava koşullarını özetler.
 - **Açıklanabilir bitki nemi tahmini.** Dört örnek alanda 30 günlük deneysel NDMI tahmini, değişime en çok katkı yapan dört girdi ve yeterli kayıt bulunan hücrelerde aynı referans ayının geçmiş dağılımı.

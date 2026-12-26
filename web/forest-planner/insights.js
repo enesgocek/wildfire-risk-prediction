@@ -41,6 +41,10 @@ window.atlasInsights = (() => {
   }
 
   function explain(entry) {
+    const change = id('change');
+    change.hidden = !entry;
+    change.textContent = entry ? 'Önceki döneme göre ' +
+      signed(entry.experimental_ndmi - entry.past_ndmi) + ' NDMI' : '';
     const data = entry?.explanation;
     id('explanation').hidden = !data;
     if (!data) return;
@@ -79,7 +83,6 @@ window.atlasInsights = (() => {
         element('span', 'half-key', 'Orta %50'));
       holder.append(ruler, key, labels);
     }
-    id('change').textContent = 'Önceki 30 güne göre değişim ' + signed(forecast - past) + ' NDMI';
     const largest = Math.max(...top.map(([, value]) => Math.abs(value)), 1e-9);
     id('shap-bars').replaceChildren(...top.map(([key, value]) => {
       const row = element('div', 'factor');

@@ -5,6 +5,12 @@ ayrı belirtir. Canlı VM/API sorgusu yerine geçmez.
 
 ## Güncel aşama
 
+**26 Aralık, Atlas web teslimi.** İlk ekranda yangın endeksi ve
+aylık tahmin öne alındı. Güncel EFFIS sorgusu ile tarihsel renkli
+takvime ayrı düğmeler var. Modelin hedef dönemi ve NDMI değişimi
+görünür. SHAP ve geçmiş dağılım ayrıntıları açılır bölümde.
+Güncel örnek kalmadığında kart tarihli örnekleri açabiliyor.
+
 **26 Aralık, canlı EFFIS güncellik denetimi.** Dört örnek konumda
 26 Aralık–1 Ocak haftasının 28 FWI değeri okundu. WMS ve WMTS
 yanıtlarında değere bağlı çalıştırma ve yayın zamanı bulunmadı.

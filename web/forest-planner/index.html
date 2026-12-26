@@ -102,11 +102,11 @@
           <div><h2 id="calendar-title">Yangın tehlikesi takvimi</h2><p id="calendar-range"></p></div>
           <div id="compare" hidden>
             <div role="group" aria-label="Takvimde karşılaştırılacak hava bilgisi">
-              <button type="button" data-field="temperature_max_c" aria-pressed="true">Sıcaklık</button>
+              <button type="button" id="effis-toggle" data-field="effis" aria-label="Yangın Hava Endeksi (FWI)" aria-pressed="true" hidden><span class="wide-label">Yangın endeksi</span><span class="short-label" aria-hidden="true">FWI</span></button>
+              <button type="button" data-field="temperature_max_c" aria-pressed="false">Sıcaklık</button>
               <button type="button" data-field="humidity_min_pct" aria-pressed="false">Nem</button>
               <button type="button" data-field="wind_max_kmh" aria-pressed="false">Rüzgâr</button>
               <button type="button" data-field="precipitation_mm" aria-pressed="false">Yağış</button>
-              <button type="button" id="effis-toggle" data-field="effis" aria-pressed="false" aria-describedby="effis-source" hidden>EFFIS FWI</button>
             </div>
             <span id="compare-caption" role="status"></span>
           </div>
@@ -116,14 +116,21 @@
           </div>
         </div>
         <div id="days" role="group" aria-label="Gün seçimi"></div>
-        <p id="live-danger-note" class="calendar-note" role="status"></p>
+        <div id="calendar-actions" class="calendar-actions" hidden>
+          <p id="live-danger-note" role="status"></p>
+          <div class="calendar-buttons">
+            <button id="load-fwi" type="button" aria-describedby="effis-privacy">EFFIS verisini al</button>
+            <button id="show-summer" type="button">Yaz haftasını aç <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+          <span id="effis-privacy" class="sr-only">Veri alınırken seçili konum Copernicus EFFIS servisine iletilir.</span>
+        </div>
         <details id="calendar-chart" open>
           <summary>Haftalık grafik</summary>
           <div id="trend" hidden></div>
           <div id="effis-ruler" hidden>
-          <strong>EFFIS eşikleri</strong>
-          <div class="ticks"><span>11,2</span><span>21,3</span><span>38</span><span>50</span><span>70</span></div>
-          <span>FWI · Referans değerleri</span>
+            <strong>EFFIS eşikleri</strong>
+            <div class="ticks"><span>11,2</span><span>21,3</span><span>38</span><span>50</span><span>70</span></div>
+            <span>FWI · Referans değerleri</span>
           </div>
         </details>
         <div class="calendar-footer">
@@ -132,14 +139,14 @@
           <a id="effis-help" href="#method" hidden>Endeks hakkında <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
         </div>
         <p id="summer-source" hidden><a href="https://doi.org/10.24381/cds.0e89c522">Copernicus CEMS · Tarihsel FWI</a> · 0,25° · UTC · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <p id="effis-source" hidden><a href="https://forest-fire.emergency.copernicus.eu/applications/data-and-services" target="_blank" rel="noopener noreferrer">AB · Copernicus EFFIS / ECMWF</a> · Yaklaşık 8 km · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Nokta değerleri yuvarlanmıştır. Endeks yükseldikçe hava yangına daha elverişlidir.</p>
+        <p id="effis-source" hidden><a href="https://forest-fire.emergency.copernicus.eu/applications/data-and-services" target="_blank" rel="noopener noreferrer">AB · Copernicus EFFIS / ECMWF</a> · Yaklaşık 8 km · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></p>
       </section>
       <div class="satellite">
         <section id="vegetation" class="vegetation" aria-labelledby="vegetation-title" tabindex="-1">
           <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
           <div class="vegetation-content">
             <div class="card-heading">
-              <h3 id="vegetation-title">Model tahmini · Bitki nemi</h3>
+              <h2 id="vegetation-title">30 günlük bitki nemi tahmini</h2>
               <div class="info">
                 <button class="info-button icon-button" type="button" aria-label="Aylık bitki nemi tahmini hakkında bilgi" aria-expanded="false" aria-controls="monthly-info"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
                 <div class="info-panel" id="monthly-info" hidden>
@@ -150,13 +157,15 @@
               </div>
             </div>
             <p id="vegetation-message" role="status"></p>
-            <div id="monthly-example">
+            <div id="monthly-example" hidden>
               <dl class="monthly-values">
-                <div><dt>Referans öncesi 30 gün</dt><dd id="monthly-observed"></dd></div>
-                <div><dt>Deneysel aylık tahmin</dt><dd id="monthly-prediction"></dd></div>
+                <div class="model-result"><dt>XGBoost tahmini</dt><dd id="monthly-prediction"></dd></div>
+                <div><dt>Önceki 30 gün</dt><dd id="monthly-observed"></dd></div>
               </dl>
               <p id="monthly-period"></p>
-              <div id="explanation" hidden>
+              <p id="change" class="model-change" hidden></p>
+              <details id="explanation" hidden>
+                <summary>Tahminin ayrıntıları</summary>
                 <section class="insight" aria-labelledby="range-title">
                   <h4 id="range-title"></h4>
                   <p id="range-summary"></p>
@@ -165,15 +174,15 @@
                 </section>
                 <section class="insight" aria-labelledby="shap-title">
                   <h4 id="shap-title">Tahmini en çok neler etkiledi?</h4>
-                  <p id="change"></p>
                   <div id="shap-bars"></div>
                   <details class="fine"><summary>Katkılar nasıl okunur?</summary>
                     <p id="shap-rest"></p>
                     <p>SHAP çubukları modelin öngördüğü değişimi açıklar. Eksi değer tahmini aşağı, artı değer yukarı çeker. Bu ilişki neden sonuç göstermez.</p>
                   </details>
                 </section>
-              </div>
+              </details>
             </div>
+            <button id="model-archive" type="button" hidden>Tarihli model örneklerini aç <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
           </div>
         </section>
         <section id="monthly-nav" class="monthly-nav" aria-labelledby="monthly-nav-title" tabindex="-1" hidden>
@@ -350,7 +359,7 @@
       <p><strong>Geçmiş nem profili.</strong> Izgara, 2018–2023 araştırma tablosundaki 2.389 hücreyi çalışma sınırı içinde gösterir. Yaz (haziran–ağustos) ve kış (aralık–şubat) aralıkları, gözlem özetinin referans ayına göre hesaplanır. Hücreler tarım ve yerleşim de içerebilir.</p>
       <p><strong>Model ve geçmiş aylar.</strong> XGBoost önceki 30 güne göre NDMI değişimini tahmin eder. Cetvel aynı hücrede 2018–2021 arasında aynı referans ayında bulunan özetleri kullanır. Dönemler örtüşebilir. Bu kısa seri iklim normali veya tahmin güven aralığı sağlamaz.</p>
       <p><strong>İnsan ve orman.</strong> Yol yoğunluğu, <a href="https://download.geofabrik.de/europe/turkey.html">Geofabrik</a> üzerinden alınan 1 Ocak 2022 tarihli <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> yol çizgilerinin haritalanan alana oranıdır (ODbL). Ortak sınır, Copernicus 2017 örtü haritasındaki komşu piksellerden hesaplanır. İki ölçü de yalnız çevreyi tanımlar.</p>
-      <p id="effis-method"><strong>EFFIS FWI.</strong> Bu seçeneği açtığında seçili konum ve takvim günleri EFFIS’e iletilir. <a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">Yangın Hava Endeksi</a> yerel öğle koşullarını ve günlük yağışı kullanır. Tarih UTC günüdür. Erişim saati, Atlas’ın veriyi aldığı Türkiye saatidir. Renkli sınıf, kaynağın üretim zamanı, güncelliği ve geçerli günü doğrulandığında gösterilir. NOAA’nın bölgesel endeksi ayrı bir modelden gelir.</p>
+      <p id="effis-method"><strong>EFFIS FWI.</strong> EFFIS verisini aldığında seçili konum ve takvim günleri kaynağa iletilir. <a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">Yangın Hava Endeksi</a> yerel öğle koşullarını ve günlük yağışı kullanır. Tarih UTC günüdür. Erişim saati Türkiye saatiyle verilir. Renkli sınıf için üretim zamanı, güncellik ve geçerli gün doğrulanır. NOAA’nın bölgesel endeksi ayrı bir modelden gelir.</p>
       <p><strong>Yaz haftası.</strong> 9–15 Haziran 2022 değerleri Copernicus CEMS tarihsel yeniden analizinden örnek alana en yakın 0,25° ızgara noktasında okunur. Atlas bu değerlere <a href="https://forest-fire.emergency.copernicus.eu/about-effis/technical-background/fire-danger-forecast">EFFIS eşiklerini</a> uygular. Aylık model kartında tahminin kendi dönemi yazılıdır.</p>
       <p><strong>Hava ve yangın göstergesi.</strong> <a href="https://open-meteo.com/en/docs/single-runs-api">ECMWF IFS · Open-Meteo</a> ve <a href="https://ftp.cpc.ncep.noaa.gov/CPC/ID/FWI/">NOAA/CPC · GEFS</a>. Hava tahmini için seçilen konum Open-Meteo’ya iletilir.</p>
       <p id="map-sources"><strong>Atlas haritası.</strong> Koyu yeşil, Avrupa Birliği finansmanıyla hazırlanan ve Atlas için uyarlanan <a href="https://land.copernicus.eu/en/products/corine-land-cover/clc2018">CORINE 2018</a> orman alanlarını gösterir. Rölyef ve ana yollar <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>, yer adları <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) kaynaklıdır.</p>

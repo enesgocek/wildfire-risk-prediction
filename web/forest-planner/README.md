@@ -34,7 +34,10 @@ seçilebilir. **Tarih** menüsü bugünden başlayarak yedi günü gösterir.
 Günler arasında sağ ve sol ok tuşlarıyla dolaşabilir, Enter ile
 seçebilir, Esc ile menüyü kapatabilirsin.
 
-İlk açılış **Güncel** ekranıdır. Konum ve gün seçilince
+İlk açılış **Güncel** ekranında Yangın Hava Endeksi görünümüdür.
+**EFFIS verisini al** düğmesi seçili konum için sorguyu başlatır.
+**Yaz haftasını aç** düğmesi tarihsel, renkli takvime geçer.
+Konum ve gün seçilince
 ECMWF IFS hava tahmini Open-Meteo üzerinden alınır. Gün ayrıntısında
 sıcaklık, bağıl nem, saatlik rüzgâr, toplam yağış ve modelin başlangıç
 saati yer alır. Günlük toplam yalnız 24 saat yağış desteği varsa gösterilir.
@@ -52,7 +55,7 @@ bir hava değişkeni seçildiğinde yedi günün değerleri aynı birimde
 gösterilir. Yıldız kısmi günü, çizgi veri eksikliğini belirtir.
 Canlı renkler yalnız kaynak zamanı, geçerli gün ve güncellik doğrulanınca görünür.
 
-**EFFIS FWI** seçilince Atlas, seçilen konum ve yedi günlük takvim için
+**EFFIS verisini al** seçilince Atlas, seçilen konum ve yedi günlük takvim için
 [AB · Copernicus EFFIS](https://forest-fire.emergency.copernicus.eu/applications/data-and-services)
 servisine sorgu gönderir. Yaklaşık 8 km çözünürlüklü ECMWF endeksini
 günler arasında karşılaştırabilirsin. Günün altındaki saat Atlas’ın veriyi
@@ -88,11 +91,14 @@ kayıtlıdır. Aynı arşiv `outputs/cache/geonames/TR.zip` içindeyse
 `scripts/web/build_atlas_places.py` ile dizin yeniden üretilebilir.
 Arazi ve bitki örtüsü kartı, seçilen çalışma hücresinin tarihli harita
 özetini gösterir. Orman/çalılık payı 2017 örtü haritasına dayanır.
-Haritadaki **Örnek alanlar** bağlantısı, takvimin altındaki
-**Aylık tahmin için örnek alanlar** bölümünü açar. Burada
+Haritadaki **Örnek alanlar** bağlantısı, model kartındaki örnek alan
+seçimini açar. Burada
 Muğla, Antalya, İzmir ve Mersin için birer hücre seçilebilir. Seçim
 günlük hava konumunu da değiştirir ve aynı karttaki tahmini yeniler.
-Kart hedef dönemini gösterir. Referans ve hesaplama tarihleri,
+Kart hedef dönemini gösterir. SHAP katkıları ve geçmiş karşılaştırması
+**Tahminin ayrıntıları** altında açılır. Güncel model örneklerinin
+süresi geçtiğinde **Tarihli model örneklerini aç** düğmesi arşive gider.
+Referans ve hesaplama tarihleri,
 kartın bilgi düğmesiyle açılır. Dört örneğin referansı 15 Aralık
 2026 ve hesap tarihi 22 Aralık 2026. Hedef dönem 16 Aralık–14 Ocak
 dahil UTC. Hücre dışına çıkınca aylık değer kaldırılır.

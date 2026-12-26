@@ -263,18 +263,41 @@ dd { margin-top: 4px; font-size: 1.14rem; letter-spacing: -.035em; font-variant-
 .day-button[data-level][aria-pressed=true] .day-weekday { color: var(--muted) }
 .day-button[data-level][aria-pressed=true] .day-status { color: var(--accent) }
 .calendar-footer { margin-top: 8px }
+.calendar-footer p:empty { display: none }
 .calendar-footer a { flex: none }
 .context-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); align-items: start }
 .primary-cards { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr) }
 .primary-cards > * { min-width: 0 }
 .primary-cards .calendar-heading { flex-wrap: wrap; gap: 10px }
-.primary-cards #compare { order: 3; flex-basis: 100%; margin: 0; justify-content: flex-end }
+.primary-cards .short-label { display: none }
+.primary-cards #compare { order: 3; flex-basis: 100%; margin: 0; flex-direction: row; justify-content: space-between; flex-wrap: wrap; gap: 6px }
 .primary-cards .day-navigation { margin-left: auto }
 .primary-cards #days { gap: 6px }
-.primary-cards .day-button { padding: 7px; border-radius: 11px; gap: 4px 2px }
+.primary-cards .day-button { padding: 9px; border-radius: 13px; gap: 4px 2px; min-height: 80px }
 .primary-cards .day-status { font-size: .74rem; line-height: 1.25; min-height: 2.4em }
-.primary-cards .day-temp { font-size: 1.025rem }
-.primary-cards .monthly-values dd { font-size: clamp(1.3rem, 2.4vw, 2rem) }
+.primary-cards .day-temp { font-size: 1.025rem; font-variant-numeric: tabular-nums }
+.primary-cards .monthly-values { margin-bottom: 8px }
+.primary-cards .monthly-values dd { font-size: clamp(1.35rem, 2.6vw, 2.35rem); line-height: 1.2 }
+.primary-cards .model-result { background: var(--mint); border: 1px solid #d2eadd }
+.primary-cards .model-change { margin-top: 2px; font-weight: 700; color: var(--green) }
+.calendar-actions {
+  display: grid; gap: 10px; padding: 13px; margin-top: 14px;
+  border-radius: 16px; background: var(--wash); color: var(--muted); font-size: .86rem;
+}
+.calendar-buttons { display: flex; flex-wrap: wrap; gap: 8px }
+.calendar-buttons button, #model-archive {
+  padding-inline: 14px; border-radius: 11px; background: white; border: 1px solid var(--line);
+  gap: 6px; color: var(--deep); font-size: .82rem;
+}
+#load-fwi { background: var(--deep); border-color: var(--deep); color: white }
+#load-fwi:disabled { opacity: .65 }
+#model-archive { margin-top: 12px }
+.calendar-buttons .icon, #model-archive .icon { width: 15px; height: 15px }
+.satellite #monthly-nav { margin-top: 14px; padding-top: 14px }
+.satellite #monthly-nav h3 { font-size: .87rem; letter-spacing: 0 }
+.satellite #monthly-points { margin-top: 8px }
+#explanation { margin-top: 10px }
+#explanation > summary { min-height: 44px; padding: 10px 0; color: var(--green); font-size: .86rem; cursor: pointer; font-weight: 750 }
 .calendar-note, #summer-source { font-size: .82rem; line-height: 1.55; margin-top: 10px; color: var(--muted) }
 #summer-source a { color: var(--green) }
 #calendar-chart summary { color: var(--green); font-size: .82rem; padding-block: 8px; cursor: pointer }
@@ -520,7 +543,19 @@ details[open] summary::after { content: '−' }
   #effis-ruler .ticks { order:3; flex-basis:100% }
   .range-labels { font-size:.73rem }
   #share { right:10px; top:12px }
-  .primary-cards .day-button { flex-basis: 82px }
+  .primary-cards #days {
+    display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    overflow: visible; padding: 0; margin: 0; scroll-snap-type: none;
+  }
+  .primary-cards .day-button { min-height: 65px; padding: 7px; font-size: .78rem }
+  .primary-cards .day-weekday { font-size: .76rem }
+  .primary-cards .day-status { min-height: 1.1em }
+  .primary-cards #compare [role=group] { width: 100%; display: flex; flex-wrap: wrap }
+  .primary-cards #compare button { padding: 0 9px; font-size: .77rem; min-height: 44px }
+  .primary-cards .wide-label { display: none }
+  .primary-cards .short-label { display: inline }
+  .primary-cards .calendar-footer { flex-direction: row; align-items: center; flex-wrap: wrap; column-gap: 10px }
+  .primary-cards .calendar-footer p:not(:empty) { flex-basis: 100% }
   #summer-source { max-width: 32ch }
 }
 @media (max-width:365px) {
